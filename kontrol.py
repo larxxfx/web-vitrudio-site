@@ -10,7 +10,7 @@ for dosya in [f for f in os.listdir(kok) if f.endswith(".html")]:
     html = open(os.path.join(kok, dosya), encoding="utf-8").read()
     for yol in re.findall(r'(?:src|href)="([^"#:]+)"', html):
         yol = yol.split("?")[0].lstrip("/")
-        if yol and not os.path.exists(os.path.join(kok, yol)):
+        if yol and not any(os.path.exists(os.path.join(kok, yol + ek)) for ek in ("", ".html")):  # /content-studio gibi uzantısız adresler
             hata.append(f"{dosya}: '{yol}' bulunamadı")
 # Arama motorlarına verilen fiyatlar sayfadakiyle aynı olmalı.
 ana = open(os.path.join(kok, "index.html"), encoding="utf-8").read()
