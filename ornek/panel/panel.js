@@ -161,6 +161,7 @@
 
   /* Küre */
   var kt = $("[data-kure]"), kure = window.kureKur ? window.kureKur(kt, sakin) : null;
+  if (!kure) kt.classList.add("yedek"); // WebGL kapalıysa kürenin hazır resmi görünür
   function kureBas() { if (kure) kure.dagil(); ozet(); }
   kt.addEventListener("click", kureBas); kt.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kureBas(); } });
   if (kure) { addEventListener("pointermove", function (e) { kure.bak(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true }); D.addEventListener("visibilitychange", function () { kure.calis(!D.hidden && $(".panel").dataset.gorunum === "kure" && !dlg.open); }); }

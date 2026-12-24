@@ -37,10 +37,13 @@ window.kureKur = function (tuval, sakin) {
     ["t", "dag", "ses", "im"].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
   }
   try { kur(); } catch (e) { console.error("Küre çizilemedi:", e.message); return null; }
-  var d = { dag: 0, dagH: 0, ses: 0, sesH: 0, x: 0, y: 0, hx: 0, hy: 0 }, T = 3, son = 0, acik = false, id = 0;
-  function boy() { var q = Math.min(640, Math.round(tuval.clientWidth * Math.min(1.6, devicePixelRatio || 1))); if (q && tuval.width !== q) { tuval.width = tuval.height = q; g.viewport(0, 0, q, q); } }
+  var d = { dag: 0, dagH: 0, ses: 0, sesH: 0, x: 0, y: 0, hx: 0, hy: 0 }, T = 3, son = 0, acik = false, id = 0, olcek = 1, yavas = 0, sayi = 0;
+  function boy() { var q = Math.round(olcek * Math.min(640, tuval.clientWidth * Math.min(1.6, devicePixelRatio || 1))); if (q && tuval.width !== q) { tuval.width = tuval.height = q; g.viewport(0, 0, q, q); } }
   function ciz(t) {
-    id = 0; var dt = Math.min(.05, (t - son) / 1000 || .016); son = t; T += dt * (sakin ? 0 : 1); boy();
+    id = 0; var ara = son ? t - son : 16, dt = Math.min(.05, ara / 1000); son = t;
+    // Yavaş cihazda çözünürlük kendiliğinden düşer
+    if (ara < 400) { yavas += ara; if (++sayi === 30) { if (yavas / 30 > 26 && olcek > .5) olcek -= .18; yavas = sayi = 0; } }
+    T += dt * (sakin ? 0 : 1); boy();
     d.dag += (d.dagH - d.dag) * Math.min(1, dt * (d.dagH > d.dag ? 7 : 2.3)); d.ses += (d.sesH - d.ses) * Math.min(1, dt * 5); d.x += (d.hx - d.x) * Math.min(1, dt * 3); d.y += (d.hy - d.y) * Math.min(1, dt * 3);
     g.uniform1f(U.t, T); g.uniform1f(U.dag, d.dag); g.uniform1f(U.ses, d.ses); g.uniform2f(U.im, d.x, d.y); g.drawArrays(g.TRIANGLES, 0, 3);
     if (acik && !sakin) id = requestAnimationFrame(ciz);
@@ -49,7 +52,7 @@ window.kureKur = function (tuval, sakin) {
   tuval.addEventListener("webglcontextlost", function (e) { e.preventDefault(); kayip = true; if (id) cancelAnimationFrame(id); id = 0; });
   tuval.addEventListener("webglcontextrestored", function () { kayip = false; try { kur(); } catch (e) { return; } g.viewport(0, 0, tuval.width, tuval.height); if (acik) id = requestAnimationFrame(ciz); });
   return {
-    calis: function (e) { acik = e; if (e && !id && !kayip) id = requestAnimationFrame(ciz); },
+    calis: function (e) { acik = e; if (e && !id && !kayip) son = 0; if (e && !id && !kayip) id = requestAnimationFrame(ciz); },
     dagil: function () { if (sakin) return; d.dagH = 1; setTimeout(function () { d.dagH = 0; }, 620); },
     konus: function (e) { d.sesH = e ? 1 : 0; }, bak: function (x, y) { d.hx = x; d.hy = y; }
   };
