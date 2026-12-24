@@ -2,7 +2,7 @@
 const q=new URLSearchParams(location.search), o=document.getElementById("o"), k=document.getElementById("k");
 const bekle=ms=>new Promise(r=>setTimeout(r,ms)), az=q.get("az")==="1", yol=q.get("s")||"index.html";
 async function ac(w,h){
-  const f=document.createElement("iframe"); f.width=w; f.height=h; k.replaceChildren(f);
+  const f=document.createElement("iframe"); f.width=w; f.height=h; if(!q.get("bak"))k.replaceChildren();k.append(f);f.style.scrollbarWidth="none";
   if(az){
     let t=await(await fetch("../"+yol)).text(), c=await(await fetch("../stil.css")).text();
     c=c.replace(/@media\(prefers-reduced-motion:reduce\)/g,"@media all");
@@ -15,7 +15,7 @@ async function ac(w,h){
 const ad=e=>e.tagName.toLowerCase()+"."+(e.className.baseVal??e.className)+" '"+(e.getAttribute("aria-label")||e.textContent||"").trim().replace(/\s+/g," ").slice(0,32)+"'";
 async function olc(w){
   const f=await ac(w,780), W=f.contentWindow, D=f.contentDocument, R={w};
-  const E=D.documentElement; R.tasma=E.scrollWidth-E.clientWidth; R.ekran=+(E.scrollHeight/780).toFixed(1);
+  {const st=D.createElement("style");st.textContent="html{scrollbar-width:none}";D.head.append(st);await bekle(400)} const E=D.documentElement; R.tasma=E.scrollWidth-E.clientWidth; R.ekran=+(E.scrollHeight/780).toFixed(1);
   R.yer={}; D.querySelectorAll("section[id],#kucuk-paketler").forEach(s=>R.yer[s.id]=+((s.getBoundingClientRect().top+W.scrollY)/780).toFixed(1));
   D.querySelectorAll(".bekle").forEach(e=>{e.classList.remove("bekle");e.classList.add("belir")}); await bekle(900);
   const ic=e=>e.closest(".akis-ray,.kaydir,.tel-ekran,.is-liste,.cizgiler,.kadife,.gizli,.atla,.links");
@@ -43,7 +43,7 @@ async function olc(w){
 }
 (async()=>{ try{
   const ws=(q.get("w")||"390").split(",").map(Number);
-  if(q.get("bak")){ const f=await ac(ws[0],+(q.get("y")||920)); f.contentDocument.querySelectorAll(".bekle").forEach(e=>{e.classList.remove("bekle");e.classList.add("belir")}); await bekle(300);
-    const e=f.contentDocument.querySelector(q.get("bak")); if(e)f.contentWindow.scrollTo({top:e.getBoundingClientRect().top+f.contentWindow.scrollY-(+(q.get("ust")||60)),behavior:"instant"}); o.textContent="hazir"; return; }
+  if(q.get("bak")){ for(const b of q.get("bak").split(",")){ const f=await ac(ws[0],+(q.get("y")||920)); f.contentDocument.querySelectorAll(".bekle").forEach(e=>{e.classList.remove("bekle");e.classList.add("belir")}); await bekle(300);
+    {const st=f.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}";f.contentDocument.head.append(st);f.contentWindow.dispatchEvent(new Event("resize"));await bekle(300)} const e=f.contentDocument.querySelector(b); if(e)f.contentWindow.scrollTo({top:e.getBoundingClientRect().top+f.contentWindow.scrollY-(+(q.get("ust")||60)),behavior:"instant"}); } o.textContent="hazir"; return; }
   const S=[]; for(const w of ws){S.push(await olc(w)); o.textContent=JSON.stringify(S,null,1)} o.textContent+="\nBITTI";
 }catch(e){o.textContent="HATA "+e.stack} })();
