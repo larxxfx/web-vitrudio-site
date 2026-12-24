@@ -171,7 +171,7 @@ def g_ekran(d=None):
  <figcaption>Uygulamadaki örnek çözüm, 24 Aralık 2026. Görsele dokununca büyür.</figcaption></figure>'''
 
 def g_mudur(d=None):
-    alt = "OFICE'te Genel Müdür sohbeti"
+    alt = "OFICE örnek görünümü: Genel Müdür sohbeti"
     yollar = '''<div class="ak-yol" data-akis>
   <div class="ak-secim" role="group" aria-label="Mesaj türü"><button type="button" aria-pressed="true" data-yol="sohbet">Selam ya da soru</button><button type="button" aria-pressed="false" data-yol="is">Açık bir iş isteği</button></div>
   <ol class="ak ak-dal">
@@ -184,7 +184,7 @@ def g_mudur(d=None):
  <p class="gr-baslik ayri">Model önerir, karar kodda. İki mesaj türünü seçip yolu izleyin.</p>
  {yollar}
  <ul class="ak-kurallar"><li><b>3</b><span>bir mesajda açılabilecek en fazla görev</span></li><li><b>0</b><span>iş isteği olmayan mesajda açılan görev</span></li><li><b>Sınırlı</b><span>günlük cevap sayısı</span></li></ul>
- <button type="button" class="ak-resim" data-buyuk="/img/evren/ofice-mudur.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/ofice-mudur.webp", *boyut("ofice-mudur.webp"), alt, False)}</button>
+ <button type="button" class="ak-resim" data-buyuk="/img/evren/ofice-sohbet.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/ofice-sohbet.webp", *boyut("ofice-sohbet.webp"), alt, False)}</button>
  <figcaption>OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</figcaption></figure>'''
 
 def boyut(ad):

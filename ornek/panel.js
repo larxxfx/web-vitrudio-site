@@ -137,39 +137,4 @@
   });
   $$(".a-kisa button").forEach(function (b) { b.addEventListener("click", function () { soyle(cevap(b.getAttribute("data-soru"))); }); });
 
-  /* --- OFICE: kişiler ve onaylar --- */
-  var kisiler = [
-    { kat: "Yönetim", ad: "Kurucu", is: "Haftalık hedefleri belirledi, üç onay bekliyor.", y: 40, d: "mesgul" },
-    { kat: "Yönetim", ad: "Genel Müdür", is: "Bu haftanın planını ekiplere dağıtıyor.", y: 64, d: "calisiyor" },
-    { kat: "Yazılım", ad: "Site ajanı", is: "Fiyat sayfasının yeni düzenini hazırladı, onaya gönderdi.", y: 90, d: "" },
-    { kat: "Yazılım", ad: "Test ajanı", is: "Telefon ve tablet görünümünü deniyor.", y: 55, d: "calisiyor" },
-    { kat: "Yazılım", ad: "Uygulama ajanı", is: "Yeni hatırlatma ekranının taslağında.", y: 30, d: "calisiyor" },
-    { kat: "Pazarlama", ad: "Reklam ajanı", is: "Hafta sonu kampanyası için üç metin önerdi.", y: 75, d: "" },
-    { kat: "Pazarlama", ad: "Analiz ajanı", is: "Geçen haftanın ziyaretçi raporunu çıkarıyor.", y: 48, d: "calisiyor" },
-    { kat: "İçerik", ad: "Video ajanı", is: "Haftalık video taslağı onay bekliyor.", y: 85, d: "mesgul" },
-    { kat: "İçerik", ad: "Metin ajanı", is: "Şu an boşta, yeni iş bekliyor.", y: 0, d: "bos" },
-    { kat: "İçerik", ad: "Tasarım ajanı", is: "Kampanya görselini bitirdi, onaya gönderdi.", y: 100, d: "" }
-  ];
-  var kb = $$(".kisi");
-  kb.forEach(function (b) {
-    var k = kisiler[+b.getAttribute("data-k")];
-    if (k.d) b.classList.add(k.d);
-    b.setAttribute("aria-label", k.ad + ", " + k.kat);
-    b.addEventListener("click", function () {
-      kb.forEach(function (x) { x.classList.toggle("secili", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      $("#od-kat").textContent = k.kat; $("#od-ad").textContent = k.ad; $("#od-is").textContent = k.is;
-      $("#od-bar").style.width = k.y + "%"; $("#od-yuzde").textContent = k.y ? "%" + k.y + " tamam" : "Henüz başlamadı";
-    });
-  });
-  var bekleyen = $("#o-bekleyen");
-  $$("#onaylar li").forEach(function (li) {
-    $$("button", li).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var evet = b.getAttribute("data-o") === "evet", p = $("p", li);
-        p.setAttribute("data-sonuc", evet ? "Onaylandı" : "Reddedildi");
-        li.classList.add("tamam"); li.classList.toggle("red", !evet);
-        bekleyen.textContent = Math.max(0, $$("#onaylar li:not(.tamam)").length);
-      });
-    });
-  });
 })();
