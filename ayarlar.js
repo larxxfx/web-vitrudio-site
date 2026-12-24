@@ -1,4 +1,4 @@
-// Sitenin tek ayar dosyası. Boş bırakılan alanlar sayfada kesikli kutu olarak görünür.
+// Sitenin tek ayar dosyası. Boş bırakılan e-posta ve künye alanları sayfada gizlenir.
 // Canlıya almadan önce hepsini doldur.
 window.SITE = {
   ad: "Vitrudio",    // marka adı
@@ -27,7 +27,14 @@ window.SITE = {
   document.querySelectorAll("[data-k]").forEach(function (el) {
     var k = el.getAttribute("data-k");
     if (S[k]) el.textContent = k === "instagram" ? "@" + S[k] : k === "whatsapp" ? telefon(S[k]) : S[k];
+    else if (el.closest("[data-satir]")) el.closest("[data-satir]").remove(); // boş satır gizlenir
     else { el.textContent = ""; el.appendChild(bos(el.getAttribute("data-bos") || k)); }
+  });
+  // Birden çok alanı virgülle birleştirir; hepsi boşsa satırı gizler.
+  document.querySelectorAll("[data-liste]").forEach(function (el) {
+    var v = el.getAttribute("data-liste").split(",").map(function (k) { return S[k]; }).filter(Boolean);
+    if (v.length) el.textContent = (el.getAttribute("data-on") || "") + v.join(", ") + (el.getAttribute("data-son") || "");
+    else (el.closest("[data-satir]") || el).remove();
   });
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     var p = a.getAttribute("data-paket");
