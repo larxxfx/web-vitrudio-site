@@ -201,6 +201,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .price{font-family:var(--serif);font-size:2.7rem;color:var(--bordo-koyu);margin:18px 0}
 .pack dl{width:100%;margin-top:28px;border-top:1px solid var(--line)}
 .pack dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.pack dt{text-align:left}.pack dd{white-space:nowrap}
 dt{color:var(--soft)}
 dd{font-weight:500}
 .pack ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px;font-size:.98rem}
@@ -228,10 +229,10 @@ dd{font-weight:500}
 .is-liste{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line-koyu)}
 .is-liste button{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;text-align:left;padding:22px 4px;border:0;border-bottom:1px solid var(--line-koyu);background:none;color:inherit;font:inherit;cursor:pointer;position:relative}
 .is-liste button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--yay)}
-.is-liste .no{font-family:var(--serif);font-size:1.1rem;color:rgba(241,231,218,.45);transition:color .4s}
-.is-liste .ad{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;color:rgba(241,231,218,.5);transition:color .4s}
-.is-liste .tur{grid-column:2;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,231,218,.4);transition:color .4s}
-.is-liste button:hover .ad{color:rgba(241,231,218,.8)}
+.is-liste .no{font-family:var(--serif);font-size:1.1rem;color:rgba(241,231,218,.68);transition:color .4s}
+.is-liste .ad{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;color:rgba(241,231,218,.7);transition:color .4s}
+.is-liste .tur{grid-column:2;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,231,218,.68);transition:color .4s}
+.is-liste button:hover .ad{color:rgba(241,231,218,.9)}
 .is-liste button[aria-selected=true] .no{color:var(--altin)}
 .is-liste button[aria-selected=true] .ad{color:var(--fildisi)}
 .is-liste button[aria-selected=true] .tur{color:var(--altin)}
