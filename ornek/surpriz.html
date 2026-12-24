@@ -2,32 +2,61 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sürpriz sayfa · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa. İçerik uydurmadır.">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: parmakla çevrilen, dokununca açılan bir hediye kutusu. İsim ve metin uydurmadır.">
+<meta name="theme-color" content="#1a060c">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=17">
-<script src="ornek.js?v=17" defer></script>
+<link rel="stylesheet" href="ornek.css?v=22">
+<link rel="stylesheet" href="surpriz.css?v=22">
+<script src="surpriz.js?v=22" defer></script>
 </head>
-<body class="surpriz">
+<body class="s-sayfa">
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20S%C3%BCrpriz%20sayfa%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="sahne">
-<div class="yildizlar" aria-hidden="true"></div>
-<div class="kart">
- <svg class="hediye" viewBox="0 0 120 110" aria-hidden="true">
-  <rect x="14" y="44" width="92" height="62" rx="5" fill="#650D20"/><rect x="54" y="44" width="12" height="62" fill="#B89455"/>
-  <g class="kapak"><rect x="8" y="30" width="104" height="18" rx="4" fill="#490A18"/><rect x="54" y="30" width="12" height="18" fill="#B89455"/><path d="M60 30c-10-18-30-18-30-6s20 6 30 6c10 0 30 6 30-6s-20-12-30 6" fill="none" stroke="#B89455" stroke-width="5"/></g>
- </svg>
- <p class="ust">Bugün senin günün</p>
- <h1>Doğum günün kutlu olsun!</h1>
- <p class="alt">Senin için küçük bir sürpriz hazırladık. Açmak için dokun.</p>
- <button class="dugme" type="button" data-surpriz>Sürprizi aç</button>
- <div class="not" aria-live="polite"><p>Yeni yaşın sana güzel haberler, uzun yollar ve bol kahkaha getirsin.</p></div>
-</div>
+<main class="s-sahne">
+ <canvas class="s-konfeti" id="konfeti" aria-hidden="true"></canvas>
+ <header class="s-bas">
+  <p class="ust">Bugün senin günün</p>
+  <h1>Ece, iyi ki doğdun!</h1>
+  <p class="s-alt" id="s-alt">Kutuyu parmağınla çevir, açmak için dokun.</p>
+ </header>
+
+ <div class="kutu-alan">
+  <div class="s-isik" aria-hidden="true"></div>
+  <button class="kutu" id="kutu" type="button" aria-expanded="false" aria-controls="s-kart">
+   <span class="gizli">Hediye kutusunu aç</span>
+   <span class="kutu-3b" aria-hidden="true">
+    <span class="yuz on"></span>
+    <span class="yuz arka"></span>
+    <span class="yuz sol"></span>
+    <span class="yuz sag"></span>
+    <span class="yuz alt"></span>
+    <span class="kapak">
+     <span class="kp ust-yuz"></span>
+     <span class="kp k-on"></span>
+     <span class="kp k-arka"></span>
+     <span class="kp k-sol"></span>
+     <span class="kp k-sag"></span>
+     <span class="fiyonk"><i></i><i></i><b></b></span>
+    </span>
+   </span>
+  </button>
+  <div class="golge" aria-hidden="true"></div>
+ </div>
+
+ <button class="dugme" type="button" id="ac">Sürprizi aç</button>
+
+ <article class="s-kart" id="s-kart" tabindex="-1" hidden>
+  <p class="ust">25 yaşın kutlu olsun</p>
+  <h2>Yeni yaşın sana güzel haberler getirsin.</h2>
+  <p>Uzun yollar, bol kahkaha ve sevdiklerinle geçen sakin akşamlar dileriz. Bu sayfa senin için hazırlandı; ne zaman açsan bugünü hatırla.</p>
+  <p class="imza">Seni sevenler</p>
+  <button class="dugme hafif" type="button" id="kapat">Kutuyu yeniden kapat</button>
+ </article>
 </main>
 </body>
 </html>
