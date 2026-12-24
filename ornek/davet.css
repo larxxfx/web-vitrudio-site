@@ -5,7 +5,7 @@
 
 /* Zarf */
 .zarf-alan{display:grid;justify-items:center;gap:18px;min-height:min(78vh,640px);align-content:center}
-.zarf{--zw:min(440px,86vw);position:relative;width:var(--zw);height:calc(var(--zw) / 1.5);margin-top:calc(var(--zw) * .2);padding:0;border:0;background:none;cursor:pointer;perspective:1100px;-webkit-tap-highlight-color:transparent;animation:zarf-nefes 4.5s ease-in-out infinite}
+.zarf{--zw:min(440px,86vw);position:relative;width:var(--zw);height:calc(var(--zw) / 1.5);margin-top:calc(var(--zw) * .34);padding:0;border:0;background:none;cursor:pointer;perspective:1100px;-webkit-tap-highlight-color:transparent;animation:zarf-nefes 4.5s ease-in-out infinite}
 .zarf:focus-visible{outline:2px solid var(--altin);outline-offset:10px;border-radius:8px}
 @keyframes zarf-nefes{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
 .z-arka,.z-on,.z-kapak,.z-kart{position:absolute;display:block}
@@ -14,7 +14,7 @@
 .z-kart i{font-style:italic;color:var(--altin)}
 .z-on{inset:0;border-radius:0 0 6px 6px;background:linear-gradient(175deg,#F7EEDF,#EADCC3);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.05);z-index:2}
 .z-kapak{left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#EFE3CD,#E2D2B6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0);transition:transform .7s cubic-bezier(.4,0,.2,1) .2s,z-index 0s .55s;z-index:3;filter:drop-shadow(0 3px 2px rgba(73,10,24,.15))}
-.muhur{position:absolute;left:50%;top:58%;width:calc(var(--zw) * .17);height:calc(var(--zw) * .17);margin:calc(var(--zw) * -.085) 0 0 calc(var(--zw) * -.085);border-radius:50%;z-index:4;display:grid;place-items:center;font-family:var(--serif);font-size:calc(var(--zw) * .055);color:#F3D9A6;letter-spacing:.02em;
+.muhur{position:absolute;left:50%;top:58%;width:calc(var(--zw) * .17);height:calc(var(--zw) * .17);margin:calc(var(--zw) * -.085) 0 0 calc(var(--zw) * -.085);border-radius:50%;z-index:4;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:calc(var(--zw) * .055);color:#F3D9A6;letter-spacing:.02em;
  background:radial-gradient(circle at 38% 34%,#a8263e 0%,#7a1428 45%,#560b1b 100%);box-shadow:0 0 0 calc(var(--zw) * .012) rgba(122,20,40,.55),0 6px 14px -4px rgba(73,10,24,.6),inset 0 -3px 6px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .35s}
 .muhur i{font-style:italic;font-size:.8em;margin:0 .05em}
 .zarf:hover .muhur{transform:scale(1.05)}
