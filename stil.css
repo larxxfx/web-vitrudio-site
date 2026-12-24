@@ -197,7 +197,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pack.pick{border-color:var(--altin);box-shadow:inset 0 0 0 1px var(--altin),0 34px 60px -34px rgba(73,10,24,.5),0 12px 24px -16px rgba(73,10,24,.22)}
 .pack .badge{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--bordo);color:var(--fildisi);border-radius:999px;padding:7px 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .for{color:var(--soft);margin-top:6px;font-size:1rem}
-@media(min-width:981px){.pack .for{min-height:3.1em}}
+.vaat{margin-top:12px;max-width:30ch;font-size:1rem;line-height:1.45;text-wrap:balance}
 .price{font-family:var(--serif);font-size:2.7rem;color:var(--bordo-koyu);margin:18px 0}
 .pack dl{width:100%;margin-top:28px;border-top:1px solid var(--line)}
 .pack dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
