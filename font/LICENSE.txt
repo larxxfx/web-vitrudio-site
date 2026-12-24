@@ -91,3 +91,5 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+EB Garamond (font/eb-garamond-*.woff2): Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12), SIL Open Font License 1.1. "-tr" dosyaları yalnızca Türkçe harfleri içeren kısaltılmış kopyalardır.

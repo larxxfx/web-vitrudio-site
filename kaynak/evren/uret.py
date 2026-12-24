@@ -1,4 +1,4 @@
-"""Project Universe, Experiment Lab, AI Toolbox, Journal ve Contact sayfalarını veri dosyalarından üretir.
+"""Proje Evreni, Deney Atölyesi, Yapay Zekâ Araç Kutusu, Dergi ve İletişim sayfalarını veri dosyalarından üretir.
 Kullanım: python3 kaynak/evren/uret.py   (ardından menü, alt bilgi ve site haritası kendiliğinden yenilenir)
 Yeni içerik için yalnızca kaynak/evren/veri/*.json düzenlenir; bu dosyaya dokunmak gerekmez."""
 import json, os, re, sys, glob
@@ -35,7 +35,7 @@ def baslik_bul(yol):
     if yol in ad_dizini: return ad_dizini[yol]
     s = open(os.path.join(KOK, yol.lstrip("/") + ".html"), encoding="utf-8").read()
     h = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
-    return (re.sub(r"<[^>]+>", "", h[1]).strip() if h else yol, "Content Studio" if yol.startswith("/content-studio") else "")
+    return (re.sub(r"<[^>]+>", "", h[1]).strip() if h else yol, "İçerik Stüdyosu" if yol.startswith("/content-studio") else "")
 
 def ilgili(liste, baslik="İlgili"):
     s = [(y, *baslik_bul(y)) for y in liste if var(y)]
@@ -56,7 +56,7 @@ def resim(src, g, y, alt="", tembel=True, ek="", boy="(max-width:560px) 70vw, 10
 def kirinti(*adim):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a, "item": SITE + y} for i, (a, y) in enumerate(adim)]}
 
-# ---------------------------------------------------------------- Project Universe
+# ---------------------------------------------------------------- Proje Evreni
 def paylas(p): return f"/img/evren/paylas-{p['slug']}.jpg"
 
 def tablo(p, bicim, tembel=True):
@@ -88,7 +88,7 @@ def projeler():
  <div class="ev-kosu">
   <div class="ev-sol">
    <header class="ev-blok ev-acilis">
-    <h1>Project Universe</h1>
+    <h1>Proje Evreni</h1>
     <p>Kendi geliştirdiğimiz projeler ve markalar. Her birinin durumu olduğu gibi yazıyor.</p>
     <ol class="ev-dizin">{dizin}</ol>
    </header>{bloklar}
@@ -97,10 +97,10 @@ def projeler():
  </div>
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": f"{SITE}/projects", "url": f"{SITE}/projects", "name": "Project Universe", "inLanguage": "tr", "publisher": STUDYO,
+        {"@type": "CollectionPage", "@id": f"{SITE}/projects", "url": f"{SITE}/projects", "name": "Proje Evreni", "inLanguage": "tr", "publisher": STUDYO,
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["ad"], "url": f"{SITE}/projects/{p['slug']}"} for i, p in enumerate(P)]}},
-        kirinti(("Ana sayfa", "/"), ("Project Universe", "/projects"))]}
-    yaz("/projects", sayfa("/projects", "Project Universe: projelerimiz ve markalarımız | VİTRUDİO",
+        kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"))]}
+    yaz("/projects", sayfa("/projects", "Proje Evreni: projelerimiz ve markalarımız | VİTRUDİO",
         f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
         govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
@@ -120,7 +120,7 @@ def proje(p, sonra):
 </div></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-pbas">
-  <p class="ev-yol"><a href="/projects">Project Universe</a></p>
+  <p class="ev-yol"><a href="/projects">Proje Evreni</a></p>
   <div class="ev-iki"><h1>{k(p["ad"])}</h1><p class="ev-ozet">{k(p["ozet"])}</p></div>
  </div>
  <div class="ev-kapak">{tablo(p, "enli", False)}</div>
@@ -136,18 +136,18 @@ def proje(p, sonra):
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
         {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
-        kirinti(("Ana sayfa", "/"), ("Project Universe", "/projects"), (p["ad"], y))]}
+        kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"), (p["ad"], y))]}
     bos = not p.get("tablo")
     yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos))
 
-# ---------------------------------------------------------------- Contact
+# ---------------------------------------------------------------- İletişim
 def iletisim():
     turler = ["Web sitesi", "Küçük paket", "Marka kimliği", "İçerik ve video", "Yapay zekâ projesi", "Başka bir konu"]
     deger = {"Web sitesi": "bir web sitesi", "Küçük paket": "küçük paketler", "Marka kimliği": "marka kimliği", "İçerik ve video": "içerik ve video", "Yapay zekâ projesi": "bir yapay zekâ projesi", "Başka bir konu": "bir konu"}
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-iletisim">
   <div>
-   <h1>Contact</h1>
+   <h1>İletişim</h1>
    <p class="on">Ne yapmak istediğinizi birkaç cümleyle yazın. İlk görüşme 15 dakika ve ücretsiz.</p>
    <div class="ev-yazici">
     <fieldset><legend>Konu</legend>
@@ -174,15 +174,15 @@ def iletisim():
  </div>
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
-        {"@type": "ContactPage", "@id": f"{SITE}/contact", "url": f"{SITE}/contact", "name": "Contact", "inLanguage": "tr", "about": STUDYO},
-        kirinti(("Ana sayfa", "/"), ("Contact", "/contact"))]}
-    yaz("/contact", sayfa("/contact", "Contact: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
+        {"@type": "ContactPage", "@id": f"{SITE}/contact", "url": f"{SITE}/contact", "name": "İletişim", "inLanguage": "tr", "about": STUDYO},
+        kirinti(("Ana sayfa", "/"), ("İletişim", "/contact"))]}
+    yaz("/contact", sayfa("/contact", "İletişim: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
         govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", veri=v))
 
 if __name__ == "__main__":
     for p in acik_projeler(): ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])
     try:
-        import bolumler_ek  # Journal, Toolbox ve Experiment Lab üreteçleri
+        import bolumler_ek  # Dergi, Toolbox ve Deney Atölyesi üreteçleri
         bolumler_ek.dizin(ad_dizini)
     except ImportError: bolumler_ek = None
     projeler(); iletisim()

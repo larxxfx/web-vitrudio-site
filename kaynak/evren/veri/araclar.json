@@ -1,5 +1,5 @@
 {
- "aciklama": "AI Toolbox. Her bilgi aracın kendi resmî sayfasından alınır; tarih, o sayfaların en son ne zaman kontrol edildiğidir. Fiyat yazılmaz, çabuk eskir. bizde: yalnızca gerçekten kullandığımız araçlarda doldurulur. Yeni araç için bir kayıt ekleyip uret.py çalıştırın.",
+ "aciklama": "Yapay Zekâ Araç Kutusu. Her bilgi aracın kendi resmî sayfasından alınır; tarih, o sayfaların en son ne zaman kontrol edildiğidir. Fiyat yazılmaz, çabuk eskir. bizde: yalnızca gerçekten kullandığımız araçlarda doldurulur. Yeni araç için bir kayıt ekleyip uret.py çalıştırın.",
  "kategoriler": {
   "asistan": "AI asistanları", "gorsel": "Görsel üretimi", "video": "Video üretimi", "kod": "Kod geliştirme",
   "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"
@@ -172,7 +172,7 @@
    "guclu": ["Ticari işlerde de ücretsiz, ürettiğiniz her şey sizin", "Cycles ile gerçekçi ışık hesabı", "Geniş Python desteği sayesinde sahne kodla kurulabiliyor"],
    "sinirlar": ["Öğrenmesi zaman istiyor", "Gerçekçi görüntü üretimi güçlü bir bilgisayarda bile sürebiliyor", "Python eklentisi paylaşırsanız GPL uyumlu lisans gerekiyor"],
    "ornek": {"baslik": "Sahneyi kodla kurmak", "metin": "import bpy\nbpy.ops.object.light_add(type=\"AREA\", location=(2, -2, 3))\nbpy.context.object.data.energy = 400\nbpy.context.scene.render.engine = \"CYCLES\""},
-   "bizde": "3D Digital Gallery'nin ışığını ve bazı parçalarını Blender'da hazırladık.", "bizdeYol": "/gallery",
+   "bizde": "3B Dijital Galeri'nin ışığını ve bazı parçalarını Blender'da hazırladık.", "bizdeYol": "/gallery",
    "adres": "https://www.blender.org/", "kaynaklar": [["Blender lisansı", "https://www.blender.org/about/license/"], ["Blender özellikleri", "https://www.blender.org/features/"]],
    "ilgili": ["/gallery", "/toolbox/figma"]
   },

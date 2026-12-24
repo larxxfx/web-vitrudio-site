@@ -17,6 +17,30 @@
     window.matchMedia("(min-width: 1020px)").addEventListener("change", function (m) { if (m.matches) ayarla(false); });
   }
 
+
+  // Üst pencere: kaydırınca koyulaşır; geniş ekranda menüde imlecin altındaki bağlantıya kayan bir vurgu gider.
+  var bar = document.querySelector(".bar");
+  if (bar) {
+    var kaydi = function () { bar.classList.toggle("kaydi", window.scrollY > 8); };
+    kaydi(); window.addEventListener("scroll", kaydi, { passive: true });
+  }
+  if (menu && window.matchMedia("(hover: hover) and (min-width: 1020px)").matches) {
+    var iz = document.createElement("span"); iz.className = "links-iz"; iz.setAttribute("aria-hidden", "true"); menu.prepend(iz);
+    var simdikiBag = menu.querySelector("a[aria-current]");
+    var gotur = function (a) {
+      if (!a || a.offsetParent === null) { iz.classList.remove("gor"); return; }
+      iz.style.width = a.offsetWidth + "px"; iz.style.transform = "translateX(" + a.offsetLeft + "px)"; iz.classList.add("gor");
+    };
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("pointerenter", function () { gotur(a); });
+      a.addEventListener("focus", function () { gotur(a); });
+    });
+    menu.addEventListener("pointerleave", function () { gotur(simdikiBag); });
+    var ilk = function () { iz.style.transition = "none"; gotur(simdikiBag); void iz.offsetWidth; iz.style.transition = ""; };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ilk); else ilk();
+    window.addEventListener("resize", ilk);
+  }
+
   var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Açılıştaki üç boyutlu vitrin. Bilgisayarın kapağı sayfa kaydırıldıkça açılır; iş değişince ekran ışıkla

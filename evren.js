@@ -33,6 +33,34 @@
     });
   }
 
+  // Deney grafikleri: ekrana girince dolar; satıra dokununca ayrıntı açılır.
+  var grafikler = [].slice.call(document.querySelectorAll(".gr"));
+  if (grafikler.length && !az && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-gr");
+    var grGozcu = new IntersectionObserver(function (l) {
+      l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("gor"); grGozcu.unobserve(x.target); } });
+    }, { threshold: 0.25 });
+    grafikler.forEach(function (g) { grGozcu.observe(g); });
+  }
+  document.querySelectorAll(".gr-satir button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var acik = b.getAttribute("aria-expanded") === "true";
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-expanded", acik ? "false" : "true");
+      if (p) p.hidden = acik;
+    });
+  });
+
+  // Dar ekranda proje kapakları ekrana girince yerine oturur.
+  var kapaklar = [].slice.call(document.querySelectorAll(".ev-blok"));
+  if (kapaklar.length && !az && "IntersectionObserver" in window && matchMedia("(max-width: 899.98px)").matches) {
+    document.documentElement.classList.add("js-gor");
+    var gozcu = new IntersectionObserver(function (l) {
+      l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("gor"); gozcu.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    kapaklar.forEach(function (b) { gozcu.observe(b); });
+  }
+
   // Büyük görsel: ekran görüntüsüne dokununca açılır, oklarla gezilir.
   var acanlar = [].slice.call(document.querySelectorAll("[data-buyuk]"));
   if (acanlar.length && window.HTMLDialogElement) {
