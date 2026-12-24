@@ -92,6 +92,16 @@
     suz(false);
   });
 
+  // Örnek metni kopyala
+  if (navigator.clipboard) document.querySelectorAll("[data-kopya]").forEach(function (b) {
+    b.hidden = false; b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent).then(function () {
+        b.textContent = "Kopyalandı"; setTimeout(function () { b.textContent = "Kopyala"; }, 1800);
+      });
+    });
+  });
+
   // Contact: yazılanlardan mesaj hazırlar. Hiçbir şey kaydedilmez ve gönderilmez; mesaj ziyaretçinin kendi uygulamasında açılır.
   var yazici = document.querySelector(".ev-yazici");
   if (yazici) {
