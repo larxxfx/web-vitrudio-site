@@ -44,21 +44,33 @@ def kirinti(*adim):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a, "item": SITE + y} for i, (a, y) in enumerate(adim)]}
 
 # ---------------------------------------------------------------- Project Universe
-def kapak(p): return f"/img/evren/proje-{p.get('kapak', p['slug'])}.webp"
+def paylas(p): return f"/img/evren/paylas-{p['slug']}.jpg"
+
+def tablo(p, bicim, tembel=True):
+    """Projenin gerçek ekranları, düz marka rengi üstünde. Görseli olmayan projede yalnızca adı yazar: sahte ekran üretilmez."""
+    e = p.get("tablo")
+    if not e:
+        return f'<div class="ev-tablo {bicim} pr-{p["slug"]} yazi"><b>{k(p["ad"])}</b><span>Görselleri hazırlanıyor</span></div>'
+    if bicim == "enli":  # ayrıntı sayfasında ekranlar dokununca büyür
+        ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel)}</button>' for c in ("pc", "tel"))
+        return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
+    ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"')
+    ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"')
+    return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
 
 def projeler():
     P = veri("projeler")["projeler"]
     dizin = "".join(f'<li><a href="#{p["slug"]}"><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for p in P)
     bloklar = "".join(f'''
    <article class="ev-blok" id="{p["slug"]}" data-sira="{i}">
-    <a class="ev-blok-gorsel" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true">{resim(kapak(p), 1600, 1000)}</a>
+    <a class="ev-blok-gorsel" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true">{tablo(p, "kucuk")}</a>
     <h2><a href="/projects/{p["slug"]}">{k(p["ad"])}</a></h2>
     <p class="ev-tur">{k(p["tur"])}</p>
     <p class="ev-ozet">{k(p["ozet"])}</p>
     <p class="ev-durum">Durum: <b>{k(p["durum"])}</b></p>
     <a class="pill acik" href="/projects/{p["slug"]}" aria-label="{k(p["ad"])} projesini aç">Projeyi aç</a>
    </article>''' for i, p in enumerate(P))
-    sahne = "".join(resim(kapak(p), 1600, 1000, "", i > 0, f' class="{"ust" if i == 0 else ""}"') for i, p in enumerate(P))
+    sahne = "".join(f'<div class="ev-kare{" ust" if i == 0 else ""}">{tablo(p, "sahnede", tembel=i > 0)}</div>' for i, p in enumerate(P))
     govde = f'''<main id="ana" class="ev">
  <div class="ev-kosu">
   <div class="ev-sol">
@@ -77,7 +89,7 @@ def projeler():
         kirinti(("Ana sayfa", "/"), ("Project Universe", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Project Universe: projelerimiz ve markalarımız | VİTRUDİO",
         "VİTRUDİO'nun kendi projeleri: OFICE, ROVETA, KAROLIVIA, KATS, NØVEX, CASE DE LUEVRA, ÇİZ HOCAM ve Z-Form. Durumları, hikâyeleri ve ekranları.",
-        govde, "projects", "/img/evren/paylas-projects.jpg", "Project Universe: VİTRUDİO projeleri", veri=v))
+        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
 def proje(p, sonra):
@@ -90,16 +102,16 @@ def proje(p, sonra):
     ekran = ""
     if p["ekranlar"]:
         ekran = f'''<section class="ev-ekranlar"><div class="in">
- <h2>Ekranlar</h2>
+ <h2>Daha yakından</h2>
  <div class="ev-ekran-dizi">{"".join(f'<figure class="ev-ekran {"" if e["bicim"] == "genis" else e["bicim"]}"><button type="button" data-buyuk="{e["dosya"]}" aria-label="Büyüt: {k(e["alt"])}">{resim(e["dosya"], e["g"], e["y"], e["alt"])}</button></figure>' for e in p["ekranlar"])}</div>
- {f'<p class="ev-not">{k(p["ekranNot"])}</p>' if p.get("ekranNot") else ""}
 </div></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-pbas">
   <p class="ev-yol"><a href="/projects">Project Universe</a></p>
   <div class="ev-iki"><h1>{k(p["ad"])}</h1><p class="ev-ozet">{k(p["ozet"])}</p></div>
  </div>
- <figure class="ev-kapak">{resim(kapak(p), 1600, 1000, p["kapakAlt"], False)}</figure>
+ <div class="ev-kapak">{tablo(p, "enli", False)}</div>
+ {f'<p class="in ev-not">{k(p["ekranNot"])}</p>' if p.get("ekranNot") else ""}
  <div class="in ev-govde">
   <div><dl class="ev-kunye">{"".join(f"<div><dt>{a}</dt><dd>{d}</dd></div>" for a, d in kunye)}</dl>
    {f'<div><a class="pill acik" href="{b["adres"]}" target="_blank" rel="noopener" aria-label="{k(p["ad"])}: {b["dugme"]} (yeni sekmede açılır)">{b["dugme"]}</a></div>' if b else ""}</div>
@@ -107,13 +119,13 @@ def proje(p, sonra):
  </div>
  {ekran}
  {ilgili(p["ilgili"])}
- <a class="ev-sonraki" href="/projects/{sonra["slug"]}">{resim(kapak(sonra), 1600, 1000)}<div class="in"><span>Sıradaki proje</span><b>{k(sonra["ad"])}</b></div></a>
+ <a class="ev-sonraki" href="/projects/{sonra["slug"]}"><div class="ev-sonraki-ad"><span>Sıradaki proje</span><b>{k(sonra["ad"])}</b></div>{tablo(sonra, "sahnede")}</a>
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + kapak(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
+        {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
         kirinti(("Ana sayfa", "/"), ("Project Universe", "/projects"), (p["ad"], y))]}
-    bos = not p["ekranlar"]
-    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", kapak(p), p["kapakAlt"], veri=v, tur="article", noindex=bos))
+    bos = not p.get("tablo")
+    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos))
 
 # ---------------------------------------------------------------- Contact
 def iletisim():
@@ -137,7 +149,7 @@ def iletisim():
    </div>
   </div>
   <div class="ev-kanallar">
-   <figure>{resim("/img/evren/iletisim.webp", 1600, 1280, "Bordo kadife üzerinde V mühürlü fildişi bir zarf ve pirinç bir kalem", False)}</figure>
+   <figure>{resim("/img/evren/iletisim.webp", 1500, 1200, "Boş bir kâğıdın üstünde duran dolma kalem", False)}</figure>
    <dl>
     <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/905010683308" data-k="whatsapp"></a></dd></div>
     <div><dt>E-posta</dt><dd><a data-ep href="mailto:vitrudio@gmail.com" data-k="eposta"></a></dd></div>
@@ -152,7 +164,7 @@ def iletisim():
         {"@type": "ContactPage", "@id": f"{SITE}/contact", "url": f"{SITE}/contact", "name": "Contact", "inLanguage": "tr", "about": STUDYO},
         kirinti(("Ana sayfa", "/"), ("Contact", "/contact"))]}
     yaz("/contact", sayfa("/contact", "Contact: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
-        govde, "contact", "/img/evren/paylas-contact.jpg", "V mühürlü zarf", veri=v))
+        govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", veri=v))
 
 if __name__ == "__main__":
     for p in veri("projeler")["projeler"]: ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])

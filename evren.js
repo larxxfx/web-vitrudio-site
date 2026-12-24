@@ -5,20 +5,23 @@
   // Project Universe: ekranın ortasındaki projenin kapağı sahneye gelir.
   var sahne = document.querySelector(".ev-sahne");
   if (sahne && "IntersectionObserver" in window) {
-    var gorseller = [].slice.call(sahne.querySelectorAll("img")), simdi = 0;
+    var gorseller = [].slice.call(sahne.querySelectorAll(".ev-kare")), simdi = 0;
     var bloklar = [].slice.call(document.querySelectorAll(".ev-blok[data-sira]"));
+    function yukle(n) {
+      return gorseller[n] ? [].slice.call(gorseller[n].querySelectorAll("img")).map(function (x) { x.loading = "eager"; return x.decode ? x.decode() : 0; }) : [];
+    }
     function getir(i) {
       if (i === simdi || !gorseller[i]) return;
       var g = gorseller[i], e = gorseller[simdi], geri = i < simdi;
       simdi = i;
       function goster() {
         if (simdi !== i) return;
-        gorseller.forEach(function (x) { if (x !== e && x !== g) x.className = ""; });
-        e.className = "alt";
-        g.className = "ust" + (geri ? " geri" : "");
+        gorseller.forEach(function (x) { if (x !== e && x !== g) x.className = "ev-kare"; });
+        e.className = "ev-kare alt";
+        g.className = "ev-kare ust" + (geri ? " geri" : "");
       }
-      if (g.decode) { g.loading = "eager"; g.decode().then(goster, goster); } else goster();
-      [i + 1, i + 2].forEach(function (n) { if (gorseller[n]) gorseller[n].loading = "eager"; });
+      var bekle = yukle(i); yukle(i + 1); yukle(i + 2);
+      if (bekle.length && window.Promise) Promise.all(bekle).then(goster, goster); else goster();
     }
     var goz = new IntersectionObserver(function (l) {
       l.forEach(function (x) { if (x.isIntersecting) getir(+x.target.getAttribute("data-sira")); });
