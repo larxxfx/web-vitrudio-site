@@ -45,7 +45,12 @@ def ilgili(liste, baslik="İlgili"):
  <ul class="ev-satirlar">{"".join(f'<li><a href="{y}"><b>{k(a)}</b><span>{k(t)}</span></a></li>' for y, a, t in s)}</ul>
 </div></section>'''
 
-def resim(src, g, y, alt="", tembel=True, ek=""):
+def resim(src, g, y, alt="", tembel=True, ek="", boy="(max-width:560px) 70vw, 100vw"):
+    """boy: görselin ekranda kapladığı yer. Telefonda bilerek küçük yazılır: üç kat ekranda iki kat görsel yeter, veri yarıya iner. Yanında -k adlı küçüğü varsa (kaynak/kucult.py) telefon onu indirir."""
+    kucuk = src[:-5] + "-k.webp"
+    if os.path.exists(KOK + kucuk):
+        from PIL import Image
+        ek += f' srcset="{kucuk} {Image.open(KOK + kucuk).width}w, {src} {g}w" sizes="{boy}"'
     return f'<img src="{src}" width="{g}" height="{y}" alt="{k(alt)}"{" loading=\"lazy\"" if tembel else " fetchpriority=\"high\""} decoding="async"{ek}>'
 
 def kirinti(*adim):
@@ -60,10 +65,10 @@ def tablo(p, bicim, tembel=True):
     if not e:
         return f'<div class="ev-tablo {bicim} pr-{p["slug"]} yazi"><b>{k(p["ad"])}</b><span>Görselleri hazırlanıyor</span></div>'
     if bicim == "enli":  # ayrıntı sayfasında ekranlar dokununca büyür
-        ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel)}</button>' for c in ("pc", "tel"))
+        ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel, boy="(max-width:560px) 62vw, (max-width:820px) 72vw, 882px" if c == "pc" else "(max-width:820px) 24vw, 290px")}</button>' for c in ("pc", "tel"))
         return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
-    ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"')
-    ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"')
+    ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"', "(max-width:560px) 62vw, (max-width:820px) 96vw, min(56vw, 705px)")
+    ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"', "(max-width:560px) 33vw, (max-width:820px) 36vw, 280px")
     return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
 
 def projeler():
@@ -76,7 +81,7 @@ def projeler():
     <p class="ev-tur">{k(p["tur"])}</p>
     <p class="ev-ozet">{k(p["ozet"])}</p>
     <p class="ev-durum">Durum: <b>{k(p["durum"])}</b></p>
-    <a class="pill acik" href="/projects/{p["slug"]}" aria-label="{k(p["ad"])} projesini aç">Projeyi aç</a>
+    <a class="pill acik" href="/projects/{p["slug"]}" aria-label="Projeyi aç: {k(p["ad"])}">Projeyi aç</a>
    </article>''' for i, p in enumerate(P))
     sahne = "".join(f'<div class="ev-kare{" ust" if i == 0 else ""}">{tablo(p, "sahnede", tembel=i > 0)}</div>' for i, p in enumerate(P))
     govde = f'''<main id="ana" class="ev">
@@ -111,7 +116,7 @@ def proje(p, sonra):
     if p["ekranlar"]:
         ekran = f'''<section class="ev-ekranlar"><div class="in">
  <h2>Daha yakından</h2>
- <div class="ev-ekran-dizi">{"".join(f'<figure class="ev-ekran {"" if e["bicim"] == "genis" else e["bicim"]}"><button type="button" data-buyuk="{e["dosya"]}" aria-label="Büyüt: {k(e["alt"])}">{resim(e["dosya"], e["g"], e["y"], e["alt"])}</button></figure>' for e in p["ekranlar"])}</div>
+ <div class="ev-ekran-dizi">{"".join(f'<figure class="ev-ekran {"" if e["bicim"] == "genis" else e["bicim"]}"><button type="button" data-buyuk="{e["dosya"]}" aria-label="Büyüt: {k(e["alt"])}">{resim(e["dosya"], e["g"], e["y"], e["alt"], boy="(max-width:560px) 62vw, (max-width:820px) 95vw, " + ("1194px" if e["bicim"] == "genis" else "590px"))}</button></figure>' for e in p["ekranlar"])}</div>
 </div></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-pbas">
@@ -157,7 +162,7 @@ def iletisim():
    </div>
   </div>
   <div class="ev-kanallar">
-   <figure>{resim("/img/evren/iletisim.webp", 1500, 1200, "Boş bir kâğıdın üstünde duran dolma kalem", False)}</figure>
+   <figure>{resim("/img/evren/iletisim.webp", 1500, 1200, "Boş bir kâğıdın üstünde duran dolma kalem", False, boy="(max-width:560px) 62vw, (max-width:820px) 95vw, 462px")}</figure>
    <dl>
     <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/905010683308" data-k="whatsapp"></a></dd></div>
     <div><dt>E-posta</dt><dd><a data-ep href="mailto:vitrudio@gmail.com" data-k="eposta"></a></dd></div>

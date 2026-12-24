@@ -4,6 +4,7 @@ import json, os, re
 from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
+EVREN = "35"  # yalnızca evren.css ya da evren.js değişince artırın
 SURUM = "34"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 SITE = "https://vitrudio.com"
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
@@ -101,7 +102,7 @@ def sayfa(yol, baslik, tarif, govde, aktif, gorsel="/img/paylasim.jpg", gorsel_a
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
-<link rel="stylesheet" href="/evren.css?v={SURUM}">
+<link rel="stylesheet" href="/evren.css?v={EVREN}">
 <script src="/site.js?v={SURUM}" defer></script>
 <script src="/evren.js?v={SURUM}" defer></script>{ek_bas}{ld}
 </head>
