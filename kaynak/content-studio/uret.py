@@ -311,6 +311,7 @@ def kategori_sayfa(k):
     if k["kod"] == "project-showcase":
         sat = ""
         for p in V["projeler"]:
+            if p.get("gizli"): continue  # adı sitede gösterilmeyen proje
             ad = f'<a href="/content-studio/{p["yazi"]}">{e(p["ad"])}</a>' if p["yazi"] else e(p["ad"])
             site = f'<a class="cs-dis" href="{p["url"]}" target="_blank" rel="noopener" aria-label="{e(p["ad"])} sitesini açın (yeni sekmede)">Siteyi açın</a>' if p["url"] else ""
             sat += f'<li><h3>{ad}</h3><p>{e(p["ne"])}</p><p class="durum">{e(p["durum"])}</p>{site}</li>'
