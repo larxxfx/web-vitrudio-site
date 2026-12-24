@@ -36,7 +36,7 @@
    "bicimler": [["Okuma", "Bir raporun size dokunan üç satırı."], ["İşaret", "Yeni bir davranış ve ne anlama geldiği."], ["Hazırlık", "Değişime hazırlanmak için yapılacaklar."]],
    "olcut": "Rakam veriyorsak raporun adını ve tarihini de veririz. Tahmini, tahmin diye yazarız."},
   {"kod": "project-showcase", "no": "05", "ad": "Project Showcase",
-   "kisa": "Roveta, KAROLIVIA, NØVEX, KATS, Z-Form, CASE DE LUEVRA ve OFICE gibi gerçek projelerimiz.",
+   "kisa": "Roveta, KAROLIVIA, KATS, CASE DE LUEVRA, Çiz Hocam ve OFICE: kendi gerçek projelerimiz.",
    "giris": "Kendi markalarımız ve ürünlerimiz. Bir fikri başkasına anlatmadan önce kendimizde deniyoruz.",
    "gorsel": "proje", "alt": "CASE DE LUEVRA, KAROLIVIA, Roveta, Çiz Hocam ve KATS sitelerinin ekranları yan yana",
    "bicimler": [["Proje hikâyesi", "Neden yaptık, neye karar verdik."], ["Güncelleme", "Son sürümde ne değişti."], ["Yakın plan", "Tek bir ekranın arkasındaki karar."]],
@@ -49,8 +49,8 @@
   {"ad": "KATS", "ne": "Sınava hazırlananlar için çalışma takip uygulaması", "durum": "Yayında", "url": "https://kats-yks-all.c9jdd5nmsm.workers.dev/", "yazi": ""},
   {"ad": "Çiz Hocam", "ne": "Çözümü sorunun üstüne çizerek anlatan YKS uygulaması", "durum": "Deneme sürümünde", "url": "https://cizhocam.roveta.workers.dev/", "yazi": ""},
   {"ad": "OFICE", "ne": "Yapay zekâ destekli şirket merkezi ve proje yönetimi", "durum": "", "url": "", "yazi": ""},
-  {"ad": "NØVEX", "ne": "İçerik ve prodüksiyon stüdyosu", "durum": "", "url": "", "yazi": ""},
-  {"ad": "Z-Form", "ne": "", "durum": "", "url": "", "yazi": ""}
+  {"ad": "NØVEX", "ne": "İçerik ve prodüksiyon stüdyosu", "durum": "", "url": "", "yazi": "", "gizli": true},
+  {"ad": "Z-Form", "ne": "", "durum": "", "url": "", "yazi": "", "gizli": true}
  ],
  "icerikler": [
   {
