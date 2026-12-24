@@ -37,8 +37,9 @@
     function telIzle() {
       telKare = 0;
       if (!telSerit || !telEkran) return;
-      var oran = kaydir.scrollLeft / Math.max(1, kaydir.clientWidth);
-      telSerit.style.transform = "translate3d(" + (-oran * telEkran.clientWidth) + "px,0,0)";
+      // Yüzdeyle kaydırılır: ekran genişliği küsuratlı olunca iş sayısı arttıkça yandaki işin kenarı görünmesin.
+      var oran = kaydir.scrollLeft / Math.max(1, kaydir.getBoundingClientRect().width);
+      telSerit.style.transform = "translate3d(" + (-oran * 100) + "%,0,0)";
     }
     var otomatik = !azHareket && slaytlar.length > 1;
     var zamanlayici = null;
