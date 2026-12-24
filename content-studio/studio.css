@@ -148,6 +148,7 @@
 .cs-medya .in>div{display:flex;gap:clamp(14px,2vw,28px);align-items:flex-start}
 .cs-medya .yatay{flex:2.59 1 0}.cs-medya .dik{flex:1 1 0}
 .cs-medya img,.cs-medya video{display:block;width:100%;height:auto;border-radius:6px;background:#120408}
+.cs-medya figure:only-child{max-width:860px;flex:0 1 860px}
 .cs-medya figcaption{margin-top:10px;color:var(--soft);font-size:.98rem}
 .cs .cs-medya :focus-visible{outline-color:var(--bordo)}
 .cs-paylas{min-height:48px;margin-top:10px;padding:0 20px;border:1px solid var(--bordo);border-radius:999px;background:none;color:var(--bordo);font:500 1rem var(--sans);cursor:pointer}
