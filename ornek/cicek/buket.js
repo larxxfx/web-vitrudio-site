@@ -14,9 +14,9 @@
     return o;
   }
   var BQ = [
-    { ad: "Beyaz güller", yap: function () { return Sahne.create(Buket.build(7, "rose"), bes(Buket.butterfly(3)), { macro: false }); } },
     { ad: "Pembe karma", yap: function () { return Sahne.create(Buket.build(7, "mix"), bes(Buket.butterfly(5)), { macro: false }); } },
     { ad: "Laleler", yap: function () { return Sahne.create(BuketLale.build(7, "lale"), BuketLale.ladybug(3), { macro: false }); } },
+    { ad: "Beyaz güller", yap: function () { return Sahne.create(Buket.build(7, "rose"), bes(Buket.butterfly(3)), { macro: false }); } },
     { ad: "Beyaz zambaklar", yap: function () { return Sahne.create(Buket.build(7, "lily"), bes(Buket.butterfly(4)), { macro: false }); } },
     { ad: "Papatyalar", yap: function () { return Sahne.create(BuketLale.build(7, "papatya"), BuketLale.ladybug(4), { macro: false }); } }
   ];
