@@ -9,7 +9,7 @@ for ad, deger in re.findall(r'^\s*(\w+):\s*"([^"]*)"', ayar, re.M):
 for dosya in [f for f in os.listdir(kok) if f.endswith(".html")]:
     html = open(os.path.join(kok, dosya), encoding="utf-8").read()
     for yol in re.findall(r'(?:src|href)="([^"#:]+)"', html):
-        yol = yol.lstrip("/")
+        yol = yol.split("?")[0].lstrip("/")
         if yol and not os.path.exists(os.path.join(kok, yol)):
             hata.append(f"{dosya}: '{yol}' bulunamadı")
 print("\n".join(hata) if hata else "Her şey yerinde.")
