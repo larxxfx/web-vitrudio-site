@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OFICE şirket merkezi · Örnek | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="OFICE şirket merkezinin örnek görünümü: yönetim, departmanlar ve projeler tek ekranda. İçindeki görevler ve durumlar örnektir.">
+<meta name="theme-color" content="#f5efe6">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300..600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ornek.css?v=32">
+<link rel="stylesheet" href="ofice.css?v=1">
+<script src="ofice.js?v=1" defer></script>
+</head>
+<body class="of">
+<div class="serit"><p><a class="serit-marka" href="../index.html"><img src="../img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a><b>Örnek sayfa</b></p><nav><a href="../projects/ofice">Projeye dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Ki%C5%9Fisel%20panel%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
+
+<div class="of-uyg">
+ <aside class="of-yan" aria-label="OFICE menüsü">
+  <p class="of-marka"><span class="of-muhur" aria-hidden="true">A</span><span><b>ARLEUN</b><small>OFICE</small></span></p>
+  <nav class="of-nav" role="tablist" aria-label="Ekran seçin">
+   <p class="of-grup">Merkez</p>
+   <button type="button" role="tab" id="s-merkez" aria-controls="v-merkez" aria-selected="true"><i aria-hidden="true">00</i>Genel Merkez</button>
+   <p class="of-grup">Ekip</p>
+   <button type="button" role="tab" id="s-mudur" aria-controls="v-mudur" aria-selected="false" tabindex="-1"><i aria-hidden="true">01</i>Genel Müdür</button>
+   <p class="of-grup">Kayıt</p>
+   <button type="button" role="tab" id="s-rapor" aria-controls="v-rapor" aria-selected="false" tabindex="-1"><i aria-hidden="true">02</i>Raporlar</button>
+  </nav>
+  <p class="of-yan-alt"><span class="dot dot-live" aria-hidden="true"></span>Örnek veri · canlı bağlantı yok</p>
+ </aside>
+
+ <main class="of-ana">
+  <!-- 00 Genel Merkez -->
+  <section class="of-ekran" id="v-merkez" role="tabpanel" aria-labelledby="s-merkez">
+   <header class="of-bas">
+    <div>
+     <p class="kicker"><b>00</b>Genel Merkez</p>
+     <h1>ARLEUN <em>yörüngesi</em></h1>
+     <p class="of-acik">Yönetim, departmanlar ve projeler çekirdeğin çevresinde döner. Bir düğüme dokunun, ayrıntısı yanda açılsın.</p>
+    </div>
+    <dl class="of-sayac">
+     <div><dt>Kat</dt><dd>11</dd></div>
+     <div><dt>Çalışan</dt><dd>13</dd></div>
+     <div><dt>Sinyal veren</dt><dd>10</dd></div>
+     <div><dt>Şu an çalışan</dt><dd class="canli">5</dd></div>
+    </dl>
+   </header>
+
+   <div class="of-sahne">
+    <div class="of-yorunge">
+     <svg viewBox="0 0 640 640" role="img" aria-labelledby="yt">
+      <title id="yt">ARLEUN yörüngesi: merkezde şirket, içte yönetim, ortada departmanlar, dışta projeler</title>
+      <defs>
+       <radialGradient id="cekirdek" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7a2a3e"/><stop offset="1" stop-color="#3a0f1c"/></radialGradient>
+       <linearGradient id="altin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cd98"/><stop offset="1" stop-color="#9a7442"/></linearGradient>
+      </defs>
+      <g class="halkalar" fill="none">
+       <circle cx="320" cy="320" r="108"/><circle cx="320" cy="320" r="190"/><circle cx="320" cy="320" r="272"/>
+      </g>
+      <g class="halka-ad"><text x="320" y="204">YÖNETİM</text><text x="320" y="122">DEPARTMANLAR</text><text x="320" y="40">PROJELER</text></g>
+      <g class="dugumler" id="dugumler"></g>
+      <g class="cekirdek">
+       <circle cx="320" cy="320" r="62" fill="url(#cekirdek)"/>
+       <circle cx="320" cy="320" r="62" fill="none" stroke="url(#altin)" stroke-width="1.5"/>
+       <text x="320" y="316">ARLEUN</text><text x="320" y="338" class="alt">GENEL MERKEZ</text>
+      </g>
+     </svg>
+    </div>
+    <aside class="of-cekmece" id="cekmece" aria-live="polite">
+     <div class="of-bos" id="cekmece-bos">
+      <ul class="of-anahtar"><li><span class="dot dot-live"></span>Çalışıyor</li><li><span class="dot dot-ok"></span>Hazır</li><li><span class="dot dot-wait"></span>Sinyal bekleniyor</li><li><span class="dot dot-idle"></span>Boşta</li></ul>
+      <p>Bir figüre ya da proje düğümüne dokunun. Bu örnekte durumlar ve görevler uydurmadır.</p>
+     </div>
+     <div class="of-detay" id="cekmece-detay" hidden>
+      <p class="kicker" id="cd-yer"></p>
+      <h2 id="cd-ad"></h2>
+      <p class="of-rol" id="cd-rol"></p>
+      <p class="durum" id="cd-durum"></p>
+      <dl class="of-bilgi" id="cd-bilgi"></dl>
+     </div>
+    </aside>
+   </div>
+
+   <section class="of-bina" aria-labelledby="bina-bas">
+    <h2 class="of-ara" id="bina-bas"><span class="kicker"><b>K</b>Bina</span>Katlar ve çalışanlar</h2>
+    <ol class="of-katlar" id="katlar"></ol>
+   </section>
+  </section>
+
+  <!-- 01 Genel Müdür -->
+  <section class="of-ekran" id="v-mudur" role="tabpanel" aria-labelledby="s-mudur" hidden>
+   <header class="of-bas">
+    <div>
+     <p class="kicker"><b>01</b>Genel Müdür</p>
+     <h1>Yaz, <em>görev olsun.</em></h1>
+     <p class="of-acik">Genel Müdür mesajı okur ve görev önerir. Görevin açılıp açılmayacağına kod karar verir: selam sohbet olarak kalır, açık bir iş isteği göreve dönüşür.</p>
+    </div>
+   </header>
+   <div class="of-sohbet">
+    <ol class="of-mesajlar">
+     <li class="kurucu"><p>Merhaba, bugün nasıl gidiyor?</p><time>09:12</time></li>
+     <li class="mudur"><p>Günaydın. Beş ajan çalışıyor, bir onay seni bekliyor. Bu mesajda bir iş isteği yok, görev açmadım.</p><time>09:12</time><span class="etiket">Sohbet olarak kaldı</span></li>
+     <li class="kurucu"><p>ÇİZ HOCAM için bu haftanın işlerini planla.</p><time>09:14</time></li>
+     <li class="mudur"><p>Üç görev açtım ve Mühendislik katına verdim.</p><time>09:14</time>
+      <ul class="of-gorevler">
+       <li><span class="dot dot-wait"></span><b>Çözüm ekranında yükleme süresini kısalt</b><small>Mühendislik Direktörü</small></li>
+       <li><span class="dot dot-wait"></span><b>Türev sorularında tabloyu denetle</b><small>Test Uzmanı</small></li>
+       <li><span class="dot dot-wait"></span><b>Haftalık sürüm notunu hazırla</b><small>Planlama Uzmanı</small></li>
+      </ul>
+      <span class="etiket altin">3 görev açıldı · en fazla 3</span></li>
+    </ol>
+    <form class="of-yaz" aria-label="Genel Müdür'e yaz">
+     <input type="text" placeholder="Örnek görünümde mesaj gönderilmez" disabled aria-label="Mesaj">
+     <button type="button" disabled>Gönder</button>
+    </form>
+   </div>
+  </section>
+
+  <!-- 02 Raporlar -->
+  <section class="of-ekran" id="v-rapor" role="tabpanel" aria-labelledby="s-rapor" hidden>
+   <header class="of-bas">
+    <div>
+     <p class="kicker"><b>02</b>Raporlar</p>
+     <h1>Günün <em>özeti</em></h1>
+     <p class="of-acik">Her akşam departman departman neyin bittiği, neyin beklediği tek sayfada toplanır.</p>
+    </div>
+    <dl class="of-sayac">
+     <div><dt>Biten</dt><dd>2</dd></div>
+     <div><dt>Açık</dt><dd>8</dd></div>
+     <div><dt>Onay bekleyen</dt><dd class="altin">1</dd></div>
+    </dl>
+   </header>
+   <ul class="of-rapor">
+    <li><p class="kicker"><b>K2</b>Operasyon</p><h3>Randevu takvimi telefona uyarlanıyor</h3><p>1 görev sürüyor, 1 görev bitti.</p><div class="of-bar"><i class="b50"></i></div></li>
+    <li><p class="kicker"><b>K3</b>Mühendislik</p><h3>Çözüm ekranı hızlandırılıyor</h3><p>2 görev sürüyor, 1 görev sırada.</p><div class="of-bar"><i class="b35"></i></div></li>
+    <li><p class="kicker"><b>K4</b>Kreatif Stüdyo</p><h3>Koleksiyon vitrini için açılış hareketi</h3><p>1 görev sürüyor, 1 görev incelemede.</p><div class="of-bar"><i class="b60"></i></div></li>
+    <li><p class="kicker"><b>K5</b>Pazarlama ve Büyüme</p><h3>Hasat dönemi tanıtım metinleri</h3><p>1 görev sırada.</p><div class="of-bar"><i class="b10"></i></div></li>
+    <li><p class="kicker"><b>K7</b>Araştırma</p><h3>Rakip sitelerin karşılaştırması</h3><p>1 görev bitti.</p><div class="of-bar"><i class="b100"></i></div></li>
+   </ul>
+   <article class="of-onay">
+    <p class="kicker"><b>!</b>Onay bekliyor</p>
+    <h3>Koleksiyon sayfasını yayına alma</h3>
+    <p>Kreatif Direktör istedi. Yayına alma her zaman kurucunun onayıyla olur.</p>
+    <p class="of-dugmeler"><button type="button" disabled>Onayla</button><button type="button" disabled>Reddet</button></p>
+   </article>
+  </section>
+ </main>
+</div>
+</body>
+</html>
