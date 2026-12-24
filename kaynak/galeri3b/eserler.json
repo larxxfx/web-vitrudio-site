@@ -14,7 +14,7 @@
   {"dosya":"ates","ad":"Son gecenin ateşi","yazi":"Herkes bir hikâye anlattı.","alt":"Orman kenarında metal çemberin içinde yanan kamp ateşi"},
   {"dosya":"maytap","ad":"Vedalaşırken","yazi":"Elimizde kalan tek maytap.","alt":"Karanlıkta kıvılcım saçan yakından çekilmiş bir maytap"}
  ],
- "gallery/index.html": [
+ "gallery.html": [
   {"dosya":"beyaz-gul","ad":"Beyaz gül","yazi":"Tek ışık, siyah zemin. Gözün gideceği tek bir yer bırakan en yalın kompozisyon.","kategori":"Işık ve malzeme","alt":"Siyah zemin üstünde tek bir beyaz gül"},
   {"dosya":"metal-cephe","ad":"Metal cephe","yazi":"Kıvrılan levhalar bakırdan gümüşe döner. Aynı malzeme, açı değiştikçe başka renk.","kategori":"Işık ve malzeme","alt":"Altın ve gümüş tonlarında parlayan, kıvrımlı metal levhalarla kaplı bir bina cephesi"},
   {"dosya":"kanyon","ad":"Kanyonda ışık","yazi":"Dar bir yarıktan giren gün ışığı kumtaşını kor rengine çevirir.","kategori":"Doğa","alt":"Dar bir kumtaşı kanyonunun içinde turuncu parlayan ışık"},

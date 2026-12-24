@@ -1,11 +1,3 @@
-/* Yalnız gallery/ sayfası */
-*{box-sizing:border-box}
-body{margin:0;background:#1C060C;color:#FFFDF8;font:400 1.0625rem/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.g3b-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.mz-ust{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:0 max(22px,env(safe-area-inset-left))}
-.mz-ust a{color:#FFFDF8;text-decoration:none}.mz-ust nav{display:flex;gap:clamp(14px,3vw,30px);font-size:.98rem}
-.mz-ust nav a{padding:12px 0;border-bottom:1px solid transparent}.mz-ust nav a:hover{border-color:#D8B77C}
-.mz-ust a:focus-visible{outline:2px solid #D8B77C;outline-offset:4px}
-.mz-logo{font-family:"Instrument Serif","Iowan Old Style",serif;font-size:1.5rem;letter-spacing:.08em}
-.g3b-muze .g3b-sahne:not(.g3b-tam){height:calc(100vh - 64px);height:calc(100svh - 64px)}
+/* Yalnız gallery.html */
+.g3b-muze .g3b-sahne:not(.g3b-tam){height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:430px}
 .mz-not{max-width:62ch;margin:0 auto;padding:44px 24px 64px;color:#E4D6C6;text-align:center;font-size:1rem}
