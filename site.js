@@ -18,6 +18,31 @@
   }
 
   var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Açılıştaki tablet ve telefon ekranları işleri sırayla gösterir.
+  // Az hareket isteyenlerde ve sekme arka plandayken durur; fareyle üstüne gelince bekler.
+  document.querySelectorAll("[data-donen]").forEach(function (kutu) {
+    var resimler = kutu.querySelectorAll("img");
+    if (!resimler.length) return;
+    if (!kutu.querySelector("img.on")) resimler[0].classList.add("on");
+    if (azHareket || resimler.length < 2) return;
+    var sure = +kutu.getAttribute("data-donen") || 5000;
+    var gecik = +kutu.getAttribute("data-gecik") || 0;
+    var bekle = false;
+    var sahne = kutu.closest(".stage") || kutu;
+    sahne.addEventListener("mouseenter", function () { bekle = true; });
+    sahne.addEventListener("mouseleave", function () { bekle = false; });
+    function ilerle() {
+      if (bekle || document.hidden) return;
+      var simdi = kutu.querySelector("img.on");
+      var liste = Array.prototype.slice.call(kutu.querySelectorAll("img"));
+      var sonraki = liste[(liste.indexOf(simdi) + 1) % liste.length];
+      simdi.classList.remove("on");
+      sonraki.classList.add("on");
+    }
+    setTimeout(function () { setInterval(ilerle, sure); }, gecik);
+  });
+
   if (azHareket || !("IntersectionObserver" in window)) return;
   var izle = new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) {
