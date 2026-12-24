@@ -197,7 +197,7 @@ dd{font-weight:500}
 .mini-bas{text-align:center;margin-top:clamp(56px,8vw,96px)}
 .mini-bas h3{font-size:clamp(2rem,3.6vw,2.8rem)}
 .mini-bas p{color:var(--soft);margin-top:8px}
-.minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;max-width:900px;margin-inline:auto}
 .mini{display:flex;flex-direction:column;background:var(--fildisi);border:1px solid var(--line);border-radius:22px;padding:12px 12px 16px;transition:transform .4s var(--yay),box-shadow .4s var(--yay),border-color .4s}
 .mini:hover{transform:translateY(-4px);border-color:var(--line-koyu);box-shadow:0 22px 44px -28px rgba(73,10,24,.35)}
 .mini-gorsel{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fff,#F3EBDD 75%);border:1px solid var(--line);overflow:hidden}
@@ -210,10 +210,13 @@ dd{font-weight:500}
 .ornek{position:absolute;top:8px;left:8px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bordo);background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
 .mini h4{margin:14px 4px 0;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--bordo-koyu)}
 .mini p{margin:6px 4px 0;color:var(--soft);font-size:.9rem;line-height:1.45;flex:1}
-.mini-sor,.mini-ornek{align-self:flex-start;margin:12px 4px 0;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--bordo);color:var(--bordo);font-weight:500;font-size:.9rem;transition:background .2s,color .2s,transform .1s}
+.mini-alt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 4px 0}
+.mini-ornek{background:var(--bordo);color:var(--fildisi)!important}
+.mini-ornek:hover{background:var(--bordo-koyu)!important}
+.mini-sor,.mini-ornek{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--bordo);color:var(--bordo);font-weight:500;font-size:.9rem;transition:background .2s,color .2s,transform .1s}
 .mini-sor:hover,.mini-ornek:hover{background:var(--bordo);color:var(--fildisi)}
 .mini-sor:active{transform:scale(.97)}
-@media(max-width:980px){.minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 @media(max-width:640px){.minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini h4{font-size:1.2rem}}
 
 /* Süreç: ince çizgiyle bağlanan beş durak */
