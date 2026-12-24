@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ornek.css?v=31">
-<link rel="stylesheet" href="panel.css?v=30">
-<script src="panel.js?v=30" defer></script>
+<link rel="stylesheet" href="panel.css?v=31">
+<script src="panel.js?v=31" defer></script>
 </head>
 <body class="p-sayfa">
 <div class="serit"><p><a class="serit-marka" href="../index.html"><img src="../img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a><b>Örnek sayfa</b></p><nav><a href="../index.html#kucuk-paketler">Siteye dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Ki%C5%9Fisel%20panel%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
@@ -106,57 +106,16 @@
 
  <!-- 2. OFICE: şirket merkezi -->
  <section class="ekran ofice" id="ofice" role="tabpanel" aria-labelledby="t-ofice" hidden>
-  <div class="o-ust">
-   <p class="o-marka">OFICE <span>Merkez</span></p>
-   <div class="o-sayilar">
-    <p><b>12</b><span>açık iş</span></p>
-    <p><b>7</b><span>bugün biten</span></p>
-    <p><b id="o-bekleyen">3</b><span>onay bekliyor</span></p>
-   </div>
-  </div>
-
-  <div class="o-govde">
-   <div class="bina" aria-label="Şirket binası, katlar ve çalışanlar">
-    <div class="kat k-yonetim"><p class="kat-ad">Yönetim</p>
-     <button type="button" class="kisi" data-k="0"><i>K</i><span>Kurucu</span></button>
-     <button type="button" class="kisi secili" data-k="1"><i>GM</i><span>Genel Müdür</span></button>
-    </div>
-    <div class="kat"><p class="kat-ad">Yazılım</p>
-     <button type="button" class="kisi" data-k="2"><i>Y1</i><span>Site ajanı</span></button>
-     <button type="button" class="kisi" data-k="3"><i>Y2</i><span>Test ajanı</span></button>
-     <button type="button" class="kisi" data-k="4"><i>Y3</i><span>Uygulama ajanı</span></button>
-    </div>
-    <div class="kat"><p class="kat-ad">Pazarlama</p>
-     <button type="button" class="kisi" data-k="5"><i>P1</i><span>Reklam ajanı</span></button>
-     <button type="button" class="kisi" data-k="6"><i>P2</i><span>Analiz ajanı</span></button>
-    </div>
-    <div class="kat"><p class="kat-ad">İçerik</p>
-     <button type="button" class="kisi" data-k="7"><i>İ1</i><span>Video ajanı</span></button>
-     <button type="button" class="kisi" data-k="8"><i>İ2</i><span>Metin ajanı</span></button>
-     <button type="button" class="kisi" data-k="9"><i>İ3</i><span>Tasarım ajanı</span></button>
-    </div>
-    <div class="zemin" aria-hidden="true"></div>
-   </div>
-
-   <div class="o-yan">
-    <article class="cam o-detay" id="o-detay" aria-live="polite">
-     <p class="cam-ust" id="od-kat">Yönetim</p>
-     <h2 id="od-ad">Genel Müdür</h2>
-     <p id="od-is">Bu haftanın planını ekiplere dağıtıyor.</p>
-     <div class="ilerleme"><i id="od-bar"></i></div>
-     <p class="soluk" id="od-yuzde">%64 tamam</p>
-    </article>
-    <article class="cam">
-     <p class="cam-ust">Onay bekleyenler</p>
-     <ul class="onaylar" id="onaylar">
-      <li><div><b>Yeni kampanya görseli</b><span>Tasarım ajanı · 2 dk önce</span></div><p><button type="button" data-o="evet">Onayla</button><button type="button" data-o="hayir">Reddet</button></p></li>
-      <li><div><b>Fiyat sayfası düzeni</b><span>Site ajanı · 18 dk önce</span></div><p><button type="button" data-o="evet">Onayla</button><button type="button" data-o="hayir">Reddet</button></p></li>
-      <li><div><b>Haftalık video taslağı</b><span>Video ajanı · 1 sa önce</span></div><p><button type="button" data-o="evet">Onayla</button><button type="button" data-o="hayir">Reddet</button></p></li>
-     </ul>
-     <p class="soluk kucuk">Bu bir örnektir, düğmeler hiçbir yere bir şey göndermez.</p>
-    </article>
-   </div>
-  </div>
+  <a class="of-kart" href="ofice.html">
+   <span class="of-gorsel"><img src="/img/evren/ofice-merkez.webp" srcset="/img/evren/ofice-merkez-k.webp 800w, /img/evren/ofice-merkez.webp 1360w" sizes="(max-width: 820px) 92vw, 760px" width="1360" height="860" loading="lazy" decoding="async" alt="OFICE örnek görünümü: ARLEUN yörüngesi, merkezde şirket, çevresinde yönetim, departmanlar ve projeler"></span>
+   <span class="of-metin">
+    <span class="of-ust">ARLEUN · OFICE</span>
+    <span class="of-bas">Şirketin <em>merkezi</em></span>
+    <span class="of-yazi">Yönetim, departmanlar ve projeler tek ekranda. Genel Müdür'le yazışma ve günlük raporlar da içinde.</span>
+    <span class="of-dugme">OFICE örneğini aç</span>
+   </span>
+  </a>
+  <p class="soluk kucuk of-not">Örnek görünüm: içindeki durumlar ve görevler uydurmadır.</p>
  </section>
 </main>
 </body>

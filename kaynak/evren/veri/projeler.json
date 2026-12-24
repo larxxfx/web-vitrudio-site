@@ -344,21 +344,21 @@
    ],
    "ekranlar": [
     {
-     "dosya": "/img/evren/ofice-raporlar.webp",
-     "g": 1375,
-     "y": 868,
+     "dosya": "/img/evren/ofice-rapor.webp",
+     "g": 1360,
+     "y": 860,
      "bicim": "yarim",
-     "alt": "OFICE örnek görünümü: günlük ve haftalık raporlar"
+     "alt": "OFICE örnek görünümü: departman departman günün özeti ve onay bekleyen iş"
     },
     {
-     "dosya": "/img/evren/ofice-mudur.webp",
-     "g": 1375,
-     "y": 868,
+     "dosya": "/img/evren/ofice-sohbet.webp",
+     "g": 1360,
+     "y": 860,
      "bicim": "yarim",
-     "alt": "OFICE örnek görünümü: Genel Müdür sohbeti"
+     "alt": "OFICE örnek görünümü: Genel Müdür sohbeti, selam sohbet kalır, iş isteği göreve dönüşür"
     }
    ],
-   "ekranNot": "Ekranlar OFICE'in örnek görünümünden; içindeki durumlar gerçek değildir.",
+   "ekranNot": "Ekranlar OFICE'in örnek görünümünden; içindeki durumlar ve görevler gerçek değildir.",
    "ilgili": [
     "/experiments/genel-mudur",
     "/journal/onay-insanda",
@@ -366,17 +366,22 @@
    ],
    "tablo": {
     "pc": {
-     "dosya": "/img/evren/ofice-kat-plani.webp",
-     "g": 1375,
-     "y": 868,
-     "alt": "OFICE örnek görünümü: katlar, yönetici odaları ve çalışma alanları"
+     "dosya": "/img/evren/ofice-merkez.webp",
+     "g": 1360,
+     "y": 860,
+     "alt": "OFICE örnek görünümü: ARLEUN yörüngesi, merkezde şirket, çevresinde yönetim, departmanlar ve projeler"
     },
     "tel": {
-     "dosya": "/img/evren/ofice-tel.webp",
+     "dosya": "/img/evren/ofice-telefon.webp",
      "g": 484,
      "y": 992,
-     "alt": "OFICE örnek görünümü, telefonda kat planı"
+     "alt": "OFICE örnek görünümü, telefonda Genel Merkez ekranı"
     }
+   },
+   "baglanti": {
+    "ad": "OFICE örnek görünümü",
+    "adres": "https://vitrudio.com/ornek/ofice.html",
+    "dugme": "Örneği aç"
    }
   },
   {
