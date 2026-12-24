@@ -264,6 +264,7 @@ dd{font-weight:500}
 .akis-ray{position:relative;display:flex;align-items:center;gap:clamp(10px,2vw,22px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
  padding:34px calc(50% - var(--kart) / 2) 56px;perspective:1400px;outline-offset:-4px;border-radius:24px;cursor:grab}
 .akis-ray::-webkit-scrollbar{display:none}
+.akis-ray{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .akis-ray.surukle{cursor:grabbing;scroll-snap-type:none}
 .akis-kart{flex:0 0 var(--kart);scroll-snap-align:center;transform-origin:50% 50%;will-change:transform}
 .akis .pack{animation:none}
