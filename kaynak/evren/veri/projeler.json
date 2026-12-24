@@ -1,0 +1,423 @@
+{
+ "aciklama": "Project Universe. Yeni proje için bir kayıt ekleyin. tablo: kapakta görünen iki gerçek ekran (bilgisayar ve telefon); gerçek ekran yoksa tablo yazmayın, kapakta yalnızca ad görünür. Zemin rengi evren.css içindeki .pr-<slug>. Durum ve hikâye yalnızca doğrulanmış bilgiyle yazılır. ekranlar: kapaktakilerden başka gerçek ekranlar; ekranlar[].bicim: genis, dik, yarim, tam.",
+ "projeler": [
+  {
+   "slug": "ofice",
+   "ad": "OFICE",
+   "tur": "AI şirket merkezi",
+   "kategori": "Yönetim ve yapay zekâ",
+   "durum": "Kendi ekibimiz kullanıyor, dışarıya kapalı",
+   "ozet": "Projeleri, yapay zekâ ajanlarını, görevleri ve onayları tek ekranda toplayan şirket merkezi.",
+   "teknoloji": [
+    "React",
+    "TypeScript",
+    "Three.js",
+    "Supabase",
+    "Cloudflare Workers",
+    "Workers AI"
+   ],
+   "hikaye": [
+    [
+     "Her departman bir kat",
+     [
+      "OFICE, dağınık duran işleri bir binaya yerleştirir. Mühendislik bir katta, kreatif başka bir katta, araştırma ve kalite bir başkasında çalışır. Bina hem kat planı hem üç boyutlu model olarak gezilir; ikisi de aynı kayıtları gösterir.",
+      "Bir masanın ışığı ancak o ajandan gerçek bir çalışma sinyali gelirse yanar. Bağlanmamış bir bölüm ekranda açıkça “Kurulmadı” der."
+     ]
+    ],
+    [
+     "İşi dağıtan bir Genel Müdür",
+     [
+      "Kurucu, baş ajanla sohbet eder. Genel Müdür durumu yalnızca kayıtlardan özetler; açık bir iş istendiğinde en fazla üç görev açar ve doğru departmana verir. Kod yazmaz, dışarıya mesaj göndermez, para harcamaz."
+     ]
+    ],
+    [
+     "Son söz insanda",
+     [
+      "Canlıya alma, silme, ücretli işlem ve dışarıya mesaj gibi adımlar onay ekranında bekler. Günlük ve haftalık raporlar elle yazılmaz, kayıtlardan sayılır."
+     ]
+    ]
+   ],
+   "ekranlar": [
+    {
+     "dosya": "/img/evren/ofice-raporlar.webp",
+     "g": 1375,
+     "y": 868,
+     "bicim": "yarim",
+     "alt": "OFICE örnek görünümü: günlük ve haftalık raporlar"
+    },
+    {
+     "dosya": "/img/evren/ofice-mudur.webp",
+     "g": 1375,
+     "y": 868,
+     "bicim": "yarim",
+     "alt": "OFICE örnek görünümü: Genel Müdür sohbeti"
+    }
+   ],
+   "ekranNot": "Ekranlar OFICE'in örnek görünümünden; içindeki durumlar gerçek değildir.",
+   "ilgili": [
+    "/experiments/genel-mudur",
+    "/journal/onay-insanda",
+    "/toolbox/workers-ai"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/evren/ofice-kat-plani.webp",
+     "g": 1375,
+     "y": 868,
+     "alt": "OFICE örnek görünümü: katlar, yönetici odaları ve çalışma alanları"
+    },
+    "tel": {
+     "dosya": "/img/evren/ofice-tel.webp",
+     "g": 484,
+     "y": 992,
+     "alt": "OFICE örnek görünümü, telefonda kat planı"
+    }
+   }
+  },
+  {
+   "slug": "roveta",
+   "ad": "ROVETA",
+   "tur": "Berber randevu platformu",
+   "kategori": "Randevu ve işletme yazılımı",
+   "durum": "Yayında, işletme başvuruları açık",
+   "ozet": "Müşteri hizmeti, berberi ve boş saati seçer, randevusunu kendisi alır.",
+   "teknoloji": [
+    "React",
+    "TypeScript",
+    "React Router",
+    "Supabase",
+    "Cloudflare Workers"
+   ],
+   "baglanti": {
+    "ad": "app.roveta.workers.dev",
+    "adres": "https://app.roveta.workers.dev/",
+    "dugme": "Siteyi canlı gör"
+   },
+   "hikaye": [
+    [
+     "Yalnızca gerçekten boş olan saat",
+     [
+      "Roveta berberleri şehir ve semte göre listeler; hizmeti, süresini ve fiyatını randevudan önce gösterir. Listelenen saatler işletmenin takviminden hesaplanır, dolu saat hiç görünmez."
+     ]
+    ],
+    [
+     "KesimUp adıyla başladı",
+     [
+      "Proje bir berber uygulaması olarak KesimUp adıyla doğdu. Platformun kuaför, güzellik ve bakım salonlarına da açılması planlanınca yalnızca kesimi anlatan ad dar geldi. Aralık 2026'da adı Roveta, işareti de R ve V harflerinden kurulan bir monogram oldu."
+     ]
+    ],
+    [
+     "Üç ayrı yüz, tek altyapı",
+     [
+      "Müşteri sitesi, işletme paneli ve yönetim paneli aynı bileşenleri ve aynı veritabanını kullanır. Kimin neyi görebileceği uygulamada değil, veritabanının kendi kurallarında yazılıdır ve bu kurallar testle doğrulanır."
+     ]
+    ]
+   ],
+   "ekranlar": [],
+   "ilgili": [
+    "/journal/dort-saniyeden-bire",
+    "/projects/ofice"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/v3/roveta-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "ROVETA ana sayfası, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/roveta-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "ROVETA, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "karolivia",
+   "ad": "KAROLIVIA",
+   "tur": "Zeytinyağı markası",
+   "kategori": "Marka ve sipariş sitesi",
+   "durum": "Yayında",
+   "ozet": "Mut'taki aile bahçesinin zeytinyağını, bahçeden sofraya bütün yoluyla anlatan marka sitesi.",
+   "teknoloji": [
+    "Web sitesi",
+    "WhatsApp siparişi",
+    "Cloudflare Workers"
+   ],
+   "baglanti": {
+    "ad": "KAROLIVIA sitesi",
+    "adres": "https://karolivia.c9jdd5nmsm.workers.dev/",
+    "dugme": "Siteyi canlı gör"
+   },
+   "hikaye": [
+    [
+     "Şişenin arkasındaki bahçe",
+     [
+      "KAROLIVIA, Karakuş ailesinin Mut'taki bahçesinde yetişen Ayvalık cinsi zeytinlerden yapılan natürel sızma zeytinyağı. Site ürünü değil önce bahçeyi gösterir: hasat, sıkım tesisine yolculuk, dolum ve sofra altı adımda anlatılır."
+     ]
+    ],
+    [
+     "Sipariş tek dokunuş",
+     [
+      "1 litrelik cam şişe, 5 ve 10 litrelik teneke aynı yerde seçilir. Seçilen boy WhatsApp mesajına kendiliğinden yazılır; fiyat ve teslimat doğrudan aileyle konuşulur."
+     ]
+    ],
+    [
+     "Abartmadan anlatmak",
+     [
+      "Asitlik bölümü mevzuattaki sınırı kaynağıyla yazar ve bu değerin tek başına kaliteyi göstermediğini de söyler. Bir gıda markasında güveni böyle cümleler kurar."
+     ]
+    ]
+   ],
+   "ekranlar": [
+    {
+     "dosya": "/img/evren/karolivia-uretim.webp",
+     "g": 1372,
+     "y": 868,
+     "bicim": "tam",
+     "alt": "KAROLIVIA sitesinde üretim süreci: bahçe, hasat ve sıkım tesisine yolculuk"
+    }
+   ],
+   "ilgili": [
+    "/projects/luevra",
+    "/journal/isletmeyi-aramada-gostermek"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/v3/karolivia-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "KAROLIVIA ana sayfası, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/karolivia-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "KAROLIVIA, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "kats",
+   "ad": "KATS",
+   "tur": "YKS akademik takip sistemi",
+   "kategori": "Eğitim uygulaması",
+   "durum": "Yayında, hesapla kullanılıyor",
+   "ozet": "Sınava hazırlanan öğrencinin hedefini, günlük çalışma süresini ve gelişimini tek yerde tutan web uygulaması.",
+   "teknoloji": [
+    "Web uygulaması",
+    "Cloudflare Workers"
+   ],
+   "baglanti": {
+    "ad": "KATS uygulaması",
+    "adres": "https://kats-yks-all.c9jdd5nmsm.workers.dev/",
+    "dugme": "Uygulamayı aç"
+   },
+   "hikaye": [
+    [
+     "Planla, öğren, gelişimini gör",
+     [
+      "KATS, Kişisel Akademik Takip Sistemi'nin kısaltması. YKS'ye hazırlanan öğrenci önce hedefini belirler, sonra her gün ne kadar çalıştığını kaydeder; uygulama bu kayıtları gelişim olarak geri gösterir."
+     ]
+    ],
+    [
+     "Sakin bir ekran",
+     [
+      "Lacivert zemin ve tek bir altın vurgu bilerek seçildi. Öğrencinin gününü anlatan ekranda dikkat dağıtan hiçbir şey yok."
+     ]
+    ]
+   ],
+   "ekranlar": [
+    {
+     "dosya": "/img/evren/kats-giris.webp",
+     "g": 1345,
+     "y": 868,
+     "bicim": "tam",
+     "alt": "KATS giriş ekranı, bilgisayar görünümü"
+    }
+   ],
+   "ilgili": [
+    "/projects/cizhocam"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/evren/kats-acilis.webp",
+     "g": 1345,
+     "y": 896,
+     "alt": "KATS açılış ekranı, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/kats-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "KATS, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "novex",
+   "ad": "NØVEX",
+   "tur": "İçerik ve prodüksiyon stüdyosu",
+   "kategori": "İçerik ve prodüksiyon",
+   "durum": "Proje sayfası hazırlanıyor",
+   "ozet": "VİTRUDİO'nun içerik ve prodüksiyon stüdyosu.",
+   "teknoloji": [],
+   "hikaye": [
+    [
+     "Sayfası hazırlanıyor",
+     [
+      "NØVEX'in işleri ve ekibi bu sayfada yer alacak. Şimdilik adını ve alanını yazıyoruz; hazır olmayan bir şeyi hazırmış gibi göstermiyoruz."
+     ]
+    ]
+   ],
+   "ekranlar": [],
+   "ilgili": [
+    "/content-studio"
+   ]
+  },
+  {
+   "slug": "luevra",
+   "ad": "CASE DE LUEVRA",
+   "tur": "Premium aksesuar markası",
+   "kategori": "E-ticaret vitrini",
+   "durum": "Yayında",
+   "ozet": "Kılıf ve aksesuar koleksiyonunu parmakla çevrilen bir vitrin ve sayfaları dönen bir katalogla gösteren marka sitesi.",
+   "teknoloji": [
+    "Web sitesi",
+    "Üç boyutlu vitrin",
+    "Shopier bağlantısı"
+   ],
+   "baglanti": {
+    "ad": "CASE DE LUEVRA mağazası",
+    "adres": "https://www.casedelouvre.com/magaza/",
+    "dugme": "Siteyi canlı gör"
+   },
+   "hikaye": [
+    [
+     "Mağazaya girer gibi",
+     [
+      "Ziyaretçiyi ürün listesi değil bir kaide karşılar. Model seçilir, kaide parmakla çevrilir, beğenilen parça kendi satış sayfasında açılır. Yüzden fazla parça dört koleksiyonda toplanır."
+     ]
+    ],
+    [
+     "Sayfası çevrilen katalog",
+     [
+      "Kış koleksiyonu bir dergi gibi hazırlandı: sayfa parmağın altında kıvrılır, arkasından yenisi gelir. Telefonda da bilgisayarda da aynı his."
+     ]
+    ],
+    [
+     "Ödeme yerinde kalıyor",
+     [
+      "Sipariş ve ödeme Shopier'de tamamlanır. Marka kendi dünyasını kurar, müşteri alıştığı güvenli ödeme sayfasında kalır."
+     ]
+    ]
+   ],
+   "ekranlar": [],
+   "ilgili": [
+    "/projects/karolivia",
+    "/journal/isletmeyi-aramada-gostermek"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/v3/luevra-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "CASE DE LUEVRA ana sayfası, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/luevra-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "CASE DE LUEVRA, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "cizhocam",
+   "ad": "ÇİZ HOCAM",
+   "tur": "Soru çözüm uygulaması",
+   "kategori": "Eğitim ve yapay zekâ",
+   "durum": "Deneme sürümünde",
+   "ozet": "Öğrenci sorunun fotoğrafını çeker; çözüm, sorunun üstüne çizilerek sesli anlatılır.",
+   "teknoloji": [
+    "JavaScript",
+    "Cloudflare Workers",
+    "Workers KV",
+    "Gemini API"
+   ],
+   "baglanti": {
+    "ad": "cizhocam.roveta.workers.dev",
+    "adres": "https://cizhocam.roveta.workers.dev/",
+    "dugme": "Uygulamayı aç"
+   },
+   "hikaye": [
+    [
+     "Kitaptan çözer gibi",
+     [
+      "Çiz Hocam, YKS'ye hazırlanan öğrenci için video çözümün yerini almak üzere tasarlandı. Anlatım ayrı bir videoda değil, sorunun kendi üstünde yürür: önemli yerin altı çizilir, veriden kullanıldığı yere ok gider, doğru şık halkaya alınır."
+     ]
+    ],
+    [
+     "Soru bu mu?",
+     [
+      "Yanlış okunan soru, doğru çözülse bile yanlış cevaptır. Bu yüzden fotoğraf iki ayrı okumadan geçer, farklı çıkan yer öğrenciye sorulur ve onay gelmeden çözüm gösterilmez."
+     ]
+    ],
+    [
+     "Hesabı kod yapar",
+     [
+      "Yapay zekânın yazdığı her işlem kodla yeniden hesaplanır. İşaret tablosu gibi hataya açık yerlerde işareti model değil, kesin hesap yapan kod belirler; emin olunamayan tablo hiç gösterilmez."
+     ]
+    ]
+   ],
+   "ekranlar": [
+    {
+     "dosya": "/img/evren/cizhocam-cozum.webp",
+     "g": 1388,
+     "y": 868,
+     "bicim": "tam",
+     "alt": "ÇİZ HOCAM'da örnek çözüm: veriler halkaya alınmış, işlem sorunun üstüne yazılmış, doğru şık işaretlenmiş"
+    }
+   ],
+   "ilgili": [
+    "/experiments/iki-okuma",
+    "/experiments/291-soru",
+    "/experiments/isareti-kod-koyar"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/v3/cizhocam-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "ÇİZ HOCAM ana sayfası, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/cizhocam-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "ÇİZ HOCAM, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "z-form",
+   "ad": "Z-Form",
+   "tur": "VİTRUDİO projesi",
+   "kategori": "VİTRUDİO projesi",
+   "durum": "Proje sayfası hazırlanıyor",
+   "ozet": "Z-Form'un tanıtımı hazırlanıyor.",
+   "teknoloji": [],
+   "hikaye": [
+    [
+     "Sayfası hazırlanıyor",
+     [
+      "Z-Form'un ne yaptığı, hikâyesi ve görselleri hazır olduğunda burada yer alacak."
+     ]
+    ]
+   ],
+   "ekranlar": [],
+   "ilgili": []
+  }
+ ]
+}

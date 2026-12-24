@@ -14,7 +14,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.classList.contains("acik")) { ayarla(false); dugme.focus(); }
     });
-    window.matchMedia("(min-width: 821px)").addEventListener("change", function (m) { if (m.matches) ayarla(false); });
+    window.matchMedia("(min-width: 1020px)").addEventListener("change", function (m) { if (m.matches) ayarla(false); });
   }
 
   var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

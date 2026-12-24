@@ -1,0 +1,364 @@
+{
+ "surum": 1,
+ "instagram": "https://www.instagram.com/vitrudio/",
+ "takvim": [
+  {"gun": "Pazartesi", "kategori": "ai-knowledge"},
+  {"gun": "Salı", "kategori": "ai-workflow"},
+  {"gun": "Çarşamba", "kategori": "before-after"},
+  {"gun": "Perşembe", "kategori": "ai-knowledge"},
+  {"gun": "Cuma", "kategori": "digital-future"},
+  {"gun": "Cumartesi", "kategori": "ai-workflow"},
+  {"gun": "Pazar", "kategori": "project-showcase"}
+ ],
+ "kategoriler": [
+  {"kod": "ai-knowledge", "no": "01", "ad": "AI Knowledge",
+   "kisa": "Yapay zekâ araçları, model karşılaştırmaları, eğitimler ve teknik rehberler.",
+   "giris": "Hangi aracın hangi işe yaradığını, nerede yanıldığını ve nasıl doğru soru sorulacağını anlatıyoruz. Yeni bir araç çıktığı için değil, bir işi kolaylaştırdığı için yazıyoruz.",
+   "gorsel": "bilgi", "alt": "Bir duvarı baştan başa kaplayan açık kitap sayfaları",
+   "bicimler": [["Rehber", "Bir işi baştan sona anlatır, örneği içinde gelir."], ["Karşılaştırma", "Aynı işi farklı araçlara verir, farkı ölçütle söyler."], ["Kısa bilgi", "Tek bir kavram, tek bir örnek."]],
+   "olcut": "Yazdığımız her araç bilgisini üreticinin kendi belgesinden okuruz ve kaynağını yazının altına koyarız."},
+  {"kod": "before-after", "no": "02", "ad": "Before / After",
+   "kisa": "Web tasarımı, marka kimliği, arayüz ve görsel dönüşümleri.",
+   "giris": "Aynı içerik, iki ayrı karar. Neyin değiştiğini göstermek kolay; biz neden değiştiğini de tek tek yazıyoruz.",
+   "gorsel": "donusum", "alt": "İpe dizilmiş yapraklar, yeşilden kırmızıya sırayla renk değiştiriyor",
+   "bicimler": [["Site dönüşümü", "Sürgüyü kaydırın, iki hali aynı kadrajda görün."], ["Arayüz ayrıntısı", "Tek bir düğme, tek bir boşluk, ölçülebilir bir fark."], ["Marka", "Logo, renk ve yazının birlikte nasıl değiştiği."]],
+   "olcut": "Gerçek bir projede “öncesi” yoksa uydurmayız. Örnek için hazırladığımız sayfaların üstünde bunu açıkça yazarız."},
+  {"kod": "ai-workflow", "no": "03", "ad": "AI Workflow",
+   "kisa": "Claude, ChatGPT, otomasyon, kodlama ve gerçek üretim süreçleri.",
+   "giris": "Bir fikrin yayına kadar geçtiği yolu açıyoruz: hangi adımı yapay zekâ hızlandırır, hangi adımda karar insanda kalır.",
+   "gorsel": "akis", "alt": "Klavyenin yanında kâğıda not alan bir el, gün ışığı alan bir çalışma masası",
+   "bicimler": [["Süreç", "Adım adım, her adımın çıktısıyla."], ["Kod günlüğü", "Bir özelliğin fikirden teste yolu."], ["Otomasyon", "Tekrar eden bir işin nasıl devredildiği."]],
+   "olcut": "Anlattığımız akışı önce kendi işimizde kullanırız. Çalışmayan adımı da yazarız."},
+  {"kod": "digital-future", "no": "04", "ad": "Digital Future",
+   "kisa": "Yeni teknolojiler, yapay zekânın geleceği ve dijital dönüşüm.",
+   "giris": "Tahmin değil, bugün görünen işaretler. Büyük başlıkları küçük bir işletmenin yarın sabah yapabileceği bir şeye çeviriyoruz.",
+   "gorsel": "gelecek", "alt": "Cam tavanlı bir istasyonda yukarı çıkan iki yürüyen merdiven",
+   "bicimler": [["Okuma", "Bir raporun size dokunan üç satırı."], ["İşaret", "Yeni bir davranış ve ne anlama geldiği."], ["Hazırlık", "Değişime hazırlanmak için yapılacaklar."]],
+   "olcut": "Rakam veriyorsak raporun adını ve tarihini de veririz. Tahmini, tahmin diye yazarız."},
+  {"kod": "project-showcase", "no": "05", "ad": "Project Showcase",
+   "kisa": "Roveta, KAROLIVIA, NØVEX, KATS, Z-Form, CASE DE LUEVRA ve OFICE gibi gerçek projelerimiz.",
+   "giris": "Kendi markalarımız ve ürünlerimiz. Bir fikri başkasına anlatmadan önce kendimizde deniyoruz.",
+   "gorsel": "proje", "alt": "CASE DE LUEVRA, KAROLIVIA, Roveta, Çiz Hocam ve KATS sitelerinin ekranları yan yana",
+   "bicimler": [["Proje hikâyesi", "Neden yaptık, neye karar verdik."], ["Güncelleme", "Son sürümde ne değişti."], ["Yakın plan", "Tek bir ekranın arkasındaki karar."]],
+   "olcut": "Bir proje hazırlık ya da deneme aşamasındaysa öyle yazarız."}
+ ],
+ "projeler": [
+  {"ad": "CASE DE LUEVRA", "ne": "Premium kılıf ve aksesuar markası", "durum": "Yayında", "url": "https://www.casedelouvre.com/magaza/", "yazi": "case-de-luevra"},
+  {"ad": "KAROLIVIA", "ne": "Mut'taki aile bahçesinden natürel sızma zeytinyağı", "durum": "Yayında", "url": "https://karolivia.c9jdd5nmsm.workers.dev/", "yazi": "karolivia"},
+  {"ad": "Roveta", "ne": "Berber randevu platformu", "durum": "Yeni açılıyor", "url": "https://app.roveta.workers.dev/", "yazi": "roveta"},
+  {"ad": "KATS", "ne": "Sınava hazırlananlar için çalışma takip uygulaması", "durum": "Yayında", "url": "https://kats-yks-all.c9jdd5nmsm.workers.dev/", "yazi": ""},
+  {"ad": "Çiz Hocam", "ne": "Çözümü sorunun üstüne çizerek anlatan YKS uygulaması", "durum": "Deneme sürümünde", "url": "https://cizhocam.roveta.workers.dev/", "yazi": ""},
+  {"ad": "OFICE", "ne": "Yapay zekâ destekli şirket merkezi ve proje yönetimi", "durum": "", "url": "", "yazi": ""},
+  {"ad": "NØVEX", "ne": "İçerik ve prodüksiyon stüdyosu", "durum": "", "url": "", "yazi": ""},
+  {"ad": "Z-Form", "ne": "", "durum": "", "url": "", "yazi": ""}
+ ],
+ "icerikler": [
+  {
+   "slug": "yapay-zeka-tek-basina-yetmez", "kategori": "ai-knowledge",
+   "baslik": "Yapay zekâ tek başına yetmez.", "ozet": "Farkı yaratan, onu nasıl kullandığınız. Aynı aracı kullanan iki kişinin işi neden birbirine benzemez?",
+   "gorsel": "piyano", "alt": "Piyano tuşlarının üstünde çalan iki el, siyah beyaz fotoğraf",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [{"video": "isik-denemesi", "alt": "Aynı sahnede ışık soldan sağa geziyor; altın sarmal ve kadife kıvrımları sırayla aydınlanıyor", "yazi": "Content Studio açılışındaki sahnenin ışık denemesi. Kendi kurduğumuz 3B çekim: dört ayrı ışık, tek sahne, 8 saniye."}],
+   "araclar": ["Yazılı kısa brief", "Seçim ölçütleri listesi", "ChatGPT ya da Claude"],
+   "sayfalar": [
+    {"b": "Aynı araç, iki ayrı sonuç", "m": "Araç herkeste aynı. Değişen, ona ne sorulduğu ve gelen cevabın nasıl seçildiği."},
+    {"b": "1. Niyet", "m": "Ne yapılacağını değil, neden yapıldığını söyleyin. “Bir afiş” yerine “cumartesi sabahını dolduracak bir afiş”."},
+    {"b": "2. Ölçüt", "m": "İyi sonucun neye benzediğini baştan yazın. Ölçüt yoksa on taslak arasından seçim yapılamaz."},
+    {"b": "3. Sorumluluk", "m": "Yayına çıkan cümlenin sahibi sizsiniz. Rakamı, adı ve tarihi kaynağından kontrol edin."}
+   ],
+   "govde": [
+    {"p": "Bir afiş isteyin, saniyeler içinde dört afiş gelir. Sorun da tam burada başlar: dördü de fena değildir ve hiçbiri sizin değildir. Yapay zekâ taslak üretmeyi ucuzlattı. Neyin iyi olduğuna karar vermeyi ucuzlatmadı."},
+    {"p": "Sonucu değiştiren üç şey var. Üçü de araçtan önce gelir."},
+    {"h": "Niyet: neden yapıyoruz?"},
+    {"p": "“Kafem için bir afiş” bir konu söyler. “Cumartesi sabahları boş geçiyor, mahalledeki aileleri kahvaltıya çağıracak bir afiş” ise bir sorun söyler. İkincisinde renk, fotoğraf ve cümle kendiliğinden daralır. Belirsiz istek ortalama bir cevap getirir, çünkü modelin elinde ortalamadan başka tutunacak bir şey yoktur."},
+    {"h": "Ölçüt: iyi olan neye benziyor?"},
+    {"p": "Taslaklara bakmadan önce üç ölçüt yazın. Örneğin: iki metreden okunuyor mu, saat ve adres ilk bakışta görünüyor mu, bizim dükkânımıza benziyor mu? Ölçüt yazılı değilse en parlak taslak kazanır ve en parlak taslak nadiren en doğru olandır."},
+    {"h": "Sorumluluk: altına kim imza atıyor?"},
+    {"p": "Modeller emin bir sesle yanlış bilgi verebilir. Bu yüzden sayı, isim, tarih ve mevzuat içeren her cümle kaynağından okunmadan yayına çıkmaz. Bu iş sıkıcıdır, atlanınca da en pahalı hatalar buradan çıkar."},
+    {"not": "Piyano herkesin önünde aynı piyano. Fark, hangi tuşa neden basıldığında."},
+    {"h": "Bugün deneyin"},
+    {"ol": ["Bir sonraki isteğinize “çünkü” ile başlayan bir cümle ekleyin.", "Cevaba bakmadan önce üç ölçütünüzü kâğıda yazın.", "Gelen taslakları ölçütlere göre puanlayın, beğendiğinize göre değil.", "Seçtiğiniz metindeki her rakamı kaynağından kontrol edin."]}
+   ],
+   "kaynaklar": [], "ilgili": ["iyi-bir-istem-nasil-yazilir", "fikirden-yayina-bes-adim", "hangi-is-icin-hangi-arac"]
+  },
+  {
+   "slug": "bir-web-sitesi-nasil-donusur", "kategori": "before-after",
+   "baslik": "Bir web sitesi nasıl dönüşür?", "ozet": "Aynı kafe, aynı fotoğraf, altı ayrı karar. Sürgüyü kaydırıp iki hali karşılaştırın.",
+   "gorsel": "bolunmus-kafe", "alt": "Örnek kafe sayfası ikiye bölünmüş: solda soluk ve kalabalık eski hali, sağda kahve fotoğraflı yeni hali",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["HTML ve CSS", "Unsplash (kahve fotoğrafı, CC0)", "WCAG 2.2 ölçütleri"],
+   "sayfalar": [
+    {"b": "Ziyaretçinin üç sorusu", "m": "Ne satıyorsunuz, nerede, kaça? Eski sayfa bu üçünü de iletişim formuna bırakıyordu."},
+    {"b": "Ne çıkardık?", "l": ["On iki bağlantılı menü", "Kayan beş görsel", "Vizyon ve misyon metni", "Ziyaretçi sayacı"]},
+    {"b": "Ne ekledik?", "l": ["Fiyatlı menü", "Çalışma saati", "Yol tarifi düğmesi", "Okunan yazı boyu"]},
+    {"b": "Ölçülebilir fark", "m": "Yazı kontrastı 2,8'den 13,1'e, ana düğmenin yüksekliği 23 pikselden 56 piksele çıktı."}
+   ],
+   "govde": [
+    {"p": "Buradaki kafe gerçek değil. İki sayfayı da bu yazı için hazırladık, çünkü gerçek bir işletmenin eski sitesini vitrine koymak doğru olmazdı. İçerik ve fotoğraf ikisinde de aynı; değişen yalnızca kararlar."},
+    {"karsilastir": {"once": "demo-once", "sonra": "demo-sonra", "onceAlt": "Örnek kafenin eski sayfası: küçük gri yazılar, on iki bağlantılı menü, kalabalık kutular", "sonraAlt": "Örnek kafenin yeni sayfası: büyük başlık, filtre kahve fotoğrafı, yol tarifi düğmesi ve fiyatlı menü", "etiket": "Örnek gösterim. Köşe Kahve kurgusal bir işletmedir."}},
+    {"h": "Altı karar"},
+    {"ol": ["**Menüyü üçe indirdik.** Eski sayfada on iki bağlantı vardı ve hiçbiri fiyat listesine gitmiyordu.", "**Başlığa bilgi koyduk.** “Kalite ve güvenin adresi” her işletmeye uyar. “Her sabah 08.00'de taze kavrulmuş” yalnız bu kafeye uyar.", "**Kayan görselleri durdurduk.** Beş görsel yerine tek iyi kare kaldı.", "**Fiyatları yazdık.** Fiyatı öğrenmek için form doldurması istenen ziyaretçi çoğu zaman geri döner.", "**Yazıyı büyüttük.** Gövde metni 12 pikselden 18 piksele çıktı.", "**Tek bir sonraki adım seçtik.** Kafe için bu adım yol tarifidir; forma gerek yok."]},
+    {"h": "Güzel değil, ölçülebilir"},
+    {"p": "Zevk tartışılır, ölçü tartışılmaz. Web erişilebilirlik ölçütü WCAG, gövde yazısı ile zemini arasında en az 4,5'e 1 kontrast, dokunulan hedeflerde de en az 24'e 24 piksel ister. Eski sayfa ikisinde de altta kalıyordu."},
+    {"tablo": {"bas": ["Ölçü", "Önce", "Sonra"], "satir": [["Gövde yazısı", "12 piksel", "18 piksel"], ["Yazı kontrastı", "2,8 : 1", "13,1 : 1"], ["Ana düğmenin yüksekliği", "23 piksel", "56 piksel"], ["Menüdeki bağlantı", "12", "3"], ["Fiyatı yazan ürün", "0", "6"]]}},
+    {"h": "Kendi sitenizde bakın"},
+    {"ul": ["Telefonunuzu kol mesafesinde tutun: ne sattığınız okunuyor mu?", "Ana sayfadan fiyata ya da adrese kaç dokunuşla ulaşılıyor?", "Başlığınızı rakibinizin sitesine koysanız sırıtır mı? Sırıtmıyorsa size ait değildir."]}
+   ],
+   "kaynaklar": [["W3C, WCAG 2.2: Kontrast (en az)", "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"], ["W3C, WCAG 2.2: Hedef boyutu (en az)", "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"]],
+   "ilgili": ["kendi-sitemizin-ilk-hali", "karolivia", "sitenizi-yapay-zeka-da-okuyor"]
+  },
+  {
+   "slug": "fikirden-yayina-bes-adim", "kategori": "ai-workflow",
+   "baslik": "Fikirden yayına beş adım", "ozet": "Keşif, teklif, tasarım, geliştirme, yayın. Her adımda yapay zekâ ne yapar, karar kimde kalır?",
+   "gorsel": "roket", "alt": "Gece göğünde kalkan bir roketin çizdiği ışık yayı, uzun pozlama fotoğraf",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["WhatsApp (yazılı ilerleme)", "Claude", "ChatGPT", "GitHub", "Cloudflare"],
+   "sayfalar": [
+    {"b": "Keşif", "m": "On beş dakikalık bir görüşme. Yapay zekâ notları toparlar, soruları insan sorar."},
+    {"b": "Teklif ve tasarım", "m": "Kapsam yazıya geçer. İlk görünüm masaüstünde değil, telefonda çizilir."},
+    {"b": "Geliştirme", "m": "Kod parça parça yazılır, her parça tarayıcıda denenir. Taslağı makine, son kararı biz veririz."},
+    {"b": "Yayın", "m": "Alan adı bağlanır, site açılır. Sonra gerçek telefonda baştan sona bir kez daha gezilir."}
+   ],
+   "govde": [
+    {"p": "Yapay zekâ bir siteyi tek tuşla bitirmiyor. Bazı adımları kısaltıyor, bazılarına hiç dokunmuyor. Aşağıda kendi beş adımımız ve her adımda işi kimin yaptığı var."},
+    {"tablo": {"bas": ["Adım", "Yapay zekâ", "İnsan"], "satir": [["Keşif", "Görüşme notlarını özetler, eksik soruları listeler", "Asıl ihtiyacı bulur"], ["Teklif", "Kapsam maddelerini düzenler", "Fiyatı ve tarihi söyler, sözünü verir"], ["Tasarım", "Yerleşim ve metin seçenekleri üretir", "Birini seçer, gerisini atar"], ["Geliştirme", "Kod yazar, hatayı arar, testi çalıştırır", "Telefonda dener, onaylar"], ["Yayın", "Kontrol listesini işler", "Son kez bakar ve açar"]]}},
+    {"h": "En çok zaman nerede kazanılıyor?"},
+    {"p": "İkinci ve üçüncü denemede. İlk taslak her zaman hızlıydı; yavaş olan, değişiklik istendiğinde her şeyi yeniden kurmaktı. Bir düzeltmenin sonucunu aynı gün görebilmek, daha çok fikir denemeye izin veriyor."},
+    {"h": "Nerede kazanılmıyor?"},
+    {"p": "İşletmeyi anlamakta. Bir berberin en yoğun saatinin cuma akşamı olduğunu, bir zeytin üreticisinin hasat zamanı telefona bakamadığını model bilmez. Bunlar görüşmede çıkar ve sitenin neye benzeyeceğini belirler."},
+    {"not": "Her adımı yazılı ilerletiyoruz. Bir ay sonra “bunu neden böyle yapmıştık?” sorusunun cevabı konuşmada değil, yazıda duruyor."},
+    {"h": "Kendi işinize uyarlayın"},
+    {"ol": ["Tekrar eden bir işinizi seçin ve adımlarını yazın.", "Her adımın yanına çıktısını yazın: bir liste, bir metin, bir onay.", "Yalnızca çıktısı kontrol edilebilen adımları yapay zekâya verin.", "Onay adımını asla devretmeyin."]}
+   ],
+   "kaynaklar": [], "ilgili": ["yapay-zekayla-kod-yazarken", "yapay-zeka-tek-basina-yetmez", "roveta"]
+  },
+  {
+   "slug": "hangi-is-icin-hangi-arac", "kategori": "ai-knowledge",
+   "baslik": "Hangi iş için hangi yapay zekâ aracı?", "ozet": "Metin, görsel, video ve kod için dört araç; her birinin iyi olduğu iş ve dikkat edilecek yeri.",
+   "gorsel": "masa", "alt": "Ahşap masada boş bir defter, kurşun kalem, eski bir fotoğraf makinesi, büyüteç ve gözlük",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["ChatGPT", "Claude ve Claude Code", "Midjourney", "Runway"],
+   "sayfalar": [
+    {"b": "Metin ve plan", "m": "ChatGPT ve Claude. Taslak, özet, soru listesi. Rakam ve tarihi kaynağından kontrol edin."},
+    {"b": "Kod", "m": "Claude Code projenin dosyalarını okur, değiştirir ve komut çalıştırır. Her değişikliği okuyup öyle kabul edin."},
+    {"b": "Görsel", "m": "Midjourney yazıdan görsel ve kısa video üretir. Ürününüzün yerine geçmez; ürünün gerçek fotoğrafını kullanın."},
+    {"b": "Video", "m": "Runway yazıdan ya da tek kareden birkaç saniyelik video yapar. Hareketi tarif edin, sahneyi değil."}
+   ],
+   "govde": [
+    {"p": "“En iyi yapay zekâ hangisi?” sorusunun cevabı yok, çünkü iş belli değil. Soruyu “bu işi hangisi kolaylaştırır?” diye çevirince liste kısalıyor. Aşağıdaki bilgileri araçların kendi belgelerinden 24 Aralık 2026'da okuduk."},
+    {"tablo": {"bas": ["İş", "Araç", "Dikkat"], "satir": [["Metin taslağı, özet, soru listesi", "ChatGPT, Claude", "İsim, tarih ve rakamı ayrıca doğrulayın"], ["Bir projede kod yazmak", "Claude Code", "Değişiklikleri okumadan kabul etmeyin"], ["Yazıdan görsel üretmek", "Midjourney", "Ücretli abonelik ister"], ["Kareden kısa video", "Runway", "Gen-4.5 ile 2 ile 10 saniye arası"]]}},
+    {"h": "Metin: önce taslak, sonra kaynak"},
+    {"p": "ChatGPT ve Claude boş sayfa sorununu çözer. Bir ürün açıklamasının üç ayrı tonunu ya da görüşmede sorulacak on soruyu dakikalar içinde alırsınız. İkisi de yanlış bir bilgiyi doğruymuş gibi yazabilir; yayına çıkacak her olguyu kaynağından okuyun."},
+    {"h": "Kod: okuyan bir yardımcı"},
+    {"p": "Claude Code, Anthropic'in tarifiyle projenin kodunu okuyan, dosyaları düzenleyen ve komut çalıştıran bir araç. Tek dosyalık bir soru için sohbet yeterli. Birbirine bağlı onlarca dosyada çalışıyorsanız projeyi bütün olarak görebilmesi fark yaratıyor."},
+    {"h": "Görsel ve video: atmosfer için evet, ürün için hayır"},
+    {"p": "Üretilmiş görsel bir hava kurar: bir doku, bir sahne, bir arka plan. Satılan ürünün kendisini göstermek içinse gerçek fotoğraf gerekir. Müşteri kutuyu açtığında ekranda gördüğünü bulmalı."},
+    {"not": "Bu yazıdaki araçlarla bir ortaklığımız ya da reklam anlaşmamız yok. Adları yalnızca ne yaptıklarını anlatmak için geçiyor."},
+    {"h": "Seçmeden önce üç soru"},
+    {"ol": ["Çıktıyı kontrol edebilecek miyim? Edemeyeceksem bu işi vermeyin.", "Yüklediğim dosyada müşteri bilgisi var mı? Varsa önce çıkarın.", "Bu işi ayda kaç kez yapıyorum? Bir kez yapılan iş için yeni bir abonelik gerekmez."]}
+   ],
+   "kaynaklar": [["Claude Code belgeleri: genel bakış", "https://code.claude.com/docs/en/overview"], ["Midjourney belgeleri: başlangıç", "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Quick-Start"], ["Runway yardım merkezi: Gen-4.5", "https://help.runwayml.com/hc/en-us/articles/46974685288467"], ["OpenAI yardım merkezi: ChatGPT neler yapar", "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"]],
+   "ilgili": ["iyi-bir-istem-nasil-yazilir", "yapay-zekayla-kod-yazarken", "yapay-zeka-tek-basina-yetmez"]
+  },
+  {
+   "slug": "yapay-zeka-hangi-isleri-degistiriyor", "kategori": "digital-future",
+   "baslik": "Yapay zekâ hangi işleri değiştiriyor?", "ozet": "Dünya Ekonomik Forumu'nun raporundan 2030'a kadar beklenenler ve küçük bir işletme için anlamı.",
+   "gorsel": "sutunlar", "alt": "Turuncu sütunlu boş bir yer altı geçidinde sırt çantalı bir kişi",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["Future of Jobs Report 2025 (Dünya Ekonomik Forumu)"],
+   "sayfalar": [
+    {"b": "170 milyon yeni iş", "m": "Rapora göre 2030'a kadar 170 milyon yeni iş doğacak, 92 milyon iş ortadan kalkacak."},
+    {"b": "Becerilerin yaklaşık yüzde 40'ı", "m": "İşte istenen becerilerin bu kadarının değişmesi bekleniyor."},
+    {"b": "Azalanlar", "l": ["Kasiyerlik", "İdari asistanlık", "Grafik tasarım (listeye yeni girdi)"]},
+    {"b": "Artanlar", "l": ["Tarım, teslimat ve inşaat", "Hemşirelik ve öğretmenlik", "Yapay zekâ ve veri işleri"]}
+   ],
+   "govde": [
+    {"p": "Dünya Ekonomik Forumu, Ocak 2025'te yayınladığı Future of Jobs raporunda 55 ekonomiden binden fazla şirkete ne beklediğini sordu. Bunlar işverenlerin tahmini, gerçekleşmiş sonuç değil. Yine de yön gösteriyor."},
+    {"tablo": {"bas": ["2030'a kadar beklenen", "Rakam"], "satir": [["Yeni iş", "170 milyon"], ["Ortadan kalkan iş", "92 milyon"], ["Net artış", "78 milyon"], ["Değişecek beceriler", "yaklaşık %40"], ["Çalışanını eğitmeyi planlayan işveren", "%77"], ["Yapay zekâ nedeniyle kadro azaltmayı planlayan", "%41"]]}},
+    {"h": "Şaşırtan satır: grafik tasarım"},
+    {"p": "Kasiyerlik ve idari asistanlık yıllardır azalan işler arasındaydı. Bu raporda yanlarına grafik tasarım da geldi. Bizim okumamız şu: görsel üretmek ucuzladı, hangi görselin doğru olduğuna karar vermek ucuzlamadı. Tasarımcının işi çizmekten seçmeye kayıyor."},
+    {"h": "En çok artan işler ekranda değil"},
+    {"p": "Sayıca en büyük artış tarım, teslimat ve inşaat gibi sahada yapılan işlerde bekleniyor. Bakım ve öğretmenlik de büyüyen işler arasında. Yani gelecek yalnızca yazılımcıların değil."},
+    {"h": "Küçük bir işletme için üç sonuç"},
+    {"ul": ["**Tekrar eden yazışmayı devredin.** “Açık mısınız, nerede, kaça?” sorularının cevabı sitede yazılı dursun.", "**El emeğinizi görünür yapın.** Makinenin yapamadığı kısım artık daha değerli; fotoğrafını çekin, sürecini anlatın.", "**Ekibinize haftada bir saat verin.** Rapordaki işverenlerin dörtte üçünden fazlası eğitim planlıyor; küçük ekipte bu bir saatle başlar."]}
+   ],
+   "kaynaklar": [["Dünya Ekonomik Forumu, Future of Jobs Report 2025 basın duyurusu", "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"]],
+   "ilgili": ["sitenizi-yapay-zeka-da-okuyor", "yapay-zeka-tek-basina-yetmez", "fikirden-yayina-bes-adim"]
+  },
+  {
+   "slug": "case-de-luevra", "kategori": "project-showcase",
+   "baslik": "CASE DE LUEVRA: dergi gibi çevrilen katalog", "ozet": "Bir kılıf markasının vitrini neden mağaza rafına değil, bir sahneye benziyor?",
+   "gorsel": "luevra", "alt": "CASE DE LUEVRA sitesinin açılış ekranı: mermer kaidenin üstünde kılıflar",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [{"gorsel": "/img/v2/luevra-masa.webp", "en": 2360, "boy": 1640, "alt": "CASE DE LUEVRA ana sayfası, geniş ekran: kadife önünde mermer kaide ve kılıflar", "yazi": "Geniş ekranda açılış"}, {"gorsel": "/img/v2/luevra-tel.webp", "en": 1000, "boy": 1800, "alt": "CASE DE LUEVRA ana sayfası, telefon görünümü", "yazi": "Telefonda açılış"}],
+   "araclar": ["Shopier (satış)", "Sayfa çevirmeli katalog", "Dönen kaide"],
+   "sayfalar": [
+    {"b": "Raf değil, sahne", "m": "Ürünler beyaz zeminde dizilmiyor. Bordo kadifenin önünde, mermer bir kaidenin üstünde duruyor."},
+    {"b": "Parmakla çevrilen katalog", "m": "Koleksiyon bir dergi gibi sayfa sayfa geziliyor. Kaide de parmakla dönüyor."},
+    {"b": "Ödeme yerinde kaldı", "m": "Beğenilen ürün Shopier'deki kendi satış sayfasında açılıyor. Sipariş ve ödeme orada tamamlanıyor."}
+   ],
+   "govde": [
+    {"p": "CASE DE LUEVRA premium kılıf ve aksesuar satan bir marka. Satış Shopier'de yapılıyor. Site ise müşterinin markayla ilk karşılaştığı yer: bir raf değil, bir sahne."},
+    {"h": "Ürün sahnede duruyor"},
+    {"p": "Beyaz zeminde dizilmiş kılıflar birbirine benzer. Kadife, mermer ve sıcak tek bir ışık ise ürünü bir mücevher gibi gösterir. Sahne her sayfada aynı kaldığı için ürün değişse de marka değişmiyor."},
+    {"h": "Liste, dergiye dönüşüyor"},
+    {"p": "Uzun bir ürün listesi yormaya başlar. Katalog bu yüzden sayfa sayfa çevriliyor. Ziyaretçi cihazını seçiyor, kaideyi döndürüyor, beğendiğine dokunuyor."},
+    {"h": "Ödeme alışıldığı yerde kalıyor"},
+    {"p": "Her ürün Shopier'deki kendi satış sayfasına bağlı; ödeme orada tamamlanıyor. Site müşteriyi doğru ürüne getiriyor, gerisini Shopier yapıyor."},
+    {"not": "Shopier ya da Instagram'dan satış yapıyorsanız siteye geçmek satış sisteminizi değiştirmek anlamına gelmez. Önce vitrini kurup satışı yerinde bırakabilirsiniz."}
+   ],
+   "bag": ["Siteyi canlı görün", "https://www.casedelouvre.com/magaza/"],
+   "kaynaklar": [], "ilgili": ["karolivia", "roveta", "bir-web-sitesi-nasil-donusur"]
+  },
+  {
+   "slug": "iyi-bir-istem-nasil-yazilir", "kategori": "ai-knowledge",
+   "baslik": "İyi bir istem nasıl yazılır?", "ozet": "Aynı kafe için iki istek: biri herkesin aldığı cevabı getirir, diğeri sizin işinize yarayanı.",
+   "gorsel": "dolmakalem", "alt": "El yazısı bir kâğıdın üstünde kapağı açık bir dolma kalem",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["Claude", "ChatGPT", "Kâğıt ve kalem"],
+   "sayfalar": [
+    {"b": "Arkadaş testi", "m": "İsteğinizi konuyu bilmeyen birine okuyun. O anlamıyorsa model de anlamaz."},
+    {"b": "Nedenini söyleyin", "m": "“Kısa yaz” yerine “telefonda okunacak, kısa yaz”. Neden, kuraldan daha çok yol gösterir."},
+    {"b": "Örnek verin", "m": "Üç ile beş örnek, bir sayfa tariften daha iyi anlatır."},
+    {"b": "Ne istediğinizi yazın", "m": "“Süslü yazma” yerine “kısa cümleler kur, sıfat kullanma”."}
+   ],
+   "govde": [
+    {"p": "İstem, yapay zekâya yazdığınız istek demek. İyi bir istem uzun olmak zorunda değil. Eksiksiz olmak zorunda."},
+    {"h": "Aynı iş, iki istem"},
+    {"kod": "Kafem için Instagram yazısı yaz.", "etiket": "Zayıf"},
+    {"kod": "Mahalle kafem için bir Instagram yazısı yaz.\nAmaç: cumartesi sabahı 09.00 ile 11.00 arası boş geçiyor, ailelerin kahvaltıya gelmesini istiyorum.\nOkuyan: yürüme mesafesinde oturan, çocuklu aileler.\nBilgiler: serpme kahvaltı var, çocuk masası var, rezervasyon WhatsApp'tan.\nBiçim: en çok 3 kısa cümle, emoji yok, son cümlede rezervasyon çağrısı.\nÖrnek ton: “Masa hazır, çay demlendi. Cumartesi sizi bekliyoruz.”", "etiket": "Güçlü"},
+    {"p": "İkinci istek daha zekice değil, daha eksiksiz. Model artık kime, neden ve ne kadar yazacağını biliyor."},
+    {"h": "Dört kural"},
+    {"p": "Anthropic'in istem yazma rehberindeki önerilerin küçük işletmeye uyarlanmış hali:"},
+    {"ol": ["**Açık ve doğrudan yazın.** Rehberin testi şu: isteği, konuyu az bilen bir iş arkadaşınıza gösterin. Onun kafası karışıyorsa modelinki de karışır.", "**Nedenini ekleyin.** Kuralın arkasındaki sebebi bilen model, yazmadığınız durumlarda da doğru davranır.", "**Üç ile beş örnek verin.** Biçim ve ton için en güvenilir yol bu.", "**Yapmamasını değil, yapmasını söyleyin.** “Madde kullanma” yerine “akıcı kısa paragraflar yaz”."]},
+    {"not": "Uzun bir belge yapıştıracaksanız belgeyi başa, sorunuzu sona koyun. Rehbere göre bu sıra, uzun ve çok belgeli isteklerde cevabı iyileştiriyor."},
+    {"h": "Kopyalayıp doldurun"},
+    {"kod": "Ne istiyorum: \nNeden istiyorum: \nKim okuyacak: \nBilmen gerekenler: \nBiçim ve uzunluk: \nBeğendiğim örnek: ", "etiket": "Şablon"}
+   ],
+   "kaynaklar": [["Anthropic, Prompting best practices", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"]],
+   "ilgili": ["hangi-is-icin-hangi-arac", "yapay-zeka-tek-basina-yetmez", "yapay-zekayla-kod-yazarken"]
+  },
+  {
+   "slug": "kendi-sitemizin-ilk-hali", "kategori": "before-after",
+   "baslik": "Kendi sitemizin ilk hali", "ozet": "Beyaz zemin, mavi düğme. vitrudio.com'un ilk sürümü ile bugünkü sürümü yan yana.",
+   "gorsel": "bolunmus-site", "alt": "vitrudio.com ikiye bölünmüş: solda beyaz ilk sürüm, sağda krem ve bordo bugünkü sürüm",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["HTML ve CSS", "GitHub sürüm geçmişi", "Claude Code"],
+   "sayfalar": [
+    {"b": "Temizdi ama bizim değildi", "m": "Logoyu kapatınca hangi stüdyoya ait olduğu anlaşılmıyordu."},
+    {"b": "Renk: maviden bordoya", "m": "Herkesin kullandığı mavi düğme gitti. Bordo, krem ve şampanya geldi."},
+    {"b": "Söz: dükkândan işletmeye", "m": "“Dükkânınızın vitrini, artık internette.” cümlesi güzeldi ama herkese seslenmiyordu."},
+    {"b": "Hepsi aynı gün", "m": "İki görüntü arasında yalnızca birkaç saat ve yirmi küçük güncelleme var."}
+   ],
+   "govde": [
+    {"p": "Başkasının dönüşümünü anlatmak kolay. Bu kez kendi sitemizin geçmişini açıyoruz. Soldaki görüntü sürüm geçmişinden alındı, sonradan çirkinleştirilmedi."},
+    {"karsilastir": {"once": "site-once", "sonra": "site-sonra", "onceAlt": "vitrudio.com'un ilk sürümü: beyaz zemin, siyah başlık, mavi düğmeler", "sonraAlt": "vitrudio.com'un 24 Aralık 2026 sürümü: krem zemin, bordo başlık ve üç boyutlu vitrin", "etiket": "Gerçek ekranlar. İkisi de 24 Aralık 2026 tarihli."}},
+    {"h": "Sorun neydi?"},
+    {"p": "İlk sürümde bozuk bir şey yoktu, yazılar okunuyordu. Yalnızca bize ait değildi. Beyaz zemin, siyah başlık ve mavi düğme binlerce sitede var. Tasarım satan bir stüdyonun sitesi, tasarımının ilk örneğidir."},
+    {"h": "Ne değişti?"},
+    {"ul": ["**Renk.** Mavi yerine logodaki bordo; beyaz yerine sıcak bir krem; ince ayrıntılarda şampanya.", "**İşaret.** Düz yazı olan ad, kemerli vitrin içindeki V amblemine kavuştu.", "**Vitrin.** Düz ekran görüntüsü yerine, işlerin içinde gezildiği üç boyutlu bir sahne geldi.", "**Söz.** Başlık artık herkesin söyleyebileceği bir vaadi değil, yaptığımız işi anlatıyor."]},
+    {"h": "Ne değişmedi?"},
+    {"p": "Yazı tipi. İlk gün seçtiğimiz Instrument Serif hâlâ başlıklarda duruyor. Her şeyi değiştirmek dönüşüm sayılmaz; neyin kalacağını bilmek de kararın parçası."},
+    {"not": "Yirmi küçük güncellemenin her biri ayrı ayrı yayınlandı. Bir şey bozulursa hangi değişikliğin bozduğu belli oluyor ve yalnız o geri alınıyor."}
+   ],
+   "kaynaklar": [], "ilgili": ["bir-web-sitesi-nasil-donusur", "fikirden-yayina-bes-adim", "case-de-luevra"]
+  },
+  {
+   "slug": "yapay-zekayla-kod-yazarken", "kategori": "ai-workflow",
+   "baslik": "Yapay zekâyla kod yazarken altı basamak", "ozet": "Hızlı kod ile doğru kod arasındaki farkı kapatan sıra: soru, plan, test, kod, inceleme, kanıt.",
+   "gorsel": "celik", "alt": "Bir binanın iç avlusunda üst üste binen çelik kirişler ve merdivenler",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["Claude Code", "GitHub", "CLAUDE.md proje notu", "Tarayıcı testleri"],
+   "sayfalar": [
+    {"b": "Soru ve plan", "m": "Önce ne yapılacağı konuşulur, sonra adımlar yazılır. Koda ancak plan okunduktan sonra geçilir."},
+    {"b": "Önce test", "m": "“Bitti” demenin ölçüsü koddan önce yazılır. Test geçmiyorsa iş bitmemiştir."},
+    {"b": "Küçük parça", "m": "Her değişiklik okunabilecek kadar küçük olur. Okunmayan kod kabul edilmez."},
+    {"b": "Kanıt", "m": "“Çalışıyor olmalı” kanıt değildir. Ekran görüntüsü, test çıktısı, canlı adres kanıttır."}
+   ],
+   "govde": [
+    {"p": "Yapay zekâ kodu hızlı yazıyor. Yanlış kodu da aynı hızla yazıyor. Kendi projelerimizde hızı koruyup hatayı azaltan altı basamaklı bir sıra kullanıyoruz."},
+    {"ol": ["**Soru.** İstek netleşene kadar kod yok. Kim kullanacak, ne olunca bitmiş sayılacak?", "**Plan.** Değişecek dosyalar ve adımlar yazılır. Yanlış yön burada fark edilirse düzeltmesi bir cümle sürer.", "**Test.** Beklenen davranış önce test olarak yazılır ve test ilk seferde kalır. Kalmayan test bir şey ölçmüyordur.", "**Kod.** Testi geçirecek en sade çözüm yazılır. Yeni bir paket eklemeden önce var olanla yapılabiliyor mu diye bakılır.", "**İnceleme.** Değişiklik, onu yazmamış bir gözle okunur. Bu göz bir insan ya da ayrı bir yapay zekâ oturumu olabilir.", "**Kanıt.** Gerçek komut çalıştırılır, gerçek çıktı okunur, sayfa gerçekten açılır."]},
+    {"h": "Projenin hafızası: CLAUDE.md"},
+    {"p": "Claude Code, projenin ana klasöründeki CLAUDE.md dosyasını her oturumun başında okur. Kuralları her seferinde yeniden anlatmamak için oraya kısa notlar yazıyoruz: hangi komut test eder, hangi klasöre dokunulmaz, hangi kelimeler kullanılmaz."},
+    {"h": "Hangi işlerde insan durdurur?"},
+    {"ul": ["Veri silen ya da taşıyan komutlar", "Ödeme ve giriş ekranları", "Müşteriye giden mesajlar", "Şifre ve anahtar içeren dosyalar"]},
+    {"not": "Bu sayfa da aynı sırayla yapıldı: önce plan, sonra parçalar, sonra telefon, tablet ve bilgisayar ekranında deneme."}
+   ],
+   "kaynaklar": [["Claude Code belgeleri: genel bakış", "https://code.claude.com/docs/en/overview"]],
+   "ilgili": ["fikirden-yayina-bes-adim", "hangi-is-icin-hangi-arac", "roveta"]
+  },
+  {
+   "slug": "karolivia", "kategori": "project-showcase",
+   "baslik": "KAROLIVIA: bahçeden tek sayfaya", "ozet": "Mut'taki aile bahçemizin zeytinyağını tek sayfada nasıl anlattık?",
+   "gorsel": "karolivia", "alt": "KAROLIVIA sitesinin açılış ekranı: zeytin dallarının önünde zeytinyağı şişesi",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [{"gorsel": "/img/v2/karolivia-masa.webp", "en": 2360, "boy": 1640, "alt": "KAROLIVIA ana sayfası, geniş ekran: zeytin dalları önünde şişe", "yazi": "Geniş ekranda açılış"}, {"gorsel": "/img/v2/karolivia-tel.webp", "en": 1000, "boy": 1800, "alt": "KAROLIVIA ana sayfası, telefon görünümü", "yazi": "Telefonda boy seçimi"}],
+   "araclar": ["WhatsApp (sipariş)", "Cloudflare (yayın)"],
+   "sayfalar": [
+    {"b": "Önce hikâye, sonra ürün", "m": "Zeytinin geldiği yer Mut. Sayfa da oradan başlıyor."},
+    {"b": "Üç boy, tek dokunuş", "m": "1, 5 ve 10 litre aynı yerde seçiliyor. Ziyaretçi ayrı sayfalar arasında dolaşmıyor."},
+    {"b": "Sepet yok, sohbet var", "m": "Sipariş WhatsApp'tan yazılıyor. Soru da sipariş de aynı konuşmada."}
+   ],
+   "govde": [
+    {"p": "KAROLIVIA kendi markamız. Yağ, Mut'taki aile bahçemizin Ayvalık cinsi zeytinlerinden geliyor. Site tek bir sayfa: hikâye, ürün ve sipariş yukarıdan aşağı okunuyor."},
+    {"h": "Tek sayfa ne kazandırıyor?"},
+    {"p": "Anlatılacak üç şey var: nereden geliyor, hangi boylarda, nasıl alınır. Üçü aynı sayfada olunca ziyaretçi menü aramadan sırayla okuyor."},
+    {"h": "Renk, bahçeden geliyor"},
+    {"p": "Zemin koyu yeşil, yazılar altın sarısı. Zeytin dallarının önündeki şişe sayfanın en aydınlık yeri; göz önce ona gidiyor."},
+    {"h": "Sipariş bir sohbetle başlıyor"},
+    {"p": "Sitede sepet yok. Sipariş düğmesi WhatsApp'ı açıyor; müşteri sorusunu ve siparişini aynı yerden yazıyor. Birkaç çeşit ürünü olan bir üretici için bu, ayrı bir ödeme sistemi kurmadan satışa başlamak demek."},
+    {"not": "Az çeşitli bir ürününüz varsa siteniz de az sayfalı olabilir. Sayfa sayısı değil, sorunun cevaplanması satar."}
+   ],
+   "bag": ["Siteyi canlı görün", "https://karolivia.c9jdd5nmsm.workers.dev/"],
+   "kaynaklar": [], "ilgili": ["case-de-luevra", "bir-web-sitesi-nasil-donusur", "roveta"]
+  },
+  {
+   "slug": "sitenizi-yapay-zeka-da-okuyor", "kategori": "digital-future",
+   "baslik": "Sitenizi artık yapay zekâ da okuyor", "ozet": "Müşteri soruyu arama kutusuna değil, sohbete yazıyor. Cevapta yer almak için ne gerekir, ne gerekmez?",
+   "gorsel": "kutuphane", "alt": "Taş sütunlu eski bir kütüphanenin uzun okuma salonu",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [],
+   "araclar": ["Google Search Console", "Google İşletme Profili", "robots.txt"],
+   "sayfalar": [
+    {"b": "Özel bir dosya gerekmiyor", "m": "Google, yapay zekâ cevaplarında görünmek için yeni bir dosya ya da özel bir işaret istemediğini yazıyor."},
+    {"b": "ChatGPT'nin iki ayrı ziyaretçisi", "m": "OAI-SearchBot aramada göstermek için, GPTBot eğitim için gelir. Birine izin verip diğerini kapatabilirsiniz."},
+    {"b": "Asıl iş aynı", "l": ["Fiyat, saat ve adres yazı olarak dursun", "Başlıklar soruya cevap versin", "Bilgi güncel kalsın"]}
+   ],
+   "govde": [
+    {"p": "“Yakınımda cumartesi açık berber” sorusu artık arama kutusuna olduğu kadar sohbet penceresine de yazılıyor. Cevabı hazırlayan yapay zekâ da siteleri okuyor. Peki okunan sitede ne arıyor?"},
+    {"h": "Gerekmeyenler"},
+    {"p": "Google'ın site sahipleri için yazdığı rehber açık: üretken yapay zekâ özelliklerinde görünmek için yeni bir dosya, özel bir işaretleme ya da içeriği küçük parçalara bölmek gerekmiyor. Sayfanın Google'da dizine eklenmiş ve özetiyle gösterilebilir olması gerekiyor. Yani bunun için satılan “yapay zekâ dosyası” paketlerine ihtiyacınız yok."},
+    {"h": "Gerekenler"},
+    {"ul": ["**Bilgi yazı olarak dursun.** Menüsü yalnızca fotoğrafta olan kafenin fiyatını kimse okuyamaz.", "**İlk elden bilgi verin.** Rehber, herkesin bildiğini tekrar eden içeriğin az katkı sağladığını söylüyor. Kendi işinizi anlatın.", "**İşletme Profilinizi güncel tutun.** Google bunun hem arama sonuçlarında hem yapay zekâ cevaplarında görünmeye yardım ettiğini yazıyor.", "**Sayfayı düzenli kurun.** Açık başlıklar, kısa paragraflar, ilgili görseller."]},
+    {"h": "ChatGPT için kapı ayarı"},
+    {"p": "OpenAI'nin site okuyan robotları ayrı işler yapıyor ve sitenizdeki robots.txt dosyasıyla ayrı ayrı yönetiliyor."},
+    {"tablo": {"bas": ["Robot", "Ne için gelir", "Kapatırsanız"], "satir": [["OAI-SearchBot", "ChatGPT aramasında göstermek", "Arama cevaplarında görünmezsiniz"], ["GPTBot", "Modelleri eğitmek", "İçeriğiniz eğitimde kullanılmasın demiş olursunuz"], ["ChatGPT-User", "Kullanıcı istediğinde sayfayı açmak", "robots.txt kuralları geçerli olmayabilir"]]}},
+    {"p": "Çoğu küçük işletme için mantıklı ayar, aramayı açık bırakıp eğitim konusunda kendi kararını vermek."},
+    {"h": "On dakikalık kontrol"},
+    {"ol": ["Bir sohbet aracına işletmenizin adını ve ilçenizi yazıp ne bildiğini sorun.", "Yanlış ya da eksik bilgiyi not edin.", "Doğrusunun sitenizde yazı olarak durup durmadığına bakın.", "Yoksa ekleyin; saat, adres ve fiyatla başlayın."]}
+   ],
+   "kaynaklar": [["Google Arama Merkezi: üretken yapay zekâ özellikleri için rehber", "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"], ["OpenAI: site okuyan robotlar", "https://developers.openai.com/api/docs/bots"]],
+   "ilgili": ["yapay-zeka-hangi-isleri-degistiriyor", "bir-web-sitesi-nasil-donusur", "hangi-is-icin-hangi-arac"]
+  },
+  {
+   "slug": "roveta", "kategori": "project-showcase",
+   "baslik": "Roveta: randevuyu müşteri kendisi alıyor", "ozet": "Berber randevusu için üç seçim ve hiç bozulmayan bir kural.",
+   "gorsel": "roveta", "alt": "Roveta sitesinin açılış ekranı: Randevunu kolayca al, zamanını kendine ayır",
+   "durum": "DRAFT", "tarih": "", "instagram": "", "youtube": "", "medya": [{"gorsel": "/img/v2/roveta-masa.webp", "en": 2360, "boy": 1640, "alt": "Roveta ana sayfası, geniş ekran: berber koltuğu ve arama çubuğu", "yazi": "Geniş ekranda arama"}, {"gorsel": "/img/v2/roveta-tel.webp", "en": 1000, "boy": 1800, "alt": "Roveta ana sayfası, telefon görünümü", "yazi": "Telefonda arama"}],
+   "araclar": ["React", "Supabase", "Cloudflare", "Claude Code"],
+   "sayfalar": [
+    {"b": "Hizmet, berber, saat", "m": "Müşteri üç seçim yapıyor ve randevusu hazır. Telefon açmıyor, cevap beklemiyor."},
+    {"b": "Dolan saat hemen düşüyor", "m": "Aynı güne bakan iki kişiden biri saati alınca diğeri o saati dolu görüyor."},
+    {"b": "Henüz açılıyor", "m": "Roveta yeni açılıyor ve işletme başvuruları alınıyor. Bittiğinde değil, kurulurken anlatıyoruz."}
+   ],
+   "govde": [
+    {"p": "Roveta, berber bulma ve randevu platformumuz. Yeni açılıyor; şu an işletme başvurularını alıyor. Bu yazıda bitmiş bir başarı hikâyesi yok, bir kararın nasıl alındığı var."},
+    {"h": "Üç seçim"},
+    {"p": "Müşteri önce hizmeti, sonra berberi, en son boş saati seçiyor. Bu sıra rastgele değil: saç kesimi ile saç ve sakal aynı süreyi almaz, her berber her saat çalışmaz. Doğru saati göstermek için önce ilk ikisinin bilinmesi gerekiyor."},
+    {"h": "Tek kural: aynı saat iki kişiye verilmez"},
+    {"p": "İki müşteri aynı anda aynı saate bakabilir. Biri aldığında diğerinin ekranındaki saat güncelleniyor. Yine de son söz ekranda değil: randevu kaydedilirken saat sunucuda yeniden kontrol ediliyor. Ekran gecikse bile çifte randevu oluşmuyor."},
+    {"h": "İlk ekranda tek bir iş var"},
+    {"p": "Koyu ahşap bir salon, sıcak bir ışık ve arama çubuğu. Sayfaya gelen kişi aynı şeyi arıyor: yakında, boş bir saat. Bu yüzden arama, kaydırmadan görünen ilk ekranda duruyor."},
+    {"not": "Kendi işinizde de önce kuralı bulun. Randevuda “çifte kayıt olmaz”, siparişte “ödeme alınmadan paketlenmez” gibi. Ekranlar bu kuralın etrafına kurulur."}
+   ],
+   "bag": ["Siteyi canlı görün", "https://app.roveta.workers.dev/"],
+   "kaynaklar": [], "ilgili": ["yapay-zekayla-kod-yazarken", "karolivia", "case-de-luevra"]
+  }
+ ]
+}

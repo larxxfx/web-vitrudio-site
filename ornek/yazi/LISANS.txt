@@ -1,0 +1,7 @@
+Bu klasördeki yazı tipleri SIL Open Font License 1.1 ile dağıtılır (https://openfontlicense.org).
+Imperial Script, Copyright 2008 The Imperial Script Project Authors
+EB Garamond, Copyright 2017 The EB Garamond Project Authors
+Caveat, Copyright 2014 The Caveat Project Authors
+Fraunces, Copyright 2020 The Fraunces Project Authors
+Instrument Serif, Copyright 2022 The Instrument Serif Project Authors
+"-tr" dosyaları yalnızca Türkçe harfleri içeren kısaltılmış kopyalardır.
