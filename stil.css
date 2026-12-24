@@ -126,8 +126,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .noktalar button::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:1.5px;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--yay)}
 .noktalar button[aria-selected=true]{color:var(--bordo)}
 .noktalar button[aria-selected=true]::after{transform:scaleX(1)}
-/* Telefonda iş adları tek satıra sığar; işler parmakla ya da adına dokunarak değişir */
-@media(max-width:560px){.vitrin-kontrol .ok-dugme{display:none}.noktalar{gap:2px;flex-wrap:nowrap}.noktalar button{white-space:nowrap;padding:0 8px;font-size:.78rem}.noktalar button::after{left:8px;right:8px}}
+/* Telefonda iş adları gerekirse ikinci satıra iner, hepsi görünür; işler parmakla ya da adına dokunarak değişir */
+@media(max-width:560px){.vitrin-kontrol .ok-dugme{display:none}.noktalar{gap:2px;max-width:300px}.noktalar button{white-space:nowrap;padding:0 8px;font-size:.78rem}.noktalar button::after{left:8px;right:8px}}
 .tablet{background:#1E1416;border-radius:clamp(16px,2.4vw,30px);padding:clamp(7px,1.1vw,13px);box-shadow:0 60px 100px -50px rgba(73,10,24,.55)}
 .tablet img{border-radius:clamp(10px,1.5vw,18px)}
 .phone{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:0;width:25%;background:#1E1416;border-radius:clamp(18px,3vw,38px);padding:clamp(4px,.6vw,7px);box-shadow:0 30px 60px -20px rgba(73,10,24,.6)}
@@ -250,8 +250,7 @@ dd{font-weight:500}
 .is-metin .ozet{margin:0;flex:1 1 320px}
 @media(max-width:900px){
  .is-sahne{grid-template-columns:minmax(0,1fr);gap:24px}
- .is-liste{flex-direction:row;border-top:0;gap:0;overflow-x:auto;scrollbar-width:none}
- .is-liste::-webkit-scrollbar{display:none}
+ .is-liste{flex-flow:row wrap;border-top:0;gap:0}
  .is-liste button{flex:1 0 auto;grid-template-columns:1fr;padding:12px 14px 14px;border-bottom:1px solid var(--line-koyu)}
  .is-liste .no{font-size:.85rem}
  .is-liste .ad{font-size:1.3rem;white-space:nowrap}
