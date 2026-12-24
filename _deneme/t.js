@@ -45,5 +45,5 @@ async function olc(w){
   const ws=(q.get("w")||"390").split(",").map(Number);
   if(q.get("bak")){ for(const b of q.get("bak").split(",")){ const f=await ac(ws[0],+(q.get("y")||920)); f.contentDocument.querySelectorAll(".bekle").forEach(e=>{e.classList.remove("bekle");e.classList.add("belir")}); await bekle(300);
     {const st=f.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}";f.contentDocument.head.append(st);f.contentWindow.dispatchEvent(new Event("resize"));await bekle(300)} const e=f.contentDocument.querySelector(b); if(e)f.contentWindow.scrollTo({top:e.getBoundingClientRect().top+f.contentWindow.scrollY-(+(q.get("ust")||60)),behavior:"instant"}); } o.textContent="hazir"; return; }
-  const S=[]; for(const w of ws){S.push(await olc(w)); o.textContent=JSON.stringify(S,null,1)} o.textContent+="\nBITTI";
+  const S=[]; for(const w of ws){S.push(await olc(w)); o.textContent=w} k.replaceChildren(); o.textContent=JSON.stringify(S)+"\nBITTI";
 }catch(e){o.textContent="HATA "+e.stack} })();
