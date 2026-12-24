@@ -91,15 +91,15 @@
       cb(o, Math.round(x), Math.round(y));
     });
   }
-  halka(KISILER.slice(0, 3), 108, -Math.PI / 2, function (k, x, y) { dugum(x, y, 20, "yonetim", k.kisa, k.ad, k.d, k.id, function () { kisiAc(k); }); });
-  halka(DEPT, 190, -Math.PI / 2 + .3, function (dp, x, y) {
+  halka(KISILER.slice(0, 3), 108, -Math.PI / 2 + Math.PI / 3, function (k, x, y) { dugum(x, y, 20, "yonetim", k.kisa, k.ad, k.d, k.id, function () { kisiAc(k); }); });
+  halka(DEPT, 190, -Math.PI / 2 + Math.PI / 5, function (dp, x, y) {
     var ek = KISILER.filter(function (k) { return k.kat === dp.kat; });
     var d = ek.some(function (k) { return k.d === "live"; }) ? "live" : ek.some(function (k) { return k.d === "wait"; }) ? "wait" : "idle";
     dugum(x, y, 22, "dept", dp.kat, dp.ad, d, dp.id, function () {
       goster({ id: dp.id, ad: dp.ad, rol: ek.length + " çalışan", d: d, yer: [dp.kat, " · Departman"], bilgi: ek.map(function (k) { return [k.ad, DURUM[k.d]]; }) });
     });
   });
-  halka(PROJELER, 272, -Math.PI / 2 + .62, function (p, x, y) {
+  halka(PROJELER, 272, -Math.PI / 2 + Math.PI / 5, function (p, x, y) {
     dugum(x, y, 24, "proje", p.kisa, p.ad, p.d, p.id, function () {
       goster({ id: p.id, ad: p.ad, rol: "Proje odası · K8", d: p.d, yer: ["K8", " · Proje katı"], bilgi: [["Ekip", p.ekip], ["Açık görev", String(p.acik)]] });
     });
