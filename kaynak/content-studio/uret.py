@@ -7,6 +7,9 @@ Yalnız Python'un kendi kütüphanesi kullanılır. Üretilen sayfaları elle de
 """
 import html, json, os, re, sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "evren"))
+import kabuk, menu  # ortak menü, alt bilgi ve site haritası
+
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
 ALAN = "https://vitrudio.com"
@@ -120,9 +123,6 @@ def blok(b):
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
     ld = f'\n<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>' if veri else ""
-    tur_link = lambda h, a: f'<a href="/#{h}">{a}</a>'
-    menu = "".join("\n   " + tur_link(h, a) for h, a in [("hizmetler", "Hizmetler"), ("isler", "İşler"), ("paketler", "Paketler"), ("surec", "Süreç")])
-    burada = ' aria-current="page"' if yol == "/content-studio" else ' aria-current="true"'
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <!-- Bu sayfa kaynak/content-studio/icerik.json dosyasından üretildi. Elle değiştirmeyin; bkz. kaynak/content-studio/README.md -->
@@ -147,9 +147,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
 <link rel="stylesheet" href="/content-studio/studio.css?v={CS}">
 <script src="/site.js?v={SURUM}" defer></script>
@@ -158,39 +156,17 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <body class="cs {sinif}">
 <a class="atla" href="#ana">İçeriğe geç</a>
 
-<header class="bar">
- <nav class="in" aria-label="Ana menü">
-  <a class="logo" href="/" aria-label="VİTRUDİO ana sayfa"><img src="/img/v3/logo-altin.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
-  <div class="links" id="menu">{menu}
-   <a href="/content-studio" lang="en"{burada}>Content Studio</a>
-   <a href="/#iletisim">İletişim</a>
-  </div>
-  <a class="pill sm" data-wa href="/#iletisim">Teklif al</a>
-  <button class="menu-dugme" type="button" aria-controls="menu" aria-expanded="false"><span class="gizli">Menüyü aç</span><i></i><i></i></button>
- </nav>
-</header>
+<!--menu:content-studio:gece-->
+{kabuk.menu("content-studio", True)}
+<!--/menu-->
 
 <main id="ana">
 {govde}
 </main>
 
-<footer class="foot">
- <div class="in foot-ust">
-  <a href="/" class="foot-logo" aria-label="VİTRUDİO ana sayfa"><img src="/img/logo.webp" width="760" height="624" loading="lazy" alt="VİTRUDİO logosu"></a>
-  <nav class="foot-menu" aria-label="Alt menü">
-   <a href="/#hizmetler">Hizmetler</a><a href="/#isler">İşler</a><a href="/#paketler">Paketler</a><a href="/#surec">Süreç</a><a href="/content-studio" lang="en">Content Studio</a><a href="/#iletisim">İletişim</a>
-  </nav>
-  <div class="sosyal">
-   <a data-ig href="{IG}" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram">{IGSVG}</a>
-   <a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
-  </div>
- </div>
- <div class="in foot-alt">
-  <p><span data-k="ad">VİTRUDİO</span>, web tasarım stüdyosu.</p>
-  <p data-satir>Hizmet sağlayıcı: <span data-liste="sahip,il,vergi"></span></p>
-  <p><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a></p>
- </div>
-</footer>
+<!--alt-->
+{kabuk.alt(False)}
+<!--/alt-->
 
 <script src="/ayarlar.js?v={SURUM}"></script>
 </body>
@@ -443,15 +419,7 @@ def yazi_sayfa(i):
     return sayfa("/content-studio/" + i["slug"], f"{i['baslik'].rstrip('.')} | VİTRUDİO", i["ozet"], govde, "cs-yazi", i["slug"], i["alt"], veri, "article")
 
 
-def site_haritasi():
-    yol = os.path.join(KOK, "sitemap.xml")
-    s = open(yol, encoding="utf-8").read()
-    s = re.sub(r"  <url><loc>https://vitrudio\.com/content-studio[^\n]*\n", "", s)
-    ek = "".join(f"  <url><loc>{ALAN}/content-studio{y}</loc></url>\n" for y in [""] + ["/" + k for k in KAT] + ["/" + s_ for s_ in YAZI])
-    return s.replace("</urlset>", ek + "</urlset>")
-
-
-cikti = {"content-studio.html": ana_sayfa(), "sitemap.xml": site_haritasi()}
+cikti = {"content-studio.html": ana_sayfa()}
 for k in V["kategoriler"]: cikti[f"content-studio/{k['kod']}.html"] = kategori_sayfa(k)
 for i in V["icerikler"]: cikti[f"content-studio/{i['slug']}.html"] = yazi_sayfa(i)
 
@@ -473,9 +441,10 @@ if "--kontrol" in sys.argv:
         if (i["durum"] == "PUBLISHED") != bool(i["instagram"] or i["youtube"]): hata.append(f"{i['slug']}: PUBLISHED yalnız gönderi bağlantısıyla birlikte kullanılır")
         if i["kategori"] not in KAT: hata.append(f"{i['slug']}: kategori yok")
         if not os.path.exists(os.path.join(KOK, f"img/cs/og-{i['slug']}.jpg")): hata.append(f"og-{i['slug']}.jpg yok")
-    print("\n".join(sorted(set(hata))) if hata else f"Content Studio: {len(cikti) - 1} sayfa güncel, bağlantılar yerinde.")
+    print("\n".join(sorted(set(hata))) if hata else f"Content Studio: {len(cikti)} sayfa güncel, bağlantılar yerinde.")
     sys.exit(1 if hata else 0)
 
 os.makedirs(os.path.join(KOK, "content-studio"), exist_ok=True)
 for ad, ic in cikti.items(): open(os.path.join(KOK, ad), "w", encoding="utf-8").write(ic)
-print(f"{len(cikti) - 1} sayfa yazıldı.")
+print(f"{len(cikti)} sayfa yazıldı.")
+menu.yenile()  # site haritası

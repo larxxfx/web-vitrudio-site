@@ -22,33 +22,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/stil.css?v=24">
+<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=31">
 <link rel="stylesheet" href="/content-studio/studio.css?v=1">
-<script src="/site.js?v=24" defer></script>
+<script src="/site.js?v=31" defer></script>
 <script src="/content-studio/studio.js?v=1" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Bir web sitesi nasıl dönüşür?", "description": "Aynı kafe, aynı fotoğraf, altı ayrı karar. Sürgüyü kaydırıp iki hali karşılaştırın.", "inLanguage": "tr", "image": "https://vitrudio.com/img/cs/bolunmus-kafe.webp", "mainEntityOfPage": "https://vitrudio.com/content-studio/bir-web-sitesi-nasil-donusur", "articleSection": "Before / After", "author": {"@id": "https://vitrudio.com/#studyo"}, "publisher": {"@id": "https://vitrudio.com/#studyo"}}, {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "url": "https://vitrudio.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VİTRUDİO", "item": "https://vitrudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Content Studio", "item": "https://vitrudio.com/content-studio"}, {"@type": "ListItem", "position": 3, "name": "Before / After", "item": "https://vitrudio.com/content-studio/before-after"}, {"@type": "ListItem", "position": 4, "name": "Bir web sitesi nasıl dönüşür?", "item": "https://vitrudio.com/content-studio/bir-web-sitesi-nasil-donusur"}]}]}</script>
 </head>
 <body class="cs cs-yazi">
 <a class="atla" href="#ana">İçeriğe geç</a>
 
-<header class="bar">
+<!--menu:content-studio:gece-->
+<header class="bar gece">
  <nav class="in" aria-label="Ana menü">
   <a class="logo" href="/" aria-label="VİTRUDİO ana sayfa"><img src="/img/v3/logo-altin.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
   <div class="links" id="menu">
-   <a href="/#hizmetler">Hizmetler</a>
-   <a href="/#isler">İşler</a>
-   <a href="/#paketler">Paketler</a>
-   <a href="/#surec">Süreç</a>
-   <a href="/content-studio" lang="en" aria-current="true">Content Studio</a>
-   <a href="/#iletisim">İletişim</a>
+   <a href="/"><span class="kisa">Home</span><span class="uzun">Home</span><small>Stüdyo ve hizmetler</small></a>
+   <a href="/projects"><span class="kisa">Projects</span><span class="uzun">Project Universe</span><small>Geliştirdiğimiz projeler ve markalar</small></a>
+   <a href="/content-studio" aria-current="page"><span class="kisa">Content Studio</span><span class="uzun">Content Studio</span><small>İçerik üretimi ve yayın takvimi</small></a>
+   <a href="/#paketler"><span class="kisa">Paketler</span><span class="uzun">Paketler</span><small>Web sitesi paketleri ve fiyatlar</small></a>
+   <a class="yalniz-dar" href="/contact"><span class="uzun">Contact</span><small>Proje başvurusu ve iletişim</small></a>
   </div>
-  <a class="pill sm" data-wa href="/#iletisim">Teklif al</a>
+  <a class="pill sm" href="/contact">Contact</a>
   <button class="menu-dugme" type="button" aria-controls="menu" aria-expanded="false"><span class="gizli">Menüyü aç</span><i></i><i></i></button>
  </nav>
 </header>
+<!--/menu-->
 
 <main id="ana">
 <article>
@@ -104,24 +103,31 @@
 </section>
 </main>
 
+<!--alt-->
 <footer class="foot">
  <div class="in foot-ust">
   <a href="/" class="foot-logo" aria-label="VİTRUDİO ana sayfa"><img src="/img/logo.webp" width="760" height="624" loading="lazy" alt="VİTRUDİO logosu"></a>
-  <nav class="foot-menu" aria-label="Alt menü">
-   <a href="/#hizmetler">Hizmetler</a><a href="/#isler">İşler</a><a href="/#paketler">Paketler</a><a href="/#surec">Süreç</a><a href="/content-studio" lang="en">Content Studio</a><a href="/#iletisim">İletişim</a>
-  </nav>
+  <div class="foot-menuler">
+   <nav class="foot-menu" aria-label="Bölümler"><a href="/projects">Project Universe</a><a href="/content-studio">Content Studio</a><a href="/contact">Contact</a></nav>
+   <nav class="foot-menu ince" aria-label="Stüdyo"><a href="/#hizmetler">Hizmetler</a><a href="/#isler">İşler</a><a href="/#paketler">Paketler</a><a href="/#surec">Süreç</a><a href="/#sss">Sık sorulanlar</a></nav>
+  </div>
   <div class="sosyal">
-   <a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dolu" cx="17.2" cy="6.8" r="1"/></svg></a>
-   <a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
+   <a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dolu" cx="17.2" cy="6.8" r="1"/></svg>
+   </a>
+   <a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg>
+   </a>
   </div>
  </div>
  <div class="in foot-alt">
-  <p><span data-k="ad">VİTRUDİO</span>, web tasarım stüdyosu.</p>
+  <p><span data-k="ad" data-bos="Marka adın"></span>, yaratıcı teknoloji ve web tasarım stüdyosu.</p>
   <p data-satir>Hizmet sağlayıcı: <span data-liste="sahip,il,vergi"></span></p>
   <p><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a></p>
  </div>
 </footer>
+<!--/alt-->
 
-<script src="/ayarlar.js?v=24"></script>
+<script src="/ayarlar.js?v=31"></script>
 </body>
 </html>
