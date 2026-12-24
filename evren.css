@@ -101,7 +101,7 @@ body.gece main .ev-tablo.enli button:focus-visible{outline-color:#2B0811}
 .ev-tablo.yazi.enli{min-height:clamp(260px,46vh,460px);padding-inline:max(22px,calc((100vw - var(--gen))/2 + 22px))}
 .ev-tablo.yazi b{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,11vw,10rem);line-height:.86;letter-spacing:-.03em}
 .ev-tablo.yazi span{margin-top:18px;font-size:1rem}
-.pr-ofice{--zemin:#B9C3D6}.pr-roveta{--zemin:#C79A6B}.pr-karolivia{--zemin:#8E9A62}.pr-kats{--zemin:#DDBB7C}
+.pr-ofice{--zemin:#6B1F33}.pr-roveta{--zemin:#C79A6B}.pr-karolivia{--zemin:#8E9A62}.pr-kats{--zemin:#DDBB7C}
 .pr-luevra{--zemin:#E3CFC4}.pr-cizhocam{--zemin:#5A3DBF}
 .pr-novex{--zemin:#17151A;--ustu:#EDE7F2}.pr-z-form{--zemin:#E9E1D2;--ustu:#2B0811}
 .ev-govde{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding-block:clamp(48px,7vw,104px)}
