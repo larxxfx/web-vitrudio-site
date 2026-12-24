@@ -185,6 +185,7 @@ textarea.ev-alan{resize:vertical;min-height:7.4em}
 .ev-uzunbas h1{font-size:clamp(2.7rem,6vw,5.3rem);line-height:.98;text-wrap:balance}
 .ev-uzunbas .ev-ozet{padding-top:.5em}
 /* Arama ve kategoriler */
+.ev [hidden]{display:none!important}
 .ev-suzgec{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:14px clamp(20px,4vw,56px);align-items:center;padding-bottom:clamp(18px,2.4vw,30px)}
 .ev-ara input{width:100%;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid var(--sampanya);border-radius:0;background:none;color:inherit;font:400 1.06rem/1.4 var(--sans);-webkit-appearance:none;appearance:none}
 .ev-ara input::placeholder{color:var(--sonuk);opacity:1}
