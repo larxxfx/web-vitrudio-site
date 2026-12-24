@@ -2,14 +2,6 @@
 (function () {
   var az = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Buket: düğmeye basınca çiçekler açar, mektup görünür.
-  var ac = document.querySelector("[data-buket-ac]");
-  if (ac) ac.addEventListener("click", function () {
-    document.body.classList.add("acik");
-    ac.setAttribute("aria-expanded", "true");
-    var m = document.getElementById("mektup"); if (m) m.focus();
-  });
-
   // Sürpriz: düğmeye basınca yıldızlar saçılır.
   var s = document.querySelector("[data-surpriz]");
   if (s) s.addEventListener("click", function () {
