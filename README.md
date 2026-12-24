@@ -5,7 +5,7 @@ Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML ve CSS, d
 ## Düzenleme
 - Ad, WhatsApp, Instagram, e-posta, il, vergi bilgisi ve alan adı yalnızca `ayarlar.js` dosyasında. Boş alanlar sayfada kesikli kutu görünür; canlıya almadan önce hepsini doldur.
 - CASE DE LUEVRA örneğini gizlemek için `ayarlar.js` içinde `luevraGoster: false`.
-- Fiyatlar ve paket içerikleri `index.html` içindeki `#paketler` bölümünde.
+- Fiyatlar ve paket içerikleri `index.html` içindeki `#paketler` bölümünde. Fiyat değişince aynı dosyanın başındaki arama verisini de değiştir; `kontrol.py` farkı söyler.
 
 ## Yayın (Cloudflare Pages, ücretsiz)
 1. Bu depoyu Cloudflare Pages'e bağla: derleme komutu yok, çıktı klasörü `/`.
