@@ -1,12 +1,17 @@
 """Bütün sayfaların ortak kabuğu: üst çubuk, alt bilgi ve sayfa başlığı. Tek kaynak burasıdır.
 Menüyü değiştirmek için bolumler.json'u düzenleyip `python3 kaynak/evren/menu.py` çalıştırın."""
-import json, os
+import json, os, re
 from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
 SURUM = "31"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 SITE = "https://vitrudio.com"
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
+
+def ayar(ad):
+    """ayarlar.js içindeki alanın değeri; boşsa boş metin."""
+    m = re.search(rf'^\s*{ad}:\s*"([^"]*)"', open(os.path.join(KOK, "ayarlar.js"), encoding="utf-8").read(), re.M)
+    return m[1] if m else ""
 
 def acik():
     return [b for b in _b["bolumler"] if os.path.exists(os.path.join(KOK, b["dosya"]))]
@@ -40,6 +45,9 @@ def alt(gece=True):
     bol = "".join(f'<a href="{b["yol"]}">{k(b["ad"])}</a>' for b in acik() if b["id"] not in ("home", "paketler"))
     stu = "".join(f'<a href="{b["yol"]}">{k(b["ad"])}</a>' for b in _b["studyo"])
     logo = '<img src="/img/v3/logo-altin.webp" width="96" height="91" loading="lazy" alt="VİTRUDİO logosu">' if gece else '<img src="/img/logo.webp" width="760" height="624" loading="lazy" alt="VİTRUDİO logosu">'
+    # Künye satırı ayarlar.js doldurulup menu.py çalıştırılınca kendiliğinden gelir.
+    dolu = ", ".join(filter(None, map(ayar, ("sahip", "il", "vergi"))))
+    kunye = f'\n  <p data-satir>Hizmet sağlayıcı: <span data-liste="sahip,il,vergi">{k(dolu)}</span></p>' if dolu else ""
     return f'''<footer class="foot{" gece" if gece else ""}">
  <div class="in foot-ust">
   <a href="/" class="foot-logo" aria-label="VİTRUDİO ana sayfa">{logo}</a>
@@ -57,8 +65,7 @@ def alt(gece=True):
   </div>
  </div>
  <div class="in foot-alt">
-  <p><span data-k="ad" data-bos="Marka adın"></span>, yaratıcı teknoloji ve web tasarım stüdyosu.</p>
-  <p data-satir>Hizmet sağlayıcı: <span data-liste="sahip,il,vergi"></span></p>
+  <p><span data-k="ad">{k(ayar("ad"))}</span>, yaratıcı teknoloji ve web tasarım stüdyosu.</p>{kunye}
   <p><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a></p>
  </div>
 </footer>'''

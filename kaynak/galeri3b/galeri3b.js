@@ -1,7 +1,7 @@
 /* VİTRUDİO 3B sergi: arayüz. Sayfadaki fotoğraf listesini okur, sahneyi (sahne3b.js) yalnız görününce yükler.
    Kullanım: <section class="g3b" data-g3b><ol class="g3b-liste"><li data-kategori data-kunye data-tarih data-orta><a href="büyük"><img src="küçük" width height alt></a><h3>Ad</h3><p>Açıklama</p><a class="g3b-bag" href>…</a></li></ol></section>
    data-g3b="muze": bütün sayfa gezinti olarak açılır. JS ya da WebGL yoksa liste düz galeri olarak kalır. */
-const SURUM = "1";
+const SURUM = "2";
 const TABAN = new URL("./", import.meta.url).href;
 const az = () => matchMedia("(prefers-reduced-motion: reduce)").matches, kaba = matchMedia("(pointer: coarse)");
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -109,7 +109,7 @@ export function galeriKur(kutu) {
 
   // ── Yükleme ──
   const boy = () => { if (sahne) { const r = kap.getBoundingClientRect(); sahne.boyutla(Math.max(1, r.width), Math.max(1, r.height)); } };
-  function olmadi(h) { if (h) console.info("3B salon açılamadı, düz galeri gösteriliyor:", h.message || h); durum = "yok"; if (tam) tamKapat(); if (sahne) { try { sahne.kapat(); } catch (_) {} sahne = null; } kap.remove(); geri3.remove(); liste.hidden = false; kutu.classList.add("g3b-duz"); kutu.classList.remove("g3b-muze"); }
+  function olmadi(h) { if (h) console.info("3B salon açılamadı, düz galeri gösteriliyor:", h.message || h); durum = "yok"; if (h && new URLSearchParams(location.search).has("tani")) kutu.prepend(el("p", "g3b-tani", "Tanı: " + (h.message || h))); if (tam) tamKapat(); if (sahne) { try { sahne.kapat(); } catch (_) {} sahne = null; } kap.remove(); geri3.remove(); liste.hidden = false; kutu.classList.add("g3b-duz"); kutu.classList.remove("g3b-muze"); }
   async function basla() {
     if (durum !== "bekle") return; durum = "yukleniyor"; pAc.hidden = true; pBar.hidden = false; perde.classList.remove("bitti");
     try {
