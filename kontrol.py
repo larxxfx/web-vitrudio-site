@@ -19,5 +19,14 @@ sayfa = {a: f.replace(".", "") for a, f in re.findall(r'class="pack[^>]*data-ad=
 arama = {t["itemOffered"]["name"]: t["price"] for t in veri["@graph"][0]["hasOfferCatalog"]["itemListElement"]}
 if sayfa != arama:
     hata.append(f"index.html: arama verisindeki fiyatlar sayfadakiyle aynı değil: {arama} / {sayfa}")
+# Her pakette kartın üstündeki fiyat, WhatsApp mesajına giden fiyatla aynı olmalı; sayfa açıklaması en düşük fiyatı söylemeli.
+for ad, fiyat, govde in re.findall(r'data-ad="([^"]+)" data-fiyat="([^"]+)">(.*?)</article>', ana, re.S):
+    if f">{fiyat}</p>" not in govde:
+        hata.append(f"index.html: '{ad}' kartındaki fiyat data-fiyat ile aynı değil")
+if "Vitrin" in sayfa:
+    yazi = f"{int(sayfa['Vitrin']):,}".replace(",", ".") + " TL"
+    for yer in re.findall(r'<meta (?:name|property)="(?:og:)?description" content="([^"]+)"', ana) + re.findall(r'class="hero-fiyat"[^>]*>(.*?)</p>', ana):
+        if yazi not in yer:
+            hata.append(f"index.html: Vitrin fiyatı ({yazi}) şu cümlede yok: {yer[:60]}…")
 print("\n".join(hata) if hata else "Her şey yerinde.")
 sys.exit(1 if hata else 0)
