@@ -4,7 +4,7 @@ import json, os, re
 from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
-SURUM = "31"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
+SURUM = "34"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 SITE = "https://vitrudio.com"
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
 
@@ -40,6 +40,10 @@ def menu(aktif="", gece=True):
   <button class="menu-dugme" type="button" aria-controls="menu" aria-expanded="false"><span class="gizli">Menüyü aç</span><i></i><i></i></button>
  </nav>
 </header>'''
+
+def liste():
+    """Ana sayfadaki bölüm listesi: <!--bolumler--> işaretinin arası."""
+    return "\n".join(f'   <li><a href="{b["yol"]}"><b>{k(b["ad"])}</b><span>{k(b["tarif"])}</span></a></li>' for b in acik() if b["id"] not in ("home", "paketler", "contact"))
 
 def alt(gece=True):
     bol = "".join(f'<a href="{b["yol"]}">{k(b["ad"])}</a>' for b in acik() if b["id"] not in ("home", "paketler"))

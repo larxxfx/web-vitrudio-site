@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Experiment Lab: yapay zekâ deneyleri ve sonuçları | VİTRUDİO</title>
+<meta name="description" content="VİTRUDİO&#x27;nun kendi projelerinde yaptığı yapay zekâ deneyleri: amaç, yöntem, sonuç ve sınırlar. Hepsi kaydı duran gerçek ölçümler.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1C060C">
+<link rel="canonical" href="https://vitrudio.com/experiments">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="VİTRUDİO">
+<meta property="og:url" content="https://vitrudio.com/experiments">
+<meta property="og:title" content="AI Experiment Lab: yapay zekâ deneyleri ve sonuçları | VİTRUDİO">
+<meta property="og:description" content="VİTRUDİO&#x27;nun kendi projelerinde yaptığı yapay zekâ deneyleri: amaç, yöntem, sonuç ve sınırlar. Hepsi kaydı duran gerçek ölçümler.">
+<meta property="og:image" content="https://vitrudio.com/img/evren/paylas-experiments.jpg">
+<meta property="og:image:alt" content="291 noktadan oluşan deney grafiği">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css?v=34">
+<link rel="stylesheet" href="/evren.css?v=34">
+<script src="/site.js?v=34" defer></script>
+<script src="/evren.js?v=34" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://vitrudio.com/experiments", "url": "https://vitrudio.com/experiments", "name": "AI Experiment Lab", "inLanguage": "tr", "publisher": {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "url": "https://vitrudio.com/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "291 sınav sorusunu yapay zekâya çözdürdük", "url": "https://vitrudio.com/experiments/291-soru"}, {"@type": "ListItem", "position": 2, "name": "Bulanık fotoğrafı iki kez okutmak", "url": "https://vitrudio.com/experiments/iki-okuma"}, {"@type": "ListItem", "position": 3, "name": "Reddetmek yerine sormak", "url": "https://vitrudio.com/experiments/reddetmek-yerine-sormak"}, {"@type": "ListItem", "position": 4, "name": "Model \"eminim\" derse güvenilir mi?", "url": "https://vitrudio.com/experiments/eminim-diyen-model"}, {"@type": "ListItem", "position": 5, "name": "İşaret tablosunu modelden alıp koda verdik", "url": "https://vitrudio.com/experiments/isareti-kod-koyar"}, {"@type": "ListItem", "position": 6, "name": "Görev açan ama kendi başına karar vermeyen müdür", "url": "https://vitrudio.com/experiments/genel-mudur"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://vitrudio.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Experiment Lab", "item": "https://vitrudio.com/experiments"}]}]}
+</script>
+</head>
+<body class="gece">
+<a class="atla" href="#ana">İçeriğe geç</a>
+<!--menu:experiments-->
+<header class="bar gece">
+ <nav class="in" aria-label="Ana menü">
+  <a class="logo" href="/" aria-label="VİTRUDİO ana sayfa"><img src="/img/v3/logo-altin.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
+  <div class="links" id="menu">
+   <a href="/"><span class="kisa">Home</span><span class="uzun">Home</span><small>Stüdyo ve hizmetler</small></a>
+   <a href="/projects"><span class="kisa">Projects</span><span class="uzun">Project Universe</span><small>Geliştirdiğimiz projeler ve markalar</small></a>
+   <a href="/content-studio"><span class="kisa">Content Studio</span><span class="uzun">Content Studio</span><small>İçerik üretimi ve yayın takvimi</small></a>
+   <a href="/gallery"><span class="kisa">3D Gallery</span><span class="uzun">3D Digital Gallery</span><small>İçinde gezilen dijital müze</small></a>
+   <a href="/experiments" aria-current="page"><span class="kisa">Experiment Lab</span><span class="uzun">AI Experiment Lab</span><small>Yapay zekâ deneyleri ve gerçek sonuçları</small></a>
+   <a href="/toolbox"><span class="kisa">AI Toolbox</span><span class="uzun">AI Toolbox</span><small>Yapay zekâ araçları rehberi</small></a>
+   <a href="/journal"><span class="kisa">Journal</span><span class="uzun">VİTRUDİO Journal</span><small>Teknoloji ve yapay zekâ yazıları</small></a>
+   <a href="/#paketler"><span class="kisa">Paketler</span><span class="uzun">Paketler</span><small>Web sitesi paketleri ve fiyatlar</small></a>
+   <a class="yalniz-dar" href="/contact"><span class="uzun">Contact</span><small>Proje başvurusu ve iletişim</small></a>
+  </div>
+  <a class="pill sm" href="/contact">Contact</a>
+  <button class="menu-dugme" type="button" aria-controls="menu" aria-expanded="false"><span class="gizli">Menüyü aç</span><i></i><i></i></button>
+ </nav>
+</header>
+<!--/menu-->
+<main id="ana" class="ev">
+ <div class="in ev-giris ev-iki"><h1>AI Experiment Lab</h1><p>Yapay zekâyı kendi projelerimizde deniyor, ne çıktıysa onu yazıyoruz. Yanlışlar da burada.</p></div>
+ <figure class="in ev-alan-cizim"><a href="/experiments/291-soru" aria-label="291 soruluk deneyi aç"><svg class="nk acilis" viewBox="0 0 330 90" role="img" aria-label="291 noktalık alan: 285 dolu nokta doğru cevap, 6 halka yanlış cevap"><path class="o" d="M5 5h0M15 5h0M25 5h0M35 5h0M45 5h0M55 5h0M65 5h0M75 5h0M85 5h0M95 5h0M105 5h0M115 5h0M125 5h0M135 5h0M155 5h0M165 5h0M175 5h0M185 5h0M195 5h0M205 5h0M215 5h0M225 5h0M235 5h0M245 5h0M255 5h0M265 5h0M275 5h0M285 5h0M295 5h0M305 5h0M315 5h0M325 5h0M5 15h0M15 15h0M35 15h0M45 15h0M55 15h0M65 15h0M75 15h0M85 15h0M95 15h0M105 15h0M115 15h0M125 15h0M135 15h0M145 15h0M155 15h0M165 15h0M175 15h0M185 15h0M195 15h0M205 15h0M215 15h0M225 15h0M235 15h0M245 15h0M255 15h0M265 15h0M275 15h0M285 15h0M295 15h0M305 15h0M315 15h0M325 15h0M5 25h0M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M75 25h0M85 25h0M95 25h0M105 25h0M115 25h0M125 25h0M135 25h0M145 25h0M155 25h0M165 25h0M175 25h0M185 25h0M195 25h0M205 25h0M215 25h0M225 25h0M235 25h0M245 25h0M255 25h0M265 25h0M275 25h0M285 25h0M295 25h0M305 25h0M315 25h0M325 25h0M5 35h0M15 35h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M85 35h0M95 35h0M105 35h0M115 35h0M125 35h0M135 35h0M145 35h0M155 35h0M165 35h0M175 35h0M185 35h0M195 35h0M205 35h0M215 35h0M225 35h0M235 35h0M245 35h0M255 35h0M265 35h0M275 35h0M285 35h0M295 35h0M305 35h0M315 35h0M325 35h0M5 45h0M15 45h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M95 45h0M105 45h0M115 45h0M125 45h0M135 45h0M155 45h0M165 45h0M175 45h0M185 45h0M195 45h0M205 45h0M215 45h0M225 45h0M235 45h0M245 45h0M255 45h0M265 45h0M275 45h0M285 45h0M295 45h0M305 45h0M315 45h0M325 45h0M5 55h0M15 55h0M25 55h0M35 55h0M45 55h0M55 55h0M65 55h0M75 55h0M85 55h0M95 55h0M105 55h0M115 55h0M125 55h0M135 55h0M145 55h0M155 55h0M165 55h0M175 55h0M185 55h0M195 55h0M205 55h0M215 55h0M225 55h0M235 55h0M245 55h0M255 55h0M265 55h0M275 55h0M285 55h0M295 55h0M305 55h0M315 55h0M325 55h0M5 65h0M15 65h0M25 65h0M35 65h0M45 65h0M55 65h0M65 65h0M75 65h0M85 65h0M95 65h0M105 65h0M115 65h0M125 65h0M135 65h0M145 65h0M155 65h0M165 65h0M175 65h0M185 65h0M195 65h0M205 65h0M215 65h0M225 65h0M235 65h0M245 65h0M255 65h0M265 65h0M275 65h0M285 65h0M295 65h0M305 65h0M315 65h0M325 65h0M5 75h0M15 75h0M25 75h0M35 75h0M45 75h0M55 75h0M65 75h0M75 75h0M85 75h0M95 75h0M105 75h0M115 75h0M125 75h0M135 75h0M145 75h0M155 75h0M165 75h0M175 75h0M185 75h0M195 75h0M205 75h0M215 75h0M225 75h0M235 75h0M245 75h0M265 75h0M275 75h0M285 75h0M295 75h0M315 75h0M5 85h0M15 85h0M25 85h0M35 85h0M45 85h0M55 85h0M65 85h0M75 85h0M85 85h0M95 85h0M105 85h0M115 85h0M125 85h0M135 85h0M145 85h0M155 85h0M165 85h0M175 85h0M185 85h0M195 85h0M205 85h0M215 85h0M225 85h0M235 85h0M245 85h0M255 85h0M265 85h0"/><circle cx="145" cy="5" r="3.1"/><circle cx="25" cy="15" r="3.1"/><circle cx="145" cy="45" r="3.1"/><circle cx="255" cy="75" r="3.1"/><circle cx="305" cy="75" r="3.1"/><circle cx="325" cy="75" r="3.1"/></svg></a>
+  <figcaption>Her nokta bir sınav sorusu, halkalar yapay zekânın yanlış yaptıkları. 291 soruda 6 yanlış.</figcaption></figure>
+ <section class="in ev-deneyler" data-suz aria-label="Deneyler">
+ <div class="ev-suzgec">
+  <label class="ev-ara"><span class="gizli">Deneylerde ara</span><input type="search" placeholder="Deneylerde ara" autocomplete="off" enterkeyhint="search"></label>
+  <div class="ev-katlar" role="group" aria-label="Kategori"><button type="button" data-kat="" aria-pressed="true">Tümü</button><button type="button" data-kat="kod" aria-pressed="false">Yapay zekâ ile kod</button><button type="button" data-kat="otomasyon" aria-pressed="false">Otomasyon</button><button type="button" data-kat="model" aria-pressed="false">Model karşılaştırmaları</button><button type="button" data-kat="akis" aria-pressed="false">Gerçek iş akışları</button></div>
+  <p class="ev-sayac" data-sayac role="status"></p>
+ </div>
+  <ol class="ev-deney-liste">
+   <li data-ara="291 sınav sorusunu yapay zekâya çözdürdük 2026 TYT ve AYT&#x27;nin bütün sorularını Claude çözdü. Cevap anahtarını en sonda açtık. Model karşılaştırmaları Claude Python" data-kategori="model"><a href="/experiments/291-soru">
+    <p class="sayi"><b>285/291</b><span>doğru cevap</span></p>
+    <div><h2>291 sınav sorusunu yapay zekâya çözdürdük</h2><p>2026 TYT ve AYT&#x27;nin bütün sorularını Claude çözdü. Cevap anahtarını en sonda açtık.</p></div>
+    <p class="ust">Model karşılaştırmaları<br><time datetime="2026-12-19">19 Aralık 2026</time></p></a></li>
+   <li data-ara="Bulanık fotoğrafı iki kez okutmak 120 yapay telefon fotoğrafı, 240 okuma. İki okuma da &quot;iyi&quot; demedikçe fotoğraf kabul edilmedi. Gerçek iş akışları Claude OpenCV Python" data-kategori="akis"><a href="/experiments/iki-okuma">
+    <p class="sayi"><b>0</b><span>gözden kaçan hata</span></p>
+    <div><h2>Bulanık fotoğrafı iki kez okutmak</h2><p>120 yapay telefon fotoğrafı, 240 okuma. İki okuma da &quot;iyi&quot; demedikçe fotoğraf kabul edilmedi.</p></div>
+    <p class="ust">Gerçek iş akışları<br><time datetime="2026-12-20">20 Aralık 2026</time></p></a></li>
+   <li data-ara="Reddetmek yerine sormak Emin olunmayan yeri öğrenciye sorunca gereksiz yeniden çekim 40&#x27;tan 15&#x27;e indi, yanlış okuma sıfırda kaldı. Gerçek iş akışları Claude Gemini API JavaScript" data-kategori="akis"><a href="/experiments/reddetmek-yerine-sormak">
+    <p class="sayi"><b>40 → 15</b><span>gereksiz yeniden çekim</span></p>
+    <div><h2>Reddetmek yerine sormak</h2><p>Emin olunmayan yeri öğrenciye sorunca gereksiz yeniden çekim 40&#x27;tan 15&#x27;e indi, yanlış okuma sıfırda kaldı.</p></div>
+    <p class="ust">Gerçek iş akışları<br><time datetime="2026-12-21">21 Aralık 2026</time></p></a></li>
+   <li data-ara="Model &quot;eminim&quot; derse güvenilir mi? Hafif bir model 89 sorunun 20&#x27;sini yanlış yaptı ve yirmisinde de emin olduğunu söyledi. Model karşılaştırmaları Gemini API GitHub Actions JavaScript" data-kategori="model"><a href="/experiments/eminim-diyen-model">
+    <p class="sayi"><b>20</b><span>yanlış, hepsi &quot;eminim&quot;</span></p>
+    <div><h2>Model &quot;eminim&quot; derse güvenilir mi?</h2><p>Hafif bir model 89 sorunun 20&#x27;sini yanlış yaptı ve yirmisinde de emin olduğunu söyledi.</p></div>
+    <p class="ust">Model karşılaştırmaları<br><time datetime="2026-12-21">21 Aralık 2026</time></p></a></li>
+   <li data-ara="İşaret tablosunu modelden alıp koda verdik Model eşitsizlik tablosundaki artı ve eksileri tahmin ediyordu. Şimdi yalnızca ifadeyi veriyor, hesabı kod yapıyor. Yapay zekâ ile kod Claude Code JavaScript" data-kategori="kod"><a href="/experiments/isareti-kod-koyar">
+    <p class="sayi"><b>Kod</b><span>işareti hesaplar, model değil</span></p>
+    <div><h2>İşaret tablosunu modelden alıp koda verdik</h2><p>Model eşitsizlik tablosundaki artı ve eksileri tahmin ediyordu. Şimdi yalnızca ifadeyi veriyor, hesabı kod yapıyor.</p></div>
+    <p class="ust">Yapay zekâ ile kod<br><time datetime="2026-12-24">24 Aralık 2026</time></p></a></li>
+   <li data-ara="Görev açan ama kendi başına karar vermeyen müdür OFICE&#x27;teki Genel Müdür mesajı okuyup görev açıyor. Görev açılıp açılmayacağına model değil, kod karar veriyor. Otomasyon Workers AI Cloudflare Workers Supabase" data-kategori="otomasyon"><a href="/experiments/genel-mudur">
+    <p class="sayi"><b>3</b><span>görev, bir mesajda en fazla</span></p>
+    <div><h2>Görev açan ama kendi başına karar vermeyen müdür</h2><p>OFICE&#x27;teki Genel Müdür mesajı okuyup görev açıyor. Görev açılıp açılmayacağına model değil, kod karar veriyor.</p></div>
+    <p class="ust">Otomasyon<br><time datetime="2026-12-24">24 Aralık 2026</time></p></a></li>
+  </ol>
+  <p class="ev-bos" data-bos hidden>Buna uyan bir şey yok. <button type="button" data-temizle>Aramayı temizle</button></p>
+ </section>
+</main>
+<!--alt-->
+<footer class="foot gece">
+ <div class="in foot-ust">
+  <a href="/" class="foot-logo" aria-label="VİTRUDİO ana sayfa"><img src="/img/v3/logo-altin.webp" width="96" height="91" loading="lazy" alt="VİTRUDİO logosu"></a>
+  <div class="foot-menuler">
+   <nav class="foot-menu" aria-label="Bölümler"><a href="/projects">Project Universe</a><a href="/content-studio">Content Studio</a><a href="/gallery">3D Digital Gallery</a><a href="/experiments">AI Experiment Lab</a><a href="/toolbox">AI Toolbox</a><a href="/journal">VİTRUDİO Journal</a><a href="/contact">Contact</a></nav>
+   <nav class="foot-menu ince" aria-label="Stüdyo"><a href="/#hizmetler">Hizmetler</a><a href="/#isler">İşler</a><a href="/#paketler">Paketler</a><a href="/#surec">Süreç</a><a href="/#sss">Sık sorulanlar</a></nav>
+  </div>
+  <div class="sosyal">
+   <a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dolu" cx="17.2" cy="6.8" r="1"/></svg>
+   </a>
+   <a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg>
+   </a>
+  </div>
+ </div>
+ <div class="in foot-alt">
+  <p><span data-k="ad">VİTRUDİO</span>, yaratıcı teknoloji ve web tasarım stüdyosu.</p>
+  <p><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a></p>
+ </div>
+</footer>
+<!--/alt-->
+<script src="/ayarlar.js?v=34"></script>
+</body>
+</html>
