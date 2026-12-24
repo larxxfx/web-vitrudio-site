@@ -483,3 +483,4 @@ textarea.ev-alan{resize:vertical;min-height:7.4em}
  .ak-karsi,.ak-kurallar{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){[data-yol-yazi]:not([hidden]){animation:none}}
+.ak-ornek .gr-kucukbaslik{text-transform:none;letter-spacing:.02em}

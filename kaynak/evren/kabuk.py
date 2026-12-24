@@ -4,8 +4,8 @@ import json, os, re
 from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
-EVREN = "37"  # yalnızca evren.css ya da evren.js değişince artırın
-SURUM = "36"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
+EVREN = "38"  # yalnızca evren.css ya da evren.js değişince artırın
+SURUM = "37"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 SITE = "https://vitrudio.com"
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
 
