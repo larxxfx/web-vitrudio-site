@@ -39,7 +39,8 @@
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = (W * dpr) | 0; cv.height = (H * dpr) | 0;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var cols = Math.max(104, Math.min(170, W / 4.4));
+    // Hücre ne kadar küçükse buket o kadar ince işlenir; telefonda da en az 120 sütun
+    var cols = Math.max(120, Math.min(240, W / 3.6));
     cw = W / cols; fs = cw / 0.6; chh = fs;
     ctx.font = "700 " + fs.toFixed(2) + 'px Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace';
     ctx.textAlign = "left"; ctx.textBaseline = "top";
