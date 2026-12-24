@@ -55,7 +55,7 @@ def g_sorular(d=None):
 
 def g_okuma(d=None):
     S = [("İyi", 30, 0, 0), ("Orta", 22, 8, 0), ("Kötü", 2, 14, 14), ("Çok kötü", 0, 0, 30)]
-    s = "".join(f'<div>{noktalar("o" * g + "x" * b + "-" * r, 6)}<h3>{a}</h3><p>{"<br>".join(f"{n} {y}" for n, y in ((g, "geçti"), (b, "boşuna geri döndü"), (r, "haklı olarak geri döndü")) if n)}</p></div>' for a, g, b, r in S)
+    s = "".join(f'<div>{noktalar("o" * g + "x" * b + "-" * r, 6)}<p class="nk-ad">{a}</p><p>{"<br>".join(f"{n} {y}" for n, y in ((g, "geçti"), (b, "boşuna geri döndü"), (r, "haklı olarak geri döndü")) if n)}</p></div>' for a, g, b, r in S)
     return f'''<figure class="ev-sekil"><div class="nk-dort">{s}</div>
  <figcaption>Fotoğraf kalitesine göre 30'ar fotoğraf. {aciklama(("o", "Geçti, hatasız"), ("x", "Doğru okundu ama yeniden çekim istendi"), ("-", "Okunamadı, yeniden çekim istendi"))}</figcaption></figure>'''
 
@@ -71,7 +71,7 @@ def g_kapi(d=None):
 
 def g_eminim(d=None):
     S = [("Güçlü modeller", "o" * 60 + "x", "61 soruda 1 yanlış"), ("Hafif model, tek başına", "o" * 69 + "x" * 20, "89 soruda 20 yanlış, hepsinde \"eminim\" dedi"), ("Kuraldan sonra", "o" * 42 + "-" * 7, "49 soruda 7 yanlış, yedisi de \"şüpheli\" diye ayrıldı")]
-    s = "".join(f'<div>{noktalar(n, 15)}<h3>{a}</h3><p>{k(y)}</p></div>' for a, n, y in S)
+    s = "".join(f'<div>{noktalar(n, 15)}<p class="nk-ad">{a}</p><p>{k(y)}</p></div>' for a, n, y in S)
     return f'''<figure class="ev-sekil"><div class="nk-dort uc">{s}</div>
  <figcaption>Her nokta bir soru. {aciklama(("o", "Doğru"), ("x", "Yanlış"), ("-", "Yanlış, şüpheli olarak ayrıldı"))}</figcaption></figure>'''
 
@@ -241,7 +241,7 @@ def dergi():
     def kunye(y): return f'<p class="ust">{K[y["kategori"]]}, {sure(y)} dakikalık okuma</p>'
     def kart(y, i):
         a = f'data-ara="{ara(y["ad"], y["ozet"], K[y["kategori"]])}" data-kategori="{y["kategori"]}"'
-        g = U.resim(f'/img/evren/{y["gorsel"]}.webp', 1500, 1000, "", i > 0)
+        g = U.resim(f'/img/evren/{y["gorsel"]}.webp', 1500, 1000, "", i > 0, boy="(max-width:560px) 62vw, (max-width:820px) 95vw, 650px" if i == 0 else "(max-width:560px) 62vw, 330px")
         return f'<li class="{"bas" if i == 0 else ""}" {a}><a href="/journal/{y["slug"]}"><figure>{g}</figure><div>{kunye(y)}<h2>{k(y["ad"])}</h2><p>{k(y["ozet"])}</p></div></a></li>'
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-giris ev-iki"><h1>VİTRUDİO Journal</h1><p>Teknoloji, tasarım ve yapay zekâ üstüne yazılar. Her iddianın kaynağı ve ne zaman okunduğu yazının altında.</p></div>

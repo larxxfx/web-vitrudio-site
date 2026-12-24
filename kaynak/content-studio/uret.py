@@ -61,7 +61,8 @@ def gorsel(ad, alt, sinif="", boy="(max-width:640px) 92vw, 540px", once=False):
     w, h, k = (1080, 1350, 540) if ad in KATG else (1200, 960, 720)  # kategori görselleri dik, yazı görselleri yatay
     yukle = 'fetchpriority="high"' if once else 'loading="lazy" decoding="async"'
     c = f' class="{sinif}"' if sinif else ""
-    return (f'<img{c} src="/img/cs/{ad}.webp" srcset="/img/cs/{ad}-k.webp {k}w, /img/cs/{ad}.webp {w}w" sizes="{boy}" '
+    ara = f"/img/cs/{ad}-o.webp 800w, " if ad in KATG else ""  # telefon için ara boy (kaynak/kucult.py)
+    return (f'<img{c} src="/img/cs/{ad}.webp" srcset="/img/cs/{ad}-k.webp {k}w, {ara}/img/cs/{ad}.webp {w}w" sizes="{boy}" '
             f'width="{w}" height="{h}" {yukle} alt="{e(alt)}">')
 
 
@@ -256,7 +257,7 @@ def salon():
 def ana_sayfa():
     diz = "".join(f"""
    <li class="cs-dizi-oge{' acik' if n == 0 else ''}"><a href="/content-studio/{k['kod']}">
-    {gorsel(k['gorsel'], k['alt'], '', '(max-width:820px) 92vw, 560px')}
+    {gorsel(k['gorsel'], k['alt'], '', '(max-width:560px) 62vw, (max-width:640px) 90vw, min(37vw, 500px)')}
     <div class="cs-dizi-yazi"><span class="no">{k['no']}</span><h3 lang="en">{e(k['ad'])}</h3><div class="cs-dizi-ac"><p>{e(k['kisa'])}</p><span class="cs-git">Kategoriyi aç</span></div></div></a></li>""" for n, k in enumerate(V["kategoriler"]))
     kartlar = "\n   ".join(kart(i) for i in V["icerikler"])
     suz = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{k["kod"]}" aria-pressed="false" lang="en">{e(k["ad"])}</button>' for k in V["kategoriler"])
@@ -345,7 +346,7 @@ def kategori_sayfa(k):
         for p in V["projeler"]:
             if p.get("gizli"): continue  # adı sitede gösterilmeyen proje
             ad = f'<a href="/content-studio/{p["yazi"]}">{e(p["ad"])}</a>' if p["yazi"] else e(p["ad"])
-            site = f'<a class="cs-dis" href="{p["url"]}" target="_blank" rel="noopener" aria-label="{e(p["ad"])} sitesini açın (yeni sekmede)">Siteyi açın</a>' if p["url"] else ""
+            site = f'<a class="cs-dis" href="{p["url"]}" target="_blank" rel="noopener" aria-label="Siteyi açın: {e(p["ad"])} (yeni sekmede)">Siteyi açın</a>' if p["url"] else ""
             sat += f'<li><h3>{ad}</h3><p>{e(p["ne"])}</p><p class="durum">{e(p["durum"])}</p>{site}</li>'
         proje = f'<section class="cs-projeler"><div class="in cs-genis"><h2>Projelerimiz</h2><ul>{sat}</ul></div></section>'
     govde = f"""<section class="cs-giris">

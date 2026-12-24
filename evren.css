@@ -226,8 +226,8 @@ textarea.ev-alan{resize:vertical;min-height:7.4em}
 .nk-tablo .say,.cb-tablo .say{width:1%;padding-left:clamp(12px,2.4vw,32px);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:var(--fildisi)}
 .nk-dort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .nk-dort.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
-.nk-dort h3{margin-top:18px;font-size:clamp(1.4rem,2vw,1.8rem)}
-.nk-dort p{margin-top:6px;font-size:.98rem;line-height:1.5;max-width:30ch}
+.nk-dort .nk-ad{margin-top:18px;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.1;color:var(--fildisi)}
+.nk-dort p + p{margin-top:6px;font-size:.98rem;line-height:1.5;max-width:30ch}
 @media(max-width:760px){
  .nk-dort,.nk-dort.uc{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
  .nk-tablo tr,.cb-tablo tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:9px 0}
