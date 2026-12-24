@@ -61,22 +61,6 @@ p{margin:0}
 @media(max-width:600px){.cip{padding:0 12px;font-size:.86rem}.cicek-tuval{height:clamp(340px,56vh,560px)}}
 @media(prefers-reduced-motion:reduce){#bastan{display:none}}
 
-/* Sürpriz sayfa */
-.surpriz{background:radial-gradient(ellipse 70% 60% at 50% 30%,#fff,var(--krem))}
-.surpriz h1{font-size:clamp(2.6rem,8vw,4.6rem);margin:12px 0 10px}
-.surpriz .alt{color:var(--soft);font-size:1.1rem;max-width:30ch;margin:0 auto 26px}
-.hediye{width:150px;margin:0 auto 22px;display:block;overflow:visible}
-.hediye .kapak{transform-box:fill-box;transform-origin:left bottom;transition:transform .9s var(--yay)}
-.acik .hediye .kapak{transform:rotate(-22deg) translate(-6px,-14px)}
-.not{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s var(--yay),opacity .8s .2s}
-.acik .not{max-height:300px;opacity:1}
-.not p{font-family:var(--serif);font-size:1.5rem;color:var(--bordo-koyu);margin-top:6px}
-.acik [data-surpriz]{display:none}
-.yildizlar{position:absolute;inset:0;pointer-events:none}
-.yildizlar i{position:absolute;top:38%;width:12px;height:12px;background:var(--altin);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:sac 2.2s var(--yay) forwards}
-.yildizlar i:nth-child(3n){background:var(--bordo);width:9px;height:9px}
-@keyframes sac{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),62vh) rotate(260deg) scale(1);opacity:0}}
-
 /* 3B galeri */
 .galeri-kutu{width:100%;max-width:900px;text-align:center}
 .galeri-kutu h1{font-size:clamp(2.2rem,6vw,3.6rem)}
