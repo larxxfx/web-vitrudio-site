@@ -19,6 +19,14 @@ def yaz(yol, html):
     os.makedirs(os.path.dirname(y), exist_ok=True)
     open(y, "w", encoding="utf-8").write(html)
 
+def acik_projeler():
+    """gizli: true yazılan projeler sitede görünmez; sayfası varsa silinir."""
+    P = veri("projeler")["projeler"]
+    for p in P:
+        y = os.path.join(KOK, "projects", p["slug"] + ".html")
+        if p.get("gizli") and os.path.exists(y): os.remove(y)
+    return [p for p in P if not p.get("gizli")]
+
 def var(yol):
     """İlgili bağlantı yalnızca sayfası gerçekten varsa gösterilir."""
     return yol in ad_dizini or os.path.exists(os.path.join(KOK, yol.lstrip("/") + ".html"))
@@ -59,7 +67,7 @@ def tablo(p, bicim, tembel=True):
     return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
 
 def projeler():
-    P = veri("projeler")["projeler"]
+    P = acik_projeler()
     dizin = "".join(f'<li><a href="#{p["slug"]}"><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for p in P)
     bloklar = "".join(f'''
    <article class="ev-blok" id="{p["slug"]}" data-sira="{i}">
@@ -88,7 +96,7 @@ def projeler():
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["ad"], "url": f"{SITE}/projects/{p['slug']}"} for i, p in enumerate(P)]}},
         kirinti(("Ana sayfa", "/"), ("Project Universe", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Project Universe: projelerimiz ve markalarımız | VİTRUDİO",
-        "VİTRUDİO'nun kendi projeleri: OFICE, ROVETA, KAROLIVIA, KATS, NØVEX, CASE DE LUEVRA, ÇİZ HOCAM ve Z-Form. Durumları, hikâyeleri ve ekranları.",
+        f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
         govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
@@ -167,7 +175,7 @@ def iletisim():
         govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", veri=v))
 
 if __name__ == "__main__":
-    for p in veri("projeler")["projeler"]: ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])
+    for p in acik_projeler(): ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])
     try:
         import bolumler_ek  # Journal, Toolbox ve Experiment Lab üreteçleri
         bolumler_ek.dizin(ad_dizini)
