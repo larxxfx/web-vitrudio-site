@@ -75,6 +75,7 @@
     }
     function dur() {
       otomatik = false;
+      if (adYazi) adYazi.setAttribute("aria-live", "polite");
       if (zamanlayici) { clearInterval(zamanlayici); zamanlayici = null; }
     }
     var bekleme = null;
@@ -86,7 +87,7 @@
         if (i !== simdiki && slaytlar[i]) isaretle(i);
       }, 60);
     }, { passive: true });
-    ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (olay) {
+    ["pointerdown", "touchstart", "wheel", "keydown", "focusin"].forEach(function (olay) {
       kaydir.addEventListener(olay, dur, { passive: true });
     });
     kaydir.addEventListener("keydown", function (e) {
@@ -105,6 +106,8 @@
     isaretle(0);
     telIzle();
     if (otomatik) {
+      // Kendiliğinden ilerlerken ekran okuyucu her işi yeniden okumaz.
+      if (adYazi) adYazi.setAttribute("aria-live", "off");
       zamanlayici = setInterval(function () {
         if (document.hidden || !otomatik) return;
         var r = kaydir.getBoundingClientRect();
@@ -152,15 +155,21 @@
     if (!kartlar.length) return;
     var yazi = akis.querySelector(".akis-secim b");
     var cta = akis.querySelector("[data-secim]");
+    var geri = akis.querySelector(".geri"), ileri = akis.querySelector(".ileri");
     var secili = -1, kare = 0;
+    var hedef = -1, durulma = null; // kaydırma sürerken gidilen kart; art arda dokunuşlar bunun üstüne sayılır
     function merkez(k) { return k.offsetLeft + k.offsetWidth / 2 - ray.clientWidth / 2; }
     function git(i) {
       i = Math.max(0, Math.min(kartlar.length - 1, i));
+      hedef = i;
       ray.scrollTo({ left: merkez(kartlar[i]), behavior: azHareket ? "auto" : "smooth" });
     }
+    function adimla(y) { git((hedef < 0 ? secili : hedef) + y); }
     function sec(i) {
       if (i === secili) return;
       secili = i;
+      if (geri) geri.setAttribute("aria-disabled", i === 0 ? "true" : "false");
+      if (ileri) ileri.setAttribute("aria-disabled", i === kartlar.length - 1 ? "true" : "false");
       kartlar.forEach(function (k, n) {
         k.classList.toggle("secili", n === i);
         k.setAttribute("aria-current", n === i ? "true" : "false");
@@ -175,35 +184,41 @@
     function ciz() {
       kare = 0;
       var orta = ray.scrollLeft + ray.clientWidth / 2, enYakin = 0, enAz = Infinity;
+      // Dar ekranda yan kart az döner; yoksa kenarı ekranın dışında kalır ve yanda paket olduğu anlaşılmaz.
+      var dar = ray.clientWidth <= 640, egim = dar ? 10 : 30, kucul = dar ? .05 : .12;
       kartlar.forEach(function (k, n) {
         var adim = k.offsetWidth + 16;
         var d = (k.offsetLeft + k.offsetWidth / 2 - orta) / adim;
         if (Math.abs(d) < enAz) { enAz = Math.abs(d); enYakin = n; }
         if (azHareket) { k.style.transform = ""; k.style.opacity = Math.abs(d) > .5 ? ".75" : ""; return; }
         var a = Math.max(-1.6, Math.min(1.6, d));
-        k.style.transform = "rotateY(" + (-a * 30).toFixed(2) + "deg) scale(" + (1 - Math.min(Math.abs(a), 1.2) * .12).toFixed(3) + ")";
+        k.style.transform = "rotateY(" + (-a * egim).toFixed(2) + "deg) scale(" + (1 - Math.min(Math.abs(a), 1.2) * kucul).toFixed(3) + ")";
         k.style.opacity = (1 - Math.min(Math.abs(a), 1.6) * .28).toFixed(3);
         k.style.zIndex = String(10 - Math.round(Math.abs(a) * 3));
       });
       sec(enYakin);
     }
-    ray.addEventListener("scroll", function () { if (!kare) kare = requestAnimationFrame(ciz); }, { passive: true });
+    ray.addEventListener("scroll", function () {
+      if (!kare) kare = requestAnimationFrame(ciz);
+      clearTimeout(durulma);
+      durulma = setTimeout(function () { hedef = -1; }, 150);
+    }, { passive: true });
     window.addEventListener("resize", function () { if (!kare) kare = requestAnimationFrame(ciz); });
     // Yan karta dokunmak onu ortaya getirir; içindeki bağlantı ancak kart ortadayken çalışır.
     kartlar.forEach(function (k, n) {
       k.addEventListener("click", function (e) {
-        if (n === secili || surukledi) return;
+        if (surukledi) { e.preventDefault(); return; } // sürükleme bitti; altındaki bağlantı açılmaz
+        if (n === secili) return;
         e.preventDefault();
         git(n);
       });
     });
-    var geri = akis.querySelector(".geri"), ileri = akis.querySelector(".ileri");
-    if (geri) geri.addEventListener("click", function () { git(secili - 1); });
-    if (ileri) ileri.addEventListener("click", function () { git(secili + 1); });
+    if (geri) geri.addEventListener("click", function () { adimla(-1); });
+    if (ileri) ileri.addEventListener("click", function () { adimla(1); });
     ray.addEventListener("keydown", function (e) {
       if (e.target !== ray) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); git(secili + 1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); git(secili - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); adimla(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); adimla(-1); }
     });
     // Farede sürükleyerek kaydırma (dokunmatikte tarayıcının kendi kaydırması çalışır).
     var surukle = null, surukledi = false;
@@ -246,6 +261,11 @@
       izle.unobserve(g.target);
     });
   }, { rootMargin: "0px 0px -8% 0px" });
+  // Hareketli zeminler ekrandan çıkınca durur.
+  var uyut = new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (g) { g.target.classList.toggle("uyu", !g.isIntersecting); });
+  });
+  document.querySelectorAll(".cizgiler, .kadife").forEach(function (el) { uyut.observe(el); });
   // Yalnızca ekranın altında kalanlar gizlenir; ilk görünen kısım hiç kıpırdamaz.
   var alt = window.innerHeight;
   document.querySelectorAll("[data-r]").forEach(function (el) {
