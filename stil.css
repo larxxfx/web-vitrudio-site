@@ -192,7 +192,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .for{color:var(--soft);margin-top:6px;font-size:.98rem}
 .vaat{margin-top:14px;font-size:1rem;line-height:1.45;text-wrap:pretty}
 .price{font-family:var(--serif);font-size:clamp(2.9rem,4.2vw,3.5rem);line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;color:var(--bordo-koyu);margin-block:22px 18px}
-.pack .pill{align-self:stretch}
+.pack .pill{align-self:stretch;padding-inline:12px;text-align:center;white-space:nowrap}
 .pack dl{margin-top:22px;border-top:1px solid var(--line)}
 .pack dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .pack dt{text-align:left}.pack dd{flex:none;white-space:nowrap}

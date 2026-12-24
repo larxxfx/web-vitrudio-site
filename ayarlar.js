@@ -41,7 +41,7 @@ window.SITE = {
     var p = a.getAttribute("data-paket");
     var kart = a.closest("[data-fiyat]"), fiyat = kart ? kart.getAttribute("data-fiyat") : "";
     var mesaj = encodeURIComponent(p
-      ? "Merhaba, " + p + " paketi" + (fiyat ? " (" + fiyat + ")" : "") + " hakkında bilgi almak istiyorum."
+      ? "Merhaba, " + p + " paketi" + (fiyat ? " (" + fiyat.replace(/'den$/, "'den başlayan") + ")" : "") + " hakkında bilgi almak istiyorum."
       : "Merhaba, işletmem için web sitesi hakkında bilgi almak istiyorum.");
     if (S.whatsapp) { a.href = "https://wa.me/" + S.whatsapp + "?text=" + mesaj; a.target = "_blank"; a.rel = "noopener"; }
     else a.setAttribute("aria-disabled", "true");
