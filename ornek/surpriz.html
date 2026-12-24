@@ -5,58 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sürpriz sayfa · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: parmakla çevrilen, dokununca açılan bir hediye kutusu. İsim ve metin uydurmadır.">
-<meta name="theme-color" content="#1a060c">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: kurdelesi parmakla çözülen hediye kutusu, üflenen mumlar, fotoğraflar ve kazınan bilet. İçerik uydurmadır.">
+<meta name="theme-color" content="#490A18">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=22">
-<link rel="stylesheet" href="surpriz.css?v=22">
-<script src="surpriz.js?v=22" defer></script>
+<link rel="preload" href="yazi/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/ornek/surpriz/kapak.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="ortak.css?v=32">
+<link rel="stylesheet" href="surpriz/surpriz.css?v=32">
+<script src="kare.js?v=32" defer></script>
+<script src="surpriz/yer.js?v=32" defer></script>
+<script src="surpriz/surpriz.js?v=32" defer></script>
 </head>
-<body class="s-sayfa">
+<body>
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20S%C3%BCrpriz%20sayfa%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="s-sahne">
- <canvas class="s-konfeti" id="konfeti" aria-hidden="true"></canvas>
- <header class="s-bas">
-  <p class="ust">Bugün senin günün</p>
-  <h1>Ece, iyi ki doğdun!</h1>
-  <p class="s-alt" id="s-alt">Kutuyu parmağınla çevir, açmak için dokun.</p>
- </header>
-
- <div class="kutu-alan">
-  <div class="s-isik" aria-hidden="true"></div>
-  <button class="kutu" id="kutu" type="button" aria-expanded="false" aria-controls="s-kart">
-   <span class="gizli">Hediye kutusunu aç</span>
-   <span class="kutu-3b" aria-hidden="true">
-    <span class="yuz on"></span>
-    <span class="yuz arka"></span>
-    <span class="yuz sol"></span>
-    <span class="yuz sag"></span>
-    <span class="yuz alt"></span>
-    <span class="kapak">
-     <span class="kp ust-yuz"></span>
-     <span class="kp k-on"></span>
-     <span class="kp k-arka"></span>
-     <span class="kp k-sol"></span>
-     <span class="kp k-sag"></span>
-     <span class="fiyonk"><i></i><i></i><b></b></span>
-    </span>
-   </span>
-  </button>
-  <div class="golge" aria-hidden="true"></div>
+<main>
+<section class="sahne" data-hal="kapali" aria-label="Hediye kutusu">
+ <div class="kare">
+  <img class="kapak" src="../img/ornek/surpriz/kapak.webp" width="1800" height="1350" alt="Saten kurdeleyle bağlanmış, şarap rengi bir hediye kutusu. Önünde isim etiketi duruyor.">
+  <canvas class="tuval" width="1200" height="900" aria-hidden="true"></canvas>
+  <img class="isik" width="1800" height="1350" alt="" hidden>
+  <canvas class="duman" width="1200" height="900" aria-hidden="true"></canvas>
+  <p class="etiket" aria-hidden="true"><span data-ad>Elif</span></p>
  </div>
+ <div class="soz">
+  <div data-soz="kapali">
+   <h1><span data-ad>Elif</span>, bu kutu senin için.</h1>
+   <p class="alt" data-kurdele-ipucu>Kurdeleyi tut, aşağı doğru çek.</p>
+   <button class="dugme" type="button" data-ac>Kurdeleyi çöz</button>
+  </div>
+  <div data-soz="mum" hidden>
+   <h2>Gözlerini kapat, bir dilek tut.</h2>
+   <p class="alt">Sonra parmağını mumların üstünden geçir.</p>
+   <button class="dugme" type="button" data-ufle>Mumları üfle</button>
+  </div>
+  <div data-soz="son" hidden>
+   <h2>İyi ki doğdun <span data-ad>Elif</span>!</h2>
+   <p class="alt">Dileğin sende kalsın. Aşağıda senin için üç şey daha var.</p>
+   <a class="dugme" href="#fotograflar">Devam et</a>
+  </div>
+ </div>
+ <form class="isimlik" data-isimlik>
+  <label for="isim">Etiketteki adı değiştir</label>
+  <input id="isim" type="text" maxlength="14" placeholder="Elif" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+ </form>
+</section>
 
- <button class="dugme" type="button" id="ac">Sürprizi aç</button>
+<section class="bolum fotolar" id="fotograflar" tabindex="-1">
+ <div class="bas">
+  <h2>Bu yıldan dört kare</h2>
+  <p data-foto-ipucu>Fotoğrafları tutup masanın üstünde gezdirebilirsin.</p>
+ </div>
+ <div class="masa" data-masa>
+  <figure class="baski"><img src="../img/ornek/surpriz/maytap.webp" width="720" height="720" loading="lazy" draggable="false" alt="Karanlıkta yanan bir maytap"><figcaption>Yeni yıla bir dakika kala</figcaption></figure>
+  <figure class="baski"><img src="../img/ornek/surpriz/kir-cicekleri.webp" width="720" height="720" loading="lazy" draggable="false" alt="Çizgili gömlekli bir kol kır çiçeklerine uzanıyor"><figcaption>Hepsini eve götürmek istedin</figcaption></figure>
+  <figure class="baski"><img src="../img/ornek/surpriz/ates.webp" width="720" height="720" loading="lazy" draggable="false" alt="Ormanda yanan küçük bir kamp ateşi"><figcaption>Üçüncü denemede yaktık</figcaption></figure>
+  <figure class="baski"><img src="../img/ornek/surpriz/kumsal.webp" width="720" height="720" loading="lazy" draggable="false" alt="Boş bir kumsalda iki kişi, birinin elinde sörf tahtası"><figcaption>Tahtayı hep ben taşıdım</figcaption></figure>
+ </div>
+ <button class="dugme bos" type="button" data-sonraki>Sonraki fotoğraf</button>
+ <p class="dip">Bunlar örnek fotoğraflar. Sipariş verdiğinde buraya senin fotoğrafların gelir.</p>
+</section>
 
- <article class="s-kart" id="s-kart" tabindex="-1" hidden>
-  <p class="ust">25 yaşın kutlu olsun</p>
-  <h2>Yeni yaşın sana güzel haberler getirsin.</h2>
-  <p>Uzun yollar, bol kahkaha ve sevdiklerinle geçen sakin akşamlar dileriz. Bu sayfa senin için hazırlandı; ne zaman açsan bugünü hatırla.</p>
-  <p class="imza">Seni sevenler</p>
-  <button class="dugme hafif" type="button" id="kapat">Kutuyu yeniden kapat</button>
+<section class="bolum mektup-bolum">
+ <article class="mektup" aria-label="Mektup">
+  <p>Canım <span data-ad>Elif</span>,</p>
+  <p>Sana bu sene ne alsam diye çok düşündüm. Sonra fark ettim ki en sevdiğin şey paket açmanın kendisi. O yüzden uzun uzun açılan bir şey yaptım.</p>
+  <p>Yeni yaşında daha çok yola çıkalım, daha az telefona bakalım. Çayı da bu sefer ben demlerim.</p>
+  <p class="imza">Mert</p>
  </article>
+</section>
+
+<section class="bolum bilet-bolum">
+ <div class="bas">
+  <h2>Asıl hediyen burada</h2>
+  <p>Altın yüzeyi parmağınla kazı.</p>
+ </div>
+ <div class="bilet" data-bilet>
+  <div class="bilet-ic" data-bilet-ic tabindex="-1">
+   <p class="bilet-gun">Cumartesi 20.00</p>
+   <p class="bilet-yer">Rüzgârlı Teras, iki kişilik masa</p>
+   <p class="bilet-not">Hesap benden, tatlıyı sen seçiyorsun.</p>
+  </div>
+  <canvas data-kazi aria-hidden="true"></canvas>
+ </div>
+ <button class="dugme bos" type="button" data-kaziyo>Kazımadan göster</button>
+</section>
+
+<section class="bolum kapanis">
+ <h2>Bu kutunun içini sen doldur</h2>
+ <p>İsim, fotoğraflar, mektup ve biletteki sürpriz sana göre hazırlanır. Bağlantıyı ya da karekodu sen gönderirsin.</p>
+ <div class="dugmeler">
+  <a class="dugme" href="https://wa.me/905010683308?text=Merhaba%2C%20S%C3%BCrpriz%20sayfa%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a>
+  <button class="dugme bos" type="button" data-bastan>Baştan izle</button>
+ </div>
+</section>
 </main>
+<noscript><p class="nojs">Kutunun açılması için tarayıcında JavaScript açık olmalı. Aşağıdaki bölümler onsuz da okunur.</p></noscript>
 </body>
 </html>

@@ -1,3 +1,4 @@
 Örnek sayfaların görselleri
 
-panel/ev-acik, ev-kapali: VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi, betikleri kaynak/ornek-panel içinde. Hazır model, doku ya da yapay zekâ görseli yok.
+surpriz/maytap, kir-cicekleri, ates, kumsal: gerçek fotoğraflar. Unsplash'in CC0 (kamu malı) döneminden; kaynak github.com/cslr/cc0pictures, lisans metni o depoda. Yalnız kırpıldı ve küçültüldü.
+surpriz/kapak, isik, kutu*.bin, mum*.bin, kagit, varak; davet/*; panel/*: VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi. Hazır model, doku ya da yapay zekâ görseli yok.

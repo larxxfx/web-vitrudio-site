@@ -5,96 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Düğün ve davet sitesi · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: mühürlü zarftan açılan davetiye, geri sayım, program, takvime ekleme ve WhatsApp ile katılım bildirimi. İsimler ve yer uydurmadır.">
-<meta name="theme-color" content="#F8F4EC">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: mühürlü zarftan çıkan düğün davetiyesi, geri sayım, program, yer, kıyafet ve LCV. İsimler uydurmadır.">
+<meta name="theme-color" content="#490A18">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=23">
-<link rel="stylesheet" href="davet.css?v=23">
-<script src="davet.js?v=23" defer></script>
+<link rel="preload" href="yazi/imperial-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="yazi/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ortak.css?v=32">
+<link rel="stylesheet" href="davet/davet.css?v=32">
+<script src="kare.js?v=32" defer></script>
+<script src="davet/yer.js?v=32" defer></script>
+<script src="davet/davet.js?v=32" defer></script>
 </head>
-<body class="d-sayfa">
+<body>
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20D%C3%BC%C4%9F%C3%BCn%20ve%20davet%20sitesi%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="d-sahne">
 
- <section class="zarf-alan" aria-label="Davetiye zarfı">
-  <p class="ust">Size bir davetiye var</p>
-  <button class="zarf" id="zarf" type="button" aria-expanded="false" aria-controls="davetiye">
-   <span class="gizli">Zarfı açıp davetiyeyi gör</span>
-   <span class="z-arka" aria-hidden="true"></span>
-   <span class="z-kart" aria-hidden="true"><em>Deniz</em><i>&amp;</i><em>Arda</em></span>
-   <span class="z-on" aria-hidden="true"></span>
-   <span class="z-kapak" aria-hidden="true"></span>
-   <span class="muhur" aria-hidden="true">D<i>&amp;</i>A</span>
-  </button>
-  <p class="ipucu">Mühre dokunun</p>
- </section>
+<section class="zarf" aria-label="Mühürlü davetiye zarfı">
+ <div class="kare">
+  <picture>
+   <source media="(max-aspect-ratio: 1/1)" srcset="../img/ornek/davet/zarf-dik.webp" width="800" height="1422">
+   <img class="kapak" src="../img/ornek/davet/zarf-yan.webp" width="1440" height="900" fetchpriority="high" alt="Keten örtünün üstünde, D ve A harfli bordo mumla mühürlenmiş fildişi bir zarf. Üstüne zeytin yapraklarının gölgesi düşüyor.">
+  </picture>
+  <canvas class="tuval" aria-hidden="true"></canvas>
+  <p class="zarf-ad" aria-hidden="true"><span data-kime>Ayşe ve Mehmet</span></p>
+  <button class="muhur" type="button" data-ac aria-label="Mührü aç"></button>
+ </div>
+ <div class="zarf-alt">
+  <button class="dugme" type="button" data-ac>Mührü aç</button>
+ </div>
+</section>
 
- <article class="davetiye" id="davetiye" tabindex="-1" hidden>
-  <header class="d-bas">
-   <p class="ust">Evleniyoruz</p>
-   <h1>Deniz <span class="ve">&amp;</span> Arda</h1>
-   <p class="d-tarih">Cumartesi, 12 Haziran 2027 · 19.00</p>
-  </header>
+<main id="davetiye" tabindex="-1">
+<section class="giris">
+ <picture class="giris-zemin" aria-hidden="true">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../img/ornek/davet/golge-dik.webp">
+  <img src="../img/ornek/davet/golge-yan.webp" width="1600" height="1000" alt="">
+ </picture>
+ <div class="giris-ic">
+  <p class="hitap">Sevgili <span data-kime>Ayşe ve Mehmet</span>,</p>
+  <h1><span>Deniz</span> <i>&amp;</i> <span>Arda</span></h1>
+  <p class="cagri">Hayatımızı birleştirdiğimiz günde sizi de aramızda görmek istiyoruz.</p>
+  <p class="gun">12 Haziran 2027 Cumartesi, 19.00</p>
+  <p class="mekan">Örnek Bahçe, zeytinlik avlusu</p>
+ </div>
+</section>
 
-  <div class="sayac" id="sayac" role="timer" aria-label="Düğüne kalan süre">
-   <div><b data-s="g">0</b><span>gün</span></div>
-   <div><b data-s="s">0</b><span>saat</span></div>
-   <div><b data-s="d">0</b><span>dakika</span></div>
-   <div><b data-s="n">0</b><span>saniye</span></div>
-  </div>
+<section class="sayim" aria-label="Düğüne kalan süre">
+ <dl data-sayim>
+  <div><dd data-g>0</dd><dt>gün</dt></div>
+  <div><dd data-s>0</dd><dt>saat</dt></div>
+  <div><dd data-d>0</dd><dt>dakika</dt></div>
+  <div><dd data-n>0</dd><dt>saniye</dt></div>
+ </dl>
+ <div class="dugmeler">
+  <a class="dugme" href="davet/deniz-arda-ornek.ics">Takvime ekle</a>
+  <button class="dugme bos" type="button" data-paylas>Davetiyeyi paylaş</button>
+ </div>
+ <p class="durum" role="status" data-paylas-durum></p>
+</section>
 
-  <section class="d-bolum" aria-labelledby="pr-b">
-   <h2 id="pr-b">Program</h2>
-   <ol class="akis-cizgi">
-    <li><time>19.00</time><div><b>Karşılama</b><span>Bahçede ikramlar ve müzik</span></div></li>
-    <li><time>19.45</time><div><b>Nikâh</b><span>Havuz başındaki çardakta</span></div></li>
-    <li><time>20.30</time><div><b>Yemek</b><span>Uzun masalarda akşam yemeği</span></div></li>
-    <li><time>22.00</time><div><b>İlk dans</b><span>Ardından gece boyunca dans</span></div></li>
-   </ol>
-  </section>
+<section class="aileler">
+ <div><h2>Deniz'in ailesi</h2><p>Nilgün ve Kemal Yalın</p></div>
+ <div><h2>Arda'nın ailesi</h2><p>Sevim ve Haluk Erdem</p></div>
+</section>
 
-  <section class="d-bolum yer" aria-labelledby="yer-b">
-   <h2 id="yer-b">Yer</h2>
-   <p class="d-adres">Örnek Bahçe<br><span>Örnek Mahallesi, Örnek Sokak No: 1</span></p>
-   <div class="d-dugmeler">
-    <button class="dugme" type="button" id="takvim">Takvime ekle</button>
-    <button class="dugme hafif" type="button" id="yol" aria-describedby="yol-not">Yol tarifi al</button>
-   </div>
-   <p class="d-not" id="yol-not" hidden>Örnekte yol tarifi açılmaz; gerçek sitede bu düğme haritada mekânı gösterir.</p>
-  </section>
+<section class="program" aria-labelledby="pb">
+ <h2 id="pb">Günün akışı</h2>
+ <ol>
+  <li><time datetime="19:00">19.00</time><div><h3>Karşılama</h3><p>Ağaçların altında limonata ve canlı gitar.</p></div></li>
+  <li><time datetime="19:45">19.45</time><div><h3>Nikâh</h3><p>Avluda, gün batarken. Yerlerinizi 19.30'da almanızı rica ederiz.</p></div></li>
+  <li><time datetime="20:30">20.30</time><div><h3>Yemek</h3><p>Uzun sofrada Ege mutfağı. Et yemeyenler için ayrı menü var.</p></div></li>
+  <li><time datetime="22:00">22.00</time><div><h3>İlk dans</h3><p>Ondan sonra pist hepimizin.</p></div></li>
+ </ol>
+</section>
 
-  <section class="d-bolum katil" aria-labelledby="lcv-b">
-   <h2 id="lcv-b">Katılım</h2>
-   <p class="d-alt">Lütfen 1 Haziran'a kadar haber verin.</p>
-   <form id="lcv" novalidate>
-    <label class="alan"><span>Adınız</span><input type="text" id="lcv-ad" name="ad" autocomplete="name" maxlength="60" placeholder="Adınız ve soyadınız"></label>
-    <fieldset class="secim">
-     <legend>Geliyor musunuz?</legend>
-     <label><input type="radio" name="gel" value="evet" checked><span>Geliyorum</span></label>
-     <label><input type="radio" name="gel" value="hayir"><span>Gelemiyorum</span></label>
-    </fieldset>
-    <div class="kisi" id="kisi-alan">
-     <span id="kisi-et">Kaç kişi?</span>
-     <div class="adim" role="group" aria-labelledby="kisi-et">
-      <button type="button" class="ok" data-kisi="-1" aria-label="Bir kişi azalt">−</button>
-      <output id="kisi" aria-live="polite">2</output>
-      <button type="button" class="ok" data-kisi="1" aria-label="Bir kişi ekle">+</button>
-     </div>
-    </div>
-    <button class="dugme genis" type="submit">WhatsApp'tan bildir</button>
-   </form>
-   <div class="onizleme" id="onizleme" hidden>
-    <p class="ust">Gidecek mesaj</p>
-    <p class="mesaj" id="mesaj"></p>
-    <p class="d-not">Örnekte mesaj gönderilmez. Gerçek sitede bu düğme mesajı çiftin WhatsApp'ına hazır olarak açar.</p>
-   </div>
-  </section>
+<section class="sofra">
+ <div class="sofra-gorsel">
+  <picture>
+   <source media="(max-width: 760px)" srcset="../img/ornek/davet/sofra-dik.webp" width="1000" height="1250">
+   <img src="../img/ornek/davet/sofra-yan.webp" width="1500" height="1200" loading="lazy" alt="Altın kenarlı tabak, bordo peçete, zeytin dalı ve üstünde davetlinin adı yazan kart">
+  </picture>
+  <p class="kart-ad" aria-hidden="true"><span data-kime>Ayşe ve Mehmet</span></p>
+ </div>
+ <form class="sofra-yazi" data-kime-form>
+  <h2>Yeriniz hazır</h2>
+  <p>Her davetli kendi adına yazılmış bir davetiye açar. Bir isim yazın, zarfta ve sofra kartında görün.</p>
+  <label for="kime">Davetlinin adı</label>
+  <input id="kime" type="text" maxlength="24" placeholder="Ayşe ve Mehmet" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+ </form>
+</section>
 
-  <p class="d-son">Sizi aramızda görmek bizi çok mutlu eder.</p>
- </article>
+<section class="yer" aria-labelledby="yb">
+ <div class="yer-yazi">
+  <h2 id="yb">Nerede buluşuyoruz?</h2>
+  <p class="adres">Örnek Bahçe<br>Zeytinlik Yolu 12, Örnek Mahallesi</p>
+  <p>Otopark girişte, ücretsiz. İskeleden 18.15 ve 18.45'te servis kalkıyor.</p>
+  <button class="dugme" type="button" data-yol aria-describedby="yold">Yol tarifi al</button>
+  <p class="durum" id="yold" role="status" data-yol-durum></p>
+ </div>
+ <svg class="harita" viewBox="0 0 640 520" role="img" aria-label="Örnek kroki: iskeleden zeytinliğe giden yol ve düğün yeri"></svg>
+</section>
+
+<section class="kiyafet" aria-labelledby="kb">
+ <div><h2 id="kb">Ne giyelim?</h2><p>Yaz akşamına yakışan şık bir kıyafet. Bahçe zemini toprak, ince topuk zorlayabilir. İçinizden gelirse bu tonlardan birini seçin.</p></div>
+ <figure><img src="../img/ornek/davet/kumas.webp" width="1600" height="520" loading="lazy" alt="Beş kumaş: zeytin yeşili, şarap rengi, kum, kiremit ve lacivert"><figcaption><span>Zeytin</span><span>Şarap</span><span>Kum</span><span>Kiremit</span><span>Lacivert</span></figcaption></figure>
+</section>
+
+<section class="lcv" aria-labelledby="lb">
+ <div class="lcv-ic">
+ <form data-lcv novalidate>
+  <h2 id="lb">Geliyor musunuz?</h2>
+  <p>1 Haziran'a kadar haber verirseniz sofrayı ona göre kuruyoruz.</p>
+  <label for="lad">Adınız</label>
+  <input id="lad" name="ad" type="text" maxlength="40" autocomplete="off" required aria-describedby="lhata">
+  <p class="hata" id="lhata" role="alert"></p>
+  <fieldset><legend>Yanıtınız</legend>
+   <label class="sec"><input type="radio" name="g" value="evet" checked><span>Geliyoruz</span></label>
+   <label class="sec"><input type="radio" name="g" value="hayir"><span>Gelemiyoruz</span></label>
+  </fieldset>
+  <div class="kisi" data-kisi><span id="kl">Kaç kişisiniz?</span><div role="group" aria-labelledby="kl"><button type="button" data-az aria-label="Bir kişi azalt">−</button><output data-say>2</output><button type="button" data-cok aria-label="Bir kişi artır">+</button></div></div>
+  <label for="lnot">Deniz ve Arda'ya notunuz</label>
+  <textarea id="lnot" name="not" rows="3" maxlength="160" placeholder="İsterseniz bir şarkı da isteyin"></textarea>
+  <button class="dugme" type="submit">Yanıtı gönder</button>
+  <p class="ornek-not">Bu örnekte yanıtınız kimseye gitmez, yalnızca bu cihazda görünür.</p>
+ </form>
+ <aside class="cift" aria-label="Çiftin gördüğü liste">
+  <h3>Deniz ve Arda'nın ekranı</h3>
+  <p class="cift-ozet"><b data-gelen>0</b> kişi geliyor, <b data-gelmeyen>0</b> yanıt olumsuz</p>
+  <ul data-liste></ul>
+  <button type="button" class="yazi-dugme" data-sil hidden>Yanıtımı sil</button>
+ </aside>
+ </div>
+</section>
+
+<footer class="son">
+ <p class="son-ad">Deniz &amp; Arda</p>
+ <p>Görüşmek üzere.</p>
+ <div class="dugmeler">
+  <a class="dugme" href="https://wa.me/905010683308?text=Merhaba%2C%20D%C3%BC%C4%9F%C3%BCn%20ve%20davet%20sitesi%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bize de böyle bir davetiye</a>
+  <button class="dugme bos" type="button" data-kapat>Zarfı yeniden aç</button>
+ </div>
+</footer>
 </main>
 </body>
 </html>

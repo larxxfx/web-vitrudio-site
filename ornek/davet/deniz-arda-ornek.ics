@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VITRUDIO//Ornek Davetiye//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ornek-deniz-arda@vitrudio.com
+DTSTAMP:20261224T180000Z
+DTSTART:20270612T160000Z
+DTEND:20270612T210000Z
+SUMMARY:Deniz ve Arda'nın düğünü (örnek)
+LOCATION:Örnek Bahçe\, Zeytinlik Yolu 12\, Örnek Mahallesi
+DESCRIPTION:VİTRUDİO örnek davetiyesinden eklendi. İsimler ve yer uydurmadır.
+END:VEVENT
+END:VCALENDAR
