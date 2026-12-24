@@ -351,7 +351,7 @@ export async function sahneKur(sec) {
   let yakin = -1;
   function yakinBul() {
     let en = -1, puan = 9; const b = new Vector3(-Math.sin(yon), 0, -Math.cos(yon));
-    E.forEach((e, i) => { if (!e || (tur && (tur.i >= 0 || tur.yol) && (i !== tur.i || tur.t < .6))) return; const d = e.yer.clone().sub(poz); d.y = 0; const u = d.length(); if (d.dot(e.on) > 0 || u > Math.max(4.1, e.w * 1.55)) return; const c = d.divideScalar(u).dot(b); if (c < .80) return; const s = u * .5 + (1 - c) * 9; if (s < puan) { puan = s; en = i; } });
+    E.forEach((e, i) => { if (!e || (tur && (tur.i >= 0 || tur.yol) && (i !== tur.i || tur.t < .6))) return; const d = e.yer.clone().sub(poz); d.y = 0; const u = d.length(); if (d.dot(e.on) > 0 || u > Math.max(enBoy < .8 ? 5.4 : 4.1, e.w * 1.55)) return; const c = d.divideScalar(u).dot(b); if (c < .80) return; const s = u * .5 + (1 - c) * 9; if (s < puan) { puan = s; en = i; } });
     if (en !== yakin) { yakin = en; E.forEach((e, i) => { if (e) e.hedefVurgu = i === en ? 1 : 0; }); if (en >= 0) hedefNet(en); olay.yakin && olay.yakin(en); kirli = true; }
   }
 

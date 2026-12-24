@@ -67,7 +67,7 @@ export function galeriKur(kutu) {
   }
   function ipucuYaz(t) { ipucu.textContent = t; ipucu.classList.add("acik"); ipucuGitti = false; } function ipucuSil() { if (!ipucuGitti) { ipucuGitti = true; ipucu.classList.remove("acik"); } }
   function plaketYaz(i) {
-    if (i < 0) { plaket.classList.remove("acik"); return; } const e = eserler[i]; simdi = i; pK.textContent = [e.kategori, e.tarih].filter(Boolean).join(" · "); pB.textContent = e.baslik; pA.textContent = e.aciklama; plaket.classList.add("acik"); canli.textContent = `${i + 1} / ${eserler.length}: ${e.baslik}`; if (tam) ipucuSil();
+    if (i < 0) { plaket.classList.remove("acik"); return; } const e = eserler[i]; simdi = i; pK.textContent = [e.kategori, e.tarih].filter(Boolean).join(" · "); pB.textContent = e.baslik; pA.textContent = e.aciklama; plaket.classList.add("acik"); oda.classList.remove("acik"); canli.textContent = `${i + 1} / ${eserler.length}: ${e.baslik}`; if (tam) ipucuSil();
   }
   pI.addEventListener("click", () => esAc(simdi));
   function esAc(i) { if (i < 0) return; if (document.pointerLockElement === kap) { kilitVardi = true; dialogIcin = true; document.exitPointerLock(); } else kilitVardi = false; if (sahne) sahne.git(i, true); buyuk.goster(i, kap); }
