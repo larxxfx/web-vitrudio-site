@@ -20,10 +20,10 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stil.css?v=35">
-<link rel="stylesheet" href="/evren.css?v=36">
-<script src="/site.js?v=35" defer></script>
-<script src="/evren.js?v=35" defer></script>
+<link rel="stylesheet" href="/stil.css?v=36">
+<link rel="stylesheet" href="/evren.css?v=37">
+<script src="/site.js?v=36" defer></script>
+<script src="/evren.js?v=36" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://vitrudio.com/experiments/genel-mudur", "url": "https://vitrudio.com/experiments/genel-mudur", "headline": "Görev açan ama kendi başına karar vermeyen müdür", "description": "OFICE'teki Genel Müdür mesajı okuyup görev açıyor. Görev açılıp açılmayacağına model değil, kod karar veriyor.", "datePublished": "2026-12-24", "inLanguage": "tr", "articleSection": "Otomasyon", "author": {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "url": "https://vitrudio.com/"}, "publisher": {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "url": "https://vitrudio.com/", "logo": {"@type": "ImageObject", "url": "https://vitrudio.com/apple-touch-icon.png"}}, "image": "https://vitrudio.com/img/evren/paylas-experiments.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://vitrudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Yapay Zekâ Deney Atölyesi", "item": "https://vitrudio.com/experiments"}, {"@type": "ListItem", "position": 3, "name": "Görev açan ama kendi başına karar vermeyen müdür", "item": "https://vitrudio.com/experiments/genel-mudur"}]}]}
 </script>
@@ -55,8 +55,19 @@
   <p class="ev-yol"><a href="/experiments">Yapay Zekâ Deney Atölyesi</a></p>
   <div class="ev-iki ev-uzunbas"><h1>Görev açan ama kendi başına karar vermeyen müdür</h1><p class="ev-ozet">OFICE&#x27;teki Genel Müdür mesajı okuyup görev açıyor. Görev açılıp açılmayacağına model değil, kod karar veriyor.</p></div>
  </div>
- <figure class="ev-sekil resimli pr-ofice"><button type="button" data-buyuk="/img/evren/ofice-mudur.webp" aria-label="Büyüt: OFICE'te Genel Müdür sohbeti"><img src="/img/evren/ofice-mudur.webp" width="1375" height="868" alt="OFICE&#x27;te Genel Müdür sohbeti" fetchpriority="high" decoding="async" srcset="/img/evren/ofice-mudur-k.webp 800w, /img/evren/ofice-mudur.webp 1375w" sizes="(max-width:560px) 70vw, 100vw"></button></figure>
- <p class="in ev-not">OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</p>
+ <figure class="ev-sekil gr ak-sekil">
+ <p class="gr-baslik ayri">Model önerir, karar kodda. İki mesaj türünü seçip yolu izleyin.</p>
+ <div class="ak-yol" data-akis>
+  <div class="ak-secim" role="group" aria-label="Mesaj türü"><button type="button" aria-pressed="true" data-yol="sohbet">Selam ya da soru</button><button type="button" aria-pressed="false" data-yol="is">Açık bir iş isteği</button></div>
+  <ol class="ak ak-dal">
+   <li class="ak-adim"><span class="ak-no">01</span><p class="ak-bas">Mesaj gelir</p><p class="ak-yazi" data-yol-yazi="sohbet">Örneğin bir "merhaba".</p><p class="ak-yazi" data-yol-yazi="is" hidden>Bir işin yapılmasını açıkça isteyen bir cümle.</p></li>
+   <li class="ak-adim"><span class="ak-no">02</span><p class="ak-bas">Model cevap yazar</p><p class="ak-yazi">Projeleri, ekibi ve açık görevleri görerek cevaplar; görev de önerebilir.</p></li>
+   <li class="ak-adim vurgu"><span class="ak-no">03</span><p class="ak-bas">Kod süzer</p><p class="ak-yazi" data-yol-yazi="sohbet">Mesajda iş isteği yok: model önerse bile görev açılmaz.</p><p class="ak-yazi" data-yol-yazi="is" hidden>İş isteği var: bir mesaj en fazla üç görev açabilir.</p></li>
+   <li class="ak-adim son"><span class="ak-no">04</span><p class="ak-bas" data-yol-yazi="sohbet">Sohbet olarak kalır</p><p class="ak-bas" data-yol-yazi="is" hidden>Görev sıraya girer</p><p class="ak-yazi" data-yol-yazi="sohbet">Hiçbir şey kayda görev olarak düşmez.</p><p class="ak-yazi" data-yol-yazi="is" hidden>Önerilen kişiyle ekranda görünür; kimin neyi neden yaptığı kayıtta kalır.</p></li>
+  </ol></div>
+ <ul class="ak-kurallar"><li><b>3</b><span>bir mesajda açılabilecek en fazla görev</span></li><li><b>0</b><span>iş isteği olmayan mesajda açılan görev</span></li><li><b>Sınırlı</b><span>günlük cevap sayısı</span></li></ul>
+ <button type="button" class="ak-resim" data-buyuk="/img/evren/ofice-mudur.webp" aria-label="Büyüt: OFICE'te Genel Müdür sohbeti"><img src="/img/evren/ofice-mudur.webp" width="1375" height="868" alt="OFICE&#x27;te Genel Müdür sohbeti" fetchpriority="high" decoding="async" srcset="/img/evren/ofice-mudur-k.webp 800w, /img/evren/ofice-mudur.webp 1375w" sizes="(max-width:560px) 70vw, 100vw"></button>
+ <figcaption>OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</figcaption></figure>
  <div class="in ev-govde">
   <div><dl class="ev-kunye"><div><dt>Kategori</dt><dd>Otomasyon</dd></div><div><dt>Tarih</dt><dd><time datetime="2026-12-24">24 Aralık 2026</time></dd></div><div><dt>Araçlar</dt><dd>Workers AI, Cloudflare Workers, Supabase</dd></div><div><dt>Girdi</dt><dd>Kurucunun yazdığı mesaj</dd></div><div><dt>Çıktı</dt><dd>Cevap ve gerekiyorsa görev</dd></div><div><dt>Proje</dt><dd><a href="/projects/ofice">OFICE</a></dd></div></dl>
    </div>
@@ -90,6 +101,6 @@
  </div>
 </footer>
 <!--/alt-->
-<script src="/ayarlar.js?v=35"></script>
+<script src="/ayarlar.js?v=36"></script>
 </body>
 </html>

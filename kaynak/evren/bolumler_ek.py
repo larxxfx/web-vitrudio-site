@@ -140,15 +140,52 @@ def ciftler(D, en, birim, once, sonra, esik=None):
                 for a, x, y, xs, ys in D)
     return f'<table class="cb-tablo{" esikli" if esik else ""}"><thead class="gizli"><tr><th>Ölçü</th><th>Çizim</th><th>{once}, sonra {sonra}</th></tr></thead><tbody>{s}</tbody></table>'
 
+def akis(adimlar):
+    """adimlar: (numara, başlık, yazı, sınıf). Soldan sağa akan, telefonda alt alta dizilen adımlar."""
+    return '<ol class="ak">' + "".join(
+        f'<li class="ak-adim {c}"><span class="ak-no">{n}</span><p class="ak-bas">{k(b)}</p><p class="ak-yazi">{y}</p></li>'
+        for n, b, y, c in adimlar) + "</ol>"
+
+def isaret_dogrusu():
+    """(n−3)(n−8) < 0 örneğinin işaret doğrusu: sıfırlar 3 ve 8, aralıklar +, −, +."""
+    return '''<div class="ak-dogru" role="img" aria-label="(n eksi 3)(n eksi 8) ifadesinin işareti: 3'ten küçükte artı, 3 ile 8 arasında eksi, 8'den büyükte artı. Çözüm aralığı 3 ile 8 arası, uçlar dahil değil.">
+  <div class="ak-cizgi"><span class="ak-ar arti">+</span><b class="ak-sifir">3</b><span class="ak-ar eksi cozum">−</span><b class="ak-sifir">8</b><span class="ak-ar arti">+</span></div>
+  <p class="ak-dogru-alt"><span>n &lt; 3</span><span>3 &lt; n &lt; 8</span><span>n &gt; 8</span></p>
+ </div>'''
+
 def g_ekran(d=None):
     alt = "ÇİZ HOCAM'da bir türev sorusu: altta kodun kurduğu değişim tablosu, artı ve eksiler, yerel maksimum 10, yerel minimum eksi 22"
-    return f'''<figure class="ev-sekil resimli pr-cizhocam"><button type="button" data-buyuk="/img/evren/cizhocam-tablo.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/cizhocam-tablo.webp", 1291, 930, alt, False)}</button></figure>
- <p class="in ev-not">Uygulamadaki örnek çözüm, 24 Aralık 2026.</p>'''
+    adim = akis([
+        ("01", "Model ifadeyi söyler", "Yalnızca tek satır: <code>(n−3)(n−8) &lt; 0</code>. Tablo yazmaz.", ""),
+        ("02", "Kod hesaplar", "Kesin kesirlerle sıfır noktalarını bulur, her aralığı ayrıca sınar.", "vurgu"),
+        ("03", "Tablo kurulur", "Her işaret bir hesabın sonucu. Kod emin değilse tablo hiç gösterilmez.", ""),
+    ])
+    return f'''<figure class="ev-sekil gr ak-sekil">
+ <p class="gr-baslik ayri">Tabloyu artık model tahmin etmiyor, kod hesaplıyor.</p>
+ {adim}
+ <div class="ak-ornek"><p class="gr-kucukbaslik">Sayfadaki örnek: (n−3)(n−8) &lt; 0</p>{isaret_dogrusu()}
+  <p class="ak-not">Çözüm 3 ile 8 arası; uçlar dahil değil, yani (3, 8). Açık ve kapalı aralık farkını şıklarda da aynı kod denetliyor.</p></div>
+ <div class="ak-karsi"><div class="ak-kutu eski"><p class="gr-kucukbaslik">Önce</p><p>Model tabloyu hesaplamıyor, benzerini yazıyordu. Bir AYT diziler sorusunda tablo yanlış kuruldu.</p></div>
+  <div class="ak-kutu yeni"><p class="gr-kucukbaslik">Şimdi</p><p>Modelin kendi uydurduğu tablo satırları atılıyor. Türev sorularındaki artan, azalan aralıklar ve uç değerler de aynı yoldan geliyor.</p></div></div>
+ <button type="button" class="ak-resim" data-buyuk="/img/evren/cizhocam-tablo.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/cizhocam-tablo.webp", 1291, 930, alt, False)}</button>
+ <figcaption>Uygulamadaki örnek çözüm, 24 Aralık 2026. Görsele dokununca büyür.</figcaption></figure>'''
 
 def g_mudur(d=None):
     alt = "OFICE'te Genel Müdür sohbeti"
-    return f'''<figure class="ev-sekil resimli pr-ofice"><button type="button" data-buyuk="/img/evren/ofice-mudur.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/ofice-mudur.webp", *boyut("ofice-mudur.webp"), alt, False)}</button></figure>
- <p class="in ev-not">OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</p>'''
+    yollar = '''<div class="ak-yol" data-akis>
+  <div class="ak-secim" role="group" aria-label="Mesaj türü"><button type="button" aria-pressed="true" data-yol="sohbet">Selam ya da soru</button><button type="button" aria-pressed="false" data-yol="is">Açık bir iş isteği</button></div>
+  <ol class="ak ak-dal">
+   <li class="ak-adim"><span class="ak-no">01</span><p class="ak-bas">Mesaj gelir</p><p class="ak-yazi" data-yol-yazi="sohbet">Örneğin bir "merhaba".</p><p class="ak-yazi" data-yol-yazi="is" hidden>Bir işin yapılmasını açıkça isteyen bir cümle.</p></li>
+   <li class="ak-adim"><span class="ak-no">02</span><p class="ak-bas">Model cevap yazar</p><p class="ak-yazi">Projeleri, ekibi ve açık görevleri görerek cevaplar; görev de önerebilir.</p></li>
+   <li class="ak-adim vurgu"><span class="ak-no">03</span><p class="ak-bas">Kod süzer</p><p class="ak-yazi" data-yol-yazi="sohbet">Mesajda iş isteği yok: model önerse bile görev açılmaz.</p><p class="ak-yazi" data-yol-yazi="is" hidden>İş isteği var: bir mesaj en fazla üç görev açabilir.</p></li>
+   <li class="ak-adim son"><span class="ak-no">04</span><p class="ak-bas" data-yol-yazi="sohbet">Sohbet olarak kalır</p><p class="ak-bas" data-yol-yazi="is" hidden>Görev sıraya girer</p><p class="ak-yazi" data-yol-yazi="sohbet">Hiçbir şey kayda görev olarak düşmez.</p><p class="ak-yazi" data-yol-yazi="is" hidden>Önerilen kişiyle ekranda görünür; kimin neyi neden yaptığı kayıtta kalır.</p></li>
+  </ol></div>'''
+    return f'''<figure class="ev-sekil gr ak-sekil">
+ <p class="gr-baslik ayri">Model önerir, karar kodda. İki mesaj türünü seçip yolu izleyin.</p>
+ {yollar}
+ <ul class="ak-kurallar"><li><b>3</b><span>bir mesajda açılabilecek en fazla görev</span></li><li><b>0</b><span>iş isteği olmayan mesajda açılan görev</span></li><li><b>Sınırlı</b><span>günlük cevap sayısı</span></li></ul>
+ <button type="button" class="ak-resim" data-buyuk="/img/evren/ofice-mudur.webp" aria-label="Büyüt: {alt}">{U.resim("/img/evren/ofice-mudur.webp", *boyut("ofice-mudur.webp"), alt, False)}</button>
+ <figcaption>OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</figcaption></figure>'''
 
 def boyut(ad):
     import os; from kabuk import KOK

@@ -51,6 +51,18 @@
     });
   });
 
+  // Deney akışı: mesaj türü seçilince yoldaki yazılar değişir.
+  document.querySelectorAll("[data-akis]").forEach(function (k) {
+    var dugmeler = k.querySelectorAll("[data-yol]");
+    dugmeler.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var yol = b.getAttribute("data-yol");
+        dugmeler.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        k.querySelectorAll("[data-yol-yazi]").forEach(function (y) { y.hidden = y.getAttribute("data-yol-yazi") !== yol; });
+      });
+    });
+  });
+
   // Dar ekranda proje kapakları ekrana girince yerine oturur.
   var kapaklar = [].slice.call(document.querySelectorAll(".ev-blok"));
   if (kapaklar.length && !az && "IntersectionObserver" in window && matchMedia("(max-width: 899.98px)").matches) {
