@@ -28,6 +28,8 @@ Yalnız Python gerekir, paket kurulmaz. Bu klasör yayınlanmaz (`.assetsignore`
 
 Gönderi yayınlanınca: `durum` → `PUBLISHED`, `tarih` ve `instagram` doldurulur, `uret.py` çalıştırılır. DEMO işareti kendiliğinden kalkar.
 
+Ana sayfadaki 3B sergi `galeri3b/` modülünü kullanır; eserleri `uret.py` seri fotoğraflarından ve yazı kapaklarından kendisi dizer.
+
 Haftalık plan `takvim` listesindedir. `content-studio/studio.css` ya da `studio.js` değişince `icerik.json` başındaki `surum` sayısını artırın.
 
 ## Görsel kuralı
