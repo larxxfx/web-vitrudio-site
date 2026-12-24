@@ -2,38 +2,92 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kişisel panel · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa. İçerik uydurmadır.">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: yazıyla komut alan, işler bittikçe odaları ışıklanan kişisel panel. İçerik uydurmadır.">
+<meta name="theme-color" content="#490A18">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=17">
-<script src="ornek.js?v=17" defer></script>
+<link rel="preload" href="yazi/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ortak.css?v=30">
+<link rel="stylesheet" href="panel/panel.css?v=30">
+<script src="panel/yer.js?v=30" defer></script>
+<script src="panel/kure.js?v=30" defer></script>
+<script src="panel/panel.js?v=30" defer></script>
 </head>
 <body>
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Ki%C5%9Fisel%20panel%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="sahne">
-<div class="panel">
- <div class="bas"><div><p class="ust">Günaydın</p><h1>Bugünün planı</h1></div><p data-tarih></p></div>
- <section class="kutu"><h2>Yapılacaklar</h2>
-  <ul class="liste">
-   <li><label><input type="checkbox"> Sabah yürüyüşü</label></li>
-   <li><label><input type="checkbox"> İki saat çalışma</label></li>
-   <li><label><input type="checkbox"> Faturayı kontrol et</label></li>
-   <li><label><input type="checkbox"> Akşam kitap oku</label></li>
-  </ul>
+<main class="panel" data-gorunum="kure">
+ <canvas class="yildiz" aria-hidden="true"></canvas>
+ <header class="ust">
+  <p class="ad">MİRA <span class="canli">Çevrimiçi</span></p>
+  <ol class="kayit" data-kayit aria-label="Son hareketler"></ol>
+  <p class="hava"><b>14°</b><span>Parçalı bulutlu, örnek</span></p>
+  <p class="saat"><b data-saat>--:--</b><span data-tarih></span></p>
+ </header>
+
+ <aside class="sol">
+  <section class="cam selam">
+   <h1 data-selam>Merhaba Selin</h1>
+   <p class="ozet" data-ozet></p>
+   <dl class="sayilar"><div><dd data-acik>0</dd><dt>açık iş</dt></div><div><dd data-biten>0</dd><dt>biten</dt></div><div><dd data-odak-dk>0</dd><dt>dk odak</dt></div></dl>
+  </section>
+  <section class="cam isler" aria-labelledby="ib">
+   <div class="kb"><h2 id="ib" data-is-baslik>Bugünün işleri</h2><button type="button" class="duz" data-hepsi hidden>Hepsini göster</button></div>
+   <ul data-isler></ul>
+   <form data-ekle autocomplete="off"><label class="gizli" for="yeni">Yeni iş</label><input id="yeni" type="text" maxlength="60" placeholder="Yeni iş yaz" enterkeyhint="done"><button type="submit" class="dolu">Ekle</button></form>
+  </section>
+ </aside>
+
+ <section class="orta" aria-label="Alanlar">
+  <div class="gecis-dugme" role="group" aria-label="Görünüm"><button type="button" data-gor="kure" aria-pressed="true">Küre</button><button type="button" data-gor="ev" aria-pressed="false">Ev</button></div>
+  <div class="kure-alan">
+   <canvas class="kure" data-kure width="600" height="600" role="button" tabindex="0" aria-label="Küre: dokununca günü özetler"></canvas>
+   <button type="button" class="dugum d0" data-alan="siparis"><i></i><b>Siparişler</b><span></span></button>
+   <button type="button" class="dugum d1" data-alan="atolye"><i></i><b>Atölye</b><span></span></button>
+   <button type="button" class="dugum d2" data-alan="ev"><i></i><b>Ev</b><span></span></button>
+   <button type="button" class="dugum d3" data-alan="kendim"><i></i><b>Kendim</b><span></span></button>
+   <p class="ipucu">Küreye dokun, gününü özetlesin</p>
+  </div>
+  <div class="ev-alan" hidden>
+   <div class="bina" data-bina><img src="../img/ornek/panel/ev-kapali.webp?v=30" width="1120" height="1400" alt="Kesiti görünen dört katlı küçük bir ev. Biten her işin odasında ışık yanıyor."></div>
+   <p class="ipucu">Bir işi bitir, odasında ışık yansın</p>
+  </div>
  </section>
- <section class="kutu"><h2>Haftalık hedef</h2>
-  <div class="halka-ilerleme" data-yazi="%60" role="img" aria-label="Haftalık hedefin yüzde 60'ı tamam"></div>
-  <p class="kucuk">5 günden 3'ü tamam</p>
- </section>
- <section class="kutu"><h2>Hızlı bağlantılar</h2>
-  <div class="baglantilar"><span>Takvim</span><span>Notlar</span><span>Müzik</span><span>Hava</span></div>
- </section>
-</div>
+
+ <aside class="sag">
+  <section class="cam mira">
+   <h2>MİRA</h2>
+   <p data-soz aria-hidden="true"></p>
+   <p class="gizli" data-sesli role="status"></p>
+   <div class="oneriler" data-oneriler></div>
+  </section>
+  <section class="cam gundem" aria-labelledby="gb">
+   <h2 id="gb">Gündem</h2>
+   <ol data-gundem></ol>
+  </section>
+  <section class="cam hafta" aria-labelledby="hb">
+   <div class="kb"><h2 id="hb">Bu hafta odak</h2><span data-hafta-top></span></div>
+   <div class="cubuklar" data-hafta role="img"></div>
+  </section>
+ </aside>
+
+ <form class="dok cam" data-komut autocomplete="off">
+  <label class="gizli" for="komut">MİRA'ya yaz</label>
+  <input id="komut" type="text" maxlength="90" placeholder="MİRA'ya yaz: yarın kargoyu ara ekle" enterkeyhint="send">
+  <button type="submit" class="dolu">Gönder</button>
+  <button type="button" class="ikincil" data-odak-ac>Odak</button>
+ </form>
 </main>
+
+<dialog class="odak" data-odak aria-labelledby="ob">
+ <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle class="ilerle" cx="100" cy="100" r="94" pathLength="100"/></svg>
+ <div class="odak-ic">
+  <h2 id="ob">Odak</h2>
+  <p class="odak-is" data-odak-is></p>
+  <p class="odak-sure" data-sure role="timer">25:00</p>
+  <div class="odak-dugme"><button type="button" class="dolu" data-odak-dur>Duraklat</button><button type="button" class="ikincil" data-odak-bit>Bitir</button></div>
+ </div>
+</dialog>
 </body>
 </html>
