@@ -38,7 +38,7 @@ p,dl,dd,ol,ul,figure{margin:0}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--bordo);color:var(--fildisi);font-weight:500;font-size:1.0625rem;transition:background .2s,transform .1s ease-out}
 .pill:hover{background:var(--bordo-koyu)}
 .pill:active{transform:scale(.97)}
-.pill.sm{min-height:36px;padding:0 16px;font-size:.875rem}
+.pill.sm{min-height:44px;padding:0 16px;font-size:.875rem;white-space:nowrap}
 .pill.acik{background:var(--fildisi);color:var(--bordo-koyu)}
 .pill.acik:hover{background:#fff}
 .pill[aria-disabled=true]{opacity:.5}
@@ -257,6 +257,17 @@ dd{font-weight:500}
  .is-liste .tur{display:none}
 }
 
+/* En dar telefonlar: üst çubuk ve iş adları tek satırda kalır */
+@media(max-width:360px){
+ .bar nav{gap:4px}
+ .logo{gap:6px}
+ .logo img{width:28px}
+ .logo span{font-size:1.1rem;letter-spacing:.1em}
+ .pill.sm{padding:0 13px}
+ .is-liste button{padding-inline:8px}
+ .is-liste .ad{font-size:1.12rem}
+}
+
 /* Paketler: her grup kendi içinde yana kaydırılır; ortadaki kart seçilidir, yandakiler içe dönük durur.
    Kaydırma tarayıcının kendisine aittir, böylece sayfanın dikey kaydırması kilitlenmez. */
 #paketler .in{max-width:1400px}
@@ -280,7 +291,7 @@ dd{font-weight:500}
 .akis-kart:not(.secili){cursor:pointer}
 .akis-kart:not(.secili) a{pointer-events:none}
 .akis-alt{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:-28px}
-.akis-secim{min-width:12em;text-align:center;line-height:1.25}
+.akis-secim{min-width:min(12em,calc(100vw - 132px));text-align:center;line-height:1.25}
 .akis-secim span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .akis-secim b{display:block;margin-top:4px;font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--bordo-koyu)}
 .akis-cta{display:flex;justify-content:center;margin-top:16px}
