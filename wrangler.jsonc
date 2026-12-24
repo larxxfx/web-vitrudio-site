@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers ayarı: site bu klasördeki dosyalardan, derleme olmadan yayınlanır.
-  "name": "vitrudio",
+  "name": "vitrudio-web",
   "compatibility_date": "2026-12-24",
   "assets": {
     "directory": ".",
