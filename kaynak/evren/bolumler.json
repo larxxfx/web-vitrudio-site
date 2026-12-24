@@ -4,7 +4,7 @@
   {"id": "home", "yol": "/", "dosya": "index.html", "kisa": "Home", "ad": "Home", "tarif": "Stüdyo ve hizmetler"},
   {"id": "projects", "yol": "/projects", "dosya": "projects.html", "kisa": "Projects", "ad": "Project Universe", "tarif": "Geliştirdiğimiz projeler ve markalar"},
   {"id": "content-studio", "yol": "/content-studio", "dosya": "content-studio.html", "kisa": "Content Studio", "ad": "Content Studio", "tarif": "İçerik üretimi ve yayın takvimi"},
-  {"id": "gallery", "yol": "/gallery", "dosya": "gallery.html", "kisa": "3D Gallery", "ad": "3D Digital Gallery", "tarif": "İçinde gezilen dijital müze"},
+  {"id": "gallery", "yol": "/gallery", "dosya": "gallery/index.html", "kisa": "3D Gallery", "ad": "3D Digital Gallery", "tarif": "İçinde gezilen dijital müze"},
   {"id": "experiments", "yol": "/experiments", "dosya": "experiments.html", "kisa": "Experiment Lab", "ad": "AI Experiment Lab", "tarif": "Yapay zekâ deneyleri ve gerçek sonuçları"},
   {"id": "toolbox", "yol": "/toolbox", "dosya": "toolbox.html", "kisa": "AI Toolbox", "ad": "AI Toolbox", "tarif": "Yapay zekâ araçları rehberi"},
   {"id": "journal", "yol": "/journal", "dosya": "journal.html", "kisa": "Journal", "ad": "VİTRUDİO Journal", "tarif": "Teknoloji ve yapay zekâ yazıları"},

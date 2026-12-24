@@ -1,6 +1,6 @@
 """Bütün sayfalardaki üst çubuğu, alt bilgiyi ve site haritasını yeniler.
 Sayfada <!--menu:bolum--> … <!--/menu--> ve <!--alt--> … <!--/alt--> işaretleri arasını değiştirir; gerisine dokunmaz.
-Koyu sayfada body sınıfı "gece" (ya da işarette ":gece") olmalıdır."""
+Koyu sayfada body sınıfı "gece" olur ya da işarete ":gece" eklenir: <!--menu:gallery:gece-->."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kabuk import KOK, SITE, menu, alt
@@ -15,9 +15,9 @@ def yenile():
     n = 0; harita = []
     for y in sorted(sayfalar()):
         s = open(y, encoding="utf-8").read(); e = s
-        gece = bool(re.search(r'<body[^>]*class="[^"]*\bgece\b', s)) or "<!--alt:gece-->" in s
-        s = re.sub(r"(<!--menu:?([\w-]*)(?::gece)?-->\n).*?(\n<!--/menu-->)", lambda m: m[1] + menu(m[2], gece) + m[3], s, flags=re.S)
-        s = re.sub(r"(<!--alt(?::gece)?-->\n).*?(\n<!--/alt-->)", lambda m: m[1] + alt(gece) + m[2], s, flags=re.S)
+        gece = bool(re.search(r'<body[^>]*class="[^"]*\bgece\b', s))
+        s = re.sub(r"(<!--menu:?([\w-]*)(:gece)?-->\n).*?(\n<!--/menu-->)", lambda m: m[1] + menu(m[2], gece or bool(m[3])) + m[4], s, flags=re.S)
+        s = re.sub(r"(<!--alt(:gece)?-->\n).*?(\n<!--/alt-->)", lambda m: m[1] + alt(gece or bool(m[2])) + m[3], s, flags=re.S)
         if s != e: open(y, "w", encoding="utf-8").write(s); n += 1
         yol = "/" + os.path.relpath(y, KOK).replace(os.sep, "/")[:-5]
         yol = re.sub(r"/?index$", "/", yol)
