@@ -6,7 +6,7 @@ window.SITE = {
   whatsapp: "905010683308", // ülke koduyla, boşluksuz: 905xxxxxxxxx
   instagram: "vitrudio", // kullanıcı adı, @ olmadan
   youtube: "vitrudio",   // YouTube kanal adı, @ olmadan
-  eposta: "",        // iş e-postası
+  eposta: "vitrudio@gmail.com", // iş e-postası
   il: "",            // hizmet verdiğin il, ör. "İstanbul"
   vergi: "",         // vergi dairesi ve numarası (mükellefiyet açılınca)
   alanAdi: "vitrudio.com", // sitenin adresi
