@@ -44,7 +44,16 @@
   // Kişisel panel: tarih ve yapılacaklar (yalnızca bu cihazda, hiçbir yere gönderilmez).
   var tarih = document.querySelector("[data-tarih]");
   if (tarih) tarih.textContent = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-  document.querySelectorAll(".liste input").forEach(function (k) {
-    k.addEventListener("change", function () { k.closest("li").classList.toggle("bitti", k.checked); });
+  var ANAHTAR = "vitrudio-ornek-panel", kayit = {};
+  try { kayit = JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) {} // gizli sekmede depolama kapalı olabilir
+  document.querySelectorAll(".liste input").forEach(function (k, i) {
+    function isle() { k.closest("li").classList.toggle("bitti", k.checked); }
+    k.checked = !!kayit[i];
+    isle();
+    k.addEventListener("change", function () {
+      kayit[i] = k.checked;
+      isle();
+      try { localStorage.setItem(ANAHTAR, JSON.stringify(kayit)); } catch (e) {}
+    });
   });
 })();
