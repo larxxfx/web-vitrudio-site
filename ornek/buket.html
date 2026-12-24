@@ -2,40 +2,52 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dijital buket ve mektup · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa. İçerik uydurmadır.">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: binlerce noktadan kodla çizilmiş, parmakla çevrilen buketler. Mektup metni uydurmadır.">
+<meta name="theme-color" content="#1a060c">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=17">
-<script src="ornek.js?v=17" defer></script>
+<link rel="stylesheet" href="ornek.css?v=18">
+<script src="cicek/motor-gul.js?v=18" defer></script>
+<script src="cicek/motor-lale.js?v=18" defer></script>
+<script src="cicek/sahne.js?v=18" defer></script>
+<script src="cicek/buket.js?v=18" defer></script>
 </head>
-<body>
+<body class="koyu-sayfa">
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Dijital%20buket%20ve%20mektup%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="sahne">
-<div class="buket-sahne">
- <p class="ust">Sana bir buket var</p>
- <svg class="buket" viewBox="0 0 300 340" aria-hidden="true">
-  <path class="sap" d="M150 330V170M150 300L100 150M150 300L200 150M150 290L70 190M150 290L230 190"/>
-  <ellipse class="yaprak" cx="118" cy="250" rx="22" ry="8" transform="rotate(-35 118 250)"/><ellipse class="yaprak" cx="184" cy="246" rx="22" ry="8" transform="rotate(35 184 246)"/>
-  <g class="cicek"><circle cx="150" cy="140" r="34" fill="#C24A5E"/><circle cx="150" cy="140" r="20" fill="#8E1F35"/><circle cx="150" cy="140" r="8" fill="#F1D58A"/></g>
-  <g class="cicek"><circle cx="96" cy="140" r="28" fill="#E8B4B8"/><circle cx="96" cy="140" r="15" fill="#C77D86"/><circle cx="96" cy="140" r="6" fill="#F1D58A"/></g>
-  <g class="cicek"><circle cx="204" cy="140" r="28" fill="#F3E3D3"/><circle cx="204" cy="140" r="15" fill="#E2C29A"/><circle cx="204" cy="140" r="6" fill="#B89455"/></g>
-  <g class="cicek"><circle cx="66" cy="186" r="22" fill="#B23A4E"/><circle cx="66" cy="186" r="10" fill="#F1D58A"/></g>
-  <g class="cicek"><circle cx="234" cy="186" r="22" fill="#D98C97"/><circle cx="234" cy="186" r="10" fill="#F1D58A"/></g>
-  <path class="kurdele" d="M130 292h40l10 24-30-10-30 10z"/>
- </svg>
- <button class="dugme" type="button" data-buket-ac aria-controls="mektup" aria-expanded="false">Buketi aç</button>
- <article class="mektup" id="mektup" tabindex="-1">
+<main class="cicek-sahne">
+ <header class="cicek-bas">
+  <p class="ust">Sana bir buket var</p>
+  <h1 id="bad">Beyaz güller</h1>
+ </header>
+ <canvas id="cv" class="cicek-tuval" tabindex="0" role="img" aria-label="Binlerce noktadan çizilmiş bir çiçek buketi. Parmakla ya da fareyle çevrilebilir, ok tuşları buketi değiştirir."></canvas>
+ <div class="cicek-alt">
+  <div class="cicek-sec" role="group" aria-label="Buket seç">
+   <button class="ok" type="button" id="pv" aria-label="Önceki buket">‹</button>
+   <button class="cip" type="button" data-bq aria-pressed="true">Güller</button>
+   <button class="cip" type="button" data-bq aria-pressed="false">Karma</button>
+   <button class="cip" type="button" data-bq aria-pressed="false">Laleler</button>
+   <button class="cip" type="button" data-bq aria-pressed="false">Zambaklar</button>
+   <button class="cip" type="button" data-bq aria-pressed="false">Papatyalar</button>
+   <button class="ok" type="button" id="nx" aria-label="Sonraki buket">›</button>
+  </div>
+  <p class="ipucu">Parmağınızla çevirin, hızlı kaydırınca sıradaki buket gelir.</p>
+  <div class="cicek-dugmeler">
+   <button class="dugme" type="button" data-mektup-ac aria-controls="mektup" aria-expanded="false">Mektubu aç</button>
+   <button class="dugme hafif" type="button" id="bastan">Baştan izle</button>
+  </div>
+ </div>
+ <article class="mektup koyu-mektup" id="mektup" tabindex="-1" hidden>
   <p>Canım arkadaşım,</p>
   <p>Bugün sana çiçek getiremedim ama bu buket hiç solmayacak. Her açtığında bugünü hatırla diye yaptım.</p>
   <p>İyi ki varsın.</p>
   <p class="imza">Seni seven biri</p>
  </article>
-</div>
+ <noscript><p class="ipucu">Buketi görmek için tarayıcıda JavaScript açık olmalı.</p></noscript>
 </main>
 </body>
 </html>
