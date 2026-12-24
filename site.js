@@ -29,6 +29,17 @@
     var geri = document.querySelector(".vitrin-kontrol .geri");
     var ileri = document.querySelector(".vitrin-kontrol .ileri");
     var noktalar = [];
+    var telSerit = document.querySelector(".tel-serit");
+    var telEkran = document.querySelector(".tel-ekran");
+    var adYazi = document.querySelector(".slayt-ad");
+    // Telefonun ekranı tabletin kaydırmasını adım adım izler; telefon kendisi yerinde durur.
+    var telKare = 0;
+    function telIzle() {
+      telKare = 0;
+      if (!telSerit || !telEkran) return;
+      var oran = kaydir.scrollLeft / Math.max(1, kaydir.clientWidth);
+      telSerit.style.transform = "translate3d(" + (-oran * telEkran.clientWidth) + "px,0,0)";
+    }
     var otomatik = !azHareket && slaytlar.length > 1;
     var zamanlayici = null;
     var simdiki = 0;
@@ -52,6 +63,10 @@
         b.tabIndex = n === i ? 0 : -1;
       });
       slaytlar.forEach(function (sl, n) { sl.setAttribute("aria-hidden", n === i ? "false" : "true"); });
+      if (adYazi && slaytlar[i]) {
+        var tur = slaytlar[i].getAttribute("data-tur");
+        adYazi.textContent = slaytlar[i].getAttribute("data-ad") + (tur ? " · " + tur : "");
+      }
     }
     function git(i) {
       i = (i + slaytlar.length) % slaytlar.length;
@@ -64,6 +79,7 @@
     }
     var bekleme = null;
     kaydir.addEventListener("scroll", function () {
+      if (!telKare) telKare = requestAnimationFrame(telIzle);
       clearTimeout(bekleme);
       bekleme = setTimeout(function () {
         var i = Math.round(kaydir.scrollLeft / kaydir.clientWidth);
@@ -85,7 +101,9 @@
     });
     if (geri) geri.addEventListener("click", function () { dur(); git(simdiki - 1); });
     if (ileri) ileri.addEventListener("click", function () { dur(); git(simdiki + 1); });
+    window.addEventListener("resize", telIzle);
     isaretle(0);
+    telIzle();
     if (otomatik) {
       zamanlayici = setInterval(function () {
         if (document.hidden || !otomatik) return;
@@ -95,6 +113,129 @@
       }, 6000);
     }
   }
+
+  // Örnek işler: soldaki listeden seçilen iş sağda büyük görünür.
+  var isSahne = document.querySelector(".is-sahne");
+  if (isSahne) {
+    var sekmeler = Array.prototype.slice.call(isSahne.querySelectorAll('[role="tab"]'));
+    var paneller = sekmeler.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    function isSec(i, odak) {
+      sekmeler.forEach(function (t, n) {
+        var acik = n === i;
+        t.setAttribute("aria-selected", acik ? "true" : "false");
+        t.tabIndex = acik ? 0 : -1;
+        if (paneller[n]) { paneller[n].classList.toggle("acik", acik); paneller[n].setAttribute("aria-hidden", acik ? "false" : "true"); }
+      });
+      if (odak) sekmeler[i].focus();
+    }
+    sekmeler.forEach(function (t, i) {
+      var no = t.querySelector(".no");
+      if (no) no.textContent = (i < 9 ? "0" : "") + (i + 1);
+      t.addEventListener("click", function () { isSec(i); });
+      t.addEventListener("keydown", function (e) {
+        var y = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (e.key === "Home") y = -i; else if (e.key === "End") y = sekmeler.length - 1 - i;
+        if (y === undefined) return;
+        e.preventDefault();
+        isSec((i + y + sekmeler.length) % sekmeler.length, true);
+      });
+    });
+    if (sekmeler.length) { isSahne.classList.add("hazir"); isSec(0); }
+  }
+
+  // Paket grupları: kendi içinde yana kaydırılır, ortadaki kart seçilidir.
+  // Yan kartlar içe dönük durur; yan karta dokununca ortaya gelir. Seçilen paket WhatsApp mesajına yazılır.
+  var S = window.SITE || {};
+  document.querySelectorAll("[data-akis]").forEach(function (akis) {
+    var ray = akis.querySelector(".akis-ray");
+    var kartlar = Array.prototype.slice.call(ray.querySelectorAll(".akis-kart"));
+    if (!kartlar.length) return;
+    var yazi = akis.querySelector(".akis-secim b");
+    var cta = akis.querySelector("[data-secim]");
+    var secili = -1, kare = 0;
+    function merkez(k) { return k.offsetLeft + k.offsetWidth / 2 - ray.clientWidth / 2; }
+    function git(i) {
+      i = Math.max(0, Math.min(kartlar.length - 1, i));
+      ray.scrollTo({ left: merkez(kartlar[i]), behavior: azHareket ? "auto" : "smooth" });
+    }
+    function sec(i) {
+      if (i === secili) return;
+      secili = i;
+      kartlar.forEach(function (k, n) {
+        k.classList.toggle("secili", n === i);
+        k.setAttribute("aria-current", n === i ? "true" : "false");
+      });
+      var ad = kartlar[i].getAttribute("data-ad"), fiyat = kartlar[i].getAttribute("data-fiyat");
+      if (yazi) yazi.textContent = ad + (fiyat ? " · " + fiyat : "");
+      if (cta && S.whatsapp) {
+        cta.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Merhaba, " + ad + " paketini seçtim" + (fiyat ? " (" + fiyat + ")" : "") + ". Bilgi almak istiyorum.");
+        cta.textContent = ad + " paketini sor";
+      }
+    }
+    function ciz() {
+      kare = 0;
+      var orta = ray.scrollLeft + ray.clientWidth / 2, enYakin = 0, enAz = Infinity;
+      kartlar.forEach(function (k, n) {
+        var adim = k.offsetWidth + 16;
+        var d = (k.offsetLeft + k.offsetWidth / 2 - orta) / adim;
+        if (Math.abs(d) < enAz) { enAz = Math.abs(d); enYakin = n; }
+        if (azHareket) { k.style.transform = ""; k.style.opacity = Math.abs(d) > .5 ? ".75" : ""; return; }
+        var a = Math.max(-1.6, Math.min(1.6, d));
+        k.style.transform = "rotateY(" + (-a * 30).toFixed(2) + "deg) scale(" + (1 - Math.min(Math.abs(a), 1.2) * .12).toFixed(3) + ")";
+        k.style.opacity = (1 - Math.min(Math.abs(a), 1.6) * .28).toFixed(3);
+        k.style.zIndex = String(10 - Math.round(Math.abs(a) * 3));
+      });
+      sec(enYakin);
+    }
+    ray.addEventListener("scroll", function () { if (!kare) kare = requestAnimationFrame(ciz); }, { passive: true });
+    window.addEventListener("resize", function () { if (!kare) kare = requestAnimationFrame(ciz); });
+    // Yan karta dokunmak onu ortaya getirir; içindeki bağlantı ancak kart ortadayken çalışır.
+    kartlar.forEach(function (k, n) {
+      k.addEventListener("click", function (e) {
+        if (n === secili || surukledi) return;
+        e.preventDefault();
+        git(n);
+      });
+    });
+    var geri = akis.querySelector(".geri"), ileri = akis.querySelector(".ileri");
+    if (geri) geri.addEventListener("click", function () { git(secili - 1); });
+    if (ileri) ileri.addEventListener("click", function () { git(secili + 1); });
+    ray.addEventListener("keydown", function (e) {
+      if (e.target !== ray) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); git(secili + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); git(secili - 1); }
+    });
+    // Farede sürükleyerek kaydırma (dokunmatikte tarayıcının kendi kaydırması çalışır).
+    var surukle = null, surukledi = false;
+    ray.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      surukle = { x: e.clientX, sol: ray.scrollLeft }; surukledi = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!surukle) return;
+      var dx = e.clientX - surukle.x;
+      if (!surukledi && Math.abs(dx) < 6) return;
+      if (!surukledi) { surukledi = true; ray.classList.add("surukle"); }
+      ray.scrollLeft = surukle.sol - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!surukle) return;
+      surukle = null;
+      if (surukledi) {
+        ray.classList.remove("surukle");
+        var orta = ray.scrollLeft + ray.clientWidth / 2, en = 0, az = Infinity;
+        kartlar.forEach(function (k, n) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - orta); if (d < az) { az = d; en = n; } });
+        git(en);
+        setTimeout(function () { surukledi = false; }, 0);
+      }
+    });
+    ray.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    var ilk = parseInt(akis.getAttribute("data-secili"), 10) || 0;
+    ilk = Math.min(ilk, kartlar.length - 1);
+    ray.scrollLeft = merkez(kartlar[ilk]);
+    ciz();
+    window.addEventListener("load", function () { ray.scrollLeft = merkez(kartlar[secili]); ciz(); });
+  });
 
   if (azHareket || !("IntersectionObserver" in window)) return;
   var izle = new IntersectionObserver(function (girdiler) {
