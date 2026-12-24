@@ -8,7 +8,7 @@ import {
 import { duvarMat, kumasMat, zeminMat, tavanMat, altinMat, kaideMat, eserMat } from "./malzeme.js";
 import { ENCOK } from "./isikler.js";
 
-export const PANEL = 4.19, YUKSEK = 5, GOZ = 1.62, MERKEZ = 2.12, KAIDE = 1.55, KAIDE_Y = .42;
+export const PANEL = 4.19, YUKSEK = 5, GOZ = 1.62, MERKEZ = 2.12, ESER_GOZ = 2.02, KAIDE = 1.55, KAIDE_Y = .42;
 const OLCU = { yatay: [2.55, 1.70, 0], genis: [2.88, 1.62, 1], dikey: [1.80, 2.25, 2] };
 const TAU = Math.PI * 2;
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -82,7 +82,7 @@ export async function sahneKur(sec) {
   const { tuval, eserler, az, taban, olay } = sec, mobil = sec.mobil;
   const cizer = new WebGLRenderer({ canvas: tuval, antialias: !mobil || devicePixelRatio < 2.5, powerPreference: "high-performance", stencil: false });
   if (!cizer.capabilities.isWebGL2) throw new Error("webgl2 yok");
-  cizer.toneMapping = ACESFilmicToneMapping; cizer.toneMappingExposure = 1.12; cizer.outputColorSpace = SRGBColorSpace; cizer.setClearColor(0x080204);
+  cizer.toneMapping = ACESFilmicToneMapping; cizer.toneMappingExposure = 1.2; cizer.outputColorSpace = SRGBColorSpace; cizer.setClearColor(0x080204);
   const anizo = Math.min(8, cizer.capabilities.getMaxAnisotropy()), at = [];   // at: kapanınca bırakılacaklar
   const yukleyici = new TextureLoader(); let toplam = 0, biten = 0;
   const ilerle = () => olay.yukleme && olay.yukleme(biten / Math.max(1, toplam));
@@ -103,7 +103,7 @@ export async function sahneKur(sec) {
   const panelM = (k, R_ = R) => { // panel uzayından dünyaya; panel 0 girişte (+z tarafında), numara içeriden bakınca sağa doğru artar
     const a = k * ADIM, p = new Vector3(Math.sin(a) * R_, 0, Math.cos(a) * R_); return new Matrix4().makeRotationY(a + Math.PI).setPosition(p);
   };
-  const altin = new Yigin(), ledG = new Yigin(), duvarlar = [], kapilar = [], E = [];
+  const altin = new Yigin(), ledG = new Yigin(), seritG = new Yigin(), duvarlar = [], kapilar = [], E = [];
   const donus = new Matrix4(), T = (x, y, z) => new Matrix4().makeTranslation(x, y, z);
   const sagitta = (x) => R - Math.sqrt(R * R - x * x);
   plan.forEach((p, k) => {
@@ -151,29 +151,32 @@ export async function sahneKur(sec) {
     }); at.push(perde);
   }
   // Süpürgelik, zemin şeridi, tavan halkası, kubbe
-  altin.ekle(new CylinderGeometry(R - .045, R - .045, .19, 128, 1, true).scale(-1, 1, 1), T(0, .125, 0)); altin.ekle(new RingGeometry(R - .046, R, 128).rotateX(-Math.PI / 2), T(0, .22, 0));
-  ledG.ekle(new CylinderGeometry(R - .05, R - .05, .022, 128, 1, true).scale(-1, 1, 1), T(0, .016, 0));
+  altin.ekle(new CylinderGeometry(R - .045, R - .045, .19, 128, 1, true).scale(-1, 1, 1), T(0, .125, 0)); altin.ekle(new RingGeometry(R - .046, R, 128).rotateX(-Math.PI / 2), T(0, .22, 0)); for (const y of [.215, .165, .04]) altin.ekle(new TorusGeometry(R - .05, y > .2 ? .014 : .006, 8, 160).rotateX(Math.PI / 2), T(0, y, 0));
+  seritG.ekle(new CylinderGeometry(R - .05, R - .05, .022, 128, 1, true).scale(-1, 1, 1), T(0, .016, 0));
   const TI = R - 2.65;
   koy(new RingGeometry(TI, R + .02, 128, 1).rotateX(Math.PI / 2).translate(0, YUKSEK, 0), mat(tavanMat(I, oda, false)));
   altin.ekle(new CylinderGeometry(TI, TI, .34, 128, 1, true).scale(-1, 1, 1), T(0, YUKSEK + .165, 0)); altin.ekle(new TorusGeometry(TI, .022, 10, 160).rotateX(Math.PI / 2), T(0, YUKSEK + .004, 0));
   altin.ekle(new TorusGeometry(R - 2.75, .016, 8, 128).rotateX(Math.PI / 2), T(0, YUKSEK - .02, 0));
-  ledG.ekle(new CylinderGeometry(TI + .12, TI + .12, .05, 128, 1, true).scale(-1, 1, 1), T(0, YUKSEK + .36, 0));
+  ledG.ekle(new CylinderGeometry(TI + .12, TI + .12, .04, 128, 1, true).scale(-1, 1, 1), T(0, YUKSEK + .31, 0));
   {
     const kr = TI + .35, g = new BufferGeometry(), n = 96, m = 20, p = [], u = [], ix = [];
-    for (let j = 0; j <= m; j++) { const q = j / m, y = YUKSEK + .5 + 1.5 * Math.sqrt(Math.max(0, 1 - q * q)); for (let i = 0; i <= n; i++) { const a = i / n * TAU; p.push(kr * q * Math.cos(a), y, -kr * q * Math.sin(a)); u.push(.5 + .5 * q * Math.cos(a), .5 + .5 * q * Math.sin(a)); } }
+    for (let j = 0; j <= m; j++) { const q = Math.min(1, j / (m - 1)), y = j === m ? YUKSEK + .30 : YUKSEK + .5 + 1.5 * Math.sqrt(Math.max(0, 1 - q * q)); for (let i = 0; i <= n; i++) { const a = i / n * TAU; p.push(kr * q * Math.cos(a), y, -kr * q * Math.sin(a)); u.push(.5 + .5 * q * Math.cos(a), .5 + .5 * q * Math.sin(a)); } }
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + n + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
     g.setAttribute("position", new BufferAttribute(new Float32Array(p), 3)); g.setAttribute("uv", new BufferAttribute(new Float32Array(u), 2)); g.setIndex(ix); koy(g, mat(tavanMat(I, oda, true)));
   }
+  // Ortadaki halka avize ve üç askı teli
+  { const g = new CylinderGeometry(1.93, 1.93, .12, 128, 1, true); altin.ekle(g, T(0, 3.92, 0)); altin.ekle(new CylinderGeometry(1.86, 1.86, .12, 128, 1, true).scale(-1, 1, 1), T(0, 3.92, 0)); altin.ekle(new RingGeometry(1.86, 1.93, 128).rotateX(-Math.PI / 2), T(0, 3.98, 0)); altin.ekle(new RingGeometry(1.905, 1.93, 128).rotateX(Math.PI / 2), T(0, 3.86, 0)); ledG.ekle(new RingGeometry(1.862, 1.903, 128).rotateX(Math.PI / 2), T(0, 3.862, 0));
+    for (let k = 0; k < 3; k++) { const a = k * TAU / 3 + .4; altin.ekle(new CylinderGeometry(.005, .005, 2.7, 6), T(1.895 * Math.cos(a), 5.3, 1.895 * Math.sin(a))); } }
   // Orta kaide, örtü, heykel
   const parca = cisimOku(bin);
-  const kaideM = mat(kaideMat(D, I, null, KAIDE, KAIDE_Y)), heykelM = mat(altinMat(0xf0cf9c, .17, null)), altinM = mat(altinMat(0xe2bd86, .33, null));
+  const kaideM = mat(kaideMat(D, I, null, KAIDE, KAIDE_Y)), heykelM = mat(altinMat(0xf3dfbd, .17, null)), altinM = mat(altinMat(0xecd3a8, .34, null));
   koy(new CylinderGeometry(KAIDE, KAIDE, KAIDE_Y - .07 - .012, 128, 1, true).translate(0, (KAIDE_Y + .07 - .012) / 2, 0), kaideM); koy(new CircleGeometry(KAIDE - .012, 128).rotateX(-Math.PI / 2).translate(0, KAIDE_Y, 0), kaideM);
   { const g = new CylinderGeometry(KAIDE - .012, KAIDE, .012, 128, 1, true).translate(0, KAIDE_Y - .006, 0); koy(g, kaideM); }
-  ledG.ekle(new CylinderGeometry(1.46, 1.46, .05, 96, 1, true), T(0, .042, 0));
+  seritG.ekle(new CylinderGeometry(1.46, 1.46, .05, 96, 1, true), T(0, .042, 0));
   { const [ob, hk] = parca; koy(ob, mat(kumasMat(D))); hk.setAttribute("aLamba", new BufferAttribute(new Float32Array(hk.attributes.position.count * 4), 4)); koy(hk, heykelM); }
   altin.ekle(new CylinderGeometry(.17, .19, .045, 48), T(-.42, KAIDE_Y + .0225, -.34)); altin.ekle(new CylinderGeometry(.035, .05, .06, 24), T(-.42, KAIDE_Y + .07, -.34));
-  for (let k = 0; k < 3; k++) { const a = k * TAU / 3 + .5, l = new SpotLight(0xffc88a, 150, 0, .33, .7, 2); l.position.set(3.4 * Math.cos(a), YUKSEK + .35, -3.4 * Math.sin(a)); l.target.position.set(0, .9, 0); sahne.add(l, l.target); }
-  koy(altin.geo(), altinM); const ledM = mat(new MeshBasicMaterial({ color: new Color(9, 5.9, 3.3) })); koy(ledG.geo(), ledM);
+  for (let k = 0; k < 3; k++) { const a = k * TAU / 3 + .5, l = new SpotLight(0xffd9ac, 150, 0, .33, .7, 2); l.position.set(3.4 * Math.cos(a), YUKSEK + .35, -3.4 * Math.sin(a)); l.target.position.set(0, .9, 0); sahne.add(l, l.target); }
+  koy(altin.geo(), altinM); const ledM = mat(new MeshBasicMaterial({ color: new Color(6, 4.5, 3) })); koy(ledG.geo(), ledM); const serit = koy(seritG.geo(), ledM);
   const zM = mat(zeminMat(D, I, oda)), zemin = koy(new CircleGeometry(R + .01, 128).rotateX(-Math.PI / 2), zM); zemin.renderOrder = 2;
   if (kapilar.length) { /* perdenin önündeki eşik */ const g = new PlaneGeometry(KEMER.w * 2, 1.2).rotateX(-Math.PI / 2); kapilar.forEach((k) => { const o = new Mesh(g, zM); o.applyMatrix4(k.M.clone().multiply(T(0, -.001, -.3))); o.userData.zemin = 1; sahne.add(o); kapilar.zemin = (kapilar.zemin || []).concat(o); }); at.push(g); }
 
@@ -191,9 +194,9 @@ export async function sahneKur(sec) {
     duzlem.setComponents(0, 1, 0, -.002).applyMatrix4(ayna.matrixWorldInverse); dz4.set(duzlem.normal.x, duzlem.normal.y, duzlem.normal.z, duzlem.constant);
     const e = ayna.projectionMatrix.elements; q4.set((Math.sign(dz4.x) + e[8]) / e[0], (Math.sign(dz4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); dz4.multiplyScalar(2 / dz4.dot(q4)); e[2] = dz4.x; e[6] = dz4.y; e[10] = dz4.z + 1; e[14] = dz4.w;
     ayna.projectionMatrixInverse.copy(ayna.projectionMatrix).invert();
-    zemin.visible = false; (kapilar.zemin || []).forEach((o) => o.visible = false);
+    zemin.visible = serit.visible = false; (kapilar.zemin || []).forEach((o) => o.visible = false);
     cizer.setRenderTarget(yh); cizer.clear(); cizer.render(sahne, ayna); cizer.setRenderTarget(null);
-    zemin.visible = true; (kapilar.zemin || []).forEach((o) => o.visible = true);
+    zemin.visible = serit.visible = true; (kapilar.zemin || []).forEach((o) => o.visible = true);
   }
   // ── Altının yansıttığı ortam: salonun kendi görüntüsü ──
   let cevre = null;
@@ -228,37 +231,37 @@ export async function sahneKur(sec) {
 
   // ── Ziyaretçi ──
   const poz = new Vector3(0, GOZ, R - 1.7); let yon = 0, egim = .02, hYon = 0, hEgim = .02, goz = GOZ, hGoz = GOZ;
-  const hiz = new Vector2(), istek = new Vector2(); let tur = null, kirli = true, kapandi = false, duraklat = false, gorunur = true, fov = 60, enBoy = 1.6;
+  const hiz = new Vector2(), istek = new Vector2(); let tur = null, kirli = true, kapandi = false, duraklat = false, hazir = false, gorunur = true, fov = 60, enBoy = 1.6;
   const YARI = .38;
   /* Yürünebilir alan: işaretli uzaklık. Artı değer dışarıda demek. */
   const alan = (x, z) => { const r = Math.hypot(x, z); return Math.max(r - (R - .62), KAIDE + YARI - r, ortuDis(x, z)); };
   const ortuDis = (x, z) => .95 - Math.hypot(x - 1.35, z - 1.25);       // örtünün yere sarkan kısmı
-  function it(p) { for (let k = 0; k < 4; k++) { const d = alan(p.x, p.z); if (d <= 0) return; const h = .01, gx = (alan(p.x + h, p.z) - alan(p.x - h, p.z)) / (2 * h), gz = (alan(p.x, p.z + h) - alan(p.x, p.z - h)) / (2 * h), l = Math.hypot(gx, gz) || 1; p.x -= gx / l * d; p.z -= gz / l * d; } }
+  function it(p) { for (let k = 0; k < 6; k++) { const d = alan(p.x, p.z); if (d <= 0) return; const h = .01, gx = (alan(p.x + h, p.z) - alan(p.x - h, p.z)) / (2 * h), gz = (alan(p.x, p.z + h) - alan(p.x, p.z - h)) / (2 * h), l = Math.hypot(gx, gz); if (l < 1e-6) { p.x += .01; p.z += .01; continue; } p.x -= gx / l * d; p.z -= gz / l * d; } }
   function bakisNoktasi(i) {
-    const e = E[i], tv = Math.tan(fov * Math.PI / 360), th = tv * enBoy, d = kis(Math.max(e.h / 2 / tv * (enBoy < .8 ? 1.2 : 1.42), (e.w / 2 + .16) / th * 1.12), 1.7, R - KAIDE - .7);
-    const p = e.yer.clone().addScaledVector(e.on, d); p.y = GOZ; it(p); const f = e.yer.clone().sub(p); return { p, yon: Math.atan2(-f.x, -f.z), egim: Math.atan2(MERKEZ - GOZ - (sec.altPay ? sec.altPay() : 0) * d * tv, Math.hypot(f.x, f.z)) };
+    const e = E[i], tv = Math.tan(fov * Math.PI / 360), th = tv * enBoy, d = kis(Math.max((e.h / 2 + .14) / tv * (enBoy < .8 ? 1.2 : 1.34), (e.w / 2 + .16) / th * 1.12), 1.7, R - KAIDE - .7);
+    const p = e.yer.clone().addScaledVector(e.on, d); p.y = ESER_GOZ; it(p); const f = e.yer.clone().sub(p); return { p, yon: Math.atan2(-f.x, -f.z), egim: Math.atan2(MERKEZ - ESER_GOZ - (sec.altPay ? sec.altPay() : 0) * 2 * d * tv, Math.hypot(f.x, f.z)) };
   }
   function git(i, hemen) {
-    const h = bakisNoktasi(i); hedefNet(i); if (az || hemen) { poz.copy(h.p); yon = hYon = h.yon; egim = hEgim = h.egim; hGoz = goz = GOZ; tur = null; kirli = true; return; }
+    const h = bakisNoktasi(i); hedefNet(i); if (az || hemen) { poz.copy(h.p); yon = hYon = h.yon; egim = hEgim = h.egim; hGoz = goz = ESER_GOZ; tur = null; kirli = true; return; }
     const r0 = Math.hypot(poz.x, poz.z), r1 = Math.hypot(h.p.x, h.p.z), a0 = Math.atan2(poz.x, poz.z), da = aciFark(a0, Math.atan2(h.p.x, h.p.z)), uz = Math.abs(da) * (r0 + r1) / 2 + Math.abs(r1 - r0);
     tur = { t: 0, s: kis(uz / 2.6, 1.0, 4.2), r0, r1, a0, da, y0: yon, dy: aciFark(yon, h.yon), e0: egim, e1: h.egim, ic: Math.min(r0, r1) - kis(Math.abs(da) * 1.1, 0, 1.6), i }; kirli = true;
   }
   const hedefNet = (i) => { eserDoku(i, 1); };
   function turAdim(dt) {
     tur.t = Math.min(1, tur.t + dt / tur.s); const t = yum(tur.t), a = tur.a0 + tur.da * t, r = Math.max(KAIDE + .75, tur.r0 + (tur.r1 - tur.r0) * t - (Math.min(tur.r0, tur.r1) - tur.ic) * Math.sin(t * Math.PI));
-    poz.x = Math.sin(a) * r; poz.z = Math.cos(a) * r; it(poz); yon = hYon = tur.y0 + tur.dy * yum(kis(tur.t * 1.12, 0, 1)); egim = hEgim = tur.e0 + (tur.e1 - tur.e0) * t; hGoz = GOZ;
+    poz.x = Math.sin(a) * r; poz.z = Math.cos(a) * r; it(poz); yon = hYon = tur.y0 + tur.dy * yum(kis(tur.t * 1.12, 0, 1)); egim = hEgim = tur.e0 + (tur.e1 - tur.e0) * t; hGoz = tur.i >= 0 && tur.t > .35 ? ESER_GOZ : tur.i < 0 ? GOZ : hGoz;
     if (tur.t >= 1) { tur = null; netlestir(); }
   }
   let yakin = -1;
   function yakinBul() {
     let en = -1, puan = 9; const b = new Vector3(-Math.sin(yon), 0, -Math.cos(yon));
-    E.forEach((e, i) => { if (!e) return; const d = e.yer.clone().sub(poz); d.y = 0; const u = d.length(); if (u > Math.max(4.1, e.w * 1.55)) return; const c = d.divideScalar(u).dot(b); if (c < .80) return; const s = u * .5 + (1 - c) * 9; if (s < puan) { puan = s; en = i; } });
+    E.forEach((e, i) => { if (!e || (tur && tur.i >= 0 && (i !== tur.i || tur.t < .6))) return; const d = e.yer.clone().sub(poz); d.y = 0; const u = d.length(); if (u > Math.max(4.1, e.w * 1.55)) return; const c = d.divideScalar(u).dot(b); if (c < .80) return; const s = u * .5 + (1 - c) * 9; if (s < puan) { puan = s; en = i; } });
     if (en !== yakin) { yakin = en; E.forEach((e, i) => { if (e) e.hedefVurgu = i === en ? 1 : 0; }); if (en >= 0) hedefNet(en); olay.yakin && olay.yakin(en); kirli = true; }
   }
 
   // ── Kalite: kare süresine göre çözünürlük ve yansıma boyu ──
   const KADEME = [[.75, .22], [1, .28], [1.25, .34], [1.5, .42], [2, .5]]; let kademe = sec.kademe != null ? sec.kademe : mobil ? 3 : 4, gen = 1, yuk = 1; const sureler = []; let iyi = 0;
-  function boyutla(w, h) { if (w) { gen = w; yuk = h; } const [pr, yr] = KADEME[kademe], p = Math.min(devicePixelRatio || 1, pr); cizer.setPixelRatio(p); cizer.setSize(gen, yuk, false); yh.setSize(Math.max(64, Math.round(gen * p * yr / Math.min(1, p / pr + .0001) * Math.min(1, p / pr))), Math.max(64, Math.round(yuk * p * yr))); enBoy = gen / yuk; fov = enBoy < .7 ? 74 : enBoy < 1.1 ? 66 : enBoy > 2.1 ? 50 : 58; kam.fov = fov; kam.aspect = enBoy; kam.updateProjectionMatrix(); zM.uniforms.boy.value.set(gen, yuk); kirli = true; }
+  function boyutla(w, h) { if (w) { gen = w; yuk = h; } const [pr, yr] = KADEME[kademe], p = Math.min(devicePixelRatio || 1, pr); cizer.setPixelRatio(p); cizer.setSize(gen, yuk, false); yh.setSize(Math.max(64, Math.round(gen * p * yr / Math.min(1, p / pr + .0001) * Math.min(1, p / pr))), Math.max(64, Math.round(yuk * p * yr))); enBoy = gen / yuk; fov = enBoy < .7 ? 74 : enBoy < 1.1 ? 66 : enBoy > 2.1 ? 50 : 58; kam.fov = fov; kam.aspect = enBoy; kam.updateProjectionMatrix(); zM.uniforms.boy.value.set(gen, yuk); kirli = true; if (duraklat && hazir) ciz(); }
   function olc(ms) {
     if (sec.kademe != null || ms > 400) return; sureler.push(ms); if (sureler.length < 24) return; const s = sureler.sort((a, b) => a - b)[12]; sureler.length = 0;
     if (s > 25 && kademe > 0) { kademe--; iyi = -6; boyutla(); } else if (s < 11 && kademe < (mobil ? 3 : 4)) { if (++iyi > 5) { kademe++; iyi = -30; boyutla(); } } else iyi = Math.min(iyi, 0);
@@ -267,12 +270,12 @@ export async function sahneKur(sec) {
   let son = 0, kare = 0, hareketli = false, cizim = 0;
   function dongu(an) {
     if (kapandi) return; kare = requestAnimationFrame(dongu); if (duraklat || !gorunur) { son = an; return; }
-    const ham = an - son; son = an; const dt = Math.min(.05, ham / 1000); if (hareketli) olc(ham);
+    const ham = an - son; son = an; const dt = Math.min(.12, ham / 1000); if (hareketli) olc(ham);
     let har = false;
     if (tur) { turAdim(dt); har = true; }
     else {
       const f = 1 - Math.exp(-dt * 9), hx = istek.x, hy = istek.y; hiz.x += (hx - hiz.x) * f; hiz.y += (hy - hiz.y) * f;
-      if (hiz.lengthSq() > 1e-5) { const s = Math.sin(yon), c = Math.cos(yon), v = 2.5 * dt; poz.x += (hiz.x * c - hiz.y * s) * v; poz.z += (-hiz.x * s - hiz.y * c) * v; it(poz); har = true; }
+      if (hiz.lengthSq() > 1e-5) { if (hGoz === ESER_GOZ) hGoz = GOZ; const s = Math.sin(yon), c = Math.cos(yon), v = 2.5 * dt; poz.x += (hiz.x * c - hiz.y * s) * v; poz.z += (-hiz.x * s - hiz.y * c) * v; it(poz); har = true; }
       const g = 1 - Math.exp(-dt * 14), dy = hYon - yon, de = hEgim - egim; if (Math.abs(dy) + Math.abs(de) > 1e-4) { yon += dy * g; egim += de * g; har = true; }
       if (Math.abs(hGoz - goz) > .001) har = true;
     }
@@ -287,7 +290,7 @@ export async function sahneKur(sec) {
   boyutla(sec.w || tuval.clientWidth || 800, sec.h || tuval.clientHeight || 450);
   kam.position.copy(poz); toplam += eserler.length; ilerle();
   await Promise.all(eserler.map((_, i) => eserDoku(i, 0).then(() => { biten++; ilerle(); })));
-  E.forEach((e) => { if (e) e.m.uniforms.acilma.value = 1; }); cevreCek(); cevreCek(); ciz();
+  E.forEach((e) => { if (e) e.m.uniforms.acilma.value = 1; }); cevreCek(); cevreCek(); ciz(); hazir = true;
   kare = requestAnimationFrame((t) => { son = t; dongu(t); }); netlestir();
 
   const isinci = new Raycaster(), imlec = new Vector2(), hedefler = E.filter(Boolean).map((e) => e.ob);

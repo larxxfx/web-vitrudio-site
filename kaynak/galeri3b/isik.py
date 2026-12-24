@@ -86,6 +86,7 @@ halka("zemin_led", R - .035, R - .06, .012, .03, LED, True)
 halka("tavan_kenar", TAVAN_IC, TAVAN_IC, H, H + .5, ALTIN, True)
 halka("gizli_led", TAVAN_IC + .10, TAVAN_IC + .22, H + .30, H + .30, LEDK, False)     # kubbeyi alttan yıkayan gizli ışık
 
+halka("avize_alt", 1.86, 1.90, 3.86, 3.86, mal("avize", None, SICAK, 13), True); halka("avize_dis", 1.93, 1.93, 3.86, 3.98, ALTIN)
 def disk(ad, r, z, m, asagi=False, n=96, ic=0):   # üstten görünüş uv
     V, U = [], []; adim = 24
     for j in range(adim + 1):

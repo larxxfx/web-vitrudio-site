@@ -1,0 +1,31 @@
+{
+ "_": "Sayfalardaki eser listeleri. Değiştirince: python3 kaynak/galeri3b/sayfa.py. dosya: galeri3b/foto içindeki ad (-k küçük, -o orta, -b büyük).",
+ "ornek/galeri.html": [
+  {"dosya":"balon","ad":"Göle inen balon","yazi":"Sabahın ilk uçuşu, su ayna gibiydi.","alt":"Orman kıyısındaki göle alçalan renkli bir sıcak hava balonu ve sudaki yansıması"},
+  {"dosya":"kano","ad":"Kırmızı kano","yazi":"Kürekler iskelede kaldı, biz sisi izledik.","alt":"Sisli dağların arasındaki gölde, ahşap iskelenin üstünde ters duran kırmızı bir kano"},
+  {"dosya":"gundogumu","ad":"Vadide gün doğumu","yazi":"Alarmı beşe kurduğumuza değdi.","alt":"Çam ağaçlarının ardından kayalık tepelerin üstünde doğan güneş"},
+  {"dosya":"selale","ad":"Şelalenin önünde","yazi":"Önce gökkuşağı çıktı, sonra o kollarını açtı.","alt":"Büyük bir şelalenin önünde kollarını açmış duran bir kişi ve gökkuşağı"},
+  {"dosya":"kir-cicekleri","ad":"Kır çiçekleri","yazi":"Yol kenarında durduğumuz tarla.","alt":"Pembe ve beyaz kır çiçeklerine uzanan bir el"},
+  {"dosya":"kumsal","ad":"Uzun kumsal","yazi":"Kilometrelerce kimse yoktu.","alt":"Gün batımında geniş bir kumsalda yürüyen, biri sörf tahtası taşıyan iki kişi"},
+  {"dosya":"kitap","ad":"Kumda bir kitap","yazi":"Yarısı hâlâ okunmadı.","alt":"Sahilde, bir dal parçasının yanında açık duran bir kitap"},
+  {"dosya":"burun","ad":"Burnun ucunda","yazi":"Rüzgâr o kadar sertti ki sesimiz duyulmadı.","alt":"Denize uzanan yosunlu bir kayalığın ucunda, güneşe karşı duran bir kişi"},
+  {"dosya":"kumullar","ad":"Kumulların gölgesi","yazi":"Aşağıdaki iki küçük nokta var ya, onlar biziz.","alt":"Işık ve gölgeyle bölünmüş kum tepelerinde yürüyen iki kişi"},
+  {"dosya":"zirve","ad":"Bulutunu bırakmayan zirve","yazi":"On dakika sürdü, sonra karanlık bastı.","alt":"Pembe ve turuncu gökyüzü altında, tepesi bulutla sarılı karlı bir dağ"},
+  {"dosya":"ates","ad":"Son gecenin ateşi","yazi":"Herkes bir hikâye anlattı.","alt":"Orman kenarında metal çemberin içinde yanan kamp ateşi"},
+  {"dosya":"maytap","ad":"Vedalaşırken","yazi":"Elimizde kalan tek maytap.","alt":"Karanlıkta kıvılcım saçan yakından çekilmiş bir maytap"}
+ ],
+ "gallery/index.html": [
+  {"dosya":"beyaz-gul","ad":"Beyaz gül","yazi":"Tek ışık, siyah zemin. Gözün gideceği tek bir yer bırakan en yalın kompozisyon.","kategori":"Işık ve malzeme","alt":"Siyah zemin üstünde tek bir beyaz gül"},
+  {"dosya":"metal-cephe","ad":"Metal cephe","yazi":"Kıvrılan levhalar bakırdan gümüşe döner. Aynı malzeme, açı değiştikçe başka renk.","kategori":"Işık ve malzeme","alt":"Altın ve gümüş tonlarında parlayan, kıvrımlı metal levhalarla kaplı bir bina cephesi"},
+  {"dosya":"kanyon","ad":"Kanyonda ışık","yazi":"Dar bir yarıktan giren gün ışığı kumtaşını kor rengine çevirir.","kategori":"Doğa","alt":"Dar bir kumtaşı kanyonunun içinde turuncu parlayan ışık"},
+  {"dosya":"isik-halkasi","ad":"Işık halkası","yazi":"Uzun pozlamayla çekilmiş dönen kıvılcımlar. Göz bunu göremez, makine biriktirir.","kategori":"Deney","alt":"Karanlıkta dönen kıvılcımların çizdiği halka ve şemsiyeli bir silüet"},
+  {"dosya":"beton-yildiz","ad":"Betonun kanatları","yazi":"Ağır malzemeyle hafiflik hissi: çatı yalnızca birkaç noktadan yere değiyor.","kategori":"Mimari","alt":"Fırtınalı gökyüzü altında, yıldız biçiminde yükselen beton çatılı yapı"},
+  {"dosya":"zirve","ad":"Bulutlu zirve","yazi":"Sıcak gökyüzü, soğuk kaya. İki zıt rengin aynı karede dengesi.","kategori":"Doğa","alt":"Pembe ve turuncu gökyüzü altında, tepesi bulutla sarılı karlı bir dağ"},
+  {"dosya":"kizil-gul","ad":"Kızıl çiçek","yazi":"Su damlaları minik mercekler gibi, taç yaprakların bordosunu büyütüyor.","kategori":"Işık ve malzeme","alt":"Üstünde su damlaları olan koyu kırmızı bir çiçeğin yakın çekimi"},
+  {"dosya":"vitray-kubbe","ad":"Vitray kubbe","yazi":"Binlerce cam parçası, tek merkez. Tekrarın düzene dönüştüğü yer.","kategori":"Mimari","alt":"Turuncu ve yeşil camlardan oluşan vitray bir kubbenin içten görünüşü"},
+  {"dosya":"gece-dunya","ad":"Geceleyin dünya","yazi":"Yörüngeden şehir ışıkları. İnsan eliyle çizilmiş en büyük desen.","kategori":"Teknoloji","alt":"Uzaydan gece görünen, şehir ışıklarıyla kaplı dünya ve atmosfer çizgisi"},
+  {"dosya":"kule","ad":"Kulenin içinden","yazi":"Aşağıdan yukarı bakınca bir merdiven, saat mekanizmasına benzer.","kategori":"Mimari","alt":"Karanlık bir kulenin içinden gökyüzüne bakış, daireler çizen metal taşıyıcılar"},
+  {"dosya":"gelincik","ad":"Gelincik","yazi":"İnce taç yaprakları ışığı süzer, damarları ortaya çıkar.","kategori":"Işık ve malzeme","alt":"Siyah zemin önünde, sarı göbekli beyaz bir gelincik"},
+  {"dosya":"bulut-ustu","ad":"Bulutların üstü","yazi":"Sis altta kalınca dağ, denizdeki bir ada gibi durur.","kategori":"Doğa","alt":"Bulut denizinin üstünde yükselen kayalık tepe ve arkada karlı dağlar"}
+ ]
+}
