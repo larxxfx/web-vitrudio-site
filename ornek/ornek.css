@@ -94,7 +94,7 @@ p{margin:0}
 .liste .bitti{color:var(--soft);text-decoration:line-through}
 .baglantilar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .baglantilar span{display:grid;place-items:center;min-height:64px;border-radius:14px;background:var(--krem);border:1px solid var(--line);color:var(--bordo);font-weight:500}
-.halka-ilerleme{--d:62;width:120px;height:120px;border-radius:50%;margin:6px auto 10px;background:conic-gradient(var(--bordo) calc(var(--d)*1%),var(--line) 0);display:grid;place-items:center}
+.halka-ilerleme{--d:60;width:120px;height:120px;border-radius:50%;margin:6px auto 10px;background:conic-gradient(var(--bordo) calc(var(--d)*1%),var(--line) 0);display:grid;place-items:center}
 .halka-ilerleme::after{content:attr(data-yazi);width:92px;height:92px;border-radius:50%;background:var(--fildisi);display:grid;place-items:center;font-family:var(--serif);font-size:1.8rem;color:var(--bordo-koyu)}
 .kutu .kucuk{color:var(--soft);font-size:.92rem;text-align:center}
 @media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
