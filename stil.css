@@ -38,7 +38,7 @@ p,dl,dd,ol,ul,figure{margin:0}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--bordo);color:var(--fildisi);font-weight:500;font-size:1.0625rem;transition:background .2s,transform .1s ease-out}
 .pill:hover{background:var(--bordo-koyu)}
 .pill:active{transform:scale(.97)}
-.pill.sm{min-height:36px;padding:0 16px;font-size:.875rem}
+.pill.sm{min-height:44px;padding:0 16px;font-size:.875rem;white-space:nowrap}
 .pill.acik{background:var(--fildisi);color:var(--bordo-koyu)}
 .pill.acik:hover{background:#fff}
 .pill[aria-disabled=true]{opacity:.5}
@@ -90,6 +90,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .hareketli .yorunge.ters{animation-duration:110s;animation-direction:reverse}
 .hareketli .yildiz{animation:parilti 5s ease-in-out infinite}
 .hareketli .kucuk{animation-delay:-2.5s}
+/* Ekranda görünmeyen zemin hareketi durur; telefonun pilini boşuna harcamaz */
+.uyu *,.uyu::after{animation-play-state:paused!important}
 @keyframes don{to{transform:rotate(360deg)}}
 @keyframes nefes{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.03);opacity:1}}
 @keyframes suz{0%{stroke-dashoffset:0;opacity:0}15%,85%{opacity:1}100%{stroke-dashoffset:-1520;opacity:0}}
@@ -112,17 +114,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tel-serit img{flex:0 0 100%;border-radius:0}
 .slayt-ad{min-height:1.4em}
 .vitrin-kontrol{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
-.ok-dugme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-koyu);background:var(--fildisi);color:var(--bordo);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,transform .1s}
+.ok-dugme{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-koyu);background:var(--fildisi);color:var(--bordo);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,transform .1s}
 .ok-dugme::before{content:"";width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateX(-2px) rotate(45deg)}
 .ok-dugme.geri::before{transform:translateX(2px) rotate(-135deg)}
 .ok-dugme:hover{background:var(--bordo);color:var(--fildisi)}
 .ok-dugme:active{transform:scale(.94)}
+.ok-dugme[aria-disabled=true]{opacity:.35;cursor:default;background:var(--fildisi);color:var(--bordo)}
 .noktalar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .noktalar button{min-height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font:500 .85rem var(--sans);color:var(--soft);position:relative;border-radius:999px}
 .noktalar button::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:1.5px;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--yay)}
 .noktalar button[aria-selected=true]{color:var(--bordo)}
 .noktalar button[aria-selected=true]::after{transform:scaleX(1)}
-@media(max-width:560px){.noktalar button{padding:0 8px;font-size:.78rem}.noktalar button::after{left:8px;right:8px}}
+/* Telefonda iş adları tek satıra sığar; işler parmakla ya da adına dokunarak değişir */
+@media(max-width:560px){.vitrin-kontrol .ok-dugme{display:none}.noktalar{gap:2px;flex-wrap:nowrap}.noktalar button{white-space:nowrap;padding:0 8px;font-size:.78rem}.noktalar button::after{left:8px;right:8px}}
 .tablet{background:#1E1416;border-radius:clamp(16px,2.4vw,30px);padding:clamp(7px,1.1vw,13px);box-shadow:0 60px 100px -50px rgba(73,10,24,.55)}
 .tablet img{border-radius:clamp(10px,1.5vw,18px)}
 .phone{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:0;width:25%;background:#1E1416;border-radius:clamp(18px,3vw,38px);padding:clamp(4px,.6vw,7px);box-shadow:0 30px 60px -20px rgba(73,10,24,.6)}
@@ -197,6 +201,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .price{font-family:var(--serif);font-size:2.7rem;color:var(--bordo-koyu);margin:18px 0}
 .pack dl{width:100%;margin-top:28px;border-top:1px solid var(--line)}
 .pack dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.pack dt{text-align:left}.pack dd{white-space:nowrap}
 dt{color:var(--soft)}
 dd{font-weight:500}
 .pack ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px;font-size:.98rem}
@@ -214,7 +219,7 @@ dd{font-weight:500}
 .mini-alt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 4px 0}
 .mini-ornek{background:var(--bordo);color:var(--fildisi)!important}
 .mini-ornek:hover{background:var(--bordo-koyu)!important}
-.mini-sor,.mini-ornek{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--bordo);color:var(--bordo);font-weight:500;font-size:.9rem;transition:background .2s,color .2s,transform .1s}
+.mini-sor,.mini-ornek{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--bordo);color:var(--bordo);font-weight:500;font-size:.9rem;transition:background .2s,color .2s,transform .1s}
 .mini-sor:hover,.mini-ornek:hover{background:var(--bordo);color:var(--fildisi)}
 .mini-sor:active{transform:scale(.97)}
 
@@ -224,10 +229,10 @@ dd{font-weight:500}
 .is-liste{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line-koyu)}
 .is-liste button{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;text-align:left;padding:22px 4px;border:0;border-bottom:1px solid var(--line-koyu);background:none;color:inherit;font:inherit;cursor:pointer;position:relative}
 .is-liste button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--yay)}
-.is-liste .no{font-family:var(--serif);font-size:1.1rem;color:rgba(241,231,218,.45);transition:color .4s}
-.is-liste .ad{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;color:rgba(241,231,218,.5);transition:color .4s}
-.is-liste .tur{grid-column:2;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,231,218,.4);transition:color .4s}
-.is-liste button:hover .ad{color:rgba(241,231,218,.8)}
+.is-liste .no{font-family:var(--serif);font-size:1.1rem;color:rgba(241,231,218,.68);transition:color .4s}
+.is-liste .ad{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;color:rgba(241,231,218,.7);transition:color .4s}
+.is-liste .tur{grid-column:2;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,231,218,.68);transition:color .4s}
+.is-liste button:hover .ad{color:rgba(241,231,218,.9)}
 .is-liste button[aria-selected=true] .no{color:var(--altin)}
 .is-liste button[aria-selected=true] .ad{color:var(--fildisi)}
 .is-liste button[aria-selected=true] .tur{color:var(--altin)}
@@ -252,6 +257,17 @@ dd{font-weight:500}
  .is-liste .tur{display:none}
 }
 
+/* En dar telefonlar: üst çubuk ve iş adları tek satırda kalır */
+@media(max-width:360px){
+ .bar nav{gap:4px}
+ .logo{gap:6px}
+ .logo img{width:28px}
+ .logo span{font-size:1.1rem;letter-spacing:.1em}
+ .pill.sm{padding:0 13px}
+ .is-liste button{padding-inline:8px}
+ .is-liste .ad{font-size:1.12rem}
+}
+
 /* Paketler: her grup kendi içinde yana kaydırılır; ortadaki kart seçilidir, yandakiler içe dönük durur.
    Kaydırma tarayıcının kendisine aittir, böylece sayfanın dikey kaydırması kilitlenmez. */
 #paketler .in{max-width:1400px}
@@ -263,23 +279,29 @@ dd{font-weight:500}
 .paket-etiket p:last-child{color:var(--soft);font-size:.95rem}
 .akis{position:relative;--kart:min(370px,80vw)}
 .kucuk .akis{--kart:min(290px,70vw)}
-.akis-ray{position:relative;display:flex;align-items:center;gap:clamp(10px,2vw,22px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+.akis-ray{position:relative;display:flex;align-items:center;gap:clamp(10px,2vw,22px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
  padding:34px calc(50% - var(--kart) / 2) 56px;perspective:1400px;outline-offset:-4px;border-radius:24px;cursor:grab}
 .akis-ray::-webkit-scrollbar{display:none}
 .akis-ray{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .akis-ray.surukle{cursor:grabbing;scroll-snap-type:none}
 .akis-kart{flex:0 0 var(--kart);scroll-snap-align:center;transform-origin:50% 50%;will-change:transform}
-.akis .pack{animation:none}
+.akis .pack,.akis .pack::after{animation:none}
 .akis .mini:hover{transform:none}
 .akis-kart.secili{border-color:var(--altin);box-shadow:inset 0 0 0 1px var(--altin),0 40px 70px -40px rgba(73,10,24,.55),0 14px 28px -18px rgba(73,10,24,.25)}
 .akis-kart:not(.secili){cursor:pointer}
 .akis-kart:not(.secili) a{pointer-events:none}
 .akis-alt{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:-28px}
-.akis-secim{min-width:12em;text-align:center;line-height:1.25}
+.akis-secim{min-width:min(12em,calc(100vw - 132px));text-align:center;line-height:1.25}
 .akis-secim span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .akis-secim b{display:block;margin-top:4px;font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--bordo-koyu)}
 .akis-cta{display:flex;justify-content:center;margin-top:16px}
-@media(max-width:640px){.akis-ray{padding-block:24px 48px}.akis-secim b{font-size:1.15rem}}
+/* Telefonda şerit ekran kenarına kadar uzanır; yandaki paketin kenarı görünür ve ona dokunulabilir */
+@media(max-width:640px){
+ .akis{--kart:min(370px,78vw);margin-inline:calc(-1*max(22px,env(safe-area-inset-left)))}
+ .kucuk .akis{--kart:min(290px,68vw)}
+ .akis-ray{padding-block:24px 48px;border-radius:0;-webkit-mask-image:none;mask-image:none}
+ .akis-secim b{font-size:1.15rem}
+}
 
 /* Süreç: ince çizgiyle bağlanan beş durak */
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:0;margin:0;position:relative}
@@ -310,15 +332,16 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .bant{width:100%;height:clamp(140px,22vw,300px);object-fit:cover;margin-bottom:clamp(48px,7vw,88px)}
 /* Görseldeki boş krem çerçevenin içine marka yazısı oturur */
 .rows{margin-top:44px;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
-.rows a{color:var(--bordo);font-weight:500}
+.rows div{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.rows a{display:inline-flex;align-items:center;min-height:44px;color:var(--bordo);font-weight:500}
 .rows a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* Alt bilgi */
 .foot{background:var(--fildisi);color:var(--soft);font-size:.85rem;border-top:1px solid var(--line)}
 .foot-ust{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;padding-block:40px 28px}
 .foot-logo img{width:120px}
-.foot-menu{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;font-size:.95rem;color:var(--yazi)}
+.foot-menu{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:center;font-size:.95rem;color:var(--yazi)}
+.foot-menu a{display:inline-flex;align-items:center;min-height:44px}
 .foot-menu a:hover{color:var(--bordo)}
 .sosyal{display:flex;gap:12px}
 .sosyal a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-koyu);color:var(--bordo);transition:background .25s,color .25s,border-color .25s,transform .1s}
@@ -327,7 +350,7 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .sosyal svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
 .sosyal svg .dolu{fill:currentColor;stroke:none}
 .foot-alt{display:grid;gap:6px;padding-block:20px 40px;border-top:1px solid var(--line)}
-.foot-alt a{color:var(--yazi)}
+.foot-alt a{color:var(--yazi);display:inline-block;padding-block:12px}
 .foot-alt a:hover{text-decoration:underline}
 @media(max-width:760px){
  .foot-ust{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
