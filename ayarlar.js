@@ -1,14 +1,15 @@
 // Sitenin tek ayar dosyası. Boş bırakılan e-posta ve künye alanları sayfada gizlenir.
 // Canlıya almadan önce hepsini doldur.
 window.SITE = {
-  ad: "Vitrudio",    // marka adı
+  ad: "VİTRUDİO",    // marka adı
   sahip: "",         // ad soyad (künye için yasal zorunluluk)
   whatsapp: "905010683308", // ülke koduyla, boşluksuz: 905xxxxxxxxx
   instagram: "vitrudio", // kullanıcı adı, @ olmadan
+  youtube: "vitrudio",   // YouTube kanal adı, @ olmadan
   eposta: "",        // iş e-postası
   il: "",            // hizmet verdiğin il, ör. "İstanbul"
   vergi: "",         // vergi dairesi ve numarası (mükellefiyet açılınca)
-  alanAdi: "",       // ör. "vitrudio.com.tr" (henüz alınmadı)
+  alanAdi: "vitrudio.com", // sitenin adresi
   luevraGoster: true // müşteri izin vermezse false yap: örnek iş bölümü gizlenir
 };
 
@@ -26,7 +27,7 @@ window.SITE = {
   }
   document.querySelectorAll("[data-k]").forEach(function (el) {
     var k = el.getAttribute("data-k");
-    if (S[k]) el.textContent = k === "instagram" ? "@" + S[k] : k === "whatsapp" ? telefon(S[k]) : S[k];
+    if (S[k]) el.textContent = (k === "instagram" || k === "youtube") ? "@" + S[k] : k === "whatsapp" ? telefon(S[k]) : S[k];
     else if (el.closest("[data-satir]")) el.closest("[data-satir]").remove(); // boş satır gizlenir
     else { el.textContent = ""; el.appendChild(bos(el.getAttribute("data-bos") || k)); }
   });
@@ -41,11 +42,17 @@ window.SITE = {
     var mesaj = encodeURIComponent(p
       ? "Merhaba, " + p + " paketi hakkında bilgi almak istiyorum."
       : "Merhaba, işletmem için web sitesi hakkında bilgi almak istiyorum.");
-    if (S.whatsapp) a.href = "https://wa.me/" + S.whatsapp + "?text=" + mesaj;
+    if (S.whatsapp) { a.href = "https://wa.me/" + S.whatsapp + "?text=" + mesaj; a.target = "_blank"; a.rel = "noopener"; }
     else a.setAttribute("aria-disabled", "true");
   });
   document.querySelectorAll("[data-ig]").forEach(function (a) {
     if (S.instagram) a.href = "https://www.instagram.com/" + S.instagram + "/";
+  });
+  document.querySelectorAll("[data-yt]").forEach(function (a) {
+    if (S.youtube) a.href = "https://youtube.com/@" + S.youtube;
+  });
+  document.querySelectorAll("[data-ep]").forEach(function (a) {
+    if (S.eposta) a.href = "mailto:" + S.eposta;
   });
   if (!S.luevraGoster) document.querySelectorAll("[data-luevra]").forEach(function (el) { el.remove(); });
 })();
