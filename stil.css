@@ -48,7 +48,7 @@ h3.kicker{font-family:var(--sans);line-height:1.55}
 .link:hover{background-size:calc(100% - 1em) 1px}
 .link:hover::after{transform:translateX(3px) rotate(45deg)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--bordo);outline-offset:3px;border-radius:8px}
-.koyu a:focus-visible{outline-color:var(--altin)}
+.koyu a:focus-visible,.koyu button:focus-visible{outline-color:#D8B77C}
 .cta{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:32px}
 
 /* Menü: krem cam, içerik altından akar */
@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .sahne{margin-top:clamp(48px,7vw,84px)}
 /* Üç boyutlu vitrin. Yüksekliği baştan bellidir, 3B gelince sayfa zıplamaz; bir ekrana kontrolleriyle birlikte sığar. */
 .vitrin{position:relative;margin-top:clamp(4px,1.4vw,20px)}
-.vitrin3b{position:relative;height:clamp(330px,64svh,560px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline-offset:-6px;border-radius:24px}
+.vitrin3b{position:relative;height:clamp(330px,64vh,560px);height:clamp(330px,64svh,560px);touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none;outline-offset:-6px;border-radius:24px}
 .vitrin3b.tutuldu{cursor:grabbing}
 .vitrin3b canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease-out;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
 .vitrin3b.hazir canvas{opacity:1}
@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .noktalar button[aria-pressed=true]{color:var(--bordo)}
 .noktalar button[aria-pressed=true]::after{transform:scaleX(1)}
 @media(max-width:560px){
- .vitrin3b{height:clamp(290px,43svh,340px)}
+ .vitrin3b{height:clamp(290px,43vh,340px);height:clamp(290px,43svh,340px)}
  .vitrin-kontrol .ok-dugme{display:none}
  .noktalar{max-width:320px}
  .noktalar button{padding:0 9px;font-size:.8rem}
@@ -185,7 +185,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pack{position:relative;background:var(--fildisi);border:1px solid var(--line);border-radius:26px;padding:10px 10px 30px;display:flex;flex-direction:column;
  box-shadow:0 1px 0 #fff inset,0 34px 60px -40px rgba(73,10,24,.42),0 10px 22px -18px rgba(73,10,24,.22);transition:transform .5s var(--yay),box-shadow .5s var(--yay),border-color .4s}
 .pack > :not(.pack-gorsel):not(.badge){margin-inline:18px}
-.pack-gorsel{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#26080F}
+.pack-gorsel{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#26080F url(img/v3/kadife.webp) 50% 0/cover}
 .pack-gorsel img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--yay)}
 .pack h4{margin-top:24px;font-size:clamp(2rem,2.8vw,2.4rem);line-height:1}
 .pack .badge{position:absolute;z-index:1;top:22px;left:22px;background:rgba(23,5,10,.72);color:#F3E3C6;border:1px solid rgba(216,183,124,.45);border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:500}
@@ -302,6 +302,7 @@ dd{font-weight:500}
  .is-liste{order:0;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px;margin:0 0 26px}
  .is-liste button{grid-column:span 2;padding:13px 0 12px;min-height:44px}
  .is-liste button:nth-child(n+4){grid-column:span 3}
+ .is-liste button:nth-child(4):last-child{grid-column:span 6}
  .is-liste .tur{display:none}
 }
 @media(max-width:420px){.is-liste .ad{font-size:1.06rem}}

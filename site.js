@@ -82,6 +82,7 @@
     var tut = null;
     kutu.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (!e.isPrimary) { tut = null; if (motor) motor.cevir(0); return; } // iki parmakla yakınlaştırma
       dur(); tut = { x: e.clientX, id: e.pointerId };
       if (e.pointerType === "mouse") { kutu.setPointerCapture(e.pointerId); kutu.classList.add("tutuldu"); }
     });
@@ -128,6 +129,7 @@
         var kurulan = m.kur({
           kutu: kutu, isler: isler, logo: "/img/v3/logo-altin.webp",
           hazir: function (api) {
+            if (yedekte) return;
             motor = api; kutu.classList.add("hazir");
             if (simdiki) api.git(simdiki, 1);
             api.gorun(gorunur); kapakOlc();

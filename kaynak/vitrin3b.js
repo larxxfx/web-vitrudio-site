@@ -167,6 +167,7 @@ export function kur({ kutu, isler, logo, sabit = false, hazir }) {
   const tg = golge(.80, .16, .075, .55); hepsi.add(tg);
 
   const yukleyici = new TextureLoader(), dokular = {};
+  yukleyici.setCrossOrigin(undefined); // sayfadaki görsellerle aynı önbelleği kullanır
   const enFazla = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const doku = (yol) => dokular[yol] || (dokular[yol] = yukleyici.loadAsync(yol).then((d) => {
     d.colorSpace = SRGBColorSpace; d.anisotropy = enFazla; d.minFilter = LinearMipmapLinearFilter; d.magFilter = LinearFilter; d.generateMipmaps = true;
@@ -197,6 +198,7 @@ export function kur({ kutu, isler, logo, sabit = false, hazir }) {
     DIZ.position.set(dar ? -.16 : -.42, 0, dar ? -.42 : -.12); DIZ.rotation.y = (dar ? 13 : 15) * D;
     TEL.position.set(dar ? 1.02 : 1.62, 0, dar ? 1.02 : .92);
     TEL.userData.y = (dar ? -16 : -19) * D;
+    if (telMat.uniforms.b.value) { ayarla(); renderer.render(sahne, kamera); } // boyut değişince tuval boş kalmasın
     iste();
   }
   function ayarla() {
@@ -223,7 +225,7 @@ export function kur({ kutu, isler, logo, sabit = false, hazir }) {
   function adim(zaman) {
     kare = 0; if (bitti) return;
     // Yavaş cihazda çözünürlük kademeyle iner; hareket akıcı kalır.
-    if (son && !sabit) { agir = zaman - son > 30 ? agir + 1 : Math.max(0, agir - 1); if (agir > 14 && oran > 1) { agir = 0; oran = Math.max(1, oran * .75); renderer.setPixelRatio(oran); } }
+    if (son && !sabit) { agir = zaman - son > 45 ? agir + 1 : Math.max(0, agir - 1); if (agir > 14 && oran > 1) { agir = 0; oran = Math.max(1, oran * .75); renderer.setPixelRatio(oran); } }
     const dt = Math.min(.034, son ? (zaman - son) / 1000 : .016); son = zaman;
     let suruyor = false;
     for (const ad in s) {
