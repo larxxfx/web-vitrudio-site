@@ -11,7 +11,7 @@ Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve J
 Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML depoya eklenir; sitede derleme adımı yok.
 - Menü ve alt bilgi tek yerde: `bolumler.json`. Düzenledikten sonra `python3 kaynak/evren/menu.py` bütün sayfaları ve site haritasını yeniler. Dosyası olmayan bölüm menüde görünmez.
 - Yeni bir sayfa ortak menüyü almak için `<!--menu:bolum-->`, `<!--/menu-->`, `<!--alt-->` ve `<!--/alt-->` satırlarını koyar.
-- Projeler `veri/projeler.json` içinde. Düzenledikten sonra `python3 kaynak/evren/uret.py`. `projects.html`, `projects/` ve `contact.html` elle düzenlenmez.
+- Projeler `veri/projeler.json` içinde. Düzenledikten sonra `python3 kaynak/evren/uret.py`. `projects.html`, `projects/` ve `contact.html` elle düzenlenmez. `"gizli": true` yazılan proje sitede görünmez, bilgisi kayıtta kalır (NØVEX ve Z-Form şimdi böyle; eski adresleri `_redirects` ile /projects sayfasına gider).
 - Görsel kuralı ve kaynak listesi `gorsel-kaynaklari.md`.
 
 ## Yayın (Cloudflare Pages, ücretsiz)

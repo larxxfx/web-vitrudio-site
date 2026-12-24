@@ -1,5 +1,5 @@
 {
- "aciklama": "Project Universe. Yeni proje için bir kayıt ekleyin. tablo: kapakta görünen iki gerçek ekran (bilgisayar ve telefon); gerçek ekran yoksa tablo yazmayın, kapakta yalnızca ad görünür. Zemin rengi evren.css içindeki .pr-<slug>. Durum ve hikâye yalnızca doğrulanmış bilgiyle yazılır. ekranlar: kapaktakilerden başka gerçek ekranlar; ekranlar[].bicim: genis, dik, yarim, tam.",
+ "aciklama": "Project Universe. Yeni proje için bir kayıt ekleyin. tablo: kapakta görünen iki gerçek ekran (bilgisayar ve telefon); gerçek ekran yoksa tablo yazmayın, kapakta yalnızca ad görünür. gizli: true yazılan proje sitede görünmez, bilgisi burada kalır. Zemin rengi evren.css içindeki .pr-<slug>. Durum ve hikâye yalnızca doğrulanmış bilgiyle yazılır. ekranlar: kapaktakilerden başka gerçek ekranlar; ekranlar[].bicim: genis, dik, yarim, tam.",
  "projeler": [
   {
    "slug": "ofice",
@@ -257,6 +257,7 @@
   },
   {
    "slug": "novex",
+   "gizli": true,
    "ad": "NØVEX",
    "tur": "İçerik ve prodüksiyon stüdyosu",
    "kategori": "İçerik ve prodüksiyon",
@@ -402,6 +403,7 @@
   },
   {
    "slug": "z-form",
+   "gizli": true,
    "ad": "Z-Form",
    "tur": "VİTRUDİO projesi",
    "kategori": "VİTRUDİO projesi",
