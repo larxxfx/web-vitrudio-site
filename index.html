@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VİTRUDİO | Web tasarım stüdyosu</title>
-<meta name="description" content="Markalar için özgün web siteleri, dijital kimlik ve yaratıcı içerik. Paketler 6.000 TL'den başlar, ilk görünüm telefonunuza gelir.">
+<title>İşletmeler için web sitesi ve web tasarım | VİTRUDİO</title>
+<meta name="description" content="Kafe, berber, atölye, Shopier ve Instagram satıcıları için sıfırdan tasarlanan web siteleri. 6.000 TL'den başlar, Vitrin paketi 7 günde teslim edilir.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F8F4EC">
 <link rel="canonical" href="https://vitrudio.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="VİTRUDİO">
 <meta property="og:url" content="https://vitrudio.com/">
-<meta property="og:title" content="VİTRUDİO | Web tasarım stüdyosu">
-<meta property="og:description" content="Markalar için özgün web siteleri, dijital kimlik ve yaratıcı içerik.">
+<meta property="og:title" content="İşletmeler için web sitesi ve web tasarım | VİTRUDİO">
+<meta property="og:description" content="Kafe, berber, atölye, Shopier ve Instagram satıcıları için sıfırdan tasarlanan web siteleri. 6.000 TL'den başlar, Vitrin paketi 7 günde teslim edilir.">
 <meta property="og:image" content="https://vitrudio.com/img/paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,8 +24,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=19">
-<script src="site.js?v=19" defer></script>
+<link rel="stylesheet" href="stil.css?v=20">
+<script src="site.js?v=20" defer></script>
+<!-- Arama motorları için işletme bilgisi. Yalnızca sayfada da yazan bilgiler: fiyat ya da iletişim değişirse burayı da değiştirin (kontrol.py fiyatları karşılaştırır). -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "alternateName": "Vitrudio",
+   "url": "https://vitrudio.com/", "logo": "https://vitrudio.com/img/logo.webp", "image": "https://vitrudio.com/img/paylasim.jpg",
+   "description": "İşletmelere web sitesi, marka kimliği ve içerik hazırlayan web tasarım stüdyosu.",
+   "email": "vitrudio@gmail.com", "telephone": "+905010683308",
+   "sameAs": ["https://www.instagram.com/vitrudio/", "https://youtube.com/@vitrudio"],
+   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Web sitesi paketleri", "itemListElement": [
+   {"@type": "Offer", "price": "6000", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Vitrin", "description": "Tek sayfada işletme tanıtımı: menü ya da hizmet listesi, galeri, çalışma saatleri, harita ve WhatsApp düğmesi.", "provider": {"@id": "https://vitrudio.com/#studyo"}}},
+   {"@type": "Offer", "price": "12500", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Katalog", "description": "Shopier ve Instagram satıcıları için 100 ürüne kadar koleksiyon sayfaları.", "provider": {"@id": "https://vitrudio.com/#studyo"}}},
+   {"@type": "Offer", "price": "22500", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Marka", "description": "Markaya özel renkler, yazı tipleri, görsel dil ve özel bir bölüm; ürün sayısı sınırı yok.", "provider": {"@id": "https://vitrudio.com/#studyo"}}}
+   ]}},
+  {"@type": "WebSite", "@id": "https://vitrudio.com/#site", "name": "VİTRUDİO", "alternateName": "Vitrudio",
+   "url": "https://vitrudio.com/", "inLanguage": "tr", "publisher": {"@id": "https://vitrudio.com/#studyo"}}
+ ]
+}
+</script>
 </head>
 <body>
 <a class="atla" href="#ana">İçeriğe geç</a>
@@ -183,11 +208,11 @@
   <!-- Paket grupları: her grup kendi içinde yana kaydırılır, ortadaki kart seçili sayılır.
        data-secili ilk açılışta ortada duracak kartın sırasıdır (0'dan başlar). -->
   <div class="paket-grup ana">
-   <div class="paket-etiket" data-r><p class="kicker">Web sitesi paketleri</p><p>Üçünde de alan adını bağlar, siteyi yayına alırız.</p></div>
+   <div class="paket-etiket" data-r><h3 class="kicker">Web sitesi paketleri</h3><p>Üçünde de alan adını bağlar, siteyi yayına alırız.</p></div>
    <div class="akis" data-akis data-secili="1" data-r>
     <div class="akis-ray" tabindex="0" role="region" aria-roledescription="kaydırmalı paket seçimi" aria-label="Web sitesi paketleri; parmakla kaydırın, yandaki pakete dokunun ya da ok tuşlarını kullanın">
      <article class="pack akis-kart" data-ad="Vitrin" data-fiyat="6.000 TL">
-    <h3>Vitrin</h3><p class="for">Kafe, berber, kuaför, atölye</p>
+    <h4>Vitrin</h4><p class="for">Kafe, berber, kuaför, atölye</p>
     <p class="vaat">Müşteri menünüzü, saatlerinizi ve yerinizi tek sayfada bulur.</p>
     <p class="price">6.000 TL</p>
     <a class="pill" data-wa data-paket="Vitrin" href="#iletisim">WhatsApp'tan sor</a>
@@ -195,7 +220,7 @@
     <ul><li>Tek sayfada işletme tanıtımı</li><li>Menü ya da hizmet listesi, fiyatlarla</li><li>8 fotoğrafa kadar galeri</li><li>Çalışma saatleri ve harita konumu</li><li>WhatsApp, arama ve Instagram düğmeleri</li><li>Alan adını bağlama ve yayına alma</li></ul>
    </article>
      <article class="pack pick akis-kart" data-ad="Katalog" data-fiyat="12.500 TL">
-    <h3>Katalog</h3><p class="for">Shopier ve Instagram satıcıları</p>
+    <h4>Katalog</h4><p class="for">Shopier ve Instagram satıcıları</p>
     <p class="vaat">Müşteri ürünlerinizi tek yerde gezer, beğendiğinin satış sayfasına geçer.</p>
     <p class="price">12.500 TL</p>
     <a class="pill" data-wa data-paket="Katalog" href="#iletisim">WhatsApp'tan sor</a>
@@ -204,7 +229,7 @@
    </article>
      <article class="pack akis-kart" data-ad="Marka" data-fiyat="22.500 TL">
     <p class="badge">LUEVRA bu düzeyde</p>
-    <h3>Marka</h3><p class="for">Kendine özgü görünüm isteyen markalar</p>
+    <h4>Marka</h4><p class="for">Kendine özgü görünüm isteyen markalar</p>
     <p class="vaat">Renkleri, yazı tipleri ve özel bölümüyle yalnızca sizin markanıza göre çizilir.</p>
     <p class="price">22.500 TL</p>
     <a class="pill" data-wa data-paket="Marka" href="#iletisim">WhatsApp'tan sor</a>
@@ -222,7 +247,7 @@
   </div>
   <p class="note">Alan adı işletmenin adına alınır, yıllık ücretini işletme öder. .com.tr adresleri genelde yılda birkaç yüz lira tutar.</p>
   <div class="paket-grup kucuk" id="kucuk-paketler">
-   <div class="paket-etiket" data-r><p class="kicker">Küçük paketler</p><p>Özel günler, kısa videolar ve kişisel sayfalar. Tasarım, metin düzeni ve yayına alma dahil.</p></div>
+   <div class="paket-etiket" data-r><h3 class="kicker">Küçük paketler</h3><p>Özel günler, kısa videolar ve kişisel sayfalar. Tasarım, metin düzeni ve yayına alma dahil.</p></div>
    <div class="akis" data-akis data-secili="0" data-r>
     <div class="akis-ray" tabindex="0" role="region" aria-roledescription="kaydırmalı paket seçimi" aria-label="Küçük paketler; parmakla kaydırın, yandaki pakete dokunun ya da ok tuşlarını kullanın">
      <article class="mini akis-kart" data-ad="Dijital buket ve mektup" data-fiyat="750 TL">
@@ -344,6 +369,6 @@
  </div>
 </footer>
 
-<script src="ayarlar.js?v=19"></script>
+<script src="ayarlar.js?v=20"></script>
 </body>
 </html>
