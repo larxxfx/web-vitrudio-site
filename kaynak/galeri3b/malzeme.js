@@ -1,0 +1,169 @@
+/* Kadife, mermer, altın ve fotoğraf malzemeleri. Işık değerleri isik.py ile önceden hesaplanan haritalardan gelir. */
+import { ShaderMaterial, MeshStandardMaterial, Vector2, Vector3, Matrix4, Color, DoubleSide, FrontSide } from "three";
+import { ENCOK } from "./isikler.js";
+
+const ORTAK = `
+#define PI 3.14159265
+vec3 ac(vec3 a, float m){ return a*a*m; }
+float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }`;
+const SON = `
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor.rgb += (ign(gl_FragCoord.xy)-.5)/255.;`;
+const f = (x) => Number(x).toFixed(4);
+
+/* Kadife: tüyün yönü ışığı böler. Bakış yatıklaştıkça tüy uçları parlar, dik bakışta kumaş koyulaşır. */
+const KADIFE = `
+uniform sampler2D kadife;
+vec3 kadifeRenk(vec3 E, vec2 m, float NoV, vec3 oge){
+  vec3 k = texture2D(kadife, m*.42).rgb, k2 = texture2D(kadife, m*.115+.37).rgb;
+  float genis = .58 + .55*k2.r + .32*k.r, ince = .62 + .76*k.g;
+  float ucu = pow(1.-NoV, 2.2);
+  vec3 taban = vec3(.150,.0085,.0225), tuy = vec3(.62,.085,.135);
+  float isikli = dot(E, vec3(.3,.5,.2));
+  vec3 c = taban*E*genis*ince;
+  c += tuy*E*(.10 + .55*ucu)*genis*ince*ince*.62;
+  c += vec3(1.,.42,.44)*E*k.b*(.05+.22*ucu)*genis;
+  return c*oge;
+}`;
+
+export function duvarMat(doku, isik) {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { kadife: { value: doku.kadife }, isik: { value: isik.duvar } },
+    vertexShader: `
+      attribute float aTur, aVurgu, aNo; varying vec2 vUv, vM; varying vec3 vW, vN; varying float vT, vV;
+      void main(){ vUv=uv; vT=aTur; vV=aVurgu; mat4 M=modelMatrix; 
+      #ifdef USE_INSTANCING
+        M = M*instanceMatrix;
+      #endif
+        vec4 w=M*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(M)*normal); vM=vec2(uv.x*4.19+aNo*2.73, uv.y*5.); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK}${KADIFE}
+      uniform sampler2D isik; varying vec2 vUv, vM; varying vec3 vW, vN; varying float vT, vV;
+      void main(){
+        vec2 q=clamp(vUv,vec2(.004),vec2(.996)); float t=floor(vT+.5);
+        vec2 a=(q+vec2(mod(t,2.),floor(t/2.)))*.5;
+        vec3 E=ac(texture2D(isik,a).rgb, ${f(ENCOK.duvar)})*(1.+vV*.35);
+        vec3 V=normalize(cameraPosition-vW); float NoV=clamp(abs(dot(normalize(vN),V)),0.,1.);
+        float dikis=smoothstep(0.,.006,vUv.x)*smoothstep(1.,.994,vUv.x);
+        float kabar=1.-.18*exp(-min(vUv.x,1.-vUv.x)*42.);
+        vec3 c=kadifeRenk(E,vM,NoV,vec3(kabar*(.35+.65*dikis)));
+        gl_FragColor=vec4(c,1.); ${SON} }`
+  });
+}
+/* Köşe ışıklı kadife: örtü, perde, puf. */
+export function kumasMat(doku) {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { kadife: { value: doku.kadife } },
+    vertexShader: `attribute vec3 aIsik; varying vec3 vI,vW,vN; varying vec2 vM; void main(){ vI=aIsik; vM=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK}${KADIFE} varying vec3 vI,vW,vN; varying vec2 vM;
+      void main(){ vec3 V=normalize(cameraPosition-vW), N=normalize(vN); if(!gl_FrontFacing) N=-N; float NoV=clamp(dot(N,V),0.,1.);
+        vec3 c=kadifeRenk(vI,vM,NoV,vec3(1.1)); gl_FragColor=vec4(c,1.); ${SON} }`
+  });
+}
+const MERMER = `
+uniform sampler2D mermer;
+vec3 mermerRenk(vec2 m, out float puruz){
+  vec3 t=texture2D(mermer,m).rgb; float s=clamp((t.r-.5)*2.1+.5,0.,1.);
+  vec3 c=mix(vec3(.115,.074,.058),vec3(.40,.292,.222),s);
+  c=mix(c,vec3(.80,.64,.48),t.g*.62); puruz=t.b; return c; }`;
+/* Zemin: gerçek düzlem yansıması + cila farkı + pirinç kakma halkalar. */
+export function zeminMat(doku, isik, oda) {
+  return new ShaderMaterial({
+    defines: { ORNEK: 9, [oda.tip === "yuvarlak" ? "YUVARLAK" : "DIKDORTGEN"]: 1 },
+    uniforms: { mermer: { value: doku.mermer }, isik: { value: isik.zemin }, yansi: { value: null }, yM: { value: new Matrix4() }, R: { value: oda.R || 0 }, N: { value: oda.N || 0 }, guc: { value: 1 }, boy: { value: new Vector2(1, 1) } },
+    vertexShader: `uniform mat4 yM; varying vec4 vY; varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vY=yM*w; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK}${MERMER}
+      uniform sampler2D isik,yansi; uniform float R,N,guc; uniform vec2 boy; varying vec4 vY; varying vec3 vW;
+      vec2 ust(float r,float a){ return vec2(.5+r*cos(a)/16., .5+r*sin(a)/16.); }
+      void main(){
+        vec2 p=vec2(vW.x,-vW.z); float r=length(p), a=atan(p.y,p.x);
+        #ifdef YUVARLAK
+          vec3 dis=texture2D(isik,ust(clamp(8.-(R-r),0.,7.96),a*N/12.)).rgb, ic=texture2D(isik,ust(min(r,7.9),a)).rgb;
+          vec3 E=ac(mix(ic,dis,smoothstep(3.2,4.6,r)),${f(ENCOK.zemin)});
+          float kakma=0.; kakma=max(kakma,1.-smoothstep(.016,.021,abs(r-2.75))); kakma=max(kakma,1.-smoothstep(.030,.036,abs(r-(R-1.15))));
+          float dilim=N>0.?a/(2.*PI/N)+.5:0.;
+          vec2 kare; float derz;
+          if(r>2.75&&r<R-1.15){ float hal=floor((r-2.75)/((R-1.15-2.75)/2.)); float kay=hal*.5; float s=dilim+kay; kare=vec2(floor(s),hal+3.); float w=fract(s); derz=min(min(w,1.-w)*r*2.*PI/N, abs(r-(2.75+(R-3.9)/2.))); }
+          else { float s=dilim*(r<2.75?.5:1.); kare=vec2(floor(s),r<2.75?1.:9.); float w=fract(s); derz=min(w,1.-w)*r*2.*PI/N*(r<2.75?2.:1.); }
+        #else
+          vec3 E=ac(texture2D(isik,vec2(vW.x,vW.z)*0.+.5).rgb,${f(ENCOK.zemin)}); float kakma=0.; vec2 kare=floor(p/1.4); vec2 w=fract(p/1.4); float derz=min(min(w.x,1.-w.x),min(w.y,1.-w.y))*1.4;
+        #endif
+        float h=hash(kare); float d=floor(h*4.)*PI*.5; vec2 m=mat2(cos(d),-sin(d),sin(d),cos(d))*p*.19+vec2(h*7.3,h*3.1);
+        float puruz; vec3 alb=mermerRenk(m,puruz)*(.86+.28*hash(kare+3.));
+        alb*=.45+.55*smoothstep(.002,.007,derz);
+        vec3 V=cameraPosition-vW; float uz=length(V); V/=uz; float NoV=clamp(V.y,0.,1.);
+        vec2 y=vY.xy/vY.w; float jit=ign(gl_FragCoord.xy);
+        vec3 S=vec3(0.); float top=0.;
+        float yay=(.006+.030*puruz)*mix(1.,.45,clamp(uz/14.,0.,1.)), lod=.4+puruz*1.8;
+        for(int i=0;i<ORNEK;i++){ float t=(float(i)+jit)/float(ORNEK)*2.-1.; float ag=exp(-t*t*2.2);
+          vec2 o=vec2((hash(vec2(float(i),jit))-.5)*.32, t)*yay*vec2(boy.y/boy.x,1.)*1.6;
+          S+=min(textureLod(yansi,y+o,lod).rgb,vec3(9.))*ag; top+=ag; }
+        S/=top;
+        float fr=mix(.075,.92,pow(1.-NoV,3.6))*(1.-.35*puruz)*guc;
+        vec3 c=alb*E/PI*2.1*(1.-fr*.6)+S*fr*vec3(1.,.95,.9);
+        vec3 altin=vec3(.92,.62,.34); c=mix(c,altin*(S*.62+E*.10),kakma);
+        gl_FragColor=vec4(c,1.); ${SON} }`
+  });
+}
+/* Sıva ve tavan: düz renk x ışık haritası (üstten görünüş). */
+export function tavanMat(isik, oda, kubbe) {
+  return new ShaderMaterial({
+    side: DoubleSide, uniforms: { isik: { value: kubbe ? isik.kubbe : isik.tavan }, R: { value: oda.R }, N: { value: oda.N } },
+    vertexShader: `varying vec3 vW; varying vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK} uniform sampler2D isik; uniform float R,N; varying vec3 vW; varying vec2 vU;
+      void main(){ ${kubbe ? `vec3 E=ac(texture2D(isik,vU).rgb,${f(ENCOK.kubbe)}); vec3 alb=vec3(.40,.275,.195);` : `
+        vec2 p=vec2(vW.x,-vW.z); float r=length(p), a=atan(p.y,p.x)*N/12.; r=clamp(8.-(R-r),5.40,7.96);
+        vec3 E=ac(texture2D(isik,vec2(.5+r*cos(a)/16.,.5+r*sin(a)/16.)).rgb,${f(ENCOK.tavan)}); vec3 alb=vec3(.44,.315,.225);`}
+        gl_FragColor=vec4(alb*E/PI*2.1,1.); ${SON} }`
+  });
+}
+/* Altın: ortam yansıması + eserin üstündeki lambadan gelen gerçek yönlü ışık (aLamba: lambanın dünya konumu). */
+export function altinMat(renk, puruz, cevre) {
+  const m = new MeshStandardMaterial({ color: new Color(renk), metalness: 1, roughness: puruz, envMap: cevre, envMapIntensity: 1.25, side: FrontSide });
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aLamba; varying vec4 vLamba; varying vec3 vDunya;")
+      .replace("#include <project_vertex>", "#include <project_vertex>\nvLamba=aLamba; vDunya=(modelMatrix*vec4(transformed,1.)).xyz;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vLamba; varying vec3 vDunya;")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor*=.88+.24*fract(sin(dot(floor(vDunya*vec3(90.,420.,90.)),vec3(12.9,78.2,37.7)))*4375.5);")
+      .replace("#include <lights_fragment_begin>", `#include <lights_fragment_begin>
+        if(vLamba.w>0.){ vec3 l=vLamba.xyz-vDunya; float d2=max(dot(l,l),.02); IncidentLight il; il.color=vec3(1.,.74,.47)*vLamba.w/d2; il.visible=true; il.direction=normalize((viewMatrix*vec4(l,0.)).xyz);
+          RE_Direct(il,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight); }`);
+  };
+  return m;
+}
+/* Kaide mermeri: ışık haritası üst yüzde, yanlarda alttaki şerit ışığın sönümü. */
+export function kaideMat(doku, isik, cevre, yaricap, tepe) {
+  const m = new MeshStandardMaterial({ color: 0xffffff, metalness: 0, roughness: .22, envMap: cevre, envMapIntensity: 1 });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.mermer = { value: doku.mermer }; s.uniforms.kIsik = { value: isik.kaide };
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDunya, vDN;").replace("#include <project_vertex>", "#include <project_vertex>\nvDunya=(modelMatrix*vec4(transformed,1.)).xyz; vDN=normalize(mat3(modelMatrix)*normal);");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vDunya, vDN; uniform sampler2D kIsik;\n${MERMER}\nvec3 kE;`)
+      .replace("#include <map_fragment>", `float kp; bool ustu=vDN.y>.6; float aci=atan(vDunya.z,vDunya.x);
+        diffuseColor.rgb=mermerRenk(ustu?vDunya.xz*.23+.31:vec2(aci*${f(yaricap)}*.23,vDunya.y*.23+.6),kp)*1.25;
+        vec3 kt=texture2D(kIsik,vec2(.5+vDunya.x/${f(yaricap * 2)},.5-vDunya.z/${f(yaricap * 2)})).rgb;
+        kE=ustu?kt*kt*${f(ENCOK.kaide)}:vec3(1.,.72,.46)*(.55+1.5*smoothstep(0.,${f(tepe)},vDunya.y)*.55+5.*exp(-max(vDunya.y-.07,0.)*9.));`)
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.directDiffuse=vec3(0.); reflectedLight.indirectDiffuse=kE*BRDF_Lambert(material.diffuseColor)*2.1;");
+  };
+  return m;
+}
+/* Eser: fotoğrafın rengi bozulmaz; yalnızca lambadan aşağı doğru hafifçe söner. */
+export function eserMat(oran, cerceveOran, butun) {
+  const u = { harita: { value: null }, oran: { value: oran }, cer: { value: cerceveOran }, acilma: { value: 0 }, vurgu: { value: 0 }, butun: { value: butun ? 1 : 0 } };
+  return new ShaderMaterial({
+    uniforms: u, toneMapped: false,
+    vertexShader: `varying vec2 vUv; varying vec3 vW,vN; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK} uniform sampler2D harita; uniform float oran,cer,acilma,vurgu,butun; varying vec2 vUv; varying vec3 vW,vN;
+      void main(){ float k=oran/cer; vec2 o=vec2(1.); bool sig=butun>.5||k>1.28||k<.78;
+        if(sig) o=k>1.?vec2(1.,k):vec2(1./k,1.); else o=k>1.?vec2(1./k,1.):vec2(1.,k);
+        vec2 q=(vUv-.5)*o+.5; vec2 kn=step(vec2(0.),q)*step(q,vec2(1.)); float ic=kn.x*kn.y;
+        vec3 c=mix(vec3(.018,.009,.010), texture2D(harita,q).rgb, ic*acilma);
+        float yakin=1.-vUv.y; float g=mix(1.10,.70,smoothstep(0.,1.,yakin))*(1.-.10*pow(abs(vUv.x-.5)*2.,3.));
+        c*=g*(1.+.12*vurgu)*vec3(1.,.972,.935);
+        vec2 kk=min(vUv,1.-vUv)*vec2(cer,1.); c*=.55+.45*smoothstep(0.,.018,min(kk.x,kk.y));
+        vec3 V=normalize(cameraPosition-vW); float fr=pow(1.-clamp(dot(vN,V),0.,1.),5.); c+=vec3(.10,.055,.035)*fr;
+        gl_FragColor=vec4(c,1.); #include <colorspace_fragment>
+        gl_FragColor.rgb+=(ign(gl_FragCoord.xy)-.5)/255.; }`.replace("; #include", ";\n#include")
+  });
+}
