@@ -20,6 +20,7 @@ IG = V["instagram"]
 ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
 SURUM = re.search(r"stil\.css\?v=(\d+)", ana).group(1)  # ortak dosyaların sürümü ana sayfadan okunur
 CS = str(V.get("surum", 1))  # Content Studio'nun kendi dosyalarının sürümü
+G3 = re.search(r"galeri3b\.js\?v=(\d+)", open(os.path.join(KOK, "gallery.html"), encoding="utf-8").read()).group(1)  # 3B galerinin sürümü
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 e = html.escape
 
@@ -122,6 +123,7 @@ def blok(b):
 
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
+    galeri = f'\n<link rel="stylesheet" href="/galeri3b/galeri3b.css?v={G3}">\n<script type="module" src="/galeri3b/galeri3b.js?v={G3}"></script>' if "data-g3b" in govde else ""
     ld = f'\n<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>' if veri else ""
     return f"""<!DOCTYPE html>
 <html lang="tr">
@@ -149,7 +151,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
-<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">
+<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}
 <script src="/site.js?v={SURUM}" defer></script>
 <script src="/content-studio/studio.js?v={CS}" defer></script>{ld}
 </head>
@@ -223,6 +225,34 @@ def takvim():
 </section>"""
 
 
+def salon():
+    """3B galerinin (galeri3b/) bu sayfadaki sergisi: serilerin fotoğrafları ve yazı kapakları. WebGL yoksa aynı liste düz galeri kalır."""
+    def eser(g, kat, ad, metin, alt, yol, bag, kendi):
+        w, h, k = (1080, 1350, 540) if g in KATG else (1200, 960, 720)
+        kunye = "Kendi projemizin ekranı" if kendi else "Fotoğraf: Unsplash arşivi, CC0 lisansı"
+        return (f'<li data-kategori="{e(kat)}" data-kunye="{kunye}" data-orta="/img/cs/{g}.webp"{" data-butun" if kendi else ""}><a href="/img/cs/{g}.webp"><img src="/img/cs/{g}-k.webp" width="{k}" height="{h * k // w}" loading="lazy" decoding="async" alt="{e(alt)}"></a>'
+                f'<h3>{e(ad)}</h3><p>{e(metin)}</p><a class="g3b-bag" href="{yol}">{bag}</a></li>')
+    seri = [eser(k["gorsel"], "Seri", k["ad"], k["kisa"], k["alt"], f'/content-studio/{k["kod"]}', "Seriyi açın", False) for k in V["kategoriler"] if k["kod"] != "project-showcase"]
+    yazi = [eser(i["gorsel"], KAT[i["kategori"]]["ad"], i["baslik"], i["ozet"], i["alt"], f'/content-studio/{i["slug"]}', "Yazıyı okuyun", i["kategori"] in ACIK) for i in V["icerikler"] if not i["gorsel"].startswith("bolunmus")]
+    # dik seri fotoğrafları yazıların arasına dağılır
+    sira = []
+    for n, y in enumerate(yazi):
+        sira.append(y)
+        if n % 3 == 1 and seri: sira.append(seri.pop(0))
+    liste = "\n   ".join(sira + seri)
+    return f"""<section class="cs-salon" id="salon">
+ <div class="in cs-genis">
+  <div class="cs-bas"><h2>Yazıların arasında yürüyün</h2><p>Serilerin fotoğrafları ve projelerimizin ekranları aynı salonda asılı. Bir esere dokunun, oradan yazısını açın.</p></div>
+ </div>
+ <div class="g3b" data-g3b data-ust="Content Studio" data-baslik="Sergi salonuna girin" role="region" aria-label="Content Studio sergisi">
+  <ol class="g3b-liste">
+   {liste}
+  </ol>
+ </div>
+ <div class="in cs-genis"><p class="cs-salon-not"><a href="/gallery">Büyük galeriyi gezin</a></p></div>
+</section>"""
+
+
 def ana_sayfa():
     diz = "".join(f"""
    <li class="cs-dizi-oge{' acik' if n == 0 else ''}"><a href="/content-studio/{k['kod']}">
@@ -272,6 +302,8 @@ def ana_sayfa():
   <div class="cs-bos" hidden><p>Bu aramaya uyan yazı yok.</p><button class="pill acik" type="button">Bütün yazıları gösterin</button></div>
  </div>
 </section>
+
+{salon()}
 
 {takvim()}
 

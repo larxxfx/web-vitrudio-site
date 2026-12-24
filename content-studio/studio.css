@@ -202,6 +202,11 @@
  .cs-kapat{position:fixed}
 }
 
+/* 3B sergi: salonun kendisi galeri3b/ klasöründen gelir */
+.cs-salon{padding-bottom:clamp(64px,8vw,112px)}
+.cs-salon-not{margin-top:22px}
+.cs-salon-not a{display:inline-flex;align-items:center;min-height:44px;color:#F6E3BE;font-weight:500;text-decoration:underline;text-decoration-color:var(--sampanya);text-underline-offset:5px}
+
 /* Yayın takvimi: krem zeminde haftalık partisyon */
 .cs-takvim{background:var(--krem);color:var(--yazi);padding-block:clamp(72px,9vw,128px)}
 .cs .cs-takvim h2,.cs .cs-takvim h3{color:var(--bordo-koyu)}
