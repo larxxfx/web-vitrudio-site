@@ -15,6 +15,10 @@ D = [yum((d + d[:, ::-1]) / 2, .8) for d in D]                        # panel ay
 h, w = D[0].shape[:2]
 yaz("duvar", np.vstack([np.hstack([D[0], D[1]]), np.hstack([D[2], D[3]])]), 92)
 for ad in ("zemin", "tavan", "kubbe", "kaide"): yaz(ad, yum(np.load(f"{P}/{ad}.npy"), {"zemin": 1.3, "tavan": 3.2, "kubbe": 5, "kaide": .9}[ad]), 88)
+for ad in ("s_zemin", "s_tavan", "s_havuz"):                            # kare salon: sağ sol aynalı
+    a = np.load(f"{P}/{ad}.npy")[..., :3]; a = (a + a[:, ::-1]) / 2
+    if ad == "s_tavan": m = nd.gaussian_filter((a.sum(2) > 1e-4).astype(float), 5)[..., None]; a = a / np.maximum(m, .05)     # ortadaki havuz boş: kenarı karartmasın
+    yaz(ad.replace("_", ""), yum(a, {"s_zemin": 1.4, "s_tavan": 5, "s_havuz": 2}[ad]), 88)
 # cisim.bin: [parça sayısı] sonra her parça: köşe, üçgen sayısı, sınır kutusu, konum u16, ışık u8, dizin u16
 o = open(f"{C}/cisim.bin", "wb"); o.write(struct.pack("<I", 2))
 for ad in ("ortu", "heykel"):

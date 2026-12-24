@@ -72,11 +72,15 @@ vec3 mermerRenk(vec2 m, out float puruz){
 /* Zemin: gerçek düzlem yansıması + cila farkı + pirinç kakma halkalar. */
 export function zeminMat(doku, isik, oda) {
   return new ShaderMaterial({
-    defines: { ORNEK: 12, [oda.tip === "yuvarlak" ? "YUVARLAK" : "DIKDORTGEN"]: 1 },
-    uniforms: { mermer: { value: doku.mermer }, isik: { value: isik.zemin }, yansi: { value: null }, yM: { value: new Matrix4() }, R: { value: oda.R || 0 }, N: { value: oda.N || 0 }, guc: { value: 1 }, boy: { value: new Vector2(1, 1) } },
-    vertexShader: `uniform mat4 yM; varying vec4 vY; varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vY=yM*w; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    defines: { ORNEK: 12, ...(oda.kapi ? { KAPILI: 1, KAPI: oda.kapi.toFixed(1) } : {}), [oda.tip === "yuvarlak" ? "YUVARLAK" : "DIKDORTGEN"]: 1 },
+    uniforms: { mermer: { value: doku.mermer }, isik: { value: oda.tip === "yuvarlak" ? isik.zemin : isik.szemin }, yansi: { value: null }, yM: { value: new Matrix4() }, R: { value: oda.R || 0 }, N: { value: oda.N || 0 }, guc: { value: 1 }, boy: { value: new Vector2(1, 1) } },
+    vertexShader: `uniform mat4 yM; varying vec4 vY; varying vec3 vW; varying vec4 vL; void main(){ mat4 M=modelMatrix;
+      #ifdef USE_INSTANCING
+        M=M*instanceMatrix;
+      #endif
+        vec4 w=M*vec4(position,1.); vL=vec4(position.x,-(position.z+4.19),M[3][0],M[3][2]); vW=w.xyz; vY=yM*w; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `${ORTAK}${MERMER}
-      uniform sampler2D isik,yansi; uniform float R,N,guc; uniform vec2 boy; varying vec4 vY; varying vec3 vW;
+      uniform sampler2D isik,yansi; uniform float R,N,guc; uniform vec2 boy; varying vec4 vY,vL; varying vec3 vW;
       vec2 ust(float r,float a){ return vec2(.5+r*cos(a)/16., .5+r*sin(a)/16.); }
       void main(){
         vec2 p=vec2(vW.x,-vW.z); float r=length(p), a=atan(p.y,p.x);
@@ -89,7 +93,9 @@ export function zeminMat(doku, isik, oda) {
           if(r>2.75&&r<R-1.15){ float hal=floor((r-2.75)/((R-1.15-2.75)/2.)); float kay=hal*.5; float s=dilim+kay; kare=vec2(floor(s),hal+3.); float w=fract(s); derz=min(min(w,1.-w)*r*2.*PI/N, abs(r-(2.75+(R-3.9)/2.))); }
           else { float s=dilim*(r<2.75?.5:1.); kare=vec2(floor(s),r<2.75?1.:9.); float w=fract(s); derz=min(w,1.-w)*r*2.*PI/N*(r<2.75?2.:1.); }
         #else
-          float pay=.004; vec3 E=ac(texture2D(isik,vec2(vW.x,vW.z)*0.+.5).rgb,${f(ENCOK.zemin)}); float kakma=0.; vec2 kare=floor(p/1.4); vec2 w=fract(p/1.4); float derz=min(min(w.x,1.-w.x),min(w.y,1.-w.y))*1.4;
+          p=vL.xy; vec3 E=ac(texture2D(isik,p/8.38+.5).rgb,${f(ENCOK.szemin || 1)}); float uz0=distance(cameraPosition,vW), pay=uz0*.0011/max(.06,(cameraPosition.y-vW.y)/uz0);
+          vec2 kn=4.19-abs(p); float dv=min(kn.x,kn.y), kakma=(1.-smoothstep(.022-pay,.028+pay,abs(dv-.95)))*min(1.,.045/(pay+.01));
+          vec2 kq=dv>.95?p/1.62+.5:vec2(kn.x<kn.y?p.y:p.x,0.)/1.62; vec2 kare=floor(kq)+vec2(dv>.95?0.:kn.x<kn.y?20.*sign(p.x):50.*sign(p.y))+floor(vL.zw); vec2 w=fract(kq); float derz=min(min(w.x,1.-w.x),dv>.95?min(w.y,1.-w.y):9.)*1.62;
         #endif
         float h=hash(kare); float d=floor(h*4.)*PI*.5; vec2 m=mat2(cos(d),-sin(d),sin(d),cos(d))*p*.19+vec2(h*7.3,h*3.1);
         float puruz; vec3 alb=mermerRenk(m,puruz)*(.86+.28*hash(kare+3.));
@@ -105,7 +111,13 @@ export function zeminMat(doku, isik, oda) {
         float fr=mix(.07,.78,pow(1.-NoV,3.4))*(1.-.35*puruz)*guc;
         vec3 c=alb*(E+vec3(.10,.07,.05))/PI*2.7*(1.-fr*.5)+S*fr*vec3(1.,.95,.9);
         #ifdef YUVARLAK
-          float k1=exp(-max(R-.05-r,0.)*(5.+9.*NoV)), k2=r>1.5?exp(-max(r-1.5,0.)*(5.+9.*NoV)):0.; c+=vec3(1.,.80,.58)*(k1*.75+k2*.6)*(.35+.65*fr)*guc;   // yere yakın ışık şeritlerinin parlaması
+          float k1=exp(-max(R-.05-r,0.)*(5.+9.*NoV)), k2=r>1.5?exp(-max(r-1.5,0.)*(5.+9.*NoV)):0.; 
+          #ifdef KAPILI
+            float kq2=abs(fract((a+PI*.5)/(2.*PI)*KAPI+.5)-.5)*2.*PI/KAPI*r; k1*=smoothstep(1.2,1.5,kq2);   // açık kapıda ışık şeridi yok
+          #endif
+          c+=vec3(1.,.80,.58)*(k1*.75+k2*.6)*(.35+.65*fr)*guc;   // yere yakın ışık şeritlerinin parlaması
+        #else
+          float on=p.y<0.&&abs(p.x)<1.4?9.:kn.y, k1=exp(-max(min(kn.x,on)-.05,0.)*(5.+9.*NoV)); c+=vec3(1.,.80,.58)*k1*.75*(.35+.65*fr)*guc;
         #endif
         vec3 altin=vec3(.93,.72,.46); c=mix(c,altin*(S*.55+E*.16+.045),kakma);
         gl_FragColor=vec4(c,1.); ${SON} }`
@@ -114,13 +126,26 @@ export function zeminMat(doku, isik, oda) {
 /* Sıva ve tavan: düz renk x ışık haritası (üstten görünüş). */
 export function tavanMat(isik, oda, kubbe) {
   return new ShaderMaterial({
-    side: DoubleSide, uniforms: { isik: { value: kubbe ? isik.kubbe : isik.tavan }, R: { value: oda.R }, N: { value: oda.N } },
-    vertexShader: `varying vec3 vW; varying vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    side: DoubleSide, uniforms: { isik: { value: oda.tip === "kare" ? (kubbe ? isik.shavuz : isik.stavan) : kubbe ? isik.kubbe : isik.tavan }, R: { value: oda.R }, N: { value: oda.N } },
+    vertexShader: `varying vec3 vW; varying vec2 vU; void main(){ mat4 M=modelMatrix;
+      #ifdef USE_INSTANCING
+        M=M*instanceMatrix;
+      #endif
+        vec4 w=M*vec4(position,1.); vW=w.xyz; vU=${oda.tip === "kare" ? `vec2(position.x,-(position.z+4.19))/${kubbe ? "5.7" : "8.38"}+.5` : "uv"}; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `${ORTAK} uniform sampler2D isik; uniform float R,N; varying vec3 vW; varying vec2 vU;
-      void main(){ ${kubbe ? `vec3 E=ac(texture2D(isik,vU).rgb,${f(ENCOK.kubbe)}); vec3 alb=vec3(.40,.275,.195);` : `
+      void main(){ ${oda.tip === "kare" ? `vec3 E=ac(texture2D(isik,vU).rgb,${f((kubbe ? ENCOK.shavuz : ENCOK.stavan) || 1)}); vec3 alb=vec3(.44,.315,.225);` : kubbe ? `vec3 E=ac(texture2D(isik,vU).rgb,${f(ENCOK.kubbe)}); vec3 alb=vec3(.40,.275,.195);` : `
         vec2 p=vec2(vW.x,-vW.z); float r=length(p), a=atan(p.y,p.x)*N/12.; r=clamp(8.-(R-r),5.40,7.96);
         vec3 E=ac(texture2D(isik,vec2(.5+r*cos(a)/16.,.5+r*sin(a)/16.)).rgb,${f(ENCOK.tavan)}); vec3 alb=vec3(.44,.315,.225);`}
         gl_FragColor=vec4(alb*E/PI*2.1,1.); ${SON} }`
+  });
+}
+/* Duvardaki altın harfler. */
+export function yaziMat(doku) {
+  return new ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { yazi: { value: doku } },
+    vertexShader: `varying vec2 vU; varying vec3 vW; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `${ORTAK} uniform sampler2D yazi; varying vec2 vU; varying vec3 vW;
+      void main(){ float a=texture2D(yazi,vU).a; if(a<.01) discard; float y=(vW.y-4.)/.34; gl_FragColor=vec4(mix(vec3(.46,.29,.13),vec3(.98,.72,.42),clamp(y,0.,1.)),a); ${SON} }`
   });
 }
 /* Altın: ortam yansıması + eserin üstündeki lambadan gelen gerçek yönlü ışık (aLamba: lambanın dünya konumu). */
@@ -130,7 +155,7 @@ export function altinMat(renk, puruz, cevre) {
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aLamba; varying vec4 vLamba; varying vec3 vDunya;")
       .replace("#include <project_vertex>", "#include <project_vertex>\nvLamba=aLamba; vDunya=(modelMatrix*vec4(transformed,1.)).xyz;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vLamba; varying vec3 vDunya;")
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor*=.88+.24*fract(sin(dot(floor(vDunya*vec3(90.,420.,90.)),vec3(12.9,78.2,37.7)))*4375.5);")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor*=.95+.10*fract(sin(dot(floor(vDunya*vec3(140.,700.,140.)),vec3(12.9,78.2,37.7)))*4375.5);")
       .replace("#include <lights_fragment_begin>", `#include <lights_fragment_begin>
         if(vLamba.w>0.){ vec3 l=vLamba.xyz-vDunya; float d2=max(dot(l,l),.02); IncidentLight il; il.color=vec3(1.,.84,.64)*vLamba.w/d2; il.visible=true; il.direction=normalize((viewMatrix*vec4(l,0.)).xyz);
           RE_Direct(il,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight); }`);

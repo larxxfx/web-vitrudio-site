@@ -12,10 +12,12 @@ for sayfa, liste in veri.items():
     yol = os.path.join(KOK, sayfa)
     if sayfa == "_" or not os.path.exists(yol): continue
     s = []
+    no = 0
     for e in liste:
+        if "salon" in e: no += 1; s.append(f'  <li class="g3b-salon" id="salon-{no}"><h2><span>{no:02d}</span> {escape(e["salon"])}</h2><p>{escape(e["yazi"])}</p></li>'); continue
         f = "/galeri3b/foto/" + e["dosya"]; w, h = boy(KOK + f + "-k.webp"); k = e.get("kunye", "Fotoğraf: Unsplash arşivi, CC0 lisansı")
-        oz = "".join(f' data-{a}="{escape(str(e[a]))}"' for a in ("kategori", "tarih", "salon") if e.get(a)) + (" data-butun" if e.get("butun") else "")
+        oz = "".join(f' data-{a}="{escape(str(e[a]))}"' for a in ("kategori", "tarih") if e.get(a)) + (" data-butun" if e.get("butun") else "")
         bag = f'<a class="g3b-bag" href="{escape(e["bag"][0])}">{escape(e["bag"][1])}</a>' if e.get("bag") else ""
         s.append(f'  <li{oz} data-kunye="{escape(k)}" data-orta="{f}-o.webp"><a href="{f}-b.webp"><img src="{f}-k.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{escape(e["alt"])}"></a><h3>{escape(e["ad"])}</h3><p>{escape(e["yazi"])}</p>{bag}</li>')
     t = open(yol, encoding="utf-8").read(); y = re.sub(r"(<!--eserler-->).*?(<!--/eserler-->)", lambda m: m[1] + "\n" + "\n".join(s) + "\n " + m[2], t, flags=re.S)
-    if y != t: open(yol, "w", encoding="utf-8").write(y); print(sayfa, len(s), "eser yazıldı")
+    if y != t: open(yol, "w", encoding="utf-8").write(y); print(sayfa, len(s) - no, "eser,", no, "salon yazıldı")
