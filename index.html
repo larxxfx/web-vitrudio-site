@@ -22,15 +22,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="stil.css?v=14">
+<script src="site.js?v=14" defer></script>
 </head>
 <body>
 <a class="atla" href="#ana">İçeriğe geç</a>
 
 <header class="bar">
  <nav class="in" aria-label="Ana menü">
-  <a class="logo" href="#ust" aria-label="VİTRUDİO ana sayfa"><img src="img/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
+  <a class="logo" href="#ust" aria-label="VİTRUDİO ana sayfa"><img src="img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
   <div class="links" id="menu">
    <a href="#hizmetler">Hizmetler</a>
    <a href="#isler">İşler</a>
@@ -45,9 +45,13 @@
 
 <main id="ana">
 <section class="hero" id="ust">
- <svg class="cizgiler" viewBox="0 0 1200 760" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <circle cx="600" cy="380" r="300"/><circle cx="600" cy="380" r="470"/>
+ <svg class="cizgiler hareketli" viewBox="0 0 1200 760" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <circle class="cember dis" cx="600" cy="380" r="470"/>
+  <circle class="cember ic" cx="600" cy="380" r="300"/>
   <path d="M120 0V760M1080 0V760"/>
+  <path class="isik" d="M120 0V760M1080 760V0"/>
+  <g class="yorunge"><path class="yildiz" d="M1070 380l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/></g>
+  <g class="yorunge ters"><path class="yildiz kucuk" d="M300 380l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
  </svg>
  <div class="in center">
   <p class="ust-baslik" data-r>Web tasarım stüdyosu</p>
@@ -55,17 +59,36 @@
   <p class="sub" data-r>Markanız için özgün web tasarımları, güçlü dijital kimlikler ve geleceğe yönelik yaratıcı çözümler.</p>
   <div class="cta" data-r><a class="pill" href="#isler">Projelerimizi keşfedin</a><a class="link" data-wa href="#iletisim">Projenizi başlatalım</a></div>
  </div>
- <!-- Ekranlarda sırayla gösterilen işler. Yeni iş eklemek için aynı ölçüde (tablet 1180x820, telefon 500x900) bir <img> ekleyin. -->
- <div class="in stage" data-r>
-  <div class="tablet"><div class="ekran" data-donen="5200">
-   <img class="on" data-luevra src="img/vitrin.webp" width="1180" height="820" fetchpriority="high" alt="CASE DE LUEVRA sitesinin ana sayfası: bordo kadife zemin üzerinde marka logosu ve menü">
-   <img src="img/karolivia-masa.webp" width="1180" height="820" decoding="async" alt="KAROLIVIA zeytinyağı sitesinin ana sayfası: zeytin bahçesi önünde cam şişe">
-  </div></div>
-  <div class="phone"><div class="ekran" data-donen="5200" data-gecik="2600">
-   <img class="on" src="img/karolivia-tel.webp" width="500" height="900" decoding="async" alt="KAROLIVIA sitesinin telefondaki görünümü">
-   <img src="img/kats-tel.webp" width="500" height="900" decoding="async" alt="KATS çalışma takip uygulamasının açılış ekranı">
-   <img data-luevra src="img/telefon.webp" width="500" height="900" decoding="async" alt="CASE DE LUEVRA sitesinin telefondaki görünümü">
-  </div></div>
+ <!-- Açılıştaki işler: parmakla kaydırılır. Yeni iş için bir .slayt bloğu ekleyin (tablet 2360x1640, telefon 1000x1800). -->
+ <div class="in sahne" data-r>
+ <div class="kaydir" tabindex="0" role="region" aria-roledescription="kaydırmalı vitrin" aria-label="İşlerimiz; ok tuşlarıyla ya da parmakla kaydırın">
+  <div class="slayt" role="group" aria-roledescription="slayt" data-ad="CASE DE LUEVRA" data-luevra>
+   <div class="stage">
+    <div class="tablet"><img src="img/v2/luevra-masa.webp" width="2360" height="1640" fetchpriority="high" alt="CASE DE LUEVRA sitesinin masaüstü görünümü: bordo kadife zeminde mermer kaide üzerinde kılıflar"></div>
+    <div class="phone"><img src="img/v2/luevra-tel.webp" width="1000" height="1800" fetchpriority="high" alt="CASE DE LUEVRA sitesinin telefondaki görünümü"></div>
+   </div>
+   <p class="slayt-ad">CASE DE LUEVRA · E-ticaret vitrini</p>
+  </div>
+  <div class="slayt" role="group" aria-roledescription="slayt" data-ad="KAROLIVIA">
+   <div class="stage">
+    <div class="tablet"><img src="img/v2/karolivia-masa.webp" width="2360" height="1640" loading="lazy" decoding="async" alt="KAROLIVIA zeytinyağı sitesinin masaüstü görünümü: zeytin dalları önünde cam şişe"></div>
+    <div class="phone"><img src="img/v2/karolivia-tel.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="KAROLIVIA sitesinin telefondaki görünümü"></div>
+   </div>
+   <p class="slayt-ad">KAROLIVIA · Kendi projemiz</p>
+  </div>
+  <div class="slayt" role="group" aria-roledescription="slayt" data-ad="KATS">
+   <div class="stage">
+    <div class="tablet"><img src="img/v2/kats-masa.webp" width="2360" height="1640" loading="lazy" decoding="async" alt="KATS uygulamasının iki ekranı: açılış ve hedef belirleme"></div>
+    <div class="phone"><img src="img/v2/kats-hedef.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="KATS uygulamasında hedef belirleme adımı"></div>
+   </div>
+   <p class="slayt-ad">KATS · Kendi projemiz</p>
+  </div>
+ </div>
+ <div class="vitrin-kontrol">
+  <button class="ok-dugme geri" type="button" aria-label="Önceki iş"></button>
+  <div class="noktalar" role="tablist" aria-label="İş seçin"></div>
+  <button class="ok-dugme ileri" type="button" aria-label="Sonraki iş"></button>
+ </div>
  </div>
 </section>
 
@@ -77,22 +100,22 @@
   </div>
   <div class="hizmetler">
    <article class="hizmet" data-r>
-    <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="10" width="104" height="70" rx="6"/><path d="M8 24H112"/><circle cx="18" cy="17" r="2"/><circle cx="26" cy="17" r="2"/><path class="a" d="M22 40H70M22 50H58"/><rect class="a" x="22" y="58" width="26" height="10" rx="5"/><rect x="78" y="36" width="22" height="34" rx="3"/></svg>
+    <figure class="hizmet-gorsel"><img src="img/v2/hizmet-web-k.webp" srcset="img/v2/hizmet-web-k.webp 360w, img/v2/hizmet-web.webp 512w" sizes="(max-width:560px) 46vw, (max-width:980px) 45vw, 260px" width="512" height="512" loading="lazy" decoding="async" alt="Temsili görsel: mermer masada dizüstü ve telefonda açık bir web sitesi"></figure>
     <h3>Web tasarım ve geliştirme</h3>
     <p>Telefonda hızlı açılan, ziyaretçiyi doğru sayfaya götüren siteler.</p>
    </article>
    <article class="hizmet" data-r>
-    <svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="34"/><path d="M26 45H94M60 11V79"/><path class="a" d="M42 26L60 66L78 26"/><path class="a" d="M60 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
+    <figure class="hizmet-gorsel"><img src="img/v2/hizmet-marka-k.webp" srcset="img/v2/hizmet-marka-k.webp 360w, img/v2/hizmet-marka.webp 512w" sizes="(max-width:560px) 46vw, (max-width:980px) 45vw, 260px" width="512" height="512" loading="lazy" decoding="async" alt="Temsili görsel: V harfli bordo dosya, logo çizimi, renk örnekleri ve mühürlü zarf"></figure>
     <h3>Marka kimliği ve görsel tasarım</h3>
     <p>Logo, renk ve yazı dili; markanız her yerde aynı görünür.</p>
    </article>
    <article class="hizmet" data-r>
-    <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 14L60 78"/><path d="M60 16C46 12 28 14 14 20V80C28 74 46 72 60 78"/><path class="a" d="M60 16C74 12 92 14 106 20V80C92 74 74 72 60 78"/><path class="a" d="M74 34c8-2 16-1 22 1M74 46c8-2 16-1 22 1"/></svg>
+    <figure class="hizmet-gorsel"><img src="img/v2/hizmet-deneyim-k.webp" srcset="img/v2/hizmet-deneyim-k.webp 360w, img/v2/hizmet-deneyim.webp 512w" sizes="(max-width:560px) 46vw, (max-width:980px) 45vw, 260px" width="512" height="512" loading="lazy" decoding="async" alt="Temsili görsel: mermer kaidenin üstünde sayfası çevrilen bir katalog ve arkasında galeri ekranı"></figure>
     <h3>Dijital deneyimler</h3>
     <p>Sayfası çevrilen katalog, dönen vitrin gibi akılda kalan bölümler.</p>
    </article>
    <article class="hizmet" data-r>
-    <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="18" width="62" height="44" rx="5"/><path class="a" d="M38 32v16l13-8z"/><path d="M84 30l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="a" d="M100 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M12 72H74"/></svg>
+    <figure class="hizmet-gorsel"><img src="img/v2/hizmet-ai-k.webp" srcset="img/v2/hizmet-ai-k.webp 360w, img/v2/hizmet-ai.webp 512w" sizes="(max-width:560px) 46vw, (max-width:980px) 45vw, 260px" width="512" height="512" loading="lazy" decoding="async" alt="Temsili görsel: video düzenleme ekranı, yapay zekâ çipi, klaket ve fotoğraf makinesi"></figure>
     <h3>Yapay zekâ destekli içerik</h3>
     <p>Kısa video, görsel ve metin taslakları; son kararı birlikte veririz.</p>
    </article>
@@ -102,8 +125,9 @@
 </section>
 
 <section class="sec koyu" id="isler">
+ <div class="kadife" aria-hidden="true"><i></i><i></i><i></i></div>
  <svg class="cizgiler koyu-cizgi" viewBox="0 0 1200 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <circle cx="1040" cy="120" r="260"/><circle cx="1040" cy="120" r="420"/><circle cx="140" cy="820" r="300"/>
+  <circle class="cember" cx="1040" cy="120" r="260"/><circle class="cember" cx="1040" cy="120" r="420"/><circle cx="140" cy="820" r="300"/>
   <path d="M0 300H1200M0 640H1200M300 0V900M900 0V900"/>
   <path class="yildiz" d="M1040 96l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/>
  </svg>
@@ -117,8 +141,8 @@
   <!-- Öne çıkan iş. Yeni bir öne çıkan iş için bu <article class="vaka"> bloğunu kopyalayın. -->
   <article class="vaka" data-luevra>
    <div class="vaka-gorsel" data-r>
-    <figure class="masaustu"><img src="img/vitrin.webp" width="1180" height="820" loading="lazy" alt="CASE DE LUEVRA ana sayfası, masaüstü görünümü"></figure>
-    <figure class="mobil"><img src="img/telefon.webp" width="500" height="900" loading="lazy" alt="CASE DE LUEVRA ana sayfası, telefon görünümü"></figure>
+    <figure class="masaustu"><img src="img/v2/luevra-masa.webp" width="2360" height="1640" loading="lazy" decoding="async" alt="CASE DE LUEVRA ana sayfası, masaüstü görünümü"></figure>
+    <figure class="mobil"><img src="img/v2/luevra-tel.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="CASE DE LUEVRA ana sayfası, telefon görünümü"></figure>
    </div>
    <div class="vaka-metin">
     <div data-r>
@@ -143,8 +167,8 @@
   <div class="projeler">
    <article class="proje" data-r>
     <div class="proje-gorsel">
-     <figure class="masaustu"><img src="img/karolivia-masa.webp" width="1180" height="820" loading="lazy" alt="KAROLIVIA ana sayfası, masaüstü görünümü"></figure>
-     <figure class="mobil"><img src="img/karolivia-tel.webp" width="500" height="900" loading="lazy" alt="KAROLIVIA ana sayfası, telefon görünümü"></figure>
+     <figure class="masaustu"><img src="img/v2/karolivia-masa.webp" width="2360" height="1640" loading="lazy" decoding="async" alt="KAROLIVIA ana sayfası, masaüstü görünümü"></figure>
+     <figure class="mobil"><img src="img/v2/karolivia-tel.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="KAROLIVIA ana sayfası, telefon görünümü"></figure>
     </div>
     <p class="etiket">Kendi projemiz · Tanıtım ve sipariş sitesi</p>
     <h3>KAROLIVIA</h3>
@@ -153,8 +177,8 @@
    </article>
    <article class="proje" data-r>
     <div class="proje-gorsel ikili">
-     <figure class="mobil"><img src="img/kats-tel.webp" width="500" height="900" loading="lazy" alt="KATS uygulamasının açılış ekranı"></figure>
-     <figure class="mobil"><img src="img/kats-hedef.webp" width="500" height="900" loading="lazy" alt="KATS uygulamasında hedef belirleme adımı"></figure>
+     <figure class="mobil"><img src="img/v2/kats-acilis.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="KATS uygulamasının açılış ekranı"></figure>
+     <figure class="mobil"><img src="img/v2/kats-hedef.webp" width="1000" height="1800" loading="lazy" decoding="async" alt="KATS uygulamasında hedef belirleme adımı"></figure>
     </div>
     <p class="etiket">Kendi projemiz · Web uygulaması</p>
     <h3>KATS</h3>
@@ -173,6 +197,57 @@
    <h2>Size uygun paketi seçin.</h2>
    <p class="sub">Ödemenin yarısı başta, yarısı yayından önce.</p>
   </div>
+  <div class="paket-duzen">
+   <div class="paket-sol" id="kucuk-paketler">
+    <div class="paket-etiket" data-r><p class="kicker">Küçük paketler</p><p>Özel günler, kısa videolar ve kişisel sayfalar. Tasarım, metin düzeni ve yayına alma dahil.</p></div>
+    <!-- Küçük paket kartları. Görseli değiştirmek için img/v2 klasörüne kare bir görsel koyun; açılan örnek sayfa varsa "Örneği aç" bağlantısı ekleyin. -->
+    <div class="minis">
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-buket.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: koyu bordo kadife önünde kurdeleli çiçek buketi ve mühürlü mektup"></div>
+    <h4>Dijital buket ve mektup</h4>
+    <p>Açılınca çiçek açan bir buket, altında kişiye yazılmış bir mektup.</p>
+    <p class="mini-fiyat">750 TL</p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/buket.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Dijital buket ve mektup" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-surpriz.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: içinden ışıklı bir kart çıkan, bordo kurdeleli açık hediye kutusu"></div>
+    <h4>Sürpriz sayfa</h4>
+    <p>Doğum günü, yıl dönümü ya da teşekkür için kişiye özel tek sayfa.</p>
+    <p class="mini-fiyat">900 TL</p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/surpriz.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Sürpriz sayfa" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-galeri.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: mermer kaidenin üstünde halka halinde dönen fotoğraf kartları"></div>
+    <h4>3B fotoğraf galerisi</h4>
+    <p>12 fotoğrafa kadar, parmakla döndürülen üç boyutlu bir galeri.</p>
+    <p class="mini-fiyat">1.200 TL'den</p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/galeri.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="3B fotoğraf galerisi" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-davet.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: ekranında çiçekli düğün takı ve çiçekli kemer gösteren dizüstü, yanında yüzükler ve zarf"></div>
+    <h4>Düğün ve davet sitesi</h4>
+    <p>Tarih, yer ve program tek bağlantıda; davetliler telefondan açar.</p>
+    <p class="mini-fiyat">1.500 TL'den</p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/davet.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Düğün ve davet sitesi" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-panel.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: ekranında görevler, grafik ve takvim olan dizüstü"></div>
+    <h4>Kişisel panel</h4>
+    <p>Günün planı, hedefler ve sık açılan bağlantılar tek ekranda.</p>
+    <p class="mini-fiyat">2.500 TL'den</p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/panel.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Kişisel panel" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   <article class="mini" data-r>
+    <div class="mini-gorsel"><img src="img/v2/mini-video.webp" width="500" height="500" loading="lazy" decoding="async" alt="Temsili görsel: oynat düğmeli telefon, yanında klaket ve fotoğraf makinesi"></div>
+    <h4>Kısa video</h4>
+    <p>Tanıtım, ürün ya da özel gün için 30 saniyeye kadar Reels ve Shorts boyutunda video.</p>
+    <p class="mini-fiyat">750 TL'den</p>
+    <div class="mini-alt"><a class="mini-sor" data-wa data-paket="Kısa video" href="#iletisim">Sipariş ver</a></div>
+   </article>
+  </div>
+   </div>
+   <div class="paket-sag">
+    <div class="paket-etiket" data-r><p class="kicker">Web sitesi paketleri</p><p>İşletmeniz için tanıtım, katalog ya da marka sitesi.</p></div>
   <div class="packs">
    <article class="pack" data-r>
     <h3>Vitrin</h3><p class="for">Kafe, berber, kuaför, atölye</p>
@@ -197,69 +272,9 @@
     <ul><li>Katalog paketindeki her şey</li><li>Markaya özel renkler, yazı tipleri ve görsel dil</li><li>Dönen vitrin ya da sayfası çevrilen katalog gibi özel bir bölüm</li><li>Ürün sayısı sınırı yok</li><li>Sezonluk kampanya bölümü</li><li>Bakımda sezon başına görsel yenileme</li></ul>
    </article>
   </div>
-  <p class="note">Alan adı işletmenin adına alınır, yıllık ücretini işletme öder. .com.tr adresleri genelde yılda birkaç yüz lira tutar.</p>
 
-  <div class="mini-bas" id="kucuk-paketler" data-r>
-   <h3>Küçük paketler</h3>
-   <p>Özel günler, kısa videolar ve kişisel sayfalar için. Fiyatlara tasarım, metin düzeni ve yayına alma dahil; çok fotoğraflı ya da uzun işlerde fiyatı birlikte netleştiririz.</p>
-  </div>
-  <!-- Küçük paket kartları. Gerçek bir örnek eklemek için .mini-gorsel içindeki çizimin yerine img klasöründen kare bir görsel koyun;
-       açılan bir örnek sayfa varsa kartın sonuna class="mini-ornek" olan "Örneği aç" bağlantısı ekleyin. -->
-  <div class="minis">
-   <article class="mini" data-r>
-    <div class="mini-gorsel" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><path d="M60 112V64M60 64L40 40M60 64L80 40M60 64L60 34"/><circle class="a" cx="40" cy="34" r="11"/><circle cx="80" cy="34" r="11"/><circle class="a" cx="60" cy="24" r="12"/><circle cx="40" cy="34" r="4"/><circle class="a" cx="80" cy="34" r="4"/><path class="a" d="M44 96l16-12 16 12"/><rect x="74" y="80" width="34" height="24" rx="3"/><path d="M74 82l17 12 17-12"/></svg>
-    </div>
-    <h4>Dijital buket ve mektup</h4>
-    <p>Açılınca çiçek açan bir buket, altında kişiye yazılmış bir mektup.</p>
-    <p class="mini-fiyat">750 TL</p>
-    <div class="mini-alt"><a class="mini-ornek" href="ornek/buket.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Dijital buket ve mektup" href="#iletisim">Sipariş ver</a></div>
-   </article>
-   <article class="mini" data-r>
-    <div class="mini-gorsel" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><rect x="26" y="54" width="68" height="50" rx="4"/><rect x="20" y="42" width="80" height="14" rx="3"/><path class="a" d="M60 42V104"/><path class="a" d="M60 42c-8-14-24-14-24-4s16 4 24 4c8 0 24 6 24-4s-16-10-24 4"/><path class="a" d="M96 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M22 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
-    </div>
-    <h4>Sürpriz sayfa</h4>
-    <p>Doğum günü, yıl dönümü ya da teşekkür için kişiye özel tek sayfa.</p>
-    <p class="mini-fiyat">900 TL</p>
-    <div class="mini-alt"><a class="mini-ornek" href="ornek/surpriz.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Sürpriz sayfa" href="#iletisim">Sipariş ver</a></div>
-   </article>
-   <article class="mini" data-r>
-    <div class="mini-gorsel galeri" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><path d="M16 36l30 8v44l-30 8z"/><rect class="a" x="44" y="30" width="32" height="60" rx="2"/><path d="M104 36l-30 8v44l30 8z"/><path class="a" d="M50 78l8-10 6 6 6-8"/><circle cx="58" cy="46" r="4"/><ellipse cx="60" cy="104" rx="40" ry="6"/></svg>
-    </div>
-    <h4>3B fotoğraf galerisi</h4>
-    <p>12 fotoğrafa kadar, parmakla döndürülen üç boyutlu bir galeri.</p>
-    <p class="mini-fiyat">1.200 TL'den</p>
-    <div class="mini-alt"><a class="mini-ornek" href="ornek/galeri.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="3B fotoğraf galerisi" href="#iletisim">Sipariş ver</a></div>
-   </article>
-   <article class="mini" data-r>
-    <div class="mini-gorsel" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><circle cx="48" cy="56" r="20"/><circle class="a" cx="72" cy="56" r="20"/><path class="a" d="M66 30l6-8 6 8"/><path d="M30 92H90M38 102H82"/><path d="M60 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
-    </div>
-    <h4>Düğün ve davet sitesi</h4>
-    <p>Tarih, yer ve program tek bağlantıda; davetliler telefondan açar.</p>
-    <p class="mini-fiyat">1.500 TL'den</p>
-    <div class="mini-alt"><a class="mini-ornek" href="ornek/davet.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Düğün ve davet sitesi" href="#iletisim">Sipariş ver</a></div>
-   </article>
-   <article class="mini" data-r>
-    <div class="mini-gorsel" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><rect x="12" y="22" width="96" height="76" rx="8"/><path d="M12 38H108"/><rect class="a" x="22" y="48" width="34" height="40" rx="4"/><circle cx="82" cy="62" r="13"/><path class="a" d="M82 49a13 13 0 0 1 12 18"/><path d="M68 84H96"/><path class="a" d="M28 58l4 4 8-8M28 72l4 4 8-8"/></svg>
-    </div>
-    <h4>Kişisel panel</h4>
-    <p>Günün planı, hedefler ve sık açılan bağlantılar tek ekranda.</p>
-    <p class="mini-fiyat">2.500 TL'den</p>
-    <div class="mini-alt"><a class="mini-ornek" href="ornek/panel.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Kişisel panel" href="#iletisim">Sipariş ver</a></div>
-   </article>
-   <article class="mini" data-r>
-    <div class="mini-gorsel" aria-hidden="true"><span class="ornek">Örnek</span>
-     <svg viewBox="0 0 120 120"><rect x="38" y="10" width="44" height="100" rx="9"/><path class="a" d="M54 46v24l20-12z"/><path d="M46 92H74"/><path class="a" d="M46 92H58"/><circle class="a" cx="58" cy="92" r="2.5"/></svg>
-    </div>
-    <h4>Kısa video</h4>
-    <p>Tanıtım, ürün ya da özel gün için 30 saniyeye kadar Reels ve Shorts boyutunda video.</p>
-    <p class="mini-fiyat">750 TL'den</p>
-    <div class="mini-alt"><a class="mini-sor" data-wa data-paket="Kısa video" href="#iletisim">Sipariş ver</a></div>
-   </article>
+  <p class="note">Alan adı işletmenin adına alınır, yıllık ücretini işletme öder. .com.tr adresleri genelde yılda birkaç yüz lira tutar.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -329,6 +344,6 @@
  </div>
 </footer>
 
-<script src="ayarlar.js"></script>
+<script src="ayarlar.js?v=14"></script>
 </body>
 </html>
