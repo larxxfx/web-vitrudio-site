@@ -129,6 +129,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .hizmet{background:var(--fildisi);border:1px solid var(--line);border-radius:24px;padding:10px 10px 26px;overflow:hidden;transition:transform .4s var(--yay),box-shadow .4s var(--yay),border-color .4s}
 .hizmet:hover{transform:translateY(-4px);border-color:var(--line-koyu);box-shadow:0 24px 50px -30px rgba(73,10,24,.35)}
 .hizmet-gorsel{aspect-ratio:1;border-radius:16px;overflow:hidden;margin-bottom:20px;background:#3a0712}
+.hizmet-gorsel:empty{display:none} /* görsel gelene kadar yer boş kalır */
 .hizmet-gorsel img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--yay)}
 .hizmet:hover .hizmet-gorsel img{transform:scale(1.05)}
 .hizmet h3{font-size:1.6rem;padding-inline:14px}
@@ -312,17 +313,7 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 /* İletişim */
 .iletisim{padding-top:0}
 .bant{width:100%;height:clamp(140px,22vw,300px);object-fit:cover;margin-bottom:clamp(48px,7vw,88px)}
-.iletisim-duzen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
-.iletisim-metin .sub{margin-left:0}
-.iletisim-metin .cta{justify-content:flex-start}
-.cerceve{position:relative;container-type:inline-size;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(73,10,24,.6)}
-.cerceve > img{width:100%;aspect-ratio:1;object-fit:cover}
 /* Görseldeki boş krem çerçevenin içine marka yazısı oturur */
-.cerceve-ic{position:absolute;left:30%;top:21%;width:40%;height:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center;color:var(--bordo-koyu)}
-.cerceve-ic img{width:11cqw;height:auto}
-.cerceve-ic span{font-family:var(--serif);font-size:6cqw;letter-spacing:.16em;line-height:1}
-.cerceve-ic small{font-size:2.3cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--bordo)}
-@media(max-width:860px){.iletisim-duzen{grid-template-columns:minmax(0,1fr)}.cerceve{max-width:520px;margin-inline:auto;width:100%;order:-1}}
 .rows{margin-top:44px;border-top:1px solid var(--line)}
 .rows div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
 .rows a{color:var(--bordo);font-weight:500}
