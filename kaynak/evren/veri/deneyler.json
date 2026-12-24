@@ -1,0 +1,76 @@
+{
+ "aciklama": "AI Experiment Lab. Buraya yalnızca gerçekten yapılmış, kaydı duran deney yazılır. sayi/sayiAlt listede görünen sonuçtur. grafik: bolumler_ek.py içindeki çizimin adı. Kategoriler doldukça kendiliğinden görünür (görsel üretimi, video üretimi ve istem deneyleri için henüz kayıt yok).",
+ "kategoriler": {
+  "gorsel": "Görsel üretimi", "video": "Video üretimi", "kod": "Yapay zekâ ile kod", "otomasyon": "Otomasyon",
+  "model": "Model karşılaştırmaları", "istem": "İstem deneyleri", "akis": "Gerçek iş akışları"
+ },
+ "deneyler": [
+  {
+   "slug": "291-soru", "kategori": "model", "tarih": "2026-12-19", "sayi": "285/291", "sayiAlt": "doğru cevap", "grafik": "sorular",
+   "ad": "291 sınav sorusunu yapay zekâya çözdürdük",
+   "ozet": "2026 TYT ve AYT'nin bütün sorularını Claude çözdü. Cevap anahtarını en sonda açtık.",
+   "amac": ["ÇİZ HOCAM'da çözümü yapay zekâ hazırlıyor. Bir öğrenciye göstermeden önce tek bir şeyi bilmemiz gerekiyordu: Model bu soruları gerçekten doğru çözüyor mu?"],
+   "yontem": ["ÖSYM'nin resmî 2026 TYT ve AYT kitapçıklarındaki 291 sorunun tamamını modele verdik. Sınav, modelin bilgi tarihinden sonra yapıldığı için sorular eğitim verisinde yoktu.", "Model her cevabın yanına ne kadar emin olduğunu da yazdı. Puanlamayı bir betik yaptı ve cevap anahtarı ancak bütün cevaplar kaydedildikten sonra okundu."],
+   "sonuc": ["Model 285 soruyu doğru, 6 soruyu yanlış cevapladı. Matematik (61), geometri (19) ve fizik (21) sorularında hiç yanlış yoktu.", "Yanlışların üçü Türkçede, birer tanesi edebiyat, kimya ve biyolojideydi. Kimyadaki yanlışta hesap doğruydu, yalnızca şık yanlış işaretlenmişti.", "En işimize yarayan bulgu güven notu oldu. Model \"eminim\" dediği 244 sorunun 243'ünü doğru yaptı. Altı yanlışın beşinde emin olmadığını zaten söylemişti."],
+   "sinirlar": ["Sorular temiz PDF'ten okundu. Telefonla çekilmiş fotoğrafta sonuç değişebilir, onu ayrı bir deneyde ölçtük.", "Tek model, tek sınav yılı. Başka bir yılda ya da başka bir modelde sayı farklı çıkabilir.", "Yalnızca doğru şıkkı ölçtük. Anlatımın anlaşılır olup olmadığı bu deneyin konusu değildi."],
+   "araclar": ["Claude", "Python"], "girdi": "291 soru, resmî PDF kitapçıklar", "cikti": "Her soru için şık, güven notu ve kısa gerekçe",
+   "proje": "/projects/cizhocam", "ilgili": ["/experiments/eminim-diyen-model", "/experiments/iki-okuma", "/toolbox/claude", "/projects/cizhocam"]
+  },
+  {
+   "slug": "iki-okuma", "kategori": "akis", "tarih": "2026-12-20", "sayi": "0", "sayiAlt": "gözden kaçan hata", "grafik": "okuma",
+   "ad": "Bulanık fotoğrafı iki kez okutmak",
+   "ozet": "120 yapay telefon fotoğrafı, 240 okuma. İki okuma da \"iyi\" demedikçe fotoğraf kabul edilmedi.",
+   "amac": ["Öğrenci sorunun fotoğrafını çekiyor. Fotoğraf yanlış okunursa çözüm de yanlış olur ve bunu kimse fark etmez. Yanlış okumayı öğrenciye ulaşmadan yakalayabilir miyiz?"],
+   "yontem": ["30 soruyu seçtik ve her birinden dört kalitede telefon fotoğrafı ürettik: iyi, orta, kötü, çok kötü. Eğim, gölge, bulanıklık, parmak ve kesik kenar ekledik.", "Her fotoğrafı birbirinden habersiz iki okuyucu metne geçirdi. Bir fotoğrafın geçmesi için ikisinin de \"okunaklı, yeniden çekmeye gerek yok\" demesi gerekiyordu."],
+   "sonuc": ["54 fotoğraf geçti ve bunların hiçbirinde okuma hatası yoktu.", "Kötü fotoğraflarda model inandırıcı ama yanlış metinler yazdı: 1980 yerine 1960, 52A yerine 5A4, 80 yerine 60. Hepsini kendisi \"zor okunuyor\" diye işaretlediği için hiçbiri geçmedi.", "Bunun bir bedeli var. 22 fotoğraf doğru okunduğu hâlde yeniden çekime gönderildi."],
+   "sinirlar": ["Fotoğraflar gerçek değil, gerçek sorulardan yapay bozulmayla üretildi. Üç gün sonra kendi çektiğimiz 5 fotoğrafı da denedik: okunan içerik doğruydu ama yazım farkları yüzünden yalnızca 1 tanesi ilk seferde geçti.", "120 fotoğraf küçük bir örnek. Sıfır hata güçlü bir işaret, garanti değil.", "İki okuyucu da aynı modeldi. Aynı hatayı birlikte yapma ihtimalleri iki farklı modele göre daha yüksektir."],
+   "araclar": ["Claude", "OpenCV", "Python"], "girdi": "30 sorudan üretilmiş 120 fotoğraf", "cikti": "240 metin ve her biri için okunabilirlik kararı",
+   "proje": "/projects/cizhocam", "ilgili": ["/experiments/reddetmek-yerine-sormak", "/journal/onay-insanda", "/experiments/291-soru", "/projects/cizhocam"]
+  },
+  {
+   "slug": "reddetmek-yerine-sormak", "kategori": "akis", "tarih": "2026-12-21", "sayi": "40 → 15", "sayiAlt": "gereksiz yeniden çekim", "grafik": "kapi",
+   "ad": "Reddetmek yerine sormak",
+   "ozet": "Emin olunmayan yeri öğrenciye sorunca gereksiz yeniden çekim 40'tan 15'e indi, yanlış okuma sıfırda kaldı.",
+   "amac": ["Önceki deneydeki kapı güvenliydi ama fazla katıydı. Uygulamaya koyduğumuz sürüm iki okumanın aynı yazılmasını bekliyordu ve düzgün fotoğrafları bile geri çeviriyordu. Güvenliği bozmadan bunu azaltabilir miyiz?"],
+   "yontem": ["İki şeyi değiştirdik. Yalnızca yazımdan gelen farkları (x² ile x^2 gibi) fark saymadık. Belirsiz kalan yeri de sarıyla işaretleyip öğrenciye sorduk: \"Fotoğrafta da böyle mi?\"", "Yeni kapıyı önceki deneyin kayıtlı 240 okumasıyla ölçtük. Aynı veriyle iki kapıyı yan yana görebildik."],
+   "sonuc": ["Gereksiz yeniden çekim 40'tan 15'e indi. İyi fotoğraflarda 8'den 1'e, orta fotoğraflarda 17'den 1'e düştü.", "İyi ve orta fotoğrafların ilk çekimde geçen kısmı 60'ta 33'ten 56'ya çıktı. Yanlış okunup geçen soru iki kapıda da yoktu.", "İki gün sonra canlıdaki Gemini modelleriyle 12 iyi fotoğrafı okuttuk. Eski kapı 7'sini, yenisi 10'unu kabul etti. Yine yanlış geçen olmadı."],
+   "sinirlar": ["Sarı yerde yakalanan hatanın düzelmesi, öğrencinin fotoğrafa gerçekten bakmasına bağlı.", "Canlı ölçüm yalnızca 12 fotoğrafla yapıldı.", "İki model aynı harf hatasını yaparsa bu kapı onu yakalayamaz."],
+   "araclar": ["Claude", "Gemini API", "JavaScript"], "girdi": "Önceki deneyin 240 okuması ve 12 canlı okuma", "cikti": "Kabul, soru sorma ya da yeniden çekim kararı",
+   "proje": "/projects/cizhocam", "ilgili": ["/experiments/iki-okuma", "/journal/onay-insanda", "/toolbox/gemini", "/projects/cizhocam"]
+  },
+  {
+   "slug": "eminim-diyen-model", "kategori": "model", "tarih": "2026-12-21", "sayi": "20", "sayiAlt": "yanlış, hepsi \"eminim\"", "grafik": "eminim",
+   "ad": "Model \"eminim\" derse güvenilir mi?",
+   "ozet": "Hafif bir model 89 sorunun 20'sini yanlış yaptı ve yirmisinde de emin olduğunu söyledi.",
+   "amac": ["Ücretsiz katmanda güçlü modellerin günlük hakkı çabuk bitiyor, yerine hafif bir model geçiyor. Motorumuz modelin \"eminim\" sözüne güveniyordu. Bu söz hafif modelde de geçerli mi?"],
+   "yontem": ["291 soruluk setten soruları Gemini'nin ücretsiz katmanındaki modellere çözdürdük ve cevapları resmî anahtarla karşılaştırdık.", "Sonra tek bir kural koyduk: Hafif model tek başına onay veremez. \"Eminim\" dese de ikinci bir model aynı cevabı bulmadıkça sonuç \"şüpheli\" olarak işaretlenir."],
+   "sonuc": ["Güçlü modeller 61 sorunun 60'ını doğru çözdü. Hafif model 89 sorunun 20'sinde yanıldı ve hepsinde \"eminim\" dedi.", "Kuraldan sonraki 49 soruluk ölçümde 7 yanlış cevap çıktı. Yedisi de \"şüpheli\" işaretlendi, \"doğrulandı\" etiketiyle giden yanlış cevap olmadı."],
+   "sinirlar": ["Ücretsiz katmanın günlük sınırı yüzünden örnek küçük. 21 soru hiç çözülemedi.", "Modeller sık güncelleniyor. Bu sonuç yalnızca 20 ve 21 Aralık 2026 için geçerli."],
+   "araclar": ["Gemini API", "GitHub Actions", "JavaScript"], "girdi": "Resmî cevap anahtarı olan sınav soruları", "cikti": "Cevap ve \"doğrulandı\" ya da \"şüpheli\" etiketi",
+   "proje": "/projects/cizhocam", "ilgili": ["/experiments/291-soru", "/experiments/reddetmek-yerine-sormak", "/toolbox/gemini", "/projects/cizhocam"]
+  },
+  {
+   "slug": "isareti-kod-koyar", "kategori": "kod", "tarih": "2026-12-24", "sayi": "Kod", "sayiAlt": "işareti hesaplar, model değil", "grafik": "ekran",
+   "ad": "İşaret tablosunu modelden alıp koda verdik",
+   "ozet": "Model eşitsizlik tablosundaki artı ve eksileri tahmin ediyordu. Şimdi yalnızca ifadeyi veriyor, hesabı kod yapıyor.",
+   "amac": ["Bir AYT diziler sorusunda çözüm, işaret tablosunu yanlış kurdu. Sebep basitti: Model tabloyu hesaplamıyor, benzerini yazıyordu. Aynı hatayı bir daha yapamayacağı bir düzen aradık."],
+   "yontem": ["İşi ikiye böldük. Model yalnızca ifadeyi söylüyor, örneğin (n−3)(n−8) < 0.", "Kod bu ifadeyi kesin kesirlerle çözüyor, sıfır noktalarını buluyor, her aralığı ayrıca sınıyor ve tabloyu kuruyor. Emin olamazsa tabloyu hiç göstermiyor. Hocanın anlatımı da bu hesaptan yazılıyor."],
+   "sonuc": ["Tablodaki her işaret artık bir hesabın sonucu. Modelin kendi uydurduğu tablo satırları atılıyor.", "Aynı kod şıkları da denetliyor: açık ve kapalı aralık farkı, yani (2, 5) ile [2, 5] gibi, artık gözden kaçmıyor.", "Türev sorularında artan ve azalan aralıklar, yerel maksimum ve minimum değerleri de aynı yoldan geliyor."],
+   "sinirlar": ["Trigonometrik ve parametreli eşitsizlikler, yalnızca grafikle verilen türevler ve altıdan çok kritik nokta desteklenmiyor. Bu sorularda tablo çıkmıyor.", "Bu deneyde doğruluk oranı ölçmedik. Davranış, kod testleriyle denetleniyor."],
+   "araclar": ["Claude Code", "JavaScript"], "girdi": "Modelin verdiği tek satırlık ifade", "cikti": "İşaret ya da değişim tablosu",
+   "baglanti": {"ad": "Örnek çözümü aç", "adres": "https://cizhocam.roveta.workers.dev/coz.html?ornek=turev-tablo"},
+   "proje": "/projects/cizhocam", "ilgili": ["/toolbox/claude-code", "/experiments/291-soru", "/projects/cizhocam"]
+  },
+  {
+   "slug": "genel-mudur", "kategori": "otomasyon", "tarih": "2026-12-24", "sayi": "3", "sayiAlt": "görev, bir mesajda en fazla", "grafik": "mudur",
+   "ad": "Görev açan ama kendi başına karar vermeyen müdür",
+   "ozet": "OFICE'teki Genel Müdür mesajı okuyup görev açıyor. Görev açılıp açılmayacağına model değil, kod karar veriyor.",
+   "amac": ["OFICE'te bir mesaj yazınca işin doğru kişiye görev olarak gitmesini istedik. Ama sohbet eden bir modelin \"merhaba\" karşılığında görev açması da kolaydı. Bunu nasıl önleriz?"],
+   "yontem": ["Genel Müdür, Cloudflare Workers AI üzerinde çalışan bir Llama modeli. Projeleri, ekibi ve açık görevleri görüyor, cevap yazıyor ve görev öneriyor.", "Öneriyi kod süzüyor. Mesajda açık bir iş isteği yoksa görev açılmıyor, model önerse bile. Bir mesaj en fazla üç görev açabiliyor ve günlük cevap sayısı sınırlı."],
+   "sonuc": ["Selam ve sorular sohbet olarak kalıyor, iş istekleri göreve dönüşüyor.", "Açılan görev sıraya giriyor, önerilen kişiyle birlikte ekranda görünüyor. Kimin neyi neden yaptığı kayıtta kalıyor."],
+   "sinirlar": ["İş isteğini anlayan süzgeç Türkçe fiillere bakıyor. Alışılmadık bir cümleyi kaçırabilir, o zaman istek görev olmaz ve yeniden yazmak gerekir.", "Doğruluk oranı ölçmedik. Süzgecin davranışı kod testleriyle denetleniyor."],
+   "araclar": ["Workers AI", "Cloudflare Workers", "Supabase"], "girdi": "Kurucunun yazdığı mesaj", "cikti": "Cevap ve gerekiyorsa görev",
+   "proje": "/projects/ofice", "ilgili": ["/journal/onay-insanda", "/toolbox/workers-ai", "/projects/ofice"]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "aciklama": "AI Toolbox. Her bilgi aracın kendi resmî sayfasından alınır; tarih, o sayfaların en son ne zaman kontrol edildiğidir. Fiyat yazılmaz, çabuk eskir. bizde: yalnızca gerçekten kullandığımız araçlarda doldurulur. Yeni araç için bir kayıt ekleyip uret.py çalıştırın.",
+ "kategoriler": {
+  "asistan": "AI asistanları", "gorsel": "Görsel üretimi", "video": "Video üretimi", "kod": "Kod geliştirme",
+  "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"
+ },
+ "araclar": [
+  {
+   "slug": "claude", "ad": "Claude", "uretici": "Anthropic", "kategori": "asistan", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planı var, kullanım sınırlı",
+   "ozet": "Yazı, analiz ve dosya işlerinde birlikte çalıştığınız asistan.",
+   "aciklama": "Claude'a dosya ve bağlam verip sonucu düz bir dille tarif ediyorsunuz. Belge, tablo ve sunum üretebiliyor, web'de arama yapıyor ve projeler sayesinde aynı bağlamda devam edebiliyor.",
+   "kullanim": ["Uzun bir belgeyi özetlemek ve içinden karar çıkarmak", "Metin taslağı yazmak, düzeltmek, tonunu değiştirmek", "Tablo ve veri dosyalarından grafik ve yorum çıkarmak"],
+   "guclu": ["Word, PDF, Excel, PowerPoint ve kod dosyalarını okuyup yenilerini hazırlayabiliyor", "Web, masaüstü ve telefonda aynı hesapla çalışıyor", "Projeler, talimatları ve dosyaları bir arada tutuyor"],
+   "sinirlar": ["Ücretsiz planda kullanım 5 saatlik ve haftalık sınırlara bağlı", "Her asistan gibi yanılabilir. Rakam ve kaynakları kendiniz kontrol edin"],
+   "ornek": {"baslik": "Müşteri yorumlarından ders çıkarmak", "metin": "Ekteki 60 müşteri yorumunu oku. En sık geçen üç şikâyeti, her birinden birer alıntıyla yaz. Sonra bu hafta yapabileceğim en küçük düzeltmeyi öner. Yorumlarda olmayan bir şey ekleme."},
+   "bizde": "ÇİZ HOCAM'ın 291 soruluk doğruluk ölçümünü Claude ile yaptık.", "bizdeYol": "/experiments/291-soru",
+   "adres": "https://claude.com/product/overview", "kaynaklar": [["Claude ürün sayfası", "https://claude.com/product/overview"], ["Claude planları", "https://claude.com/pricing"]],
+   "ilgili": ["/experiments/291-soru", "/toolbox/claude-code"]
+  },
+  {
+   "slug": "chatgpt", "ad": "ChatGPT", "uretici": "OpenAI", "kategori": "asistan", "tarih": "2026-11-29", "ucretsiz": "Ücretsiz planı var",
+   "ozet": "Sohbet, görsel, belge ve sesli konuşmayı tek yerde toplayan genel amaçlı asistan.",
+   "aciklama": "ChatGPT günlük sorulardan belge hazırlamaya kadar geniş bir alanda kullanılıyor. Web'de arıyor, görsel üretiyor, belge ve tablo düzenliyor, sesli konuşabiliyor. Kod tarafında Codex adlı bir aracı var.",
+   "kullanim": ["Bir konuyu adım adım öğrenmek", "Yazı, sunum ve tablo taslağı çıkarmak", "Fikri görsele dökmek"],
+   "guclu": ["Metin, görsel, ses ve belge aynı sohbette", "Gmail ve Slack gibi uygulamalara bağlanabiliyor", "Derin araştırma özelliği var"],
+   "sinirlar": ["Bazı özellikler yalnızca ücretli planlarda", "Modelin bilgisi bir tarihte durur. Güncel konuda web araması açık olmalı"],
+   "ornek": {"baslik": "Toplantı notunu işe çevirmek", "metin": "Aşağıdaki toplantı notundan yapılacakları çıkar. Her satırda iş, sorumlu ve tarih olsun. Notta sorumlusu ya da tarihi yazmayanları ayrı bir listede topla, tahmin etme."},
+   "adres": "https://chatgpt.com/overview/", "kaynaklar": [["ChatGPT tanıtım sayfası", "https://chatgpt.com/overview/"], ["OpenAI yardım merkezi", "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"]],
+   "ilgili": ["/toolbox/claude", "/toolbox/gemini"]
+  },
+  {
+   "slug": "gemini", "ad": "Gemini", "uretici": "Google", "kategori": "asistan", "tarih": "2026-12-23", "ucretsiz": "Ücretsiz kullanılabiliyor. Gemini API'nin de sınırlı bir ücretsiz katmanı var",
+   "ozet": "Google'ın asistanı. Aynı modeller API ile uygulamalara da bağlanıyor.",
+   "aciklama": "Gemini metin, ses ve görselle çalışan bir asistan. Geliştiriciler aynı ailedeki modelleri Gemini API üzerinden kendi uygulamalarında kullanabiliyor.",
+   "kullanim": ["Uzun belgeleri özetlemek", "Görsel üretmek ve görsel hakkında soru sormak", "Küçük bir uygulamaya yapay zekâ eklemek (API)"],
+   "guclu": ["Metin, ses ve görseli birlikte anlıyor", "API'nin ücretsiz katmanı küçük projelerde denemeye yetiyor", "Gem adı verilen özel yardımcılar kurulabiliyor"],
+   "sinirlar": ["Google kendi sayfasında cevapların yanlış olabileceğini ve olmayan bilgi üretebildiğini yazıyor", "API'nin ücretsiz katmanında gönderilen içerik Google'ın ürünlerini geliştirmek için kullanılıyor. Müşteri verisi göndermeyin", "Ücretsiz katmanın günlük sınırı düşük"],
+   "ornek": {"baslik": "Fotoğraftaki yazıyı metne geçirmek", "metin": "Bu fotoğraftaki yazıyı aynen metne geçir. Okuyamadığın yere [?] koy, tahmin yürütme. En sonda emin olmadığın yerleri ayrıca listele."},
+   "bizde": "ÇİZ HOCAM sorunun fotoğrafını Gemini API ile okuyor. Modelin \"eminim\" sözüne neden güvenmediğimizi deneyde yazdık.", "bizdeYol": "/experiments/eminim-diyen-model",
+   "adres": "https://gemini.google/overview/", "kaynaklar": [["Gemini tanıtım sayfası", "https://gemini.google/overview/"], ["Gemini API ücret ve veri koşulları", "https://aistudio.google.com/docs/pricing"]],
+   "ilgili": ["/experiments/eminim-diyen-model", "/experiments/reddetmek-yerine-sormak", "/toolbox/gemini-notebook"]
+  },
+  {
+   "slug": "midjourney", "ad": "Midjourney", "uretici": "Midjourney", "kategori": "gorsel", "tarih": "2026-12-24", "ucretsiz": "Üretmek için abonelik gerekiyor",
+   "ozet": "Yazıdan görsel ve kısa video üreten araç. Atmosfer ve üslup denemelerinde güçlü.",
+   "aciklama": "Bir istem yazınca dört görsel birden üretiyor. Beğendiğinizi büyütebiliyor, çeşitlendirebiliyor, düzenleyebiliyor ya da kısa bir videoya çevirebiliyorsunuz.",
+   "kullanim": ["Bir marka ya da sahne için ruh hâli panosu", "Çekimden önce kadraj ve ışık denemesi", "Kapak ve afiş için fikir aşaması"],
+   "guclu": ["Bir istemden dört ayrı yorum birden geliyor", "Örnek görselle üslup yönlendirilebiliyor", "Üretimleri klasörlere ayırıp süzebiliyorsunuz"],
+   "sinirlar": ["Aboneliksiz görsel üretilemiyor", "Yıllık geliri 1 milyon doların üstündeki şirketlerin ticari kullanım için Pro ya da Mega plana geçmesi gerekiyor", "Başkasının görselini büyütmek onu size ait yapmaz"],
+   "ornek": {"baslik": "Fikir aşamasında kadraj denemek", "metin": "still life, ceramic cup on a linen tablecloth, single window light from the left, shallow shadows, 50mm, muted earth tones --ar 4:5"},
+   "adres": "https://www.midjourney.com/", "kaynaklar": [["Başlangıç rehberi", "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide"], ["Ticari kullanım", "https://docs.midjourney.com/hc/en-us/articles/27870375276557-Using-Images-Videos-Commercially"]],
+   "ilgili": ["/journal/yapay-zeka-icerigini-etiketlemek", "/toolbox/adobe-firefly"]
+  },
+  {
+   "slug": "adobe-firefly", "ad": "Adobe Firefly", "uretici": "Adobe", "kategori": "gorsel", "tarih": "2026-12-22", "ucretsiz": "Üretimler kredi harcıyor. Güncel koşullar kendi sayfasında",
+   "ozet": "Adobe'nin görsel üretim aracı. Eğitim verisinin kaynağını açıkça yazıyor.",
+   "aciklama": "Firefly tarayıcıda çalışıyor, aynı modeller Adobe'nin tasarım uygulamalarındaki özelliklerde de kullanılıyor. Photoshop ya da Illustrator kullanan ekipler için en kısa yol.",
+   "kullanim": ["Bir fotoğrafın arka planını genişletmek ya da değiştirmek", "Kampanya görselinin farklı ölçülerini hazırlamak", "Sunum için hızlı görsel taslağı"],
+   "guclu": ["Adobe, modelleri Adobe Stock gibi lisanslı içerik ve kamu malı eserlerle eğittiğini belirtiyor", "Beta olmayan özelliklerin çıktısı ticari işlerde kullanılabiliyor", "Bazı çıktılara yapay zekâ kullanıldığını gösteren Content Credentials bilgisi ekleniyor"],
+   "sinirlar": ["Üretimler kredi harcıyor", "Adobe ortamında başka şirketlerin modelleri de sunuluyor. Onların koşulları ayrı kontrol edilmeli"],
+   "ornek": {"baslik": "Ürün fotoğrafını afiş oranına getirmek", "metin": "Fotoğrafı yükleyin, kadrajı 4:5 yapın ve boş kalan kenarlar için yalnızca şunu yazın: düz krem duvar, soldan yumuşak gün ışığı. Ürünün kendisine dokunmayın."},
+   "adres": "https://www.adobe.com/products/firefly.html", "kaynaklar": [["Adobe Firefly sık sorulan sorular", "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html"]],
+   "ilgili": ["/journal/yapay-zeka-icerigini-etiketlemek", "/toolbox/midjourney"]
+  },
+  {
+   "slug": "runway", "ad": "Runway", "uretici": "Runway", "kategori": "video", "tarih": "2026-12-24", "ucretsiz": "Yazıdan video için en az Standard plan gerekiyor",
+   "ozet": "Yazıdan ya da tek bir görselden kısa video üretiyor.",
+   "aciklama": "Gen-4.5 modeli yazıyla ya da bir başlangıç görseliyle çalışıyor. Kısa sahneler üretip kurguda birleştirmek üzere tasarlanmış.",
+   "kullanim": ["Bir fotoğrafa hafif kamera hareketi vermek", "Reklam filmi öncesi hareketli storyboard", "Sosyal medya için birkaç saniyelik geçiş"],
+   "guclu": ["Birden çok adımı olan sahne tariflerini takip edebiliyor", "Görselden üretimde dikey, kare ve geniş oranlar var", "24 ya da 25 kare seçilebiliyor"],
+   "sinirlar": ["Tek klip 2 ile 10 saniye arasında", "Gen-4.5 çıktısı 720p, yazıdan video yalnızca 16:9", "Her saniye kredi harcıyor. Denemeden önce sahneyi netleştirin"],
+   "ornek": {"baslik": "Durağan bir fotoğrafı canlandırmak", "metin": "The camera slowly pushes in. Steam rises from the cup. Nothing else in the frame moves."},
+   "adres": "https://runway.com/", "kaynaklar": [["Gen-4.5 kullanım sayfası", "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5"]],
+   "ilgili": ["/toolbox/google-flow", "/journal/yapay-zeka-icerigini-etiketlemek"]
+  },
+  {
+   "slug": "google-flow", "ad": "Google Flow", "uretici": "Google", "kategori": "video", "tarih": "2026-12-20", "ucretsiz": "Aboneliksiz günde 50 kredi",
+   "ozet": "Klip, sahne ve hikâyeyi aynı yerde kuran film aracı.",
+   "aciklama": "Flow, Google'ın Veo gibi modelleriyle klip üretip onları sahnelere diziyor. Görsel üretme ve düzenleme de içinde.",
+   "kullanim": ["Kısa bir hikâyeyi sahne sahne denemek", "Aynı karakterle birden çok plan üretmek", "Tanıtım filmi için ön görselleştirme"],
+   "guclu": ["Klipler, görseller ve sahneler tek projede duruyor", "Aboneliksiz temel üretim denenebiliyor", "Çıktılara görünmez SynthID filigranı ekleniyor"],
+   "sinirlar": ["Yalnızca desteklenen ülkelerde ve 18 yaşından büyüklere açık", "Modellerin kredi karşılığı sık değişiyor", "Bazı istemler güvenlik süzgecine takılabiliyor"],
+   "ornek": {"baslik": "Tek sahneyi üç planda anlatmak", "metin": "Shot 1: wide, empty bakery at dawn, lights switch on. Shot 2: medium, hands dust flour on the counter. Shot 3: close-up, the oven door opens and warm light fills the frame. Same location, same baker, natural light."},
+   "adres": "https://labs.google/flow", "kaynaklar": [["Google Flow yardım sayfası", "https://support.google.com/flow/answer/16353333"]],
+   "ilgili": ["/toolbox/runway", "/journal/yapay-zeka-icerigini-etiketlemek"]
+  },
+  {
+   "slug": "claude-code", "ad": "Claude Code", "uretici": "Anthropic", "kategori": "kod", "tarih": "2026-12-24", "ucretsiz": "Çoğu yerde Claude aboneliği ya da API hesabı gerekiyor",
+   "ozet": "Projenin tamamını okuyup dosya değiştiren, komut çalıştıran kod aracı.",
+   "aciklama": "İşi düz bir dille anlatıyorsunuz, o ilgili dosyaları bulup değişikliği yapıyor ve çalıştırıp deniyor. Terminalde, kod düzenleyicide, masaüstünde ve tarayıcıda çalışıyor.",
+   "kullanim": ["Bir hatanın nedenini bulup düzeltmek", "Eksik testleri yazmak", "Değişikliği dala alıp inceleme isteği açmak"],
+   "guclu": ["Tek dosyayı değil, projenin bütününü birlikte değerlendiriyor", "Kuralları CLAUDE.md dosyasından okuyor, ekip aynı çizgide kalıyor", "GitHub ve başka araçlara bağlanabiliyor"],
+   "sinirlar": ["Yazdığı kodu yine de bir insanın okuması gerekir", "Belirsiz istekte belirsiz sonuç verir. Sınırı ve bitiş ölçüsünü yazın"],
+   "ornek": {"baslik": "Küçük ve sınırlı bir iş vermek", "metin": "İletişim formunda telefon alanı boşken de gönderilebiliyor. Nedenini bul, yalnızca o dosyada düzelt, bu durumu yakalayan bir test ekle ve testleri çalıştır. Başka dosyaya dokunma."},
+   "bizde": "Bu site ve projelerimizin büyük bölümü Claude Code ile geliştiriliyor. ÇİZ HOCAM'ın işaret tablosu da öyle yazıldı.", "bizdeYol": "/experiments/isareti-kod-koyar",
+   "adres": "https://code.claude.com/docs/en/overview", "kaynaklar": [["Claude Code belgeleri", "https://code.claude.com/docs/en/overview"]],
+   "ilgili": ["/experiments/isareti-kod-koyar", "/journal/tanitim-sitesinde-guvenlik", "/toolbox/github-copilot"]
+  },
+  {
+   "slug": "github-copilot", "ad": "GitHub Copilot", "uretici": "GitHub", "kategori": "kod", "tarih": "2026-12-24", "ucretsiz": "Copilot Free planı var",
+   "ozet": "Siz yazarken öneri veren, istenirse görevi baştan sona yürüten kod yardımcısı.",
+   "aciklama": "Copilot kod düzenleyicinin içinde öneri veriyor, soruları cevaplıyor ve kodu açıklıyor. Daha uzun işlerde plan çıkarıp dosyaları değiştirebiliyor, inceleme isteklerini okuyabiliyor.",
+   "kullanim": ["Tekrar eden kodu hızlı yazmak", "Yabancı bir projede kodu anlamak", "İnceleme isteğine ilk bakış"],
+   "guclu": ["Kod düzenleyicinin içinde, akışı bölmeden çalışıyor", "Ücretli plan olmadan denenebiliyor", "Kuruluşlar erişimi ve dosya sınırlarını yönetebiliyor"],
+   "sinirlar": ["Özellikler plana ve kullandığınız düzenleyiciye göre değişiyor", "Her öneriyi inceleyip kabul etmek size düşüyor"],
+   "ornek": {"baslik": "Yazmadan önce yorumla tarif etmek", "metin": "// Türkiye telefon numarasını +90 5xx xxx xx xx biçimine çevirir.\n// Geçersizse null döner. Boşluk, tire ve baştaki 0 kabul edilir."},
+   "adres": "https://github.com/features/copilot", "kaynaklar": [["GitHub Copilot özellikleri", "https://docs.github.com/en/copilot/get-started/features"]],
+   "ilgili": ["/toolbox/claude-code"]
+  },
+  {
+   "slug": "n8n", "ad": "n8n", "uretici": "n8n", "kategori": "otomasyon", "tarih": "2026-12-23", "ucretsiz": "Kendi sunucunuza kurarsanız şirket içi kullanım ücretsiz",
+   "ozet": "Uygulamaları birbirine bağlayan, içine yapay zekâ adımı eklenebilen akış aracı.",
+   "aciklama": "Bir olay olunca sırayla ne yapılacağını kutuları bağlayarak kuruyorsunuz. Hazır bulut sürümü de var, kendi sunucunuza kurulan sürümü de.",
+   "kullanim": ["Formdan gelen talebi tabloya yazıp haber vermek", "Gelen e-postayı konusuna göre ayırmak", "Günlük raporu kendiliğinden hazırlamak"],
+   "guclu": ["Kendi sunucunuzda çalışabiliyor, veriler sizde kalıyor", "Akışın içine yapay zekâ ajanı eklenebiliyor", "Kod yazmadan başlanıyor, gerekince kod da eklenebiliyor"],
+   "sinirlar": ["Kendi sunucunuza kurunca güncelleme ve yedek sizin işiniz", "Şirket dışından kişilere akış kurdurmak ya da n8n'i hizmet olarak satmak için ticari lisans gerekiyor", "Bulut sürümü denemeden sonra ücretli"],
+   "ornek": {"baslik": "Başvuru gelince haber almak", "metin": "1. Form gönderilince başla\n2. Ad, telefon ve konuyu tabloya ekle\n3. Konu \"randevu\" ise takvim bağlantısını hazırla\n4. Ekibe mesaj at ve müşteriye gidecek cevabı taslak olarak bırak"},
+   "adres": "https://n8n.io/", "kaynaklar": [["n8n belgeleri", "https://docs.n8n.io/"], ["Lisans soruları", "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case"]],
+   "ilgili": ["/toolbox/workers-ai", "/journal/onay-insanda"]
+  },
+  {
+   "slug": "workers-ai", "ad": "Cloudflare Workers AI", "uretici": "Cloudflare", "kategori": "otomasyon", "tarih": "2026-12-24", "ucretsiz": "Günde 10.000 Neuron ücretsiz",
+   "ozet": "Hazır yapay zekâ modellerini sunucu kurmadan kendi kodunuzdan çağırıyorsunuz.",
+   "aciklama": "Cloudflare'in ağında çalışan 50'den fazla açık model var. Worker içinden ya da bir API isteğiyle kullanılıyor. Küçük bir siteye ya da iç araca yapay zekâ eklemenin sade yollarından biri.",
+   "kullanim": ["Site içi soru cevap kutusu", "Gelen metni sınıflandırmak ya da özetlemek", "Şirket içi yardımcı"],
+   "guclu": ["Sunucu, ekran kartı ya da ölçekleme derdi yok", "Günlük ücretsiz hakkı küçük araçlara yetiyor", "OpenAI ile uyumlu adresler sunuyor, mevcut kod kolay taşınıyor"],
+   "sinirlar": ["Ücretsiz planda günlük hak dolunca istekler hata veriyor, hak UTC gece yarısında yenileniyor", "Açık modeller zor işlerde büyük ticari modellerin gerisinde kalabiliyor", "Kod yazmak gerekiyor"],
+   "ornek": {"baslik": "Mesajı sınıflandıran küçük bir Worker", "metin": "const sonuc = await env.AI.run(MODEL, {\n  messages: [\n    { role: \"system\", content: \"Mesajı tek kelimeyle sınıflandır: randevu, fiyat, diğer.\" },\n    { role: \"user\", content: mesaj }\n  ]\n});"},
+   "bizde": "OFICE'teki Genel Müdür sohbeti Workers AI'da çalışıyor.", "bizdeYol": "/experiments/genel-mudur",
+   "adres": "https://developers.cloudflare.com/workers-ai/", "kaynaklar": [["Workers AI belgeleri", "https://developers.cloudflare.com/workers-ai/"], ["Ücretsiz hak ve sınırlar", "https://developers.cloudflare.com/workers-ai/platform/pricing/"]],
+   "ilgili": ["/experiments/genel-mudur", "/projects/ofice", "/toolbox/n8n"]
+  },
+  {
+   "slug": "elevenlabs", "ad": "ElevenLabs", "uretici": "ElevenLabs", "kategori": "ses", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planı var, ticari kullanım hakkı içermiyor",
+   "ozet": "Yazıyı doğal sesle okuyor. Türkçe sesleri var.",
+   "aciklama": "Metni seçtiğiniz sesle seslendiriyor, konuşmayı yazıya çeviriyor ve ses efekti üretiyor. Uzun anlatımlar için Studio adlı bir düzenleyicisi var.",
+   "kullanim": ["Tanıtım videosuna dış ses", "Eğitim içeriğini seslendirmek", "Yazıların dinlenebilir sürümü"],
+   "guclu": ["90'dan fazla dil destekliyor, Türkçe sesler ayrıca seçilebiliyor", "Hız, tutarlılık ve üslup ayarlanıyor", "API ile uygulamaya bağlanabiliyor"],
+   "sinirlar": ["Ücretsiz planda ticari lisans yok", "Ses kopyalama ücretli planla başlıyor. Yalnızca kendi sesinizi ya da açık izin veren kişinin sesini kullanın"],
+   "ornek": {"baslik": "Metni kulağa göre yazmak", "metin": "Kısa cümleler kurun, sayıları yazıyla yazın ve duraklayacağınız yere üç nokta koyun:\nBugün üç şey öğreneceğiz… İlki, zeytinin ne zaman toplandığı."},
+   "adres": "https://elevenlabs.io/text-to-speech/turkish", "kaynaklar": [["Türkçe seslendirme sayfası", "https://elevenlabs.io/text-to-speech/turkish"], ["Planlar ve lisans", "https://elevenlabs.io/pricing"]],
+   "ilgili": ["/toolbox/whisper", "/journal/yapay-zeka-icerigini-etiketlemek"]
+  },
+  {
+   "slug": "whisper", "ad": "Whisper", "uretici": "OpenAI", "kategori": "ses", "tarih": "2026-12-16", "ucretsiz": "Kodu ve modelleri açık, MIT lisanslı",
+   "ozet": "Konuşmayı yazıya çeviren açık model. Kendi bilgisayarınızda çalışıyor.",
+   "aciklama": "Ses dosyasını veriyorsunuz, metni ve zaman bilgisini alıyorsunuz. Farklı boyutlarda modelleri var: küçükler hızlı, büyükler daha isabetli.",
+   "kullanim": ["Toplantı ya da görüşme kaydını yazıya dökmek", "Videoya altyazı hazırlamak", "Üretilen sesin metinle aynı olup olmadığını denetlemek"],
+   "guclu": ["Ses kaydı bilgisayardan çıkmadan çalışabiliyor", "Birçok dili tanıyor ve dili kendisi buluyor", "MIT lisansı ticari kullanıma izin veriyor"],
+   "sinirlar": ["Başarısı dilden dile çok değişiyor", "Turbo modeli çeviri için eğitilmemiş, çeviride orta ya da büyük model gerekiyor", "Kurulum ve komut satırı bilgisi istiyor"],
+   "ornek": {"baslik": "Türkçe bir kaydı altyazıya çevirmek", "metin": "whisper gorusme.mp3 --language Turkish --model medium --output_format srt"},
+   "bizde": "ÇİZ HOCAM'da üretilen seslendirmeyi Whisper ile yeniden yazıya çevirip metinle karşılaştırıyoruz.", "bizdeYol": "/projects/cizhocam",
+   "adres": "https://github.com/openai/whisper", "kaynaklar": [["Whisper deposu", "https://github.com/openai/whisper"]],
+   "ilgili": ["/toolbox/elevenlabs", "/projects/cizhocam"]
+  },
+  {
+   "slug": "figma", "ad": "Figma", "uretici": "Figma", "kategori": "tasarim", "tarih": "2026-12-24", "ucretsiz": "Starter planı ücretsiz, yapay zekâ özellikleri sınırlı",
+   "ozet": "Ekran tasarımı aracı. Yazıyla çalışan taslak üreten Figma Make de içinde.",
+   "aciklama": "Figma'da ekip aynı dosyada birlikte çiziyor. Figma Make yazılı tariften ya da var olan tasarımdan çalışan bir taslak çıkarıyor. Tasarım dosyasının içinde konuşarak çalışan bir yardımcı da var.",
+   "kullanim": ["Bir fikri tıklanabilir taslağa çevirmek", "Tasarım sistemini tek yerde tutmak", "Müşteriyle ekran üstünde yorumlaşmak"],
+   "guclu": ["Tasarım ve taslak aynı ortamda", "Tarayıcıda açılıyor, kurulum istemiyor", "Yönetici yapay zekâ özelliklerini kapatabiliyor"],
+   "sinirlar": ["Yapay zekâ üretimleri kredi sınırına bağlı", "Figma, sonuçların eksik ya da yanlış olabileceğini belirtiyor", "Çıkan taslak, yayına hazır site demek değil"],
+   "ornek": {"baslik": "Taslağı sınırlı istemek", "metin": "Kahve dükkânı için tek ekranlık bir telefon sayfası hazırla: üstte açık mı kapalı mı bilgisi, ortada altı ürünlük menü, altta yol tarifi düğmesi. Başka bölüm ekleme. Yer tutucu metin kullan, uydurma yorum yazma."},
+   "adres": "https://www.figma.com/", "kaynaklar": [["Figma AI'a başlangıç", "https://help.figma.com/hc/en-us/articles/23870272542231-Get-started-with-Figma-AI"]],
+   "ilgili": ["/toolbox/blender", "/journal/bordo-ustunde-okunur-yazi"]
+  },
+  {
+   "slug": "blender", "ad": "Blender", "uretici": "Blender Foundation", "kategori": "tasarim", "tarih": "2026-12-24", "ucretsiz": "Tamamen ücretsiz ve açık kaynak",
+   "ozet": "Üç boyutlu sahne, ışık ve animasyon programı. Yapay zekâ aracı değil, ama kodla yönetilebiliyor.",
+   "aciklama": "Modelleme, ışık, animasyon ve görüntü üretimi tek programda. Python ile yönetilebildiği için yapay zekâ destekli kod araçlarıyla iyi çalışıyor. Bu rehbere o yüzden aldık.",
+   "kullanim": ["Ürün ve mekân sahnesi hazırlamak", "Web'de dönen üç boyutlu nesnenin ışığını hesaplamak", "Kısa animasyon"],
+   "guclu": ["Ticari işlerde de ücretsiz, ürettiğiniz her şey sizin", "Cycles ile gerçekçi ışık hesabı", "Geniş Python desteği sayesinde sahne kodla kurulabiliyor"],
+   "sinirlar": ["Öğrenmesi zaman istiyor", "Gerçekçi görüntü üretimi güçlü bir bilgisayarda bile sürebiliyor", "Python eklentisi paylaşırsanız GPL uyumlu lisans gerekiyor"],
+   "ornek": {"baslik": "Sahneyi kodla kurmak", "metin": "import bpy\nbpy.ops.object.light_add(type=\"AREA\", location=(2, -2, 3))\nbpy.context.object.data.energy = 400\nbpy.context.scene.render.engine = \"CYCLES\""},
+   "bizde": "3D Digital Gallery'nin ışığını ve bazı parçalarını Blender'da hazırladık.", "bizdeYol": "/gallery",
+   "adres": "https://www.blender.org/", "kaynaklar": [["Blender lisansı", "https://www.blender.org/about/license/"], ["Blender özellikleri", "https://www.blender.org/features/"]],
+   "ilgili": ["/gallery", "/toolbox/figma"]
+  },
+  {
+   "slug": "perplexity", "ad": "Perplexity", "uretici": "Perplexity", "kategori": "arastirma", "tarih": "2026-10-26", "ucretsiz": "Ücretsiz kullanılabiliyor, Pro aramalar günlük sınırlı",
+   "ozet": "Sorunuza web'de arayıp numaralı kaynaklarla cevap veriyor.",
+   "aciklama": "Arama motoru ile asistan arası bir araç. Sayfaları tarayıp tek cevapta topluyor ve her cümlenin yanına kaynağını koyuyor.",
+   "kullanim": ["Yeni bir konuya hızlı giriş", "Rakip ve pazar taraması", "Bir iddianın kaynağını bulmak"],
+   "guclu": ["Kaynak numaraları cevabın içinde, tıklayıp okunabiliyor", "Derin araştırma modu çok sayıda sayfayı kendisi okuyor", "Hangi modelin cevap vereceği Pro planda seçilebiliyor"],
+   "sinirlar": ["Kaynak göstermesi cevabın doğru olduğu anlamına gelmez. Bağlantıyı açıp okuyun", "Sağlık, hukuk ve para konularında tek başına yeterli değil"],
+   "ornek": {"baslik": "Kaynağı da soruya katmak", "metin": "Türkiye'de zeytinyağı etiketinde bulunması zorunlu bilgiler neler? Yalnızca resmî kurum sayfalarını kullan, her maddenin yanına sayfanın yayın tarihini yaz."},
+   "adres": "https://www.perplexity.ai/", "kaynaklar": [["Perplexity nasıl çalışıyor", "https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work"]],
+   "ilgili": ["/toolbox/gemini-notebook", "/journal/isletmeyi-aramada-gostermek"]
+  },
+  {
+   "slug": "gemini-notebook", "ad": "Gemini Notebook", "uretici": "Google", "kategori": "arastirma", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planda 100 defter, defter başına 50 kaynak",
+   "ozet": "Yalnızca sizin yüklediğiniz kaynaklardan cevap veren araştırma defteri. Eski adı NotebookLM.",
+   "aciklama": "PDF, belge, web sayfası ve YouTube videosu gibi kaynakları bir deftere koyuyorsunuz, soruları o kaynaklar üzerinden cevaplıyor. Google adını 16 Temmuz 2026'da NotebookLM'den Gemini Notebook'a çevirdi.",
+   "kullanim": ["Ders notlarını sorulabilir hâle getirmek", "Uzun bir sözleşme ya da rapor yığınında bilgi bulmak", "Notlardan sesli özet çıkarmak"],
+   "guclu": ["Cevap sizin kaynaklarınıza dayanıyor, konu dağılmıyor", "PDF, Google Dokümanlar, tablo, ses ve altyazılı YouTube videosu eklenebiliyor", "Defterler Gemini uygulamasıyla ortak"],
+   "sinirlar": ["Kaynak eksikse cevap da eksik kalır", "Tek kaynak en fazla 500.000 kelime ya da 200 MB", "Bazı yeni özellikler önce ücretli planlara geliyor"],
+   "ornek": {"baslik": "Kaynaklar arasında çelişki aramak", "metin": "Bu defterdeki üç teklifi teslim süresi, ödeme koşulu ve garanti açısından karşılaştır. Birbiriyle çelişen ya da bir teklifte hiç yazmayan maddeleri ayrıca listele."},
+   "adres": "https://notebook.google/", "kaynaklar": [["Ad değişikliği duyurusu", "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"], ["Plan sınırları", "https://support.google.com/gemininotebook/answer/16213268?hl=en"], ["Kaynak türleri", "https://support.google.com/gemininotebook/answer/16215270?hl=en"]],
+   "ilgili": ["/toolbox/perplexity", "/toolbox/gemini"]
+  }
+ ]
+}

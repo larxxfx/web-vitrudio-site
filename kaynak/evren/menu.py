@@ -3,7 +3,7 @@ Sayfada <!--menu:bolum--> … <!--/menu--> ve <!--alt--> … <!--/alt--> işaret
 Koyu sayfada body sınıfı "gece" olur ya da işarete ":gece" eklenir: <!--menu:gallery:gece-->."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kabuk import KOK, SITE, menu, alt
+from kabuk import KOK, SITE, menu, alt, liste
 
 def sayfalar():
     for d, alt_d, f in os.walk(KOK):
@@ -18,6 +18,7 @@ def yenile():
         gece = bool(re.search(r'<body[^>]*class="[^"]*\bgece\b', s))
         s = re.sub(r"(<!--menu:?([\w-]*)(:gece)?-->\n).*?(\n<!--/menu-->)", lambda m: m[1] + menu(m[2], gece or bool(m[3])) + m[4], s, flags=re.S)
         s = re.sub(r"(<!--alt(:gece)?-->\n).*?(\n<!--/alt-->)", lambda m: m[1] + alt(gece or bool(m[2])) + m[3], s, flags=re.S)
+        s = re.sub(r"(<!--bolumler-->\n).*?(\n *<!--/bolumler-->)", lambda m: m[1] + liste() + m[2], s, flags=re.S)
         if s != e: open(y, "w", encoding="utf-8").write(s); n += 1
         yol = "/" + os.path.relpath(y, KOK).replace(os.sep, "/")[:-5]
         yol = re.sub(r"/?index$", "/", yol)

@@ -1,0 +1,149 @@
+{
+ "aciklama": "VİTRUDİO Journal. Yeni yazı için bir kayıt ekleyip uret.py çalıştırın. govde blokları: h (ara başlık), p (paragraf, [metin](adres) bağlantı olur), l (liste), t (tablo), a (öne çıkan cümle), g (bolumler_ek.py içindeki çizim). Kaynaksız iddia yazılmaz; kaynaklar[].bakildi, sayfanın en son okunduğu gündür.",
+ "kategoriler": {
+  "sektor": "Sektör", "inceleme": "Teknoloji incelemesi", "rehber": "Rehber",
+  "yazilim": "Yazılım geliştirme", "tasarim": "Tasarım araştırması", "yz": "Yapay zekâ iş akışları"
+ },
+ "yazilar": [
+  {
+   "slug": "onay-insanda", "kategori": "yz", "tarih": "2026-12-25", "gorsel": "dergi-onay", "gorselAlt": "Bir el, yeşil kahve çekirdekleri arasından tek bir çekirdeği ayırıyor",
+   "ad": "Onay neden insanda kalmalı?",
+   "ozet": "Yapay zekâ işi bitirebilir. Yayınla düğmesine kimin basacağı ayrı bir karardır ve baştan verilmelidir.",
+   "govde": [
+    ["p", "Yapay zekâyla çalışan bir ekipte asıl soru, modelin ne kadar iyi yazdığı değil. Asıl soru, hatalı bir işin müşteriye ulaşmadan nerede duracağı. Biz bu durağı her projede baştan çiziyoruz."],
+    ["h", "Model nerede durup sormalı?"],
+    ["p", "Anthropic, yapay zekâ ajanları üzerine yazısında ajanların kontrol noktalarında ya da takıldıkları yerde durup insandan geri bildirim isteyebileceğini, çalışmanın kontrolden çıkmaması için de bir durma koşulu konmasının yaygın olduğunu anlatıyor. Kod işlerinde testler çok şeyi yakalasa da insan incelemesinin önemini koruduğunu ekliyor."],
+    ["p", "Bunu günlük işe çevirince üç basit soru kalıyor:"],
+    ["l", ["Bu adım geri alınabilir mi?", "Sonucu şirket dışından biri görecek mi?", "Para, sözleşme ya da kişisel bilgi içeriyor mu?"]],
+    ["p", "İlk soruya \"hayır\", diğerlerinden birine \"evet\" diyorsanız o adımın sonunda bir insan olmalı."],
+    ["h", "\"Eminim\" yeterli değil"],
+    ["p", "Modelin kendine güveni iyi bir işaret olabilir, ama her modelde aynı anlama gelmiyor. [Kendi ölçümümüzde](/experiments/eminim-diyen-model) hafif bir model 89 sorunun 20'sinde yanıldı ve yirmisinde de emin olduğunu söyledi. Güçlü bir modelde ise [\"eminim\" dediği 244 cevabın 243'ü](/experiments/291-soru) doğruydu."],
+    ["p", "Bu yüzden onay kuralını modelin sözüne değil, işin riskine bağlıyoruz."],
+    ["a", "Onay kuralı modelin sözüne değil, işin riskine bağlanır."],
+    ["h", "Her şeyi sormak da çözüm değil"],
+    ["p", "Her adımda onay istemek insanı bezdirir ve bir süre sonra herkes okumadan basar. ÇİZ HOCAM'da ilk fotoğraf denetimimiz böyleydi: Güvenliydi ama düzgün fotoğrafları da geri çeviriyordu. [Yalnızca belirsiz yeri sorduğumuzda](/experiments/reddetmek-yerine-sormak) gereksiz yeniden çekim 40'tan 15'e indi, yanlış okuma sıfırda kaldı."],
+    ["p", "İyi bir onay ekranı şunları gösterir: ne yapılacak, kim görecek, neresi belirsiz. Gerisini gizler."],
+    ["h", "Küçük bir ekip için başlangıç"],
+    ["l", ["Yapay zekânın yaptığı işleri bir listeye yazın.", "Her işin yanına yukarıdaki üç sorunun cevabını koyun.", "Riskli olanlarda taslak kalsın, yayınlama adımı bir kişinin adına bağlı olsun.", "Onaylanan ve geri çevrilen işleri kaydedin. Hep aynı yerde geri dönüyorsa sorun onayda değil, istemde ya da süreçtedir."]]
+   ],
+   "kaynaklar": [{"ad": "Anthropic, Building effective agents (19 Aralık 2024)", "adres": "https://www.anthropic.com/research/building-effective-agents", "bakildi": "2026-12-24"}],
+   "ilgili": ["/experiments/reddetmek-yerine-sormak", "/experiments/genel-mudur", "/content-studio/yapay-zeka-tek-basina-yetmez"]
+  },
+  {
+   "slug": "yapay-zeka-icerigini-etiketlemek", "kategori": "sektor", "tarih": "2026-12-25", "gorsel": "dergi-etiket", "gorselAlt": "Eski fotoğraflarla dolu kutular, önde bir portre fotoğrafı",
+   "ad": "Yapay zekâ içeriğini etiketlemek artık bir kural",
+   "ozet": "Avrupa Birliği'nin şeffaflık kuralları 2 Ağustos 2026'da başladı. Bir marka için pratikte ne değiştiğini özetledik.",
+   "govde": [
+    ["p", "Avrupa Birliği Yapay Zekâ Yasası'nın 50. maddesi 2 Ağustos 2026'dan beri uygulanıyor. Madde, insanların karşısındaki içeriğin yapay zekâyla üretilip üretilmediğini bilmesini istiyor. Bu yazı hukuki görüş değil, resmî sayfalardan çıkardığımız kısa bir özet."],
+    ["h", "Kime ne düşüyor?"],
+    ["t", {"baslik": ["Kim", "Ne yapmalı"], "satir": [
+      ["Aracı geliştiren şirket", "Üretilen içeriğe makinenin okuyabildiği bir işaret eklemeli. 2 Ağustos 2026'dan önce piyasada olan sistemler için bu işin tarihi 2 Aralık 2026."],
+      ["Aracı kullanan kurum", "Gerçek sanılabilecek yapay görüntü, ses ve videoyu, yani deepfake içeriği, ilk karşılaşmada görünür biçimde belirtmeli."],
+      ["Kamuyu ilgilendiren konuda metin yayımlayan", "Metnin yapay zekâyla üretildiğini belirtmeli. Metni bir insan gerçekten inceledi ve yayının sorumluluğunu biri üstlendiyse gerekmiyor."]]}],
+    ["p", "Avrupa Komisyonu'na göre yalnızca yazım denetimi yapmak insan incelemesi sayılmıyor. İnceleyenin konuya hâkim olması ve içeriğin özüne bakması gerekiyor."],
+    ["h", "Sanat ve reklam işleri"],
+    ["p", "Açıkça sanatsal, kurgusal ya da mizahi işlerde yükümlülük hafifliyor: Kullanım yine belirtiliyor, ama eserin izlenmesini bozmayacak bir yolla."],
+    ["p", "Gizli bir filigran tek başına yetmiyor. Aracı kullanan taraf, etiketi özel bir araç gerektirmeden görülecek ya da duyulacak şekilde koymak zorunda."],
+    ["h", "Ortak bir işaret var mı?"],
+    ["p", "Komisyon 10 Haziran 2026'da bir uygulama rehberi yayımladı ve isteyenin kullanabileceği bir simge seti hazırladı. Rehbere katılmak gönüllü. Kurallara uymak ise gönüllü değil."],
+    ["h", "Türkiye'deki bir işletme için"],
+    ["p", "Resmî sayfa, aracı geliştiren şirket Avrupa dışında olsa bile çıktısı Avrupa'da kullanılıyorsa yasanın geçerli olduğunu söylüyor. Aracı kullanan küçük işletmeler için sınırın nerede başladığını aynı sayfada göremedik. Avrupa'ya satış yapıyorsanız bunu bir hukukçuya sorun."],
+    ["p", "Yasadan bağımsız olarak kendimize üç kural koyduk:"],
+    ["l", ["Yapay zekâ görselini gerçek ürün ya da gerçek müşteri fotoğrafı gibi göstermiyoruz.", "Yapay zekâ destekli yazının altına bunu yazıyoruz. Bu yazının altında da var.", "Gerçek görsel yoksa yerini boş bırakıyoruz, sahtesini üretmiyoruz."]]
+   ],
+   "kaynaklar": [
+    {"ad": "Avrupa Komisyonu, 50. madde soru ve cevaplar (güncelleme: 24 Temmuz 2026)", "adres": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act", "bakildi": "2026-12-24"},
+    {"ad": "Avrupa Komisyonu, yapay zekâ içeriğini işaretleme rehberi", "adres": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content", "bakildi": "2026-12-24"}],
+   "ilgili": ["/toolbox/midjourney", "/toolbox/adobe-firefly", "/journal/onay-insanda"]
+  },
+  {
+   "slug": "dort-saniyeden-bire", "kategori": "inceleme", "tarih": "2026-12-25", "gorsel": "dergi-hiz", "gorselAlt": "Gri duvarda yuvarlak bir saat",
+   "ad": "Dört saniyeden bire",
+   "ozet": "Roveta'nın sayfaları telefonda geç görünüyordu. Kütüphane silmek işe yaramadı, sayfayı önceden hazırlamak yaradı.",
+   "govde": [
+    ["p", "Bir sayfanın hızını en iyi anlatan ölçülerden biri LCP, yani ekrandaki en büyük parçanın göründüğü an. Google'ın eşiği 2,5 saniye: Ziyaretlerin en az dörtte üçü bunun altında kalmalı."],
+    ["p", "Berber randevu platformumuz [Roveta](/projects/roveta) bu eşiğin üstündeydi. Telefon profilinde ölçtüğümüz sayfalar en büyük parçayı 4 saniyeden sonra gösteriyordu."],
+    ["h", "İlk tahmin yanlıştı"],
+    ["p", "Önce paketi küçülttük. Yaklaşık 25 KB'lık bir doğrulama kütüphanesini çıkardık. Puan ölçülebilir biçimde değişmedi."],
+    ["p", "Sorun dosyanın boyu değil, sırasıydı. Tarayıcı boş bir sayfa indiriyor, sonra programı çalıştırıyor, metni ancak ondan sonra çiziyordu. Metin hazırdı ama ekrana gelmek için sıra bekliyordu. web.dev bu bekleyişe öğe çizim gecikmesi diyor ve bu payın olabildiğince küçük kalmasını öneriyor."],
+    ["h", "Çözüm: Sayfayı önceden yazmak"],
+    ["p", "Her ziyaretçiye aynı görünen sayfaları yayından önce hazır HTML'e çevirdik. Tarayıcı artık metni ilk cevapta alıyor, program arkadan yükleniyor."],
+    ["g", "lcp"],
+    ["t", {"baslik": ["Sayfa", "Önce", "Sonra"], "satir": [["Aydınlatma metni", "4,4 sn, puan 87", "1,1 sn, puan 100"], ["Yönetim girişi", "4,3 sn, puan 89", "0,9 sn, puan 100"], ["İşletmeler için", "yaklaşık 4 sn, puan 86", "1,1 sn, puan 100"], ["İşletme girişi", "4,5 sn, puan 85", "yaklaşık 1,1 sn, puan 100"]], "not": "Lighthouse 13.6.0, kendi bilgisayarımızda, telefon profiliyle, üç ölçümün ortancası. 26 Kasım 2026."}],
+    ["h", "Çözmediği şey"],
+    ["p", "Ana sayfa 4,4 saniyede kaldı. Bilinmeyen her adres aynı dosyayı açtığı için onu önceden yazamadık. Keşfet sayfası da canlı veriye bağlı. İkisinde başka bir yol gerekiyor: ilk ekranı sunucuda kurmak gibi."],
+    ["p", "Bir de şunu unutmayın: Bunlar laboratuvar ölçümü. Gerçek ziyaretçinin telefonu, bağlantısı ve sabrı farklı."],
+    ["h", "Kendi sitenizde nereden başlamalı?"],
+    ["l", ["Önce ölçün: PageSpeed Insights ücretsiz ve telefon sonucunu ayrı veriyor.", "En büyük parçanın ne olduğuna bakın. Görselse dosyayı küçültün, metinse neyi beklediğini bulun.", "Herkese aynı görünen sayfaları hazır HTML olarak yayınlayın.", "Her değişiklikten sonra yeniden ölçün. Bizim ilk tahminimiz yanlıştı, ölçüm olmasa fark etmezdik."]]
+   ],
+   "kaynaklar": [{"ad": "web.dev, Optimize Largest Contentful Paint", "adres": "https://web.dev/articles/optimize-lcp", "bakildi": "2026-12-24"}, {"ad": "Roveta hız ölçümleri, kendi kaydımız (26 Kasım 2026)"}],
+   "ilgili": ["/projects/roveta", "/journal/tanitim-sitesinde-guvenlik", "/content-studio/kendi-sitemizin-ilk-hali"]
+  },
+  {
+   "slug": "isletmeyi-aramada-gostermek", "kategori": "rehber", "tarih": "2026-12-25", "gorsel": "dergi-arama", "gorselAlt": "Gece sokakta ışıkları yanan bir yemek arabası ve sırada bekleyenler",
+   "ad": "İşletmenizi Google'da görünür yapmak",
+   "ozet": "Üst sıraya para ödenmiyor. Yapabileceğiniz her şey ücretsiz ve Google'ın kendi sayfalarında yazıyor.",
+   "govde": [
+    ["p", "\"Sizi Google'da birinci yaparız\" diyen birine para vermeden önce Google'ın kendi cümlesini okuyun: Yerel sıralamada daha iyi bir yer için talepte bulunmanın ya da ödeme yapmanın yolu yok."],
+    ["p", "İyi haber şu: Sırayı etkileyen işlerin çoğunu kendiniz yapabilirsiniz."],
+    ["h", "Haritada görünmek"],
+    ["p", "Google yerel sonuçları üç şeye göre sıralıyor: aramayla ilgi, arayana uzaklık ve bilinirlik. Uzaklığı değiştiremezsiniz, diğer ikisi elinizde."],
+    ["l", ["İşletme Profili'nizi açıp doğrulayın.", "Adres, telefon, çalışma saati ve kategoriyi eksiksiz doldurun. Bayram saatlerini de girin.", "Gerçek fotoğraflar ekleyin: kapı, içerisi, ürün.", "Yorumlara cevap verin, olumsuz olanlara da."]],
+    ["h", "Sitenin yapması gerekenler"],
+    ["p", "Google'ın başlangıç rehberi şaşırtıcı derecede sade:"],
+    ["l", ["Her sayfanın kendine özgü, kısa ve ne olduğunu söyleyen bir başlığı olsun. \"Ana sayfa\" yerine \"Mut'ta soğuk sıkım zeytinyağı\" gibi.", "Her sayfaya bir iki cümlelik ayrı bir açıklama yazın.", "Adresler okunabilir olsun: /menu, /sayfa?id=37'den iyidir.", "Görsellerin altına ne gösterdiklerini anlatan kısa metin koyun.", "Müşterinin arayacağı kelimeyi doğal cümlenin içinde kullanın."]],
+    ["h", "Boşa giden emek"],
+    ["l", ["Anahtar kelime etiketi (meta keywords): Google kullanmıyor.", "Aynı kelimeyi tekrar tekrar yazmak: spam kurallarına aykırı.", "Belli bir kelime sayısını tutturmaya çalışmak: böyle bir hedef yok.", "Yapay zekâ aramaları için ayrı dosya ya da özel kod: Google, iyi arama optimizasyonunun yettiğini söylüyor."]],
+    ["h", "Ne zaman sonuç gelir?"],
+    ["p", "Google'a göre bir değişikliğin etkisi birkaç saatte de görülebilir, birkaç ayda da. Bir şeyi değiştirdikten sonra birkaç hafta bekleyip öyle karar verin."],
+    ["a", "Önce profil, sonra site, sonra sabır."]
+   ],
+   "kaynaklar": [
+    {"ad": "Google İşletme Profili Yardım, yerel sıralama", "adres": "https://support.google.com/business/answer/7091", "bakildi": "2026-12-24"},
+    {"ad": "Google Search Central, SEO başlangıç rehberi", "adres": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", "bakildi": "2026-12-24"},
+    {"ad": "Google Search Central, yapay zekâ özellikleri ve siteniz", "adres": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide", "bakildi": "2026-12-24"}],
+   "ilgili": ["/projects/karolivia", "/content-studio/sitenizi-yapay-zeka-da-okuyor", "/journal/dort-saniyeden-bire"]
+  },
+  {
+   "slug": "bordo-ustunde-okunur-yazi", "kategori": "tasarim", "tarih": "2026-12-25", "gorsel": "dergi-renk", "gorselAlt": "İpe asılmış, yeşilden kırmızıya dönen yedi sonbahar yaprağı",
+   "ad": "Bordo üstünde okunur yazı",
+   "ozet": "Altın rengi koyu bordoda harika duruyor, krem zeminde okunmuyor. Kendi renklerimizi tek tek ölçtük.",
+   "govde": [
+    ["p", "Lüks görünen paletlerin çoğunda aynı tuzak var: altın sarısı yazı. Koyu zeminde zarif, açık zeminde silik. Göz kararı yetmiyor, çünkü tasarımı yapan kişi metni zaten ezbere biliyor."],
+    ["h", "Ölçü"],
+    ["p", "Web erişilebilirlik standardı WCAG 2.2, normal yazı için en az 4,5:1 karşıtlık istiyor. En az 24 piksel, kalınsa yaklaşık 18,5 piksel olan yazıda 3:1 yetiyor. Yuvarlama yok: 4,499 geçmiş sayılmıyor. Logolar bu kuralın dışında."],
+    ["p", "4,5 rastgele bir sayı değil. Görme keskinliği 20/40'a düşen bir gözün kaybettiği karşıtlığı telafi ediyor."],
+    ["h", "Kendi paletimiz"],
+    ["g", "karsitlik"],
+    ["p", "Sonuç açık: Şampanya altını koyu bordoda rahatça okunuyor. Aynı ailenin koyu altını krem zeminde 2,59'da kalıyor, büyük başlıkta bile yetersiz."],
+    ["h", "Aldığımız kararlar"],
+    ["l", ["Açık sayfalarda altın yalnızca çizgi ve ayraç. Yazı her zaman bordo ya da koyu kahve.", "Koyu sayfalarda vurgu yazısı açık şampanya tonunda, koyu altın çizgide kalıyor.", "Bordo zeminde bordonun başka bir tonuyla yazı yazılmıyor. Karşıtlığı 1,5 civarında, neredeyse görünmez.", "İnce serif harfler sayının söylediğinden daha zayıf görünür. Onları yalnızca başlıkta ve büyük yazıda kullanıyoruz."]],
+    ["h", "Kendi renklerinizi denetlemek"],
+    ["p", "Tarayıcınızın geliştirici araçları seçtiğiniz yazının karşıtlık oranını gösterir. Önce en küçük ve en soluk yazıya bakın: tarih, dipnot, form açıklaması. Sorun neredeyse her zaman orada çıkar."]
+   ],
+   "kaynaklar": [{"ad": "W3C, WCAG 2.2 Contrast (Minimum) açıklaması", "adres": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html", "bakildi": "2026-12-24"}, {"ad": "Renk hesapları: bu sitenin renk kodları, WCAG formülüyle"}],
+   "ilgili": ["/toolbox/figma", "/projects/luevra", "/journal/isletmeyi-aramada-gostermek"]
+  },
+  {
+   "slug": "tanitim-sitesinde-guvenlik", "kategori": "yazilim", "tarih": "2026-12-25", "gorsel": "dergi-guvenlik", "gorselAlt": "İki yanında kapalı dolaplar uzanan, boş ve uzun bir müze salonu",
+   "ad": "Küçük bir sitenin de güvenliğe ihtiyacı var",
+   "ozet": "Giriş ekranı olmayan bir tanıtım sitesinde neyi, neden koruyoruz? Birkaç satırlık başlıklar ve sade bir kural.",
+   "govde": [
+    ["p", "\"Sitemde üyelik yok, çalınacak bir şey de yok.\" Bu cümleyi sık duyuyoruz. Oysa birinin sayfanıza küçük bir kod sokması, ziyaretçiyi sahte bir ödeme sayfasına göndermeye yeter. Zarar gören müşteriniz, adı geçen siz olursunuz."],
+    ["h", "En iyi savunma: Az parça"],
+    ["p", "Bu sitede veritabanı, üyelik ve dışarıdan yüklenen program yok. İletişim sayfası yazdığınızı kaydetmiyor, mesajı kendi WhatsApp'ınızda ya da e-postanızda hazır açıyor. Olmayan parça bozulmaz."],
+    ["h", "Tarayıcıya verilen talimat"],
+    ["p", "İçerik Güvenlik Politikası (CSP), tarayıcıya sayfanın nereden ne yükleyebileceğini söyler. MDN'nin anlatımıyla bu ikinci bir savunma hattıdır: Araya bir kod sızsa bile tarayıcı onu çalıştırmaz. Bu sitenin politikası kısaca şöyle:"],
+    ["k", "default-src 'self';\nscript-src 'self';\nframe-ancestors 'none';\nform-action 'none';\nbase-uri 'self'"],
+    ["l", ["script-src 'self': Yalnızca kendi dosyalarımız çalışır. Sayfanın içine yazılmış kod da engellenir.", "frame-ancestors 'none': Kimse sitemizi kendi sayfasının içine gömüp üstüne sahte düğme koyamaz.", "form-action 'none': Sayfadan hiçbir yere form gönderilemez, çünkü göndermemize gerek yok."]],
+    ["p", "MDN önemli bir uyarı da yapıyor: Bu politika, gelen veriyi temizlemenin yerine geçmez. İkisi birlikte çalışır."],
+    ["h", "Denemeden açmayın"],
+    ["p", "Politika fazla sıkı olursa kendi sitenizi de bozar. Bunun için yalnızca raporlayan bir deneme modu var: Content-Security-Policy-Report-Only. Hiçbir şeyi engellemeden neyin takılacağını gösterir."],
+    ["h", "Beş dakikalık denetim"],
+    ["l", ["Site her adreste https ile mi açılıyor?", "Artık kullanmadığınız sohbet, sayaç ya da eklenti kodu kaldı mı?", "Yönetim paneli varsa iki adımlı giriş açık mı?", "Formdan gelen bilgi nereye gidiyor, kim görebiliyor?", "Alan adınızın süresi ne zaman bitiyor ve hesabı kimin elinde?"]]
+   ],
+   "kaynaklar": [{"ad": "MDN, Content Security Policy rehberi", "adres": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP", "bakildi": "2026-12-24"}, {"ad": "Bu sitenin kendi güvenlik başlıkları (_headers)"}],
+   "ilgili": ["/toolbox/claude-code", "/journal/dort-saniyeden-bire", "/content-studio/yapay-zekayla-kod-yazarken"]
+  }
+ ]
+}
