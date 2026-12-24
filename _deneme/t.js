@@ -41,7 +41,7 @@ async function olc(w){
   const kd=D.querySelector(".kaydir"); if(kd){ D.querySelector(".vitrin-kontrol .ileri").click(); await bekle(900); R.vitrin=D.querySelector(".slayt-ad").textContent+" "+kd.scrollLeft+"/"+kd.clientWidth+" tel "+D.querySelector(".tel-serit").style.transform; f.width=820; await bekle(500); R.vitrinDonunce=kd.scrollLeft+"/"+kd.clientWidth+" tel "+D.querySelector(".tel-serit").style.transform+" ekran "+D.querySelector(".tel-ekran").clientWidth; f.width=w; await bekle(300);}
   R.anim=D.getAnimations().length; return R;
 }
-(async()=>{ try{
+(async()=>{ await bekle(2500); try{
   const ws=(q.get("w")||"390").split(",").map(Number);
   if(q.get("bak")){ for(const b of q.get("bak").split(",")){ const f=await ac(ws[0],+(q.get("y")||920)); f.contentDocument.querySelectorAll(".bekle").forEach(e=>{e.classList.remove("bekle");e.classList.add("belir")}); await bekle(300);
     {const st=f.contentDocument.createElement("style");st.textContent="html{scrollbar-width:none}";f.contentDocument.head.append(st);f.contentWindow.dispatchEvent(new Event("resize"));await bekle(300)} const e=f.contentDocument.querySelector(b); if(e)f.contentWindow.scrollTo({top:e.getBoundingClientRect().top+f.contentWindow.scrollY-(+(q.get("ust")||60)),behavior:"instant"}); } o.textContent="hazir"; return; }
