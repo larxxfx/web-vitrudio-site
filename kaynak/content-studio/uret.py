@@ -1,4 +1,4 @@
-"""Content Studio sayfalarını icerik.json dosyasından üretir.
+"""İçerik Stüdyosu sayfalarını icerik.json dosyasından üretir.
 
   python3 kaynak/content-studio/uret.py            sayfaları yazar
   python3 kaynak/content-studio/uret.py --kontrol  sayfalar güncel mi, bağlantı ve görseller yerinde mi bakar
@@ -19,7 +19,7 @@ YAZI = {i["slug"]: i for i in V["icerikler"]}
 IG = V["instagram"]
 ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
 SURUM = re.search(r"stil\.css\?v=(\d+)", ana).group(1)  # ortak dosyaların sürümü ana sayfadan okunur
-CS = str(V.get("surum", 1))  # Content Studio'nun kendi dosyalarının sürümü
+CS = str(V.get("surum", 1))  # İçerik Stüdyosu'nun kendi dosyalarının sürümü
 G3 = re.search(r"galeri3b\.js\?v=(\d+)", open(os.path.join(KOK, "gallery.html"), encoding="utf-8").read()).group(1)  # 3B galerinin sürümü
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 e = html.escape
@@ -91,14 +91,14 @@ def aranan(i):
 
 def kart(i, boy="(max-width:640px) 46vw, (max-width:1200px) 31vw, 360px", bas="h3", acilir=True):
     k = KAT[i["kategori"]]
-    rozet = '<span class="cs-demo">DEMO</span>' if demo(i) else ""
+    rozet = '<span class="cs-demo">ÖRNEK</span>' if demo(i) else ""
     sablon = (f'<template class="cs-sablon" data-ozet="{e(i["ozet"])}" data-kategori="{e(k["ad"])}" data-tarih="{e(re.sub("<[^>]+>", "", tarih(i)))}" data-durum="{DURUM[i["durum"]]}" '
               f'data-ig="{e(i["instagram"])}" data-demo="{int(demo(i))}">{sayfalar(i, "(max-width:900px) 92vw, 520px")}</template>') if acilir else ""
     ac = " data-ac" if acilir else ""
     ara = f' data-kat="{i["kategori"]}" data-ara="{e(aranan(i))}"' if acilir else ""
     return (f'<article class="cs-kart"{ara}><a href="/content-studio/{i["slug"]}"{ac}>{rozet}'
             f'<div class="cs-kapak{" krem" if i["kategori"] in ACIK else ""}">{gorsel(i["gorsel"], "", "", boy)}<div class="cs-kapak-yazi"><{bas} class="cs-kapak-ad">{e(i["baslik"])}</{bas}>{IMZA}</div></div>'
-            f'<p class="cs-kunye"><span lang="en">{e(k["ad"])}</span><span>{DURUM[i["durum"]]}</span><span class="tam">{tarih(i)}</span></p></a>{sablon}</article>')
+            f'<p class="cs-kunye"><span>{e(k["ad"])}</span><span>{DURUM[i["durum"]]}</span><span class="tam">{tarih(i)}</span></p></a>{sablon}</article>')
 
 
 def blok(b):
@@ -150,7 +150,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
 <link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}
 <script src="/site.js?v={SURUM}" defer></script>
@@ -202,13 +202,13 @@ def takvim():
     sat = ""
     for k in V["kategoriler"]:
         h = "".join(f'<td data-gun="{n}"{" class=dolu" if t["kategori"] == k["kod"] else ""}>' + ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span class="gizli">Yayın var</span>' if t["kategori"] == k["kod"] else "") + "</td>" for n, t in enumerate(V["takvim"]))
-        sat += f'<tr><th scope="row"><a href="/content-studio/{k["kod"]}" lang="en">{e(k["ad"])}</a><span>haftada {len(gunler(k["kod"]))}</span></th>{h}</tr>'
+        sat += f'<tr><th scope="row"><a href="/content-studio/{k["kod"]}">{e(k["ad"])}</a><span>haftada {len(gunler(k["kod"]))}</span></th>{h}</tr>'
     pan = ""
     for n, t in enumerate(V["takvim"]):
         k = KAT[t["kategori"]]
         tas = "".join(f'<li><a href="/content-studio/{i["slug"]}">{e(i["baslik"])}</a></li>' for i in V["icerikler"] if i["kategori"] == k["kod"])
         pan += (f'<article class="cs-gun" id="gun-{n}" data-panel="{n}">{gorsel(k["gorsel"], "", "", "(max-width:900px) 40vw, 200px")}<div><p class="cs-gun-ad">{t["gun"]}</p>'
-                f'<h3 lang="en">{e(k["ad"])}</h3><p>{e(k["kisa"])}</p><p class="cs-gun-tas">Hazır taslaklar</p><ul>{tas}</ul></div></article>')
+                f'<h3>{e(k["ad"])}</h3><p>{e(k["kisa"])}</p><p class="cs-gun-tas">Hazır taslaklar</p><ul>{tas}</ul></div></article>')
     return f"""<section class="cs-takvim" id="takvim">
  <div class="in cs-genis">
   <div class="cs-bas"><h2>Yayın takvimi</h2><p>Her günün bir konusu var. Güne dokunun, o serinin hazır taslaklarını görün.</p></div>
@@ -245,7 +245,7 @@ def salon():
  <div class="in cs-genis">
   <div class="cs-bas"><h2>Yazıların arasında yürüyün</h2><p>Serilerin fotoğrafları ve projelerimizin ekranları aynı salonda asılı. Bir esere dokunun, oradan yazısını açın.</p></div>
  </div>
- <div class="g3b" data-g3b data-ust="Content Studio" data-baslik="Sergi salonuna girin" role="region" aria-label="Content Studio sergisi">
+ <div class="g3b" data-g3b data-ust="İçerik Stüdyosu" data-baslik="Sergi salonuna girin" role="region" aria-label="İçerik Stüdyosu sergisi">
   <ol class="g3b-liste">
    {liste}
   </ol>
@@ -258,12 +258,12 @@ def ana_sayfa():
     diz = "".join(f"""
    <li class="cs-dizi-oge{' acik' if n == 0 else ''}"><a href="/content-studio/{k['kod']}">
     {gorsel(k['gorsel'], k['alt'], '', '(max-width:560px) 62vw, (max-width:640px) 90vw, min(37vw, 500px)')}
-    <div class="cs-dizi-yazi"><span class="no">{k['no']}</span><h3 lang="en">{e(k['ad'])}</h3><div class="cs-dizi-ac"><p>{e(k['kisa'])}</p><span class="cs-git">Kategoriyi aç</span></div></div></a></li>""" for n, k in enumerate(V["kategoriler"]))
+    <div class="cs-dizi-yazi"><span class="no">{k['no']}</span><h3>{e(k['ad'])}</h3><div class="cs-dizi-ac"><p>{e(k['kisa'])}</p><span class="cs-git">Kategoriyi aç</span></div></div></a></li>""" for n, k in enumerate(V["kategoriler"]))
     kartlar = "\n   ".join(kart(i) for i in V["icerikler"])
-    suz = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{k["kod"]}" aria-pressed="false" lang="en">{e(k["ad"])}</button>' for k in V["kategoriler"])
+    suz = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{k["kod"]}" aria-pressed="false">{e(k["ad"])}</button>' for k in V["kategoriler"])
     hepsi_demo = all(demo(i) for i in V["icerikler"])
-    aciklama = ("Paylaşımlar henüz yayınlanmadı, kartlar bu yüzden DEMO işaretli. Yazıların tamamı ise şimdiden okunabilir."
-                if hepsi_demo else "DEMO işaretli kartlar henüz yayınlanmadı. Diğerleri Instagram'daki gerçek gönderilere gider.")
+    aciklama = ("Paylaşımlar henüz yayınlanmadı, kartlar bu yüzden ÖRNEK işaretli. Yazıların tamamı ise şimdiden okunabilir."
+                if hepsi_demo else "ÖRNEK işaretli kartlar henüz yayınlanmadı. Diğerleri Instagram'daki gerçek gönderilere gider.")
     govde = f"""<section class="cs-acilis" data-isik>
  <picture>
   <source media="(max-aspect-ratio:4/5)" srcset="/img/cs/acilis-dik.webp" width="900" height="1600">
@@ -271,9 +271,9 @@ def ana_sayfa():
  </picture>
  <canvas aria-hidden="true"></canvas>
  <div class="in cs-acilis-yazi">
-  <h1 lang="en">CONTENT STUDIO</h1>
+  <h1>İÇERİK STÜDYOSU</h1>
   <div class="cs-acilis-alt">
-   <p class="cs-slogan" lang="en">Ideas. Intelligence. Creation.</p>
+   <p class="cs-slogan">Fikir. Zekâ. Üretim.</p>
    <p class="cs-tanim">Yapay zekâ, tasarım ve dijital üretimi bir araya getirerek fikirleri etkileyici içeriklere dönüştürüyoruz.</p>
    <div class="cta"><a class="pill acik" data-ig href="{IG}" target="_blank" rel="noopener">Instagram'da takip edin</a><a class="link acik-link" href="#akis">İçeriklere bakın</a></div>
   </div>
@@ -291,7 +291,7 @@ def ana_sayfa():
 
 <section class="cs-akis" id="akis">
  <div class="in cs-genis">
-  <div class="cs-bas"><h2 lang="en">FROM OUR STUDIO TO YOUR FEED</h2><p>{aciklama} <a href="{IG}" data-ig target="_blank" rel="noopener">Instagram profilimiz</a></p></div>
+  <div class="cs-bas"><h2>Stüdyomuzdan akışınıza</h2><p>{aciklama} <a href="{IG}" data-ig target="_blank" rel="noopener">Instagram profilimiz</a></p></div>
   <div class="cs-suz" role="search" aria-label="İçeriklerde ara" hidden>
    <div class="cs-suz-kat" role="group" aria-label="Kategori">{suz}</div>
    <label class="cs-ara"><span class="gizli">İçeriklerde ara</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" placeholder="Yazılarda ara" autocomplete="off" enterkeyhint="search"></label>
@@ -316,23 +316,23 @@ def ana_sayfa():
   <div class="cs-gezgin" data-gezgin><ol class="cs-serit" tabindex="0" aria-label="Paylaşım sayfaları; ok tuşlarıyla ya da parmakla gezin"></ol>
    <button class="cs-ok geri" type="button" aria-label="Önceki sayfa"></button><button class="cs-ok ileri" type="button" aria-label="Sonraki sayfa"></button></div>
   <div class="cs-pencere-yazi">
-   <p class="cs-kunye"><span data-kategori lang="en"></span><span data-durum></span><span data-tarih></span></p>
+   <p class="cs-kunye"><span data-kategori></span><span data-durum></span><span data-tarih></span></p>
    <h2 id="cs-pencere-ad"></h2><p data-ozet></p>
    <p class="cs-sira" aria-live="polite"></p>
    <a class="pill acik" data-oku href="#">Yazının tamamını okuyun</a>
    <a class="link acik-link" data-insta href="{IG}" target="_blank" rel="noopener">Instagram profilimiz</a>
-   <p class="cs-pencere-not" data-demo-not>Bu bir DEMO kartı. Instagram'da henüz yayınlanmadı.</p>
+   <p class="cs-pencere-not" data-demo-not>Bu bir örnek kart. Instagram'da henüz yayınlanmadı.</p>
   </div>
  </div>
 </dialog>"""
     veri = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": ALAN + "/content-studio#sayfa", "url": ALAN + "/content-studio", "name": "Content Studio | VİTRUDİO", "inLanguage": "tr",
+        {"@type": "CollectionPage", "@id": ALAN + "/content-studio#sayfa", "url": ALAN + "/content-studio", "name": "İçerik Stüdyosu | VİTRUDİO", "inLanguage": "tr",
          "isPartOf": {"@id": ALAN + "/#site"}, "publisher": {"@id": ALAN + "/#studyo"},
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n, "url": f"{ALAN}/content-studio/{i['slug']}", "name": i["baslik"]} for n, i in enumerate(V["icerikler"], 1)]}},
-        kirinti_veri(("VİTRUDİO", "/"), ("Content Studio", "/content-studio"))]}
-    return sayfa("/content-studio", "Content Studio: yapay zekâ, tasarım ve üretim yazıları | VİTRUDİO",
+        kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"))]}
+    return sayfa("/content-studio", "İçerik Stüdyosu: yapay zekâ, tasarım ve üretim yazıları | VİTRUDİO",
                  "VİTRUDİO'nun içerik merkezi: yapay zekâ rehberleri, tasarım dönüşümleri, üretim süreçleri ve kendi projelerimiz. Haftalık yayın takvimiyle.",
-                 govde, "cs-ana", "content-studio", "Bordo kadifenin önünde altın sarmal ve Content Studio yazısı", veri)
+                 govde, "cs-ana", "content-studio", "Bordo kadifenin önünde altın sarmal ve İçerik Stüdyosu yazısı", veri)
 
 
 def kategori_sayfa(k):
@@ -352,8 +352,8 @@ def kategori_sayfa(k):
     govde = f"""<section class="cs-giris">
  <div class="in cs-genis">
   <div class="cs-giris-yazi">
-   {kirinti(("Content Studio", "/content-studio", ' lang="en"'), (k["ad"], "", ""))}
-   <h1 lang="en">{e(k['ad'])}</h1>
+   {kirinti(("İçerik Stüdyosu", "/content-studio", ''), (k["ad"], "", ""))}
+   <h1>{e(k['ad'])}</h1>
    <p class="cs-giris-metin">{e(k['giris'])}</p>
    <p class="cs-giris-gun">Yayın günü: {ve(gunler(k['kod']))}</p>
   </div>
@@ -372,13 +372,13 @@ def kategori_sayfa(k):
   <h2>Bu seride neler var?</h2>
   <dl>{bic}</dl>
   <p class="cs-olcut">{e(k['olcut'])}</p>
-  <a class="cs-sonraki" href="/content-studio/{son['kod']}"><span>Sıradaki dizi</span><b lang="en">{e(son['ad'])}</b></a>
+  <a class="cs-sonraki" href="/content-studio/{son['kod']}"><span>Sıradaki dizi</span><b>{e(son['ad'])}</b></a>
  </div>
 </section>"""
     veri = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "url": f"{ALAN}/content-studio/{k['kod']}", "name": k["ad"], "description": k["kisa"], "inLanguage": "tr", "isPartOf": {"@id": ALAN + "/content-studio#sayfa"}},
-        kirinti_veri(("VİTRUDİO", "/"), ("Content Studio", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]))]}
-    return sayfa("/content-studio/" + k["kod"], f"{k['ad']} | VİTRUDİO Content Studio", k["kisa"], govde, "cs-kategori", k["kod"], k["alt"], veri)
+        kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]))]}
+    return sayfa("/content-studio/" + k["kod"], f"{k['ad']} | VİTRUDİO İçerik Stüdyosu", k["kisa"], govde, "cs-kategori", k["kod"], k["alt"], veri)
 
 
 def medya(i):
@@ -399,7 +399,7 @@ def yazi_sayfa(i):
     kay = ('<section class="cs-kaynak"><h2>Kaynaklar</h2><ul>' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(a)}</a></li>' for a, u in i["kaynaklar"]) + "</ul></section>") if i["kaynaklar"] else ""
     bag = f'<p class="cs-bag"><a class="pill" href="{i["bag"][1]}" target="_blank" rel="noopener">{e(i["bag"][0])}</a></p>' if i.get("bag") else ""
     ig_ad, ig_url = ("Gönderiyi Instagram'da açın", i["instagram"]) if i["instagram"] else ("Instagram profilimiz", IG)
-    demo_not = "<p class=\"cs-demo-not\"><span class=\"cs-demo\">DEMO</span> Bu paylaşım Instagram'da henüz yayınlanmadı.</p>" if demo(i) else ""
+    demo_not = "<p class=\"cs-demo-not\"><span class=\"cs-demo\">ÖRNEK</span> Bu paylaşım Instagram'da henüz yayınlanmadı.</p>" if demo(i) else ""
     yt = f'<p><a href="{i["youtube"]}" target="_blank" rel="noopener">Videoyu YouTube\'da açın</a></p>' if i["youtube"] else ""
     metin = " ".join(str(x) for b in i["govde"] for x in (b.get("p"), b.get("h"), b.get("not"), " ".join(b.get("ul", []) + b.get("ol", []))) if x)
     dk = max(2, round(len(metin.split()) / 180))
@@ -407,7 +407,7 @@ def yazi_sayfa(i):
 <header class="cs-giris cs-yazi-giris">
  <div class="in cs-genis">
   <div class="cs-giris-yazi">
-   {kirinti(("Content Studio", "/content-studio", ' lang="en"'), (k["ad"], "/content-studio/" + k["kod"], ' lang="en"'))}
+   {kirinti(("İçerik Stüdyosu", "/content-studio", ''), (k["ad"], "/content-studio/" + k["kod"], ''))}
    <h1>{e(i['baslik'])}</h1>
    <p class="cs-giris-metin">{e(i['ozet'])}</p>
    <p class="cs-giris-gun">{tarih(i)}<span>{dk} dakikalık okuma</span></p>
@@ -424,7 +424,7 @@ def yazi_sayfa(i):
   </div>
   <aside class="cs-yan">
    <h2>Kullanılan araçlar</h2><ul>{arac}</ul>
-   <h2>Kategori</h2><p><a href="/content-studio/{k['kod']}" lang="en">{e(k['ad'])}</a></p>
+   <h2>Kategori</h2><p><a href="/content-studio/{k['kod']}">{e(k['ad'])}</a></p>
    <h2>Durum</h2><p>{DURUM[i["durum"]]}{", Instagram'da henüz yok" if demo(i) else ""}</p>
    <h2>Bağlantılar</h2><p><a {'data-ig ' if demo(i) else ''}href="{ig_url}" target="_blank" rel="noopener">{ig_ad}</a></p>{yt}
    <p><button class="cs-paylas" type="button" data-paylas hidden>Bu yazıyı paylaşın</button></p>
@@ -449,7 +449,7 @@ def yazi_sayfa(i):
     makale = {"@type": "Article", "headline": i["baslik"], "description": i["ozet"], "inLanguage": "tr", "image": f"{ALAN}/img/cs/{i['gorsel']}.webp",
               "mainEntityOfPage": f"{ALAN}/content-studio/{i['slug']}", "articleSection": k["ad"], "author": {"@id": ALAN + "/#studyo"}, "publisher": {"@id": ALAN + "/#studyo"}}
     veri = {"@context": "https://schema.org", "@graph": [makale, {"@type": "Organization", "@id": ALAN + "/#studyo", "name": "VİTRUDİO", "url": ALAN + "/"},
-            kirinti_veri(("VİTRUDİO", "/"), ("Content Studio", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]), (i["baslik"], "/content-studio/" + i["slug"]))]}
+            kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]), (i["baslik"], "/content-studio/" + i["slug"]))]}
     return sayfa("/content-studio/" + i["slug"], f"{i['baslik'].rstrip('.')} | VİTRUDİO", i["ozet"], govde, "cs-yazi", i["slug"], i["alt"], veri, "article")
 
 
@@ -475,7 +475,7 @@ if "--kontrol" in sys.argv:
         if (i["durum"] == "PUBLISHED") != bool(i["instagram"] or i["youtube"]): hata.append(f"{i['slug']}: PUBLISHED yalnız gönderi bağlantısıyla birlikte kullanılır")
         if i["kategori"] not in KAT: hata.append(f"{i['slug']}: kategori yok")
         if not os.path.exists(os.path.join(KOK, f"img/cs/og-{i['slug']}.jpg")): hata.append(f"og-{i['slug']}.jpg yok")
-    print("\n".join(sorted(set(hata))) if hata else f"Content Studio: {len(cikti)} sayfa güncel, bağlantılar yerinde.")
+    print("\n".join(sorted(set(hata))) if hata else f"İçerik Stüdyosu: {len(cikti)} sayfa güncel, bağlantılar yerinde.")
     sys.exit(1 if hata else 0)
 
 os.makedirs(os.path.join(KOK, "content-studio"), exist_ok=True)

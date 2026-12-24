@@ -1,76 +1,127 @@
 {
- "aciklama": "Project Universe. Yeni proje için bir kayıt ekleyin. tablo: kapakta görünen iki gerçek ekran (bilgisayar ve telefon); gerçek ekran yoksa tablo yazmayın, kapakta yalnızca ad görünür. gizli: true yazılan proje sitede görünmez, bilgisi burada kalır. Zemin rengi evren.css içindeki .pr-<slug>. Durum ve hikâye yalnızca doğrulanmış bilgiyle yazılır. ekranlar: kapaktakilerden başka gerçek ekranlar; ekranlar[].bicim: genis, dik, yarim, tam.",
+ "aciklama": "Proje Evreni. Yeni proje için bir kayıt ekleyin. tablo: kapakta görünen iki gerçek ekran (bilgisayar ve telefon); gerçek ekran yoksa tablo yazmayın, kapakta yalnızca ad görünür. gizli: true yazılan proje sitede görünmez, bilgisi burada kalır. Zemin rengi evren.css içindeki .pr-<slug>. Durum ve hikâye yalnızca doğrulanmış bilgiyle yazılır. ekranlar: kapaktakilerden başka gerçek ekranlar; ekranlar[].bicim: genis, dik, yarim, tam.",
  "projeler": [
   {
-   "slug": "ofice",
-   "ad": "OFICE",
-   "tur": "AI şirket merkezi",
-   "kategori": "Yönetim ve yapay zekâ",
-   "durum": "Kendi ekibimiz kullanıyor, dışarıya kapalı",
-   "ozet": "Projeleri, yapay zekâ ajanlarını, görevleri ve onayları tek ekranda toplayan şirket merkezi.",
+   "slug": "luevra",
+   "ad": "CASE DE LUEVRA",
+   "tur": "Premium aksesuar markası",
+   "kategori": "E-ticaret vitrini",
+   "durum": "Yayında",
+   "ozet": "Kılıf ve aksesuar koleksiyonunu parmakla çevrilen bir vitrin ve sayfaları dönen bir katalogla gösteren marka sitesi.",
    "teknoloji": [
-    "React",
-    "TypeScript",
-    "Three.js",
-    "Supabase",
-    "Cloudflare Workers",
-    "Workers AI"
+    "Web sitesi",
+    "Üç boyutlu vitrin",
+    "Shopier bağlantısı"
    ],
+   "baglanti": {
+    "ad": "CASE DE LUEVRA mağazası",
+    "adres": "https://www.casedelouvre.com/magaza/",
+    "dugme": "Siteyi canlı gör"
+   },
    "hikaye": [
     [
-     "Her departman bir kat",
+     "Mağazaya girer gibi",
      [
-      "OFICE, dağınık duran işleri bir binaya yerleştirir. Mühendislik bir katta, kreatif başka bir katta, araştırma ve kalite bir başkasında çalışır. Bina hem kat planı hem üç boyutlu model olarak gezilir; ikisi de aynı kayıtları gösterir.",
-      "Bir masanın ışığı ancak o ajandan gerçek bir çalışma sinyali gelirse yanar. Bağlanmamış bir bölüm ekranda açıkça “Kurulmadı” der."
+      "Ziyaretçiyi ürün listesi değil bir kaide karşılar. Model seçilir, kaide parmakla çevrilir, beğenilen parça kendi satış sayfasında açılır. Yüzden fazla parça dört koleksiyonda toplanır."
      ]
     ],
     [
-     "İşi dağıtan bir Genel Müdür",
+     "Sayfası çevrilen katalog",
      [
-      "Kurucu, baş ajanla sohbet eder. Genel Müdür durumu yalnızca kayıtlardan özetler; açık bir iş istendiğinde en fazla üç görev açar ve doğru departmana verir. Kod yazmaz, dışarıya mesaj göndermez, para harcamaz."
+      "Kış koleksiyonu bir dergi gibi hazırlandı: sayfa parmağın altında kıvrılır, arkasından yenisi gelir. Telefonda da bilgisayarda da aynı his."
      ]
     ],
     [
-     "Son söz insanda",
+     "Ödeme yerinde kalıyor",
      [
-      "Canlıya alma, silme, ücretli işlem ve dışarıya mesaj gibi adımlar onay ekranında bekler. Günlük ve haftalık raporlar elle yazılmaz, kayıtlardan sayılır."
+      "Sipariş ve ödeme Shopier'de tamamlanır. Marka kendi dünyasını kurar, müşteri alıştığı güvenli ödeme sayfasında kalır."
+     ]
+    ]
+   ],
+   "ekranlar": [],
+   "ilgili": [
+    "/projects/karolivia",
+    "/journal/isletmeyi-aramada-gostermek"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/v3/luevra-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "CASE DE LUEVRA ana sayfası, bilgisayar görünümü"
+    },
+    "tel": {
+     "dosya": "/img/v3/luevra-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "CASE DE LUEVRA, telefon görünümü"
+    }
+   }
+  },
+  {
+   "slug": "cizhocam",
+   "ad": "ÇİZ HOCAM",
+   "tur": "Soru çözüm uygulaması",
+   "kategori": "Eğitim ve yapay zekâ",
+   "durum": "Deneme sürümünde",
+   "ozet": "Öğrenci sorunun fotoğrafını çeker; çözüm, sorunun üstüne çizilerek sesli anlatılır.",
+   "teknoloji": [
+    "JavaScript",
+    "Cloudflare Workers",
+    "Workers KV",
+    "Gemini API"
+   ],
+   "baglanti": {
+    "ad": "cizhocam.roveta.workers.dev",
+    "adres": "https://cizhocam.roveta.workers.dev/",
+    "dugme": "Uygulamayı aç"
+   },
+   "hikaye": [
+    [
+     "Kitaptan çözer gibi",
+     [
+      "Çiz Hocam, YKS'ye hazırlanan öğrenci için video çözümün yerini almak üzere tasarlandı. Anlatım ayrı bir videoda değil, sorunun kendi üstünde yürür: önemli yerin altı çizilir, veriden kullanıldığı yere ok gider, doğru şık halkaya alınır."
+     ]
+    ],
+    [
+     "Soru bu mu?",
+     [
+      "Yanlış okunan soru, doğru çözülse bile yanlış cevaptır. Bu yüzden fotoğraf iki ayrı okumadan geçer, farklı çıkan yer öğrenciye sorulur ve onay gelmeden çözüm gösterilmez."
+     ]
+    ],
+    [
+     "Hesabı kod yapar",
+     [
+      "Yapay zekânın yazdığı her işlem kodla yeniden hesaplanır. İşaret tablosu gibi hataya açık yerlerde işareti model değil, kesin hesap yapan kod belirler; emin olunamayan tablo hiç gösterilmez."
      ]
     ]
    ],
    "ekranlar": [
     {
-     "dosya": "/img/evren/ofice-raporlar.webp",
-     "g": 1375,
+     "dosya": "/img/evren/cizhocam-cozum.webp",
+     "g": 1388,
      "y": 868,
-     "bicim": "yarim",
-     "alt": "OFICE örnek görünümü: günlük ve haftalık raporlar"
-    },
-    {
-     "dosya": "/img/evren/ofice-mudur.webp",
-     "g": 1375,
-     "y": 868,
-     "bicim": "yarim",
-     "alt": "OFICE örnek görünümü: Genel Müdür sohbeti"
+     "bicim": "tam",
+     "alt": "ÇİZ HOCAM'da örnek çözüm: veriler halkaya alınmış, işlem sorunun üstüne yazılmış, doğru şık işaretlenmiş"
     }
    ],
-   "ekranNot": "Ekranlar OFICE'in örnek görünümünden; içindeki durumlar gerçek değildir.",
    "ilgili": [
-    "/experiments/genel-mudur",
-    "/journal/onay-insanda",
-    "/toolbox/workers-ai"
+    "/experiments/iki-okuma",
+    "/experiments/291-soru",
+    "/experiments/isareti-kod-koyar"
    ],
    "tablo": {
     "pc": {
-     "dosya": "/img/evren/ofice-kat-plani.webp",
-     "g": 1375,
-     "y": 868,
-     "alt": "OFICE örnek görünümü: katlar, yönetici odaları ve çalışma alanları"
+     "dosya": "/img/v3/cizhocam-pc.webp",
+     "g": 1536,
+     "y": 1024,
+     "alt": "ÇİZ HOCAM ana sayfası, bilgisayar görünümü"
     },
     "tel": {
-     "dosya": "/img/evren/ofice-tel.webp",
-     "g": 484,
-     "y": 992,
-     "alt": "OFICE örnek görünümü, telefonda kat planı"
+     "dosya": "/img/v3/cizhocam-tel.webp",
+     "g": 640,
+     "y": 1310,
+     "alt": "ÇİZ HOCAM, telefon görünümü"
     }
    }
   },
@@ -256,6 +307,79 @@
    }
   },
   {
+   "slug": "ofice",
+   "ad": "OFICE",
+   "tur": "AI şirket merkezi",
+   "kategori": "Yönetim ve yapay zekâ",
+   "durum": "Kendi ekibimiz kullanıyor, dışarıya kapalı",
+   "ozet": "Projeleri, yapay zekâ ajanlarını, görevleri ve onayları tek ekranda toplayan şirket merkezi.",
+   "teknoloji": [
+    "React",
+    "TypeScript",
+    "Three.js",
+    "Supabase",
+    "Cloudflare Workers",
+    "Workers AI"
+   ],
+   "hikaye": [
+    [
+     "Her departman bir kat",
+     [
+      "OFICE, dağınık duran işleri bir binaya yerleştirir. Mühendislik bir katta, kreatif başka bir katta, araştırma ve kalite bir başkasında çalışır. Bina hem kat planı hem üç boyutlu model olarak gezilir; ikisi de aynı kayıtları gösterir.",
+      "Bir masanın ışığı ancak o ajandan gerçek bir çalışma sinyali gelirse yanar. Bağlanmamış bir bölüm ekranda açıkça “Kurulmadı” der."
+     ]
+    ],
+    [
+     "İşi dağıtan bir Genel Müdür",
+     [
+      "Kurucu, baş ajanla sohbet eder. Genel Müdür durumu yalnızca kayıtlardan özetler; açık bir iş istendiğinde en fazla üç görev açar ve doğru departmana verir. Kod yazmaz, dışarıya mesaj göndermez, para harcamaz."
+     ]
+    ],
+    [
+     "Son söz insanda",
+     [
+      "Canlıya alma, silme, ücretli işlem ve dışarıya mesaj gibi adımlar onay ekranında bekler. Günlük ve haftalık raporlar elle yazılmaz, kayıtlardan sayılır."
+     ]
+    ]
+   ],
+   "ekranlar": [
+    {
+     "dosya": "/img/evren/ofice-raporlar.webp",
+     "g": 1375,
+     "y": 868,
+     "bicim": "yarim",
+     "alt": "OFICE örnek görünümü: günlük ve haftalık raporlar"
+    },
+    {
+     "dosya": "/img/evren/ofice-mudur.webp",
+     "g": 1375,
+     "y": 868,
+     "bicim": "yarim",
+     "alt": "OFICE örnek görünümü: Genel Müdür sohbeti"
+    }
+   ],
+   "ekranNot": "Ekranlar OFICE'in örnek görünümünden; içindeki durumlar gerçek değildir.",
+   "ilgili": [
+    "/experiments/genel-mudur",
+    "/journal/onay-insanda",
+    "/toolbox/workers-ai"
+   ],
+   "tablo": {
+    "pc": {
+     "dosya": "/img/evren/ofice-kat-plani.webp",
+     "g": 1375,
+     "y": 868,
+     "alt": "OFICE örnek görünümü: katlar, yönetici odaları ve çalışma alanları"
+    },
+    "tel": {
+     "dosya": "/img/evren/ofice-tel.webp",
+     "g": 484,
+     "y": 992,
+     "alt": "OFICE örnek görünümü, telefonda kat planı"
+    }
+   }
+  },
+  {
    "slug": "novex",
    "gizli": true,
    "ad": "NØVEX",
@@ -276,130 +400,6 @@
    "ilgili": [
     "/content-studio"
    ]
-  },
-  {
-   "slug": "luevra",
-   "ad": "CASE DE LUEVRA",
-   "tur": "Premium aksesuar markası",
-   "kategori": "E-ticaret vitrini",
-   "durum": "Yayında",
-   "ozet": "Kılıf ve aksesuar koleksiyonunu parmakla çevrilen bir vitrin ve sayfaları dönen bir katalogla gösteren marka sitesi.",
-   "teknoloji": [
-    "Web sitesi",
-    "Üç boyutlu vitrin",
-    "Shopier bağlantısı"
-   ],
-   "baglanti": {
-    "ad": "CASE DE LUEVRA mağazası",
-    "adres": "https://www.casedelouvre.com/magaza/",
-    "dugme": "Siteyi canlı gör"
-   },
-   "hikaye": [
-    [
-     "Mağazaya girer gibi",
-     [
-      "Ziyaretçiyi ürün listesi değil bir kaide karşılar. Model seçilir, kaide parmakla çevrilir, beğenilen parça kendi satış sayfasında açılır. Yüzden fazla parça dört koleksiyonda toplanır."
-     ]
-    ],
-    [
-     "Sayfası çevrilen katalog",
-     [
-      "Kış koleksiyonu bir dergi gibi hazırlandı: sayfa parmağın altında kıvrılır, arkasından yenisi gelir. Telefonda da bilgisayarda da aynı his."
-     ]
-    ],
-    [
-     "Ödeme yerinde kalıyor",
-     [
-      "Sipariş ve ödeme Shopier'de tamamlanır. Marka kendi dünyasını kurar, müşteri alıştığı güvenli ödeme sayfasında kalır."
-     ]
-    ]
-   ],
-   "ekranlar": [],
-   "ilgili": [
-    "/projects/karolivia",
-    "/journal/isletmeyi-aramada-gostermek"
-   ],
-   "tablo": {
-    "pc": {
-     "dosya": "/img/v3/luevra-pc.webp",
-     "g": 1536,
-     "y": 1024,
-     "alt": "CASE DE LUEVRA ana sayfası, bilgisayar görünümü"
-    },
-    "tel": {
-     "dosya": "/img/v3/luevra-tel.webp",
-     "g": 640,
-     "y": 1310,
-     "alt": "CASE DE LUEVRA, telefon görünümü"
-    }
-   }
-  },
-  {
-   "slug": "cizhocam",
-   "ad": "ÇİZ HOCAM",
-   "tur": "Soru çözüm uygulaması",
-   "kategori": "Eğitim ve yapay zekâ",
-   "durum": "Deneme sürümünde",
-   "ozet": "Öğrenci sorunun fotoğrafını çeker; çözüm, sorunun üstüne çizilerek sesli anlatılır.",
-   "teknoloji": [
-    "JavaScript",
-    "Cloudflare Workers",
-    "Workers KV",
-    "Gemini API"
-   ],
-   "baglanti": {
-    "ad": "cizhocam.roveta.workers.dev",
-    "adres": "https://cizhocam.roveta.workers.dev/",
-    "dugme": "Uygulamayı aç"
-   },
-   "hikaye": [
-    [
-     "Kitaptan çözer gibi",
-     [
-      "Çiz Hocam, YKS'ye hazırlanan öğrenci için video çözümün yerini almak üzere tasarlandı. Anlatım ayrı bir videoda değil, sorunun kendi üstünde yürür: önemli yerin altı çizilir, veriden kullanıldığı yere ok gider, doğru şık halkaya alınır."
-     ]
-    ],
-    [
-     "Soru bu mu?",
-     [
-      "Yanlış okunan soru, doğru çözülse bile yanlış cevaptır. Bu yüzden fotoğraf iki ayrı okumadan geçer, farklı çıkan yer öğrenciye sorulur ve onay gelmeden çözüm gösterilmez."
-     ]
-    ],
-    [
-     "Hesabı kod yapar",
-     [
-      "Yapay zekânın yazdığı her işlem kodla yeniden hesaplanır. İşaret tablosu gibi hataya açık yerlerde işareti model değil, kesin hesap yapan kod belirler; emin olunamayan tablo hiç gösterilmez."
-     ]
-    ]
-   ],
-   "ekranlar": [
-    {
-     "dosya": "/img/evren/cizhocam-cozum.webp",
-     "g": 1388,
-     "y": 868,
-     "bicim": "tam",
-     "alt": "ÇİZ HOCAM'da örnek çözüm: veriler halkaya alınmış, işlem sorunun üstüne yazılmış, doğru şık işaretlenmiş"
-    }
-   ],
-   "ilgili": [
-    "/experiments/iki-okuma",
-    "/experiments/291-soru",
-    "/experiments/isareti-kod-koyar"
-   ],
-   "tablo": {
-    "pc": {
-     "dosya": "/img/v3/cizhocam-pc.webp",
-     "g": 1536,
-     "y": 1024,
-     "alt": "ÇİZ HOCAM ana sayfası, bilgisayar görünümü"
-    },
-    "tel": {
-     "dosya": "/img/v3/cizhocam-tel.webp",
-     "g": 640,
-     "y": 1310,
-     "alt": "ÇİZ HOCAM, telefon görünümü"
-    }
-   }
   },
   {
    "slug": "z-form",
