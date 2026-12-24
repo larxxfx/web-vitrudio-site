@@ -4,7 +4,7 @@ window.SITE = {
   ad: "Vitrudio",    // marka adı
   sahip: "",         // ad soyad (künye için yasal zorunluluk)
   whatsapp: "",      // ülke koduyla, boşluksuz: 905xxxxxxxxx
-  instagram: "",     // kullanıcı adı, @ olmadan
+  instagram: "vitrudio", // kullanıcı adı, @ olmadan
   eposta: "",        // iş e-postası
   il: "",            // hizmet verdiğin il, ör. "İstanbul"
   vergi: "",         // vergi dairesi ve numarası (mükellefiyet açılınca)
@@ -22,7 +22,7 @@ window.SITE = {
   }
   document.querySelectorAll("[data-k]").forEach(function (el) {
     var k = el.getAttribute("data-k");
-    if (S[k]) el.textContent = S[k];
+    if (S[k]) el.textContent = (k === "instagram" ? "@" : "") + S[k];
     else { el.textContent = ""; el.appendChild(bos(el.getAttribute("data-bos") || k)); }
   });
   document.querySelectorAll("[data-wa]").forEach(function (a) {
