@@ -14,4 +14,9 @@ npx esbuild kaynak/vitrin3b.js --bundle --minify --format=esm --target=safari15 
 - `img/v3/yedek-ad.webp` 1600x800, saydam zemin: aynı sahnenin durgun resmi. JavaScript ya da WebGL yoksa ve az hareket ayarında bu görünür.
 - `index.html` içindeki `.noktalar` listesine düğme, `#isler` içine sekme ve panel.
 
-`kadife.webp` ve paket görselleri bu proje için hesaplanıp çizildi; hazır görsel ya da lisans gerektiren öğe yoktur. Paket görsellerindeki kafe ve seramik sayfaları temsilidir.
+`kadife.webp` bu proje için hesaplanıp çizildi.
+
+## Paket görselleri
+- `paket-vitrin.webp`: KAROLIVIA'nın canlı sitesi (24 Aralık 2026 görüntüsü).
+- `paket-marka.webp`: CASE DE LUEVRA'nın canlı sitesi.
+- `paket-katalog.webp`: "Kil & Fırın" temsilidir, kartta "Örnek tasarım" yazar. Fotoğraflar Unsplash'in ücretsiz lisanslı fotoğraflarıdır (ticari kullanım serbest). Kimlikleri: R0qthXq3jec (Chloe Bolton), zeGT9j4ltRA (Yana Hurska), 4fXPCj0_828, u_jt9A7FADk, giRMqme_f-Q, tSkPbVkiCqY.
