@@ -23,3 +23,6 @@ Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML de
 
 ## Kontrol
 `python3 kontrol.py` boş alan, kırık yerel bağlantı ve eksik görseli listeler.
+
+## Satış sistemi
+Başvuru formu, CRM paneli ve berber sayfası: `sunucu/README.md`.

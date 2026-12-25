@@ -2,3 +2,5 @@ __pycache__/
 .DS_Store
 node_modules/
 __pycache__/
+.wrangler/
+.dev.vars

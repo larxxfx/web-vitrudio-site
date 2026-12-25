@@ -370,3 +370,15 @@
     if (el.getBoundingClientRect().top > alt) { el.classList.add("bekle"); izle.observe(el); }
   });
 })();
+
+// Çerezsiz sayaç: sayfanın adresi ve gelinen kanal toplam sayıya eklenir. Kimlik, IP, cihaz bilgisi gönderilmez; "izleme" istemeyen tarayıcıda hiç çalışmaz.
+(function () {
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl || !navigator.sendBeacon) return;
+  var ev = "", utm = new URLSearchParams(location.search).get("utm_source") || "";
+  try { ev = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+  if (ev === location.hostname && !utm) ev = null; // site içi geçiş
+  var K = [["google", /google\./], ["instagram", /instagram/], ["youtube", /youtu\.?be/], ["whatsapp", /whatsapp|wa\.me/], ["tiktok", /tiktok/], ["yapayzeka", /chatgpt|openai|perplexity|gemini|claude|copilot/]];
+  var nerden = (utm || ev || "").toLowerCase(), k = nerden ? "diger" : "dogrudan";
+  if (/gemini/.test(nerden)) k = "yapayzeka"; else K.some(function (x) { if (x[1].test(nerden)) { k = x[0]; return true; } });
+  window.addEventListener("load", function () { navigator.sendBeacon("/api/sayac", JSON.stringify({ s: location.pathname, k: k, z: ev === null ? 0 : 1 })); });
+})();

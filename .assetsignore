@@ -6,3 +6,7 @@ README.md
 kontrol.py
 __pycache__
 kaynak
+sunucu
+wrangler.satis.jsonc
+.wrangler
+.dev.vars
