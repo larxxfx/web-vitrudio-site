@@ -1,6 +1,20 @@
-# Vitrudio tanıtım sitesi
+# VİTRUDİO: satış sitesi ve Academy
 
 Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve JavaScript. Yalnızca açılıştaki üç boyutlu vitrin (`vitrin3b.js`) önceden derlenir; kaynağı ve komutu `kaynak/` klasöründe.
+
+## İki site, tek depo
+| Site | Klasör | Cloudflare projesi | Adres |
+|---|---|---|---|
+| Satış sitesi | depo kökü | `vitrudio-web` | vitrudio.com |
+| VİTRUDİO Academy | `academy/` | `vitrudio-academy`, kök klasörü `academy` | academy.vitrudio.com |
+
+- İki site ayrı ayrı yayınlanır. Satış sitesi `academy/` klasörünü yayınlamaz (`.assetsignore`).
+- **Hangi sayfa nerede:** İçerik Stüdyosu, deneyler, araçlar, dergi ve müze Academy'de; geri kalan her şey satış sitesinde. İçerik dosyalarında yollar adressiz yazılır (`/projects/roveta`, `/journal/onay-insanda`); öbür siteye gidenin tam adresini `kaynak/evren/kabuk.py` koyar.
+- **Ortak dosyalar** (`stil.css`, `evren.css`, `evren.js`, `site.js`, `ayarlar.js`, yazı tipleri, logolar, 3B salonun kodu) kökte düzenlenir. `menu.py` Academy'ye kopyalar; `academy/` içindeki kopyayı elle değiştirmeyin.
+- **Yalnızca Academy'ye özel görünüm** `academy/academy.css` içinde, ana sayfası `kaynak/evren/akademi.py` ile `veri/yollar.json` içinde.
+- **Eski adresler** `_redirects` ile 301 olarak Academy'ye gider; liste `menu.py` ile kendiliğinden yazılır. En az bir yıl kaldırmayın.
+- **Yeniden üretmek:** `python3 kaynak/evren/uret.py && python3 kaynak/content-studio/uret.py && python3 kaynak/galeri3b/sayfa.py && python3 kontrol.py`
+- **İleride** video ders, üyelik ve ilerleme takibi yalnızca Academy projesine (kendi `wrangler.jsonc` dosyasına) sunucu ve veritabanı eklenerek gelir; satış sitesi etkilenmez.
 
 ## Düzenleme
 - Ad, WhatsApp, Instagram, e-posta, il, vergi bilgisi ve alan adı yalnızca `ayarlar.js` dosyasında. Boş alanlar sayfada kesikli kutu görünür; canlıya almadan önce hepsini doldur.
@@ -9,11 +23,11 @@ Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve J
 
 ## 2.0 sayfaları, menü ve alt bilgi
 Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML depoya eklenir; sitede derleme adımı yok.
-- Menü ve alt bilgi tek yerde: `bolumler.json`. Düzenledikten sonra `python3 kaynak/evren/menu.py` bütün sayfaları ve site haritasını yeniler. Dosyası olmayan bölüm menüde görünmez.
+- İki sitenin menüsü ve alt bilgisi tek yerde: `bolumler.json`. Düzenledikten sonra `python3 kaynak/evren/menu.py` bütün sayfaları ve site haritasını yeniler. Dosyası olmayan bölüm menüde görünmez.
 - Yeni bir sayfa ortak menüyü almak için `<!--menu:bolum-->`, `<!--/menu-->`, `<!--alt-->` ve `<!--/alt-->` satırlarını koyar.
 - Projeler `veri/projeler.json` içinde. Düzenledikten sonra `python3 kaynak/evren/uret.py`. `projects.html`, `projects/` ve `contact.html` elle düzenlenmez. `"gizli": true` yazılan proje sitede görünmez, bilgisi kayıtta kalır (NØVEX ve Z-Form şimdi böyle; eski adresleri `_redirects` ile /projects sayfasına gider).
 - Deneyler `veri/deneyler.json`, araçlar `veri/araclar.json`, dergi yazıları `veri/dergi.json` içinde; sayfaları `bolumler_ek.py` kurar. Dosyaların başındaki açıklama alanları anlatır. Deney yalnızca kaydı duran gerçek ölçümse yazılır, araç ve yazıda kaynak ile okunduğu gün belirtilir.
-- Ana sayfadaki bölüm listesi `<!--bolumler-->` işaretinin arasında, menüyle birlikte yenilenir.
+- Hizmetler sayfası `hizmetler.py` içinde; fiyat ve teslim süresini ana sayfadaki paketlerden okur.
 - Görsel kuralı ve kaynak listesi `gorsel-kaynaklari.md`.
 
 ## Yayın (Cloudflare Pages, ücretsiz)

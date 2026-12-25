@@ -48,7 +48,7 @@ def uret():
    <ul class="ev-liste">{"".join(f"<li>{k(x)}</li>" for x in h["liste"])}</ul>
    {fiyat(h, P)}
    <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: {k(h["ad"])}">Projenizi Başlatın</a>{paket}</div>{ek}</div>
-  <figure class="hz-ornek"><a href="/projects/{s}">{g}</a><figcaption><b>{k(ad)}</b> {k(tarif)}. <a class="hz-alt" href="/projects/{s}">Projeyi inceleyin</a></figcaption></figure>
+  <figure class="hz-ornek"><a href="/projects/{s}">{g}</a><figcaption><b>{k(ad)}:</b> {k(tarif)}. <a class="hz-alt" href="/projects/{s}">Projeyi inceleyin</a></figcaption></figure>
  </div></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-giris ev-iki"><h1>Hizmetler</h1><p>Dört iş yapıyoruz. Her birinin yanında kendi geliştirdiğimiz gerçek bir proje duruyor.</p></div>

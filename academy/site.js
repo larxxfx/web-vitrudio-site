@@ -241,6 +241,7 @@
   var S = window.SITE || {};
   document.querySelectorAll("[data-akis]").forEach(function (akis) {
     var ray = akis.querySelector(".akis-ray");
+    if (!ray) return; // aynı işareti kullanan deney akışı evren.js'tedir
     var kartlar = Array.prototype.slice.call(ray.querySelectorAll(".akis-kart"));
     if (!kartlar.length) return;
     var yazi = akis.querySelector(".akis-secim b");
