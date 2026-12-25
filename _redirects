@@ -1,2 +1,30 @@
+# akademi
+/content-studio https://academy.vitrudio.com/content-studio 301
+/content-studio.html https://academy.vitrudio.com/content-studio 301
+/content-studio/* https://academy.vitrudio.com/content-studio/:splat 301
+/experiments https://academy.vitrudio.com/experiments 301
+/experiments.html https://academy.vitrudio.com/experiments 301
+/experiments/* https://academy.vitrudio.com/experiments/:splat 301
+/toolbox https://academy.vitrudio.com/toolbox 301
+/toolbox.html https://academy.vitrudio.com/toolbox 301
+/toolbox/* https://academy.vitrudio.com/toolbox/:splat 301
+/journal https://academy.vitrudio.com/journal 301
+/journal.html https://academy.vitrudio.com/journal 301
+/journal/* https://academy.vitrudio.com/journal/:splat 301
+/gallery https://academy.vitrudio.com/gallery 301
+/gallery.html https://academy.vitrudio.com/gallery 301
+/gallery/* https://academy.vitrudio.com/gallery/:splat 301
+/galeri3b/muze-paylasim.jpg https://academy.vitrudio.com/galeri3b/muze-paylasim.jpg 301
+/img/cs/* https://academy.vitrudio.com/img/cs/:splat 301
+/img/evren/dergi-arama-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-arama-paylas.jpg 301
+/img/evren/dergi-etiket-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-etiket-paylas.jpg 301
+/img/evren/dergi-guvenlik-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-guvenlik-paylas.jpg 301
+/img/evren/dergi-hiz-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-hiz-paylas.jpg 301
+/img/evren/dergi-onay-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-onay-paylas.jpg 301
+/img/evren/dergi-renk-paylas.jpg https://academy.vitrudio.com/img/evren/dergi-renk-paylas.jpg 301
+/img/evren/paylas-experiments.jpg https://academy.vitrudio.com/img/evren/paylas-experiments.jpg 301
+/img/evren/paylas-toolbox.jpg https://academy.vitrudio.com/img/evren/paylas-toolbox.jpg 301
+# /akademi
+# Gizlenen projeler
 /projects/novex /projects 302
 /projects/z-form /projects 302

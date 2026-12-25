@@ -5,6 +5,7 @@ import glob, os
 from PIL import Image
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KOKLER = (KOK, os.path.join(KOK, "academy"))  # satış sitesi ve Academy
 ISLER = {"img/evren/dergi-*.webp": 750, "img/evren/ofice-*.webp": 800, "img/evren/kats-*.webp": 800, "img/evren/cizhocam-*.webp": 800,
          "img/evren/karolivia-*.webp": 800, "img/evren/arac-duvar.webp": 1100, "img/evren/iletisim.webp": 800,
          "img/v3/*-pc.webp": 800, "img/v3/*-tel.webp": 400}
@@ -19,7 +20,9 @@ def yap(kaynak, en, ek):
     if os.path.getsize(hedef) > os.path.getsize(kaynak) * .85: os.remove(hedef); return  # kazanç yoksa gerek yok
     print(os.path.relpath(hedef, KOK), en, os.path.getsize(kaynak) // 1024, "->", os.path.getsize(hedef) // 1024, "KB")
 
-for desen, en in ISLER.items():
-    for f in sorted(glob.glob(os.path.join(KOK, desen))):
-        if not f.endswith("-k.webp"): yap(f, en, "-k")
-for f, en in ARA.items(): yap(os.path.join(KOK, f), en, "-o")
+for kok in KOKLER:
+    for desen, en in ISLER.items():
+        for f in sorted(glob.glob(os.path.join(kok, desen))):
+            if not f.endswith("-k.webp"): yap(f, en, "-k")
+    for f, en in ARA.items():
+        if os.path.exists(os.path.join(kok, f)): yap(os.path.join(kok, f), en, "-o")

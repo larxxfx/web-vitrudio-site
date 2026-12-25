@@ -4,7 +4,7 @@ Yeni içerik için yalnızca kaynak/evren/veri/*.json düzenlenir; bu dosyaya do
 import json, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from html import escape as k
-from kabuk import KOK, BURASI, SITE, sayfa
+from kabuk import KOK, BURASI, SITE, sayfa, dosya, kaynak_dosya, site_bul
 import menu
 
 STUDYO = {"@type": "Organization", "@id": f"{SITE}/#studyo", "name": "VİTRUDİO", "url": f"{SITE}/"}
@@ -15,7 +15,7 @@ def veri(ad):
     return json.load(open(y, encoding="utf-8")) if os.path.exists(y) else None
 
 def yaz(yol, html):
-    y = os.path.join(KOK, yol.lstrip("/") + ".html")
+    y = dosya(yol)
     os.makedirs(os.path.dirname(y), exist_ok=True)
     open(y, "w", encoding="utf-8").write(html)
 
@@ -29,11 +29,11 @@ def acik_projeler():
 
 def var(yol):
     """İlgili bağlantı yalnızca sayfası gerçekten varsa gösterilir."""
-    return yol in ad_dizini or os.path.exists(os.path.join(KOK, yol.lstrip("/") + ".html"))
+    return yol in ad_dizini or os.path.exists(dosya(yol))
 
 def baslik_bul(yol):
     if yol in ad_dizini: return ad_dizini[yol]
-    s = open(os.path.join(KOK, yol.lstrip("/") + ".html"), encoding="utf-8").read()
+    s = open(dosya(yol), encoding="utf-8").read()
     h = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
     return (re.sub(r"<[^>]+>", "", h[1]).strip() if h else yol, "İçerik Stüdyosu" if yol.startswith("/content-studio") else "")
 
@@ -48,9 +48,10 @@ def ilgili(liste, baslik="İlgili"):
 def resim(src, g, y, alt="", tembel=True, ek="", boy="(max-width:560px) 70vw, 100vw"):
     """boy: görselin ekranda kapladığı yer. Telefonda bilerek küçük yazılır: üç kat ekranda iki kat görsel yeter, veri yarıya iner. Yanında -k adlı küçüğü varsa (kaynak/kucult.py) telefon onu indirir."""
     kucuk = src[:-5] + "-k.webp"
-    if os.path.exists(KOK + kucuk):
+    y_k = next((y for y in (kaynak_dosya(kucuk, "satis"), kaynak_dosya(kucuk, "akademi")) if os.path.exists(y)), None)
+    if y_k:
         from PIL import Image
-        ek += f' srcset="{kucuk} {Image.open(KOK + kucuk).width}w, {src} {g}w" sizes="{boy}"'
+        ek += f' srcset="{kucuk} {Image.open(y_k).width}w, {src} {g}w" sizes="{boy}"'
     return f'<img src="{src}" width="{g}" height="{y}" alt="{k(alt)}"{" loading=\"lazy\"" if tembel else " fetchpriority=\"high\""} decoding="async"{ek}>'
 
 def kirinti(*adim):

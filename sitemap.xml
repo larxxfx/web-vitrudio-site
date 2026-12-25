@@ -1,40 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vitrudio.com/contact</loc></url>
-  <url><loc>https://vitrudio.com/content-studio</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/ai-knowledge</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/ai-workflow</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/before-after</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/bir-web-sitesi-nasil-donusur</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/case-de-luevra</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/digital-future</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/fikirden-yayina-bes-adim</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/hangi-is-icin-hangi-arac</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/iyi-bir-istem-nasil-yazilir</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/karolivia</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/kendi-sitemizin-ilk-hali</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/project-showcase</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/roveta</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/sitenizi-yapay-zeka-da-okuyor</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/yapay-zeka-hangi-isleri-degistiriyor</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/yapay-zeka-tek-basina-yetmez</loc></url>
-  <url><loc>https://vitrudio.com/content-studio/yapay-zekayla-kod-yazarken</loc></url>
-  <url><loc>https://vitrudio.com/experiments</loc></url>
-  <url><loc>https://vitrudio.com/experiments/291-soru</loc></url>
-  <url><loc>https://vitrudio.com/experiments/eminim-diyen-model</loc></url>
-  <url><loc>https://vitrudio.com/experiments/genel-mudur</loc></url>
-  <url><loc>https://vitrudio.com/experiments/iki-okuma</loc></url>
-  <url><loc>https://vitrudio.com/experiments/isareti-kod-koyar</loc></url>
-  <url><loc>https://vitrudio.com/experiments/reddetmek-yerine-sormak</loc></url>
-  <url><loc>https://vitrudio.com/gallery</loc></url>
   <url><loc>https://vitrudio.com/</loc></url>
-  <url><loc>https://vitrudio.com/journal</loc></url>
-  <url><loc>https://vitrudio.com/journal/bordo-ustunde-okunur-yazi</loc></url>
-  <url><loc>https://vitrudio.com/journal/dort-saniyeden-bire</loc></url>
-  <url><loc>https://vitrudio.com/journal/isletmeyi-aramada-gostermek</loc></url>
-  <url><loc>https://vitrudio.com/journal/onay-insanda</loc></url>
-  <url><loc>https://vitrudio.com/journal/tanitim-sitesinde-guvenlik</loc></url>
-  <url><loc>https://vitrudio.com/journal/yapay-zeka-icerigini-etiketlemek</loc></url>
   <url><loc>https://vitrudio.com/projects</loc></url>
   <url><loc>https://vitrudio.com/projects/cizhocam</loc></url>
   <url><loc>https://vitrudio.com/projects/karolivia</loc></url>
@@ -42,22 +9,4 @@
   <url><loc>https://vitrudio.com/projects/luevra</loc></url>
   <url><loc>https://vitrudio.com/projects/ofice</loc></url>
   <url><loc>https://vitrudio.com/projects/roveta</loc></url>
-  <url><loc>https://vitrudio.com/toolbox</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/adobe-firefly</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/blender</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/chatgpt</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/claude-code</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/claude</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/elevenlabs</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/figma</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/gemini-notebook</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/gemini</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/github-copilot</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/google-flow</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/midjourney</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/n8n</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/perplexity</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/runway</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/whisper</loc></url>
-  <url><loc>https://vitrudio.com/toolbox/workers-ai</loc></url>
 </urlset>
