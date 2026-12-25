@@ -2,10 +2,10 @@
   // Satış sistemi açılırken kökteki wrangler.jsonc bu içerikle değişir (adımlar: sunucu/README.md).
   // O güne kadar kökteki dosyaya dokunmayın: veritabanı kurulmadan yayın yapılamaz.
   "name": "vitrudio-web",
-  "main": "../sunucu/index.js",
+  "main": "sunucu/index.js",
   "compatibility_date": "2026-12-24",
   "assets": {
-    "directory": "..",
+    "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/panel", "/panel/*"]
