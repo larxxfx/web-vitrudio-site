@@ -43,5 +43,18 @@ if "Vitrin" in sayfa:
     for yer in re.findall(r'<meta (?:name|property)="(?:og:)?description" content="([^"]+)"', ana) + re.findall(r'class="hero-fiyat"[^>]*>(.*?)</p>', ana):
         if yazi not in yer:
             hata.append(f"index.html: Vitrin fiyatı ({yazi}) şu cümlede yok: {yer[:60]}…")
+# Satış sayfaları: fiyatlar ana sayfadaki paketlerle, formdaki seçenekler panel/veri.js ile aynı olmalı.
+tam = dict(re.findall(r'class="pack[^>]*data-ad="([^"]+)" data-fiyat="([^"]+)"', ana))
+berber = open(os.path.join(kok, "berber-kuafor.html"), encoding="utf-8").read()
+for ad, fiyat in re.findall(r'data-paket-fiyat="([^"]+)">([^<]+)<', berber):
+    if tam.get(ad) != fiyat: hata.append(f"berber-kuafor.html: {ad} fiyatı {fiyat}, ana sayfada {tam.get(ad)}. python3 kaynak/evren/uret.py çalıştırın")
+plan = open(os.path.join(kok, "contact.html"), encoding="utf-8").read()
+for ad, f in tam.items():
+    if f'"{ad}": {{"fiyat": "{f}"' not in plan.replace("&quot;", '"'): hata.append(f"contact.html: {ad} fiyatı eski. python3 kaynak/evren/uret.py çalıştırın")
+veri_js = open(os.path.join(kok, "panel", "veri.js"), encoding="utf-8").read()
+for alan, sozluk in (("hizmetler", "HIZMETLER"), ("butce", "BUTCELER"), ("zaman", "ZAMANLAR")):
+    var_ = set(re.findall(rf'name="{alan}" value="([^"]+)"', plan)); govde = re.search(rf"const {sozluk} = \{{(.*?)\}};", veri_js, re.S)[1]
+    olmali = {a or b for a, b in re.findall(r'(?:"([^"]+)"|(\w+)):\s*"', govde)}
+    if var_ != olmali: hata.append(f"contact.html: '{alan}' seçenekleri panel/veri.js ile aynı değil. python3 kaynak/evren/uret.py çalıştırın")
 print("\n".join(hata) if hata else "Her şey yerinde.")
 sys.exit(1 if hata else 0)

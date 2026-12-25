@@ -1,4 +1,4 @@
-// VİTRUDİO 2.0 sayfaları: proje sahnesi, büyük görsel, arama ve süzgeç, mesaj hazırlayıcı. Kütüphane yok.
+// VİTRUDİO 2.0 sayfaları: proje sahnesi, büyük görsel, arama ve süzgeç. Kütüphane yok.
 (function () {
   var az = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -141,24 +141,4 @@
       });
     });
   });
-
-  // Contact: yazılanlardan mesaj hazırlar. Hiçbir şey kaydedilmez ve gönderilmez; mesaj ziyaretçinin kendi uygulamasında açılır.
-  var yazici = document.querySelector(".ev-yazici");
-  if (yazici) {
-    var ad = yazici.querySelector("[name=ad]"), not = yazici.querySelector("[name=not]");
-    var wa = yazici.querySelector("[data-ac=whatsapp]"), ep = yazici.querySelector("[data-ac=eposta]");
-    function mesaj() {
-      var t = yazici.querySelector("[name=tur]:checked"), s = ["Merhaba, " + (t ? t.value : "bir proje") + " hakkında görüşmek istiyorum."];
-      if (ad.value.trim()) s.push("Ad ya da işletme: " + ad.value.trim());
-      if (not.value.trim()) s.push(not.value.trim());
-      return s.join("\n\n");
-    }
-    function yenile() {
-      var S = window.SITE || {}, m = encodeURIComponent(mesaj());
-      if (S.whatsapp) wa.href = "https://wa.me/" + S.whatsapp + "?text=" + m;
-      if (S.eposta) ep.href = "mailto:" + S.eposta + "?subject=" + encodeURIComponent("Proje başvurusu" + (ad.value.trim() ? ": " + ad.value.trim() : "")) + "&body=" + m;
-    }
-    yazici.addEventListener("input", yenile);
-    window.addEventListener("load", yenile);
-  }
 })();
