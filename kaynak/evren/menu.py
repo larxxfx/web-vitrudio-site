@@ -7,7 +7,7 @@ from kabuk import KOK, SITE, menu, alt, liste
 
 def sayfalar():
     for d, alt_d, f in os.walk(KOK):
-        alt_d[:] = [a for a in alt_d if not a.startswith(".") and a not in ("kaynak", "node_modules", "ornek", "img", "font")]
+        alt_d[:] = [a for a in alt_d if not a.startswith(".") and a not in ("kaynak", "node_modules", "academy", "ornek", "img", "font")]
         for a in f:
             if a.endswith(".html"): yield os.path.join(d, a)
 
