@@ -29,7 +29,7 @@
 .cs-acilis.canli canvas{opacity:1}
 .cs-acilis::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(20,4,8,.62) 46%,var(--gece));pointer-events:none}
 .cs-acilis-yazi{position:relative;z-index:1;width:100%;max-width:1400px;padding-bottom:clamp(28px,4.6vw,64px)}
-.cs-acilis h1{max-width:none;margin:0;font-size:clamp(4.1rem,15.3vw,13.4rem);line-height:.82;letter-spacing:-.02em;color:#FFF6E6;white-space:nowrap}
+.cs-acilis h1{max-width:none;margin:0;font-size:clamp(4.1rem,11.6vw,11.4rem);line-height:.82;letter-spacing:-.02em;color:#FFF6E6;white-space:nowrap}
 .cs-acilis-alt{display:grid;grid-template-columns:auto minmax(0,30rem) auto;gap:14px clamp(24px,4vw,64px);align-items:center;justify-content:space-between;margin-top:clamp(20px,2.4vw,34px)}
 .cs-slogan{font:italic 400 clamp(1.5rem,2.3vw,2.1rem)/1.15 var(--serif);color:var(--sampanya)}
 .cs-tanim{font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.5;text-wrap:pretty}

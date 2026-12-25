@@ -1,0 +1,8 @@
+{
+ "aciklama": "Academy ana sayfasındaki başlangıç yolları. Her yol bir soruyla başlar ve gerçekten var olan üç sayfaya götürür. Sayfası olmayan adım görünmez. İleride video ders gelince aynı listeye onun yolu yazılır.",
+ "yollar": [
+  {"soru": "Yapay zekâyı işimde nasıl kullanırım?", "adimlar": ["/content-studio/iyi-bir-istem-nasil-yazilir", "/content-studio/hangi-is-icin-hangi-arac", "/content-studio/fikirden-yayina-bes-adim"]},
+  {"soru": "Müşteri beni internette nasıl bulur?", "adimlar": ["/journal/isletmeyi-aramada-gostermek", "/content-studio/sitenizi-yapay-zeka-da-okuyor", "/content-studio/bir-web-sitesi-nasil-donusur"]},
+  {"soru": "Yapay zekâya ne kadar güvenebilirim?", "adimlar": ["/experiments/291-soru", "/experiments/eminim-diyen-model", "/journal/onay-insanda"]}
+ ]
+}

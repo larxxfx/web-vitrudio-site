@@ -188,4 +188,6 @@ if __name__ == "__main__":
     except ImportError: bolumler_ek = None
     projeler(); iletisim()
     if bolumler_ek: bolumler_ek.uret()
+    import hizmetler, akademi  # satış sitesinin Hizmetler sayfası ve Academy'nin ana sayfası
+    hizmetler.uret(); akademi.uret()
     menu.yenile(); menu.yenile()  # ikincisi: yeni açılan bölümler bütün menülere yansısın
