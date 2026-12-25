@@ -1,21 +1,61 @@
 {
- "aciklama": "Sitenin bölümleri. Menüde yalnızca dosyası gerçekten var olan bölümler görünür; sıra buradaki sıradır.",
- "bolumler": [
-  {"id": "home", "yol": "/", "dosya": "index.html", "kisa": "Ana sayfa", "ad": "Ana sayfa", "tarif": "Stüdyo ve hizmetler"},
-  {"id": "projects", "yol": "/projects", "dosya": "projects.html", "kisa": "Projeler", "ad": "Proje Evreni", "tarif": "Geliştirdiğimiz projeler ve markalar"},
-  {"id": "content-studio", "yol": "/content-studio", "dosya": "content-studio.html", "kisa": "İçerik Stüdyosu", "ad": "İçerik Stüdyosu", "tarif": "İçerik üretimi ve yayın takvimi"},
-  {"id": "gallery", "yol": "/gallery", "dosya": "gallery.html", "kisa": "3B Galeri", "ad": "3B Dijital Galeri", "tarif": "İçinde gezilen dijital müze"},
-  {"id": "experiments", "yol": "/experiments", "dosya": "experiments.html", "kisa": "Deneyler", "ad": "Yapay Zekâ Deney Atölyesi", "tarif": "Yapay zekâ deneyleri ve gerçek sonuçları"},
-  {"id": "toolbox", "yol": "/toolbox", "dosya": "toolbox.html", "kisa": "Araçlar", "ad": "Yapay Zekâ Araç Kutusu", "tarif": "Yapay zekâ araçları rehberi"},
-  {"id": "journal", "yol": "/journal", "dosya": "journal.html", "kisa": "Dergi", "ad": "VİTRUDİO Dergi", "tarif": "Teknoloji ve yapay zekâ yazıları"},
-  {"id": "paketler", "yol": "/#paketler", "dosya": "index.html", "kisa": "Paketler", "ad": "Paketler", "tarif": "Web sitesi paketleri ve fiyatlar"},
-  {"id": "contact", "yol": "/contact", "dosya": "contact.html", "kisa": "İletişim", "ad": "İletişim", "tarif": "Proje başvurusu ve iletişim", "dugme": true}
- ],
- "studyo": [
-  {"yol": "/#hizmetler", "ad": "Hizmetler"},
-  {"yol": "/#isler", "ad": "İşler"},
-  {"yol": "/#paketler", "ad": "Paketler"},
-  {"yol": "/#surec", "ad": "Süreç"},
-  {"yol": "/#sss", "ad": "Sık sorulanlar"}
- ]
+ "aciklama": "İki sitenin menüleri. Menüde yalnızca dosyası gerçekten var olan bölümler görünür; sıra buradaki sıradır. Site içi yollar adressiz yazılır (/projects); öbür siteye giden bağlantının tam adresini kabuk.py kendisi koyar. Academy'nin adresi yalnızca buradan değişir, ardından README'deki 'Yeniden üretmek' komutu çalıştırılır.",
+ "satis": {
+  "adres": "https://vitrudio.com",
+  "klasor": "",
+  "bolumler": [
+   {"id": "hizmetler", "yol": "/hizmetler", "kisa": "Hizmetler", "ad": "Hizmetler", "tarif": "Web sitesi, e-ticaret, özel yazılım, yapay zekâ"},
+   {"id": "projects", "yol": "/projects", "kisa": "Projeler", "ad": "Proje Evreni", "tarif": "Geliştirdiğimiz projeler ve markalar"},
+   {"id": "paketler", "yol": "/#paketler", "kisa": "Paketler", "ad": "Paketler", "tarif": "Web sitesi paketleri ve fiyatlar"},
+   {"id": "surec", "yol": "/#surec", "kisa": "Süreç", "ad": "Süreç", "tarif": "Keşiften yayına beş adım"},
+   {"id": "akademi", "yol": "akademi:/", "kisa": "Eğitim alın", "ad": "Eğitim alın", "tarif": "VİTRUDİO Academy: ücretsiz rehberler, deneyler, araçlar", "yan": true},
+   {"id": "contact", "yol": "/contact", "kisa": "Projenizi Başlatın", "ad": "Projenizi Başlatın", "tarif": "Başvuru ve iletişim", "dugme": true}
+  ],
+  "alt": [
+   {"ad": "Stüdyo", "liste": [
+    {"yol": "/hizmetler", "ad": "Hizmetler"},
+    {"yol": "/projects", "ad": "Proje Evreni"},
+    {"yol": "/#paketler", "ad": "Paketler ve fiyatlar"},
+    {"yol": "/contact", "ad": "Projenizi Başlatın"},
+    {"yol": "akademi:/", "ad": "VİTRUDİO Academy"}
+   ]},
+   {"ad": "Bilgi", "ince": true, "liste": [
+    {"yol": "/#isler", "ad": "İşler"},
+    {"yol": "/#surec", "ad": "Süreç"},
+    {"yol": "/#sss", "ad": "Sık sorulanlar"},
+    {"yol": "/#iletisim", "ad": "İletişim"}
+   ]}
+  ],
+  "imza": "yaratıcı teknoloji ve web tasarım stüdyosu."
+ },
+ "akademi": {
+  "adres": "https://academy.vitrudio.com",
+  "klasor": "academy",
+  "bolumler": [
+   {"id": "content-studio", "yol": "/content-studio", "kisa": "İçerik Stüdyosu", "ad": "İçerik Stüdyosu", "tarif": "Yapay zekâ, tasarım ve üretim rehberleri"},
+   {"id": "experiments", "yol": "/experiments", "kisa": "Deneyler", "ad": "Yapay Zekâ Deney Atölyesi", "tarif": "Yapay zekâ deneyleri ve gerçek sonuçları"},
+   {"id": "toolbox", "yol": "/toolbox", "kisa": "Araçlar", "ad": "Yapay Zekâ Araç Kutusu", "tarif": "Yapay zekâ araçları rehberi"},
+   {"id": "journal", "yol": "/journal", "kisa": "Dergi", "ad": "VİTRUDİO Dergi", "tarif": "Teknoloji ve yapay zekâ yazıları"},
+   {"id": "gallery", "yol": "/gallery", "kisa": "3B Galeri", "ad": "3B Dijital Galeri", "tarif": "İçinde gezilen dijital müze"},
+   {"id": "satis", "yol": "satis:/", "kisa": "Stüdyoya dön", "ad": "VİTRUDİO stüdyosuna dön", "tarif": "Hizmetler, projeler ve paketler"},
+   {"id": "contact", "yol": "satis:/contact", "kisa": "Projenizi Başlatın", "ad": "Projenizi Başlatın", "tarif": "Stüdyoya başvuru", "dugme": true}
+  ],
+  "alt": [
+   {"ad": "Academy", "liste": [
+    {"yol": "/content-studio", "ad": "İçerik Stüdyosu"},
+    {"yol": "/experiments", "ad": "Yapay Zekâ Deney Atölyesi"},
+    {"yol": "/toolbox", "ad": "Yapay Zekâ Araç Kutusu"},
+    {"yol": "/journal", "ad": "VİTRUDİO Dergi"},
+    {"yol": "/gallery", "ad": "3B Dijital Galeri"}
+   ]},
+   {"ad": "Stüdyo", "ince": true, "liste": [
+    {"yol": "satis:/", "ad": "VİTRUDİO stüdyosu"},
+    {"yol": "satis:/hizmetler", "ad": "Hizmetlerimizi inceleyin"},
+    {"yol": "satis:/projects", "ad": "Projelerimiz"},
+    {"yol": "satis:/#paketler", "ad": "Paketler ve fiyatlar"},
+    {"yol": "satis:/contact", "ad": "Projenizi Başlatın"}
+   ]}
+  ],
+  "imza": "VİTRUDİO stüdyosunun bilgi, araştırma ve deney platformu."
+ }
 }

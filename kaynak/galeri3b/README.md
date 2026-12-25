@@ -1,5 +1,7 @@
 # 3B sergi salonu
 
+> Bu bölümün sayfaları ve görselleri VİTRUDİO Academy sitesinde, `academy/` klasöründedir. Aşağıdaki yollar o klasöre göredir.
+
 Site tarafı `/galeri3b/` klasöründedir: `galeri3b.js` (arayüz), `sahne3b.js` (Three.js dahil sahne, yalnız galeri görününce yüklenir), `doku/` (hesaplanmış ışık ve malzeme), `foto/` (eserler), `KAYNAKLAR.md` (fotoğraf lisansları).
 
 ## Fotoğraf değiştirmek

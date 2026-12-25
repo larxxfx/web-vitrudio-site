@@ -16,23 +16,11 @@
   Cache-Control: no-cache
 /projects/*
   Cache-Control: no-cache
-/journal/*
-  Cache-Control: no-cache
-/toolbox/*
-  Cache-Control: no-cache
-/experiments/*
-  Cache-Control: no-cache
 /font/*
   Cache-Control: public, max-age=31536000, immutable
-/content-studio
-  Cache-Control: no-cache
-/content-studio/*
-  Cache-Control: no-cache
 
 # Bu klasörlerdeki görseller aynı adla değişmez; yenisi yeni adla konur. Bir gün yeniden sorulmadan açılır.
 /img/evren/*
-  Cache-Control: public, max-age=86400
-/img/cs/*
   Cache-Control: public, max-age=86400
 /img/v3/*
   Cache-Control: public, max-age=86400

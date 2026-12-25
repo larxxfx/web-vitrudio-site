@@ -1,5 +1,7 @@
 # Content Studio
 
+> Bu bölümün sayfaları ve görselleri VİTRUDİO Academy sitesinde, `academy/` klasöründedir. Aşağıdaki yollar o klasöre göredir.
+
 Adres: `/content-studio`. Bütün içerik tek dosyada durur: **`icerik.json`**. Sayfalar bu dosyadan üretilir, elle değiştirilmez.
 
 ```

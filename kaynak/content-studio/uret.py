@@ -11,14 +11,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import kabuk, menu  # ortak menü, alt bilgi ve site haritası
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
-KOK = os.path.dirname(os.path.dirname(BURASI))
-ALAN = "https://vitrudio.com"
+KOK = kabuk.AKOK  # sayfalar Academy sitesindedir
+ALAN = kabuk.AKADEMI
 V = json.load(open(os.path.join(BURASI, "icerik.json"), encoding="utf-8"))
 KAT = {k["kod"]: k for k in V["kategoriler"]}
 YAZI = {i["slug"]: i for i in V["icerikler"]}
 IG = V["instagram"]
-ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
-SURUM = re.search(r"stil\.css\?v=(\d+)", ana).group(1)  # ortak dosyaların sürümü ana sayfadan okunur
+SURUM = kabuk.SURUM  # ortak dosyaların sürümü
 CS = str(V.get("surum", 1))  # İçerik Stüdyosu'nun kendi dosyalarının sürümü
 G3 = re.search(r"galeri3b\.js\?v=(\d+)", open(os.path.join(KOK, "gallery.html"), encoding="utf-8").read()).group(1)  # 3B galerinin sürümü
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -125,8 +124,9 @@ def blok(b):
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
     galeri = f'\n<link rel="stylesheet" href="/galeri3b/galeri3b.css?v={G3}">\n<script type="module" src="/galeri3b/galeri3b.js?v={G3}"></script>' if "data-g3b" in govde else ""
+    baslik = re.sub(r"\| VİTRUDİO$", "| VİTRUDİO Academy", baslik)
     ld = f'\n<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>' if veri else ""
-    return f"""<!DOCTYPE html>
+    h = f"""<!DOCTYPE html>
 <html lang="tr">
 <!-- Bu sayfa kaynak/content-studio/icerik.json dosyasından üretildi. Elle değiştirmeyin; bkz. kaynak/content-studio/README.md -->
 <head>
@@ -139,7 +139,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tur}">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="VİTRUDİO">
+<meta property="og:site_name" content="VİTRUDİO Academy">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
@@ -152,6 +152,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
+<link rel="stylesheet" href="/academy.css?v={SURUM}">
 <link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}
 <script src="/site.js?v={SURUM}" defer></script>
 <script src="/content-studio/studio.js?v={CS}" defer></script>{ld}
@@ -160,7 +161,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <a class="atla" href="#ana">İçeriğe geç</a>
 
 <!--menu:content-studio:gece-->
-{kabuk.menu("content-studio", True)}
+{kabuk.menu("content-studio", True, "akademi")}
 <!--/menu-->
 
 <main id="ana">
@@ -168,13 +169,14 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 </main>
 
 <!--alt-->
-{kabuk.alt(False)}
+{kabuk.alt(False, "akademi")}
 <!--/alt-->
 
 <script src="/ayarlar.js?v={SURUM}"></script>
 </body>
 </html>
 """
+    return kabuk.uyarla(h, "akademi")
 
 
 def kirinti(*p):
@@ -327,9 +329,9 @@ def ana_sayfa():
 </dialog>"""
     veri = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": ALAN + "/content-studio#sayfa", "url": ALAN + "/content-studio", "name": "İçerik Stüdyosu | VİTRUDİO", "inLanguage": "tr",
-         "isPartOf": {"@id": ALAN + "/#site"}, "publisher": {"@id": ALAN + "/#studyo"},
+         "isPartOf": {"@id": ALAN + "/#site"}, "publisher": {"@id": kabuk.SITE + "/#studyo"},
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n, "url": f"{ALAN}/content-studio/{i['slug']}", "name": i["baslik"]} for n, i in enumerate(V["icerikler"], 1)]}},
-        kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"))]}
+        kirinti_veri(("VİTRUDİO Academy", "/"), ("İçerik Stüdyosu", "/content-studio"))]}
     return sayfa("/content-studio", "İçerik Stüdyosu: yapay zekâ, tasarım ve üretim yazıları | VİTRUDİO",
                  "VİTRUDİO'nun içerik merkezi: yapay zekâ rehberleri, tasarım dönüşümleri, üretim süreçleri ve kendi projelerimiz. Haftalık yayın takvimiyle.",
                  govde, "cs-ana", "content-studio", "Bordo kadifenin önünde altın sarmal ve İçerik Stüdyosu yazısı", veri)
@@ -377,7 +379,7 @@ def kategori_sayfa(k):
 </section>"""
     veri = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "url": f"{ALAN}/content-studio/{k['kod']}", "name": k["ad"], "description": k["kisa"], "inLanguage": "tr", "isPartOf": {"@id": ALAN + "/content-studio#sayfa"}},
-        kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]))]}
+        kirinti_veri(("VİTRUDİO Academy", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]))]}
     return sayfa("/content-studio/" + k["kod"], f"{k['ad']} | VİTRUDİO İçerik Stüdyosu", k["kisa"], govde, "cs-kategori", k["kod"], k["alt"], veri)
 
 
@@ -447,9 +449,9 @@ def yazi_sayfa(i):
  </div>
 </section>"""
     makale = {"@type": "Article", "headline": i["baslik"], "description": i["ozet"], "inLanguage": "tr", "image": f"{ALAN}/img/cs/{i['gorsel']}.webp",
-              "mainEntityOfPage": f"{ALAN}/content-studio/{i['slug']}", "articleSection": k["ad"], "author": {"@id": ALAN + "/#studyo"}, "publisher": {"@id": ALAN + "/#studyo"}}
-    veri = {"@context": "https://schema.org", "@graph": [makale, {"@type": "Organization", "@id": ALAN + "/#studyo", "name": "VİTRUDİO", "url": ALAN + "/"},
-            kirinti_veri(("VİTRUDİO", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]), (i["baslik"], "/content-studio/" + i["slug"]))]}
+              "mainEntityOfPage": f"{ALAN}/content-studio/{i['slug']}", "articleSection": k["ad"], "author": {"@id": kabuk.SITE + "/#studyo"}, "publisher": {"@id": kabuk.SITE + "/#studyo"}}
+    veri = {"@context": "https://schema.org", "@graph": [makale, {"@type": "Organization", "@id": kabuk.SITE + "/#studyo", "name": "VİTRUDİO", "url": kabuk.SITE + "/"},
+            kirinti_veri(("VİTRUDİO Academy", "/"), ("İçerik Stüdyosu", "/content-studio"), (k["ad"], "/content-studio/" + k["kod"]), (i["baslik"], "/content-studio/" + i["slug"]))]}
     return sayfa("/content-studio/" + i["slug"], f"{i['baslik'].rstrip('.')} | VİTRUDİO", i["ozet"], govde, "cs-yazi", i["slug"], i["alt"], veri, "article")
 
 

@@ -241,6 +241,7 @@
   var S = window.SITE || {};
   document.querySelectorAll("[data-akis]").forEach(function (akis) {
     var ray = akis.querySelector(".akis-ray");
+    if (!ray) return; // aynı işareti kullanan deney akışı evren.js'tedir
     var kartlar = Array.prototype.slice.call(ray.querySelectorAll(".akis-kart"));
     if (!kartlar.length) return;
     var yazi = akis.querySelector(".akis-secim b");
@@ -363,7 +364,7 @@
   var uyut = new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) { g.target.classList.toggle("uyu", !g.isIntersecting); });
   });
-  document.querySelectorAll(".cizgiler, .kadife").forEach(function (el) { uyut.observe(el); });
+  document.querySelectorAll(".cizgiler, .kadife, .eg-raf").forEach(function (el) { uyut.observe(el); });
   // Yalnızca ekranın altında kalanlar gizlenir; ilk görünen kısım hiç kıpırdamaz.
   var alt = window.innerHeight;
   document.querySelectorAll("[data-r]").forEach(function (el) {

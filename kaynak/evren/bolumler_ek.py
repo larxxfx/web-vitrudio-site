@@ -188,8 +188,8 @@ def g_mudur(d=None):
  <figcaption>OFICE'in herkese açık örnek görünümü. İçindeki mesajlar ve durumlar örnektir.</figcaption></figure>'''
 
 def boyut(ad):
-    import os; from kabuk import KOK
-    b = open(os.path.join(KOK, "img/evren", ad), "rb").read(64)
+    from kabuk import kaynak_dosya
+    b = open(kaynak_dosya("img/evren/" + ad, "satis"), "rb").read(64)
     if b[12:16] == b"VP8X": return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
     if b[12:16] == b"VP8 ": return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
     n = int.from_bytes(b[21:25], "little"); return (n & 0x3FFF) + 1, (n >> 14 & 0x3FFF) + 1
