@@ -11,7 +11,7 @@ def var_mi(yol):  # Cloudflare gibi: /projects -> projects.html, /gallery -> gal
     return os.path.isfile(y) or os.path.isfile(y + ".html") or os.path.isfile(os.path.join(y, "index.html"))
 sayfalar = []
 for d, alt, f in os.walk(kok):
-    alt[:] = [a for a in alt if not a.startswith(".") and a not in ("kaynak", "node_modules")]
+    alt[:] = [a for a in alt if not a.startswith(".") and a not in ("kaynak", "node_modules", "academy")]
     sayfalar += [os.path.relpath(os.path.join(d, a), kok) for a in f if a.endswith(".html")]
 for dosya in sorted(sayfalar):
     html = open(os.path.join(kok, dosya), encoding="utf-8").read()
