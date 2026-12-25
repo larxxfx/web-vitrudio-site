@@ -44,7 +44,7 @@
     adimlar.forEach(function (a, i) { a.hidden = i !== n; });
     sira.textContent = "Adım " + (n + 1) + " / 3";
     geri.hidden = n === 0; ileri.hidden = n === 2; son.hidden = n !== 2;
-    if (odak) { adimlar[n].querySelector("legend").focus({ preventScroll: true }); f.scrollIntoView({ block: "start" }); }
+    if (odak) { adimlar[n].querySelector("legend").focus({ preventScroll: true }); f.scrollIntoView({ block: "start", behavior: "instant" }); }
   }
 
   // En yakın paket: yalnızca ana sayfadaki paketlerle gerçekten karşılanan işlerde önerilir.
@@ -66,7 +66,7 @@
     return "https://wa.me/" + ((window.SITE || {}).whatsapp || "905010683308") + "?text=" + encodeURIComponent(m.join("\n").slice(0, 1500));
   }
 
-  f.addEventListener("input", ozetle);
+  f.addEventListener("input", function (e) { var a = e.target.name; if (f.querySelector('[data-hata="' + a + '"]')) hata(a); if (a === "eposta") hata("telefon"); ozetle(); });
   ileri.addEventListener("click", function () { if (denetle(simdi)) git(simdi + 1, true); });
   geri.addEventListener("click", function () { temizle(); git(simdi - 1, true); });
   f.addEventListener("submit", function (e) {
@@ -85,7 +85,7 @@
       }
       document.getElementById("pl-no").textContent = c.v.no ? "Başvuru numaranız: " + c.v.no : "";
       document.querySelector("[data-pl-wa]").href = waAdres();
-      var b = document.getElementById("pl-bitti"); f.hidden = true; b.hidden = false; b.focus(); b.scrollIntoView({ block: "center" });
+      var b = document.getElementById("pl-bitti"); f.hidden = true; b.hidden = false; b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center", behavior: "instant" });
     }).catch(function () { baglanti("Başvurunuz gönderilemedi."); }).then(function () { gonderiliyor = false; son.disabled = false; son.textContent = "Başvuruyu gönder"; });
   });
   // Gönderilemezse yazılanlar kaybolmaz: aynı bilgiler WhatsApp mesajına taşınır.

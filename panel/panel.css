@@ -60,6 +60,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--altin);outline-o
 .tek{max-width:440px;margin:12vh auto 0;padding:0 22px}.tek h1{margin-bottom:12px}.tek .dg{width:100%;margin-top:20px}.tek label.a{margin-top:18px}
 .belge{background:#fff;max-width:800px;margin:auto;padding:clamp(24px,6vw,64px);border:1px solid var(--cizgi)}.belge header{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--altin);padding-bottom:18px;margin-bottom:28px}.belge header b{font:400 1.4rem var(--serif);letter-spacing:.08em;color:var(--koyu)}
 .belge h1{margin-bottom:10px}.belge h2{margin:28px 0 8px}.belge li{padding:10px 0;border-top:1px solid var(--cizgi)}.belge li b{display:block}.belge .toplam td{font-weight:600;border-bottom:0}.belge footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--altin);font-size:.9rem;color:var(--soft);white-space:pre-line}
+.ara{margin:34px 0 14px}.bas select{width:auto;margin:0}
+.asama a{display:flex;justify-content:space-between;padding-top:9px;color:var(--yazi);text-decoration:none}.asama a:hover{color:var(--bordo)}.asama .cubuk{display:block}
+.kutu>p,.kutu>div>p,.mesaj>.satir,.mesaj>textarea,.kutu>.satir,.kutu>.dg{margin-top:12px}.kutu>h2+p{margin-top:-6px;margin-bottom:8px}.mesaj>.satir:first-child{margin-top:0}
 @media(max-width:820px){.sutun,.izgara{grid-template-columns:minmax(0,1fr)}.ust div{flex-wrap:wrap;gap:0 16px;padding-top:8px}.ust nav{flex-basis:100%;order:3}.dar-gizle{display:none}main{padding:20px 14px 90px}.kutu{padding:16px}}
 @media(max-width:480px){.alanlar{grid-template-columns:minmax(0,1fr)}}
 @media print{.ust,.yazma{display:none!important}body{background:#fff}main{padding:0}.belge{border:0;padding:0;max-width:none}}

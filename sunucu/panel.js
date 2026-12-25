@@ -36,7 +36,7 @@ function asamaTarih(eski, c) {
   if (["gorusme", "kazanildi"].includes(a)) yaz("gorusme_tarihi");
   if (a === "teklif") yaz("teklif_tarihi");
   c.kapanis_tarihi = V.KAPALI.includes(a) ? g : null;
-  if (V.KAPALI.includes(a) && !Object.hasOwn(c, "sonraki_takip")) c.sonraki_takip = null;
+  if (V.KAPALI.includes(a) && !Object.hasOwn(c, "sonraki_takip")) c.sonraki_takip = null, c.takip_notu = "";
   if (["iletisim", "yanit", "gorusme", "teklif"].includes(a) && !Object.hasOwn(c, "son_temas")) c.son_temas = g;
 }
 const guncelle = (db, id, c) => { const k = Object.keys(c); return db.prepare(`UPDATE adaylar SET ${k.map((x) => x + " = ?").join(", ")}, guncelleme = ? WHERE id = ?`).bind(...k.map((x) => c[x]), simdi(), id); };

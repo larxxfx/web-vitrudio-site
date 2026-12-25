@@ -111,10 +111,10 @@ def berber(U):
     sorun = [("Fiyat sormak için arıyorlar", "Tıraş sürerken telefon çalıyor. Soru çoğu zaman aynı: ne kadar, kaça kadar açıksınız, nerdesiniz?"),
              ("Çalışmalarınız akışta kayboluyor", "En iyi kesiminiz üç hafta önceki gönderide kaldı. Yeni müşteri onu aşağı kaydırıp aramıyor."),
              ("Randevu mesajların arasında", "Biri WhatsApp'tan, biri Instagram'dan yazıyor. Saat iki kişiye birden verilebiliyor.")]
-    icinde = [("Hizmet ve fiyat listesi", "Saç, sakal, boya, bakım. Her hizmet süresi ve fiyatıyla."), ("Çalışma saatleri ve yol tarifi", "Haritada konumunuz ve o gün kaça kadar açık olduğunuz."),
-              ("Çalışmalarınızdan galeri", "Seçtiğiniz 8 fotoğrafa kadar, telefonda büyüyen görseller."), ("Tek dokunuşla WhatsApp ve arama", "Müşterinin seçtiği hizmet mesajına hazır yazılır."),
+    icinde = [("Hizmet ve fiyat listesi", "Saç, sakal, boya, bakım. Her hizmet süresi ve fiyatıyla."), ("Çalışma saatleri ve yol tarifi", "Haritada konumunuz ve açık olduğunuz günler, saatler."),
+              ("Çalışmalarınızdan galeri", "Seçtiğiniz en iyi 8 fotoğrafa kadar, hepsi tek yerde."), ("Tek dokunuşla WhatsApp ve arama", "Müşteri numara kopyalamaz; düğmeye basar, mesajı hazır açılır."),
               ("Kendi alan adınız", "Adres sizin adınıza alınır, bakımı bıraksanız da sizde kalır.")]
-    randevu = [("WhatsApp'tan randevu", "Müşteri hizmeti seçer, mesajı hazır açılır, saati siz onaylarsınız. Vitrin paketine dahildir."),
+    randevu = [("WhatsApp'tan randevu", "Müşteri düğmeye basar, size hazır bir mesajla yazar, saati siz onaylarsınız. Vitrin paketine dahildir."),
                ("Kullandığınız randevu uygulaması", "Zaten bir uygulamanız varsa sitedeki düğme doğrudan oraya götürür."),
                ("Online randevu", "Müşteri boş saati kendisi seçer. Kendi randevu platformumuz Roveta ya da size özel bir kurulumla olur; hangisinin uygun olduğuna görüşmede birlikte karar veririz, fiyatı ayrıca yazılır.")]
     adim = [("Başvuru", "Üç adımlık formu doldurursunuz."), ("Görüşme", "15 dakika, ücretsiz. Ne gerektiğini ve gerekmediğini konuşuruz."), ("Teklif", "Kapsam, fiyat ve tarih yazıya geçer, yarısı ödenir."), ("Tasarım", "Telefondaki ilk görünüm size gelir, 2 tur düzeltirsiniz."), ("Yayın", "Kalan ödeme alınır, alan adınız bağlanır, site açılır.")]
@@ -146,7 +146,7 @@ def berber(U):
     <dl><div><dt>Sorun</dt><dd>Müşteri hangi saatin boş olduğunu ancak sorarak öğreniyor.</dd></div><div><dt>Yaptığımız</dt><dd>Hizmet, süre ve fiyat randevudan önce görünüyor. Saatler işletmenin takviminden hesaplanıyor, dolu saat hiç listelenmiyor.</dd></div><div><dt>Durum</dt><dd>{k(rov["durum"])}.</dd></div></dl>
     <p><a class="link" href="/projects/roveta">Projeyi inceleyin</a></p></article>
    <article><h3>KAROLIVIA</h3><p class="sb-tur">Kendi projemiz, zeytinyağı markası</p>
-    <dl><div><dt>Sorun</dt><dd>Aile işletmesinin ürünü ve siparişi tek yerde anlatılmıyordu.</dd></div><div><dt>Yaptığımız</dt><dd>Tek sayfada ürün, üretim hikâyesi ve sipariş. Seçilen boy WhatsApp mesajına kendiliğinden yazılıyor. Berber sitesindeki hizmet seçimi de aynı düzenle çalışır.</dd></div><div><dt>Durum</dt><dd>{k(kar["durum"])}.</dd></div></dl>
+    <dl><div><dt>Sorun</dt><dd>Aile işletmesinin ürünü ve siparişi tek yerde anlatılmıyordu.</dd></div><div><dt>Yaptığımız</dt><dd>Tek sayfada ürün, üretim hikâyesi ve sipariş. Seçilen boy WhatsApp mesajına kendiliğinden yazılıyor.</dd></div><div><dt>Durum</dt><dd>{k(kar["durum"])}.</dd></div></dl>
     <p><a class="link" href="/projects/karolivia">Projeyi inceleyin</a></p></article>
   </div></div></section>{yorum}
  <section class="sb"><div class="in"><h2>Başvurudan yayına</h2><ol class="sb-adim">{li(adim)}</ol></div></section>

@@ -45,11 +45,11 @@ async function bugunEkrani(q) {
       h("section", { class: "kutu" }, h("h2", {}, "Son başvurular"), o.basvurular.length ? h("ul", { class: "liste" }, o.basvurular.map((b) => h("li", {},
         h("div", {}, h("a", { class: "ad", href: "#/aday/" + b.aday_id }, b.isletme || b.ad), h("div", { class: "ince" }, b.hizmetler.map((x) => V.HIZMETLER[x]).join(", ") + (b.butce ? " · " + V.BUTCELER[b.butce] : ""))),
         h("div", { class: "satir" }, h("span", { class: "ince" }, tarih(b.olusturma)), rozet(b.asama))))) : h("p", { class: "bos" }, "Henüz başvuru yok. Siteden gelen başvurular burada görünür."))),
-    h("div", { class: "bas", style: null }, h("h2", {}, "Satış ölçümü"), secim({ 30: "Son 30 gün", 90: "Son 90 gün", 365: "Son 1 yıl", 0: "Tüm zamanlar" }, gun, { "aria-label": "Dönem", onchange: (e) => git("#/?gun=" + e.target.value) })),
+    h("div", { class: "bas ara" }, h("h2", {}, "Satış ölçümü"), secim({ 30: "Son 30 gün", 90: "Son 90 gün", 365: "Son 1 yıl", 0: "Tüm zamanlar" }, gun, { "aria-label": "Dönem", onchange: (e) => git("#/?gun=" + e.target.value) })),
     h("dl", { class: "sayilar" }, say("Toplam aday", s.toplam, `${s.eklenen} yeni bu dönemde`), say("Başvuru", s.basvuru), say("Görüşme", s.gorusme), say("Gönderilen teklif", s.teklif), say("Kazanılan", s.kazanilan, V.tl(s.gelir)), say("Kaybedilen", s.kaybedilen)),
     h("dl", { class: "sayilar" }, say("Ziyaret", z.ziyaret, "Dışarıdan gelen açılış"), say("Hizmet sayfaları", z.hizmet, "Ana sayfa ve berber sayfası"), say("Başvuru dönüşümü", yuzde(s.basvuru, z.ziyaret), "Başvuru / ziyaret"), say("Teklif dönüşümü", yuzde(s.kazanilan, s.teklif), "Kazanılan / teklif"), say("Müşteri başına gelir", s.gelirli ? V.tl(Math.round(s.gelir / s.gelirli)) : "–")),
     h("div", { class: "izgara" },
-      h("section", { class: "kutu" }, h("h2", {}, "Aşamalar"), V.ASAMALAR.map((a) => { const n = o.asamalar[a.id] || 0, i = h("i"); i.style.width = 100 * n / enCok + "%"; return h("p", {}, h("a", { class: "satir", href: "#/adaylar?asama=" + a.id }, h("span", {}, a.ad), h("span", {}, String(n))), h("span", { class: "cubuk", hidden: !n }, i)); })),
+      h("section", { class: "kutu" }, h("h2", {}, "Aşamalar"), V.ASAMALAR.map((a) => { const n = o.asamalar[a.id] || 0, i = h("i"); i.style.width = 100 * n / enCok + "%"; return h("p", { class: "asama" }, h("a", { href: "#/adaylar?asama=" + a.id }, h("span", {}, a.ad), h("span", {}, String(n))), h("span", { class: "cubuk", hidden: !n }, i)); })),
       h("section", { class: "kutu" }, h("h2", {}, "Satış kanalları"), o.kaynaklar.length ? h("div", { class: "kaydir" }, h("table", { class: "tablo" }, h("tr", {}, ["Kanal", "Aday", "Kazanılan", "Gelir"].map((x, i) => h("th", { class: i ? "sayi" : "" }, x))), o.kaynaklar.map((k) => h("tr", {}, h("td", {}, V.KANALLAR[k.kaynak] || k.kaynak), h("td", { class: "sayi" }, String(k.aday)), h("td", { class: "sayi" }, String(k.kazanilan)), h("td", { class: "sayi" }, V.tl(k.gelir)))))) : h("p", { class: "bos" }, "Bu dönemde aday yok.")),
       h("section", { class: "kutu" }, h("h2", {}, "En çok açılan sayfalar"), o.sayfalar.length ? h("ul", { class: "liste" }, o.sayfalar.map((x) => h("li", {}, x.sayfa, h("span", {}, x.n.toLocaleString("tr-TR"))))) : h("p", { class: "bos" }, "Sayaç henüz veri toplamadı.")),
       h("section", { class: "kutu" }, h("h2", {}, "Ziyaretin geldiği yer"), o.kanallar.length ? h("ul", { class: "liste" }, o.kanallar.map((x) => h("li", {}, V.KANALLAR[x.kanal] || x.kanal, h("span", {}, x.n.toLocaleString("tr-TR"))))) : h("p", { class: "bos" }, "Sayaç henüz veri toplamadı."))),
@@ -167,7 +167,7 @@ function takvim(a) {
 }
 
 // ---------- Yazdırılan belgeler ----------
-const belgeBas = (id) => h("div", { class: "satir yazma", style: null }, h("a", { class: "dg ikincil", href: "#/aday/" + id }, "Adaya dön"), dg("Yazdır ya da PDF kaydet", () => window.print()));
+const belgeBas = (id) => h("div", { class: "satir yazma" }, h("a", { class: "dg ikincil", href: "#/aday/" + id }, "Adaya dön"), dg("Yazdır ya da PDF kaydet", () => window.print()));
 const belge = (id, tarihi, ...ic) => [belgeBas(id), h("br"), h("article", { class: "belge" }, h("header", {}, h("b", {}, "VİTRUDİO"), h("span", { class: "ince" }, tarihi)), ...ic)];
 async function raporEkrani(q, id) {
   const { aday: a } = await api("adaylar/" + id), e = V.EKSIKLER.filter((x) => a.eksikler.includes(x.id)).sort((x, y) => y.agirlik - x.agirlik);

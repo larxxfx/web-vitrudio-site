@@ -24,8 +24,8 @@ await t.fill("[name=aciklama]", "İki koltuklu berber dükkânım için fiyat li
 await cek("form-2-telefon", true, t); await t.click("[data-ileri]");
 await t.click("[type=submit]"); ok("iletişimsiz gönderilmez", await t.isVisible("[data-hata=telefon]"));
 await t.fill("[name=ad]", "Deneme Kişi"); await t.fill("[name=isletme]", "Işık Erkek Kuaförü"); await t.fill("[name=telefon]", "0532 000 00 01"); await t.fill("[name=il]", "İstanbul"); await t.fill("[name=ilce]", "Kadıköy"); await t.selectOption("[name=kanal]", "instagram");
-await cek("form-3-telefon", true, t); await t.waitForTimeout(800); await t.click("[type=submit]"); await t.waitForSelector("#pl-bitti:not([hidden])");
-ok("başvuru numarası gösterilir", /V-0001/.test(await t.textContent("#pl-no"))); await cek("form-4-telefon", false, t);
+ok("düzeltilen alanın uyarısı kalkar", !(await t.isVisible("[data-hata=ad]")) && !(await t.isVisible("[data-hata=telefon]"))); await cek("form-3-telefon", true, t); await t.waitForTimeout(2500); await t.click("[type=submit]"); await t.waitForSelector("#pl-bitti:not([hidden])");
+ok("başvuru numarası gösterilir", /V-0001/.test(await t.textContent("#pl-no"))); ok("başarı mesajı ekranda görünür", await t.evaluate(() => { const r = document.getElementById("pl-bitti").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 + 100; })); await cek("form-4-telefon", false, t);
 ok("yatay taşma yok", await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
 // ---- Kötüye kullanım
@@ -92,6 +92,7 @@ await s.goto(S + "/panel/#/adaylar?ara=" + encodeURIComponent("işletme yok")); 
 await s.setViewportSize({ width: 390, height: 844 }); for (const [ad, y] of [["panel-bugun-telefon", "#/"], ["panel-aday-telefon", "#/aday/" + id]]) { await s.goto(S + "/panel/" + y); await s.waitForTimeout(700); await cek(ad); ok(ad + " taşma yok", await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); } await s.setViewportSize({ width: 1280, height: 860 });
 await api(`/api/panel/adaylar/${id}/sil`, {}); ok("silinen adayın her şeyi gider", (await api("/api/panel/adaylar/" + id)).kod === 404);
 
+await s.goto(S + "/"); await s.waitForTimeout(400); await s.locator("#hizmetler").screenshot({ path: `${E}/ana-hizmetler.png` }); await s.screenshot({ path: `${E}/ana-ust.png` });
 // ---- Satış sayfaları
 for (const [ad, p, g] of [["berber-pc", s], ["berber-telefon", t]]) { await p.goto(S + "/berber-kuafor"); await p.waitForTimeout(500); await cek(ad, true, p); ok(ad + " taşma yok", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
 await s.goto(S + "/contact?hizmet=eticaret"); await s.waitForTimeout(500); await cek("form-pc"); ok("özet paketi gösterir", /Katalog, 9\.900 TL/.test(await s.textContent("#pl-ozet")));

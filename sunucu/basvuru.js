@@ -5,7 +5,7 @@ import { bildir } from "./bildirim.js";
 export const METIN_SURUMU = "2026-12"; // gizlilik metni değişince artırın
 
 export async function formKodu(istek, db) {
-  await hizSinir(db, istek, "form", 60, 3600);
+  await hizSinir(db, istek, "form", 200, 3600);
   const t = Date.now().toString(36);
   return json({ kod: `${t}.${await imza(db, "form|" + t)}` });
 }
@@ -36,18 +36,23 @@ export async function basvur(istek, env, ctx, db) {
   if (b.telefon && (b.telefon.length < 10 || b.telefon.length > 15)) throw new Hata(422, "Telefon numarasını kontrol edin.", "telefon");
   if (b.eposta && !epostaMi(b.eposta)) throw new Hata(422, "E-posta adresini kontrol edin.", "eposta");
 
-  await hizSinir(db, istek, "basvuru", 5, 3600);
+  await hizSinir(db, istek, "basvuru", 10, 3600);
   await hizSinir(db, null, "basvuru-gun", 300, 86400);
   // Aynı form ikinci kez gelirse (çift dokunma, kopan bağlantı) yeni kayıt açılmaz.
   if (!(await birKez(db, "form:" + v.kod, 86400))) return json({ tamam: true, no: null });
 
+  try { return await kaydet(db, ctx, b, hizmetler); }
+  catch (e) { await db.prepare("DELETE FROM gecici WHERE anahtar = ?").bind("form:" + v.kod).run().catch(() => {}); throw e; } // kayıt olmadıysa yeniden gönderilebilsin
+}
+
+async function kaydet(db, ctx, b, hizmetler) {
   const z = simdi(), gun = bugun();
   const eski = await db.prepare("SELECT id, asama, eksikler, telefon, eposta, instagram, sektor, puan_elle, puan FROM adaylar WHERE (telefon <> '' AND telefon = ?1) OR (eposta <> '' AND eposta = ?2) ORDER BY id DESC LIMIT 1").bind(b.telefon, b.eposta).first();
   let id = eski?.id;
   if (eski) {
     const puan = eski.puan_elle ? eski.puan : puanHesapla({ ...eski, eksikler: JSON.parse(eski.eksikler), basvurdu: true });
-    await db.prepare(`UPDATE adaylar SET basvurdu = 1, puan = ?, ileti_onayi = MAX(ileti_onayi, ?), asama = CASE WHEN asama IN ('kaybedildi','kazanildi') THEN 'yeni' ELSE asama END,
-      kapanis_tarihi = CASE WHEN asama IN ('kaybedildi') THEN NULL ELSE kapanis_tarihi END, sonraki_takip = ?, takip_notu = 'Yeni başvuru geldi', guncelleme = ? WHERE id = ?`).bind(puan, b.ileti, gun, z, id).run();
+    await db.prepare(`UPDATE adaylar SET basvurdu = 1, puan = ?, ileti_onayi = MAX(ileti_onayi, ?), asama = CASE WHEN asama = 'kaybedildi' THEN 'yeni' ELSE asama END,
+      kapanis_tarihi = CASE WHEN asama = 'kaybedildi' THEN NULL ELSE kapanis_tarihi END, sonraki_takip = ?, takip_notu = 'Yeni başvuru geldi', guncelleme = ? WHERE id = ?`).bind(puan, b.ileti, gun, z, id).run();
   } else {
     id = await db.prepare(`INSERT INTO adaylar (isletme, kisi, sektor, il, ilce, telefon, eposta, kaynak, puan, basvurdu, ileti_onayi, sonraki_takip, takip_notu, olusturma, guncelleme)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, 'Yeni başvuru: ilk dönüşü yapın', ?, ?) RETURNING id`)

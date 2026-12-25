@@ -12,5 +12,7 @@
   },
   "vars": { "ALAN": "vitrudio.com" },
   "d1_databases": [{ "binding": "DB", "database_name": "vitrudio-satis", "database_id": "KURULUNCA_YAZILACAK" }],
+  // Hata kaydı açık; istek adresleri kaydedilmez, çünkü panel aramalarında isim geçebilir.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "triggers": { "crons": ["0 6 * * *"] }
 }

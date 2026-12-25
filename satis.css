@@ -35,10 +35,10 @@
 .satis h1{font-size:clamp(2.7rem,5.2vw,4.7rem);line-height:.98;text-wrap:balance}
 .sb-acilis p{margin-top:22px;max-width:42ch;font-size:clamp(1.08rem,1.5vw,1.26rem);line-height:1.5}
 .sb-acilis .sb-fiyat{margin-top:14px;font-size:1.05rem;color:#F3E3C6}
-.sb-ekran{position:relative;padding:7% 7% 15%;border-radius:10px;background:var(--zemin,#2B0811)}
+.sb-ekran{position:relative;padding:6% 7% 4%;border-radius:10px;background:var(--zemin,#2B0811)}
 .sb-ekran img{border-radius:8px;width:100%;height:auto}
-.sb-ekran img + img{position:absolute;right:4%;bottom:13%;width:25%;border-radius:12px;outline:5px solid var(--zemin,#2B0811)}
-.sb-ekran figcaption{position:absolute;left:7%;bottom:4.5%;right:7%;font-size:.92rem;color:#2B0811}
+.sb-ekran img + img{position:absolute;right:4%;top:22%;width:25%;border-radius:12px;outline:5px solid var(--zemin,#2B0811)}
+.sb-ekran figcaption{margin-top:12%;font-size:.92rem;line-height:1.35;color:#2B0811}
 .sb{padding-block:clamp(48px,6.4vw,96px)}
 .sb h2{font-size:clamp(2.1rem,3.9vw,3.4rem);line-height:1.04;max-width:18ch;text-wrap:balance}
 .satis .kagitli{--fildisi:#490A18;--metin:#292321;--sonuk:#6B5F58;--sampanya:#B89455;--hat:#E6DCCB;background:#F8F4EC;color:#292321}
