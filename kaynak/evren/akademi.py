@@ -6,6 +6,9 @@ from kabuk import BURASI, KOK, SITE, AKADEMI, AKOK, sayfa
 import __main__ as U
 import bolumler_ek as B
 
+# Search Console sahiplik etiketi. Silinirse Google doğrulamayı düşürür.
+GOOGLE = "VfJsTfKw3FREH5LICER1l07hSob4RuN4_Srxy1q43GM"
+
 def rehberler():
     v = json.load(open(os.path.join(os.path.dirname(BURASI), "content-studio", "icerik.json"), encoding="utf-8"))
     kat = {c["kod"]: c["ad"] for c in v["kategoriler"]}
@@ -81,7 +84,8 @@ def ana():
         {"@type": "WebSite", "@id": f"{AKADEMI}/#site", "url": f"{AKADEMI}/", "name": "VİTRUDİO Academy", "inLanguage": "tr", "publisher": {**U.STUDYO, "url": f"{SITE}/"}},
         {"@type": "CollectionPage", "@id": f"{AKADEMI}/#sayfa", "url": f"{AKADEMI}/", "name": "VİTRUDİO Academy", "inLanguage": "tr", "isPartOf": {"@id": f"{AKADEMI}/#site"}}]}
     h = sayfa("/", "VİTRUDİO Academy: yapay zekâ, tasarım ve yazılım rehberleri", "Yapay zekâ, tasarım ve yazılım üstüne ücretsiz rehberler, kaydı duran deneyler, araç notları, dergi yazıları ve içinde gezilen 3B müze.",
-        govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", veri=v)
+        govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", veri=v,
+        ek_bas=f'\n<meta name="google-site-verification" content="{GOOGLE}">')
     open(os.path.join(AKOK, "index.html"), "w", encoding="utf-8").write(h)
 
 def B_boy(yol):
