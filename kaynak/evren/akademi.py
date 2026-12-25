@@ -1,8 +1,8 @@
 """VİTRUDİO Academy'nin ana sayfası ve bulunamadı sayfası. uret.py çağırır.
 Raftaki sırtlar içerik dosyalarından gelir: yeni rehber, deney, yazı ya da araç eklenince raf kendiliğinden büyür."""
-import json, os
+import json, os, re
 from html import escape as k
-from kabuk import BURASI, SITE, AKADEMI, AKOK, sayfa
+from kabuk import BURASI, KOK, SITE, AKADEMI, AKOK, sayfa
 import __main__ as U
 import bolumler_ek as B
 
@@ -101,4 +101,22 @@ def yok():
     h = h.replace(f'<link rel="canonical" href="{AKADEMI}/">\n', "").replace('aria-current="page"', "")
     open(os.path.join(AKOK, "404.html"), "w", encoding="utf-8").write(h)
 
-def uret(): ana(); yok()
+def kart():
+    """Satış sitesinin ana sayfasındaki "Eğitim alın" kartı: <!--egitim--> işaretinin arası. Raftaki adlar gerçek içeriklerdir."""
+    R = raflar()[:3]; n = [len(r[4]) for r in raflar()]
+    sirt = "".join(f'<i class="{id_} r{j % 4}" style-boy="{int(boy(x["ad"], j) // 5 * 5)}">{k(x["ad"])}</i>' for id_, _, _, _, L in R for j, x in enumerate(L))
+    sirt = re.sub(r'class="([^"]+)" style-boy="(\d+)"', r'class="\1 b\2"', sirt)
+    h = f'''<section class="sec egitim" id="egitim">
+ <a class="in eg-kart" href="{AKADEMI}/" data-r>
+  <span class="eg-yazi"><b>Eğitim alın.</b>
+   <span>{n[0]} rehber, {n[1]} deney, {n[2]} dergi yazısı ve {n[3]} araç notu. Hepsi ücretsiz, üyelik istemez.</span>
+   <em>VİTRUDİO Academy'yi açın</em></span>
+  <span class="eg-raf" aria-hidden="true"><span class="eg-sira">{sirt}{sirt}</span></span>
+ </a>
+</section>
+'''
+    y = os.path.join(KOK, "index.html"); s = open(y, encoding="utf-8").read()
+    s = re.sub(r"(<!--egitim-->\n).*?(<!--/egitim-->)", lambda m: m[1] + h + m[2], s, flags=re.S)
+    open(y, "w", encoding="utf-8").write(s)
+
+def uret(): ana(); yok(); kart()

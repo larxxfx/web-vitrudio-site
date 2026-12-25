@@ -12,6 +12,7 @@ Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve J
 - **Hangi sayfa nerede:** İçerik Stüdyosu, deneyler, araçlar, dergi ve müze Academy'de; geri kalan her şey satış sitesinde. İçerik dosyalarında yollar adressiz yazılır (`/projects/roveta`, `/journal/onay-insanda`); öbür siteye gidenin tam adresini `kaynak/evren/kabuk.py` koyar.
 - **Ortak dosyalar** (`stil.css`, `evren.css`, `evren.js`, `site.js`, `ayarlar.js`, yazı tipleri, logolar, 3B salonun kodu) kökte düzenlenir. `menu.py` Academy'ye kopyalar; `academy/` içindeki kopyayı elle değiştirmeyin.
 - **Yalnızca Academy'ye özel görünüm** `academy/academy.css` içinde, ana sayfası `kaynak/evren/akademi.py` ile `veri/yollar.json` içinde.
+- **"Eğitim alın"**: üst çubuktaki çerçeveli düğme `bolumler.json` içindeki `yan` alanından, ana sayfadaki kart `<!--egitim-->` işaretinin arasında `akademi.py`'den gelir.
 - **Eski adresler** `_redirects` ile 301 olarak Academy'ye gider; liste `menu.py` ile kendiliğinden yazılır. En az bir yıl kaldırmayın.
 - **Yeniden üretmek:** `python3 kaynak/evren/uret.py && python3 kaynak/content-studio/uret.py && python3 kaynak/galeri3b/sayfa.py && python3 kontrol.py`
 - **İleride** video ders, üyelik ve ilerleme takibi yalnızca Academy projesine (kendi `wrangler.jsonc` dosyasına) sunucu ve veritabanı eklenerek gelir; satış sitesi etkilenmez.

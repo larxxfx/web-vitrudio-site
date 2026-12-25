@@ -364,7 +364,7 @@
   var uyut = new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) { g.target.classList.toggle("uyu", !g.isIntersecting); });
   });
-  document.querySelectorAll(".cizgiler, .kadife").forEach(function (el) { uyut.observe(el); });
+  document.querySelectorAll(".cizgiler, .kadife, .eg-raf").forEach(function (el) { uyut.observe(el); });
   // Yalnızca ekranın altında kalanlar gizlenir; ilk görünen kısım hiç kıpırdamaz.
   var alt = window.innerHeight;
   document.querySelectorAll("[data-r]").forEach(function (el) {

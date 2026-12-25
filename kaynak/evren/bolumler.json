@@ -8,7 +8,7 @@
    {"id": "projects", "yol": "/projects", "kisa": "Projeler", "ad": "Proje Evreni", "tarif": "Geliştirdiğimiz projeler ve markalar"},
    {"id": "paketler", "yol": "/#paketler", "kisa": "Paketler", "ad": "Paketler", "tarif": "Web sitesi paketleri ve fiyatlar"},
    {"id": "surec", "yol": "/#surec", "kisa": "Süreç", "ad": "Süreç", "tarif": "Keşiften yayına beş adım"},
-   {"id": "akademi", "yol": "akademi:/", "kisa": "Academy", "ad": "VİTRUDİO Academy", "tarif": "Yazılar, deneyler, araçlar ve 3B galeri"},
+   {"id": "akademi", "yol": "akademi:/", "kisa": "Eğitim alın", "ad": "Eğitim alın", "tarif": "VİTRUDİO Academy: ücretsiz rehberler, deneyler, araçlar", "yan": true},
    {"id": "contact", "yol": "/contact", "kisa": "Projenizi Başlatın", "ad": "Projenizi Başlatın", "tarif": "Başvuru ve iletişim", "dugme": true}
   ],
   "alt": [

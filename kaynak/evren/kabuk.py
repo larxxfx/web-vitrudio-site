@@ -5,8 +5,8 @@ import json, os, re
 from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
-EVREN = "40"  # yalnızca evren.css ya da evren.js değişince artırın
-SURUM = "40"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
+EVREN = "41"  # yalnızca evren.css ya da evren.js değişince artırın
+SURUM = "41"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
 SITE, AKADEMI = _b["satis"]["adres"], _b["akademi"]["adres"]
 AKOK = os.path.join(KOK, _b["akademi"]["klasor"])
@@ -67,13 +67,15 @@ def menu(aktif="", gece=True, site="satis"):
     for b in acik(site):
         if b.get("dugme"): continue
         c = ' aria-current="page"' if b["id"] == aktif else ""
-        d = ' class="geri-don"' if b["id"] == "satis" else ""
+        d = ' class="geri-don"' if b["id"] == "satis" else ' class="yalniz-dar"' if b.get("yan") else ""
         s.append(f'   <a{d} href="{coz(b["yol"], site)}"{c}><span class="kisa">{k(b["kisa"])}</span><span class="uzun">{k(b["ad"])}</span><small>{k(b["tarif"])}</small></a>')
     d = next(b for b in acik(site) if b.get("dugme"))
     c = ' aria-current="page"' if d["id"] == aktif else ""
     y = coz(d["yol"], site)
     s.append(f'   <a class="yalniz-dar" href="{y}"{c}><span class="uzun">{k(d["ad"])}</span><small>{k(d["tarif"])}</small></a>')
-    dugme = f'<a class="pill sm" href="{y}"{c}>{k(d["kisa"])}</a>'
+    # "yan": geniş ekranda menünün dışında, ana düğmenin yanında çerçeveli durur; telefonda menü satırıdır.
+    dugme = "".join(f'<a class="yan-dugme" href="{coz(b["yol"], site)}">{k(b["kisa"])}</a>\n  ' for b in acik(site) if b.get("yan"))
+    dugme += f'<a class="pill sm" href="{y}"{c}>{k(d["kisa"])}</a>'
     logo = "#ust" if aktif == "home" else "/"
     ev = "VİTRUDİO Academy ana sayfa" if site == "akademi" else "VİTRUDİO ana sayfa"
     return f'''<header class="bar{" gece" if gece else ""}{" akademi" if site == "akademi" else ""}">
