@@ -17,8 +17,7 @@
       hr.classList.toggle("secili", !!b);
       parcalar.forEach(function (x) { x.classList.toggle("etkin", !!b && x.classList.contains(b)); });
       paneller.forEach(function (p) {
-        var ac = p.getAttribute("data-bilgi") === b, l = p.querySelector(".link");
-        p.classList.toggle("acik", ac); if (l) l.tabIndex = ac ? 0 : -1;
+        p.classList.toggle("acik", p.getAttribute("data-bilgi") === b); // paneldeki bağlantı sekme durağı değildir: bölge adı aynı sayfayı açar
       });
     }
     paneller.forEach(function (p) { var t = p.querySelector("[data-tepe]"); if (t) { var y = tepe && p.getAttribute("data-bilgi") === b ? tepe : t.ilk; if (t.textContent !== y) t.textContent = y; } });
@@ -32,14 +31,22 @@
     var x = e.target.closest("[data-b]");
     if (x) sec(x.getAttribute("data-b"), x.getAttribute("data-ad")); else birak();
   });
-  hr.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !hr.contains(document.activeElement)) birak(); });
+  hr.addEventListener("pointerleave", function (e) {
+    var o = document.activeElement;
+    if (e.pointerType === "mouse" && !(o && o.closest(".bolgeler") && o.matches(":focus-visible"))) birak();
+  });
+  hr.addEventListener("focusout", function (e) { if (simdi && !hr.contains(e.relatedTarget)) birak(); });
   hr.querySelector(".hr-panel").addEventListener("pointerenter", function () { clearTimeout(bekle); });
   // Dokunmatikte ilk dokunuş bölgeyi tanıtır, ikincisi arşivi açar. Farede tek tık yeter.
   harita.addEventListener("click", function (e) {
     var x = e.target.closest("[data-b]");
     if (!x) { if (dokunma) sec(""); return; }
     var b = x.getAttribute("data-b");
-    if (dokunma && b !== simdi) { e.preventDefault(); sec(b); return; }
+    if (dokunma && e.detail && b !== simdi) { // detail 0: klavye ya da yardımcı teknoloji, doğrudan açar
+      e.preventDefault(); sec(b);
+      hr.querySelector(".hr-panel").scrollIntoView({ block: "nearest", behavior: az.matches ? "auto" : "smooth" });
+      return;
+    }
     if (!e.target.closest("a") && bag[b]) bag[b].click(); // kapalı bölgenin bağlantısı yoktur
   });
   Object.keys(bag).forEach(function (b) {
@@ -59,14 +66,15 @@
       t.classList.toggle("bulundu", suzulu && var_); t.classList.toggle("sonuk", suzulu && !var_);
     });
     sayac.textContent = q ? (n ? n + " yayın bulundu, haritada işaretli" : "Haritada böyle bir yer yok. Başka bir sözcük deneyin.") : "";
-    liste.classList.toggle("kisa", !acik && !suzulu); dahasi.hidden = acik || suzulu;
+    liste.classList.toggle("onde", !suzulu); liste.classList.toggle("kisa", !acik && !suzulu); dahasi.hidden = acik || suzulu;
   }
   function esle(a, b) { a.addEventListener("input", function () { if (b.value === a.value) return; b.value = a.value; if (b === alt) alt.dispatchEvent(new Event("input", { bubbles: true })); }); }
   esle(ust, alt); esle(alt, ust);
   alt.addEventListener("input", yenile);
   arsiv.addEventListener("click", function (e) { if (e.target.closest("[data-kat],[data-temizle]")) { ust.value = alt.value; yenile(); } });
   dahasi.addEventListener("click", function () { var ilk = hepsi("li", liste).filter(function (l) { return !l.offsetParent; })[0]; acik = true; yenile(); if (ilk) ilk.querySelector("a").focus({ preventScroll: true }); });
-  function git() { arsiv.scrollIntoView({ behavior: az.matches ? "auto" : "smooth" }); document.getElementById("ar-bas").focus({ preventScroll: true }); }
+  function git() { document.getElementById("ar-bas").focus({ preventScroll: true }); arsiv.scrollIntoView({ behavior: az.matches ? "auto" : "smooth" }); }
+  alt.addEventListener("keydown", function (e) { if (e.key === "Enter") alt.blur(); }); // telefonda klavye sonuçların önünden çekilir
   ust.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); git(); } });
   hr.querySelector("[data-git]").addEventListener("click", git);
   // evren.js adresteki ?ara= ve ?kategori= değerlerini uyguladıktan sonra
@@ -74,23 +82,28 @@
   ilk(); addEventListener("pageshow", ilk);
 
   // Derinlik: imleçle çizgiler, tepeler ve adlar yüksekliklerine göre birkaç piksel kayar; ışık yönü döner. Yalnızca farede.
-  var sahne = hr.querySelector(".at-sahne"), dogu = hr.querySelector(".dogu"), hx = 0, hy = 0, x = 0, y = 0, donuyor = false;
+  var sahne = hr.querySelector(".at-sahne"), dogu = hr.querySelector(".dogu"), hx = 0, hy = 0, x = 0, y = 0, isik = 0, isikH = 0, son = 0, donuyor = false;
+  var katman = [[".kt", 2.5], [".tepeler", 4.5], ["nav", 8]].map(function (k) { return [sahne.querySelector(k[0]), k[1]]; });
+  function baslat() { if (!donuyor) { donuyor = true; son = 0; requestAnimationFrame(kare); } }
   function isigiGetir() {
     if (dogu.src) return;
-    dogu.onload = function () { dogu.hidden = false; };
+    hr.classList.add("derin"); dogu.hidden = false;
     dogu.src = "/img/atlas/" + dogu.getAttribute("data-isik") + (sahne.offsetWidth * devicePixelRatio > 1300 ? ".webp" : "-k.webp");
+    dogu.decode().then(function () { isikH = 1; baslat(); }, function () {});
   }
-  function kare() {
-    x += (hx - x) * .09; y += (hy - y) * .09;
-    if (Math.abs(hx - x) + Math.abs(hy - y) < .002) { x = hx; y = hy; donuyor = false; }
-    [[1, 2.5], [2, 4.5], [3, 8]].forEach(function (k) { sahne.style.setProperty("--x" + k[0], (-x * k[1]).toFixed(2) + "px"); sahne.style.setProperty("--y" + k[0], (-y * k[1]).toFixed(2) + "px"); });
-    dogu.style.opacity = Math.max(0, Math.min(.85, x * .5 + .2)).toFixed(3);
+  function kare(t) {
+    var a = 1 - Math.pow(.91, (son ? Math.min(t - son, 50) : 16.7) / 16.7); son = t; // ekranın tazeleme hızından bağımsız
+    x += (hx - x) * a; y += (hy - y) * a; isik += (isikH - isik) * a;
+    if (Math.abs(hx - x) + Math.abs(hy - y) + Math.abs(isikH - isik) < .002) { x = hx; y = hy; isik = isikH; donuyor = false; }
+    katman.forEach(function (k) { k[0].style.transform = "translate3d(" + (-x * k[1]).toFixed(2) + "px," + (-y * k[1]).toFixed(2) + "px,0)"; });
+    dogu.style.opacity = (isik * Math.max(0, Math.min(.85, x * .5 + .2))).toFixed(3);
     if (donuyor) requestAnimationFrame(kare);
   }
   hr.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse" || !fare.matches || az.matches) return;
     isigiGetir();
     var r = hr.getBoundingClientRect(); hx = (e.clientX - r.left) / r.width * 2 - 1; hy = (e.clientY - r.top) / r.height * 2 - 1;
-    if (!donuyor) { donuyor = true; requestAnimationFrame(kare); }
+    baslat();
   });
+  fare.addEventListener("change", function () { if (!fare.matches) katman.forEach(function (k) { k[0].style.transform = ""; }); });
 })();
