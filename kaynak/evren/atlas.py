@@ -149,7 +149,7 @@ def kampus(BL, L):
         cizgi += f'<line class="{b["id"]}" x1="{tx}" y1="{round(ty + (KP_TABELA if hz == "ust" else -KP_TABELA), 1)}" x2="{ux}" y2="{uy}"/><line class="uc {b["id"]}" x1="{ux}" y1="{uy}" x2="{ux + .01}" y2="{uy}"/>'
         tabela += (f'<li class="kp-t {b["id"]} {hz}"><a href="{b["yol"]}">'
                    f'<b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {KP_ALT[b["id"]]}</span></a></li>')
-    return f'''<section class="kp" aria-labelledby="dz-bas">
+    return f'''<section class="kp kp-3b" aria-labelledby="dz-bas">
   <div class="kp-ust">
    <div class="dz-yazi">
     <h1 id="dz-bas">Bilginin haritasını keşfedin.</h1>
@@ -161,7 +161,7 @@ def kampus(BL, L):
    </div>
   </div>
   <div class="kp-sahne">
-   <img class="kp-gorsel" src="/img/kampus/kampus-1200.webp" srcset="/img/kampus/kampus-800.webp 800w, /img/kampus/kampus-1200.webp 1200w, /img/kampus/kampus-1672.webp 1672w" sizes="(max-width:640px) 114vw, (max-width:1672px) 100vw, 1672px" width="1672" height="941" alt="Kuş bakışı VİTRUDİO Academy kampüsü: ortada kubbeli ana bina, solda camlı salon, sağda iki bina, aralarında selviler ve kırmızı yapraklı ağaçlar." fetchpriority="high" decoding="async">
+   <picture><source media="(max-width:640px)" srcset="/kampus3b/acilis-dar.webp" width="1170" height="900"><img class="kp-gorsel" src="/kampus3b/acilis-1672.webp" srcset="/kampus3b/acilis-900.webp 900w, /kampus3b/acilis-1672.webp 1672w" sizes="(max-width:1672px) 100vw, 1672px" width="1672" height="941" alt="Kuş bakışı VİTRUDİO Academy kampüsü: ortada kubbeli ana bina, solda camlı salon, sağda uzun kütüphane ve dergi evi, aralarında selviler ve bordo yapraklı ağaçlar." fetchpriority="high" decoding="async"></picture>
    {bina}
    <svg class="kp-cizgi" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{cizgi}</svg>
    <nav aria-label="Academy bölümleri"><ul class="kp-tabelalar">{tabela}</ul></nav>
