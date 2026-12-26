@@ -1,7 +1,7 @@
 /* Bilgi Atlası: Academy ana sayfası. Yalnızca bu sayfada yüklenir (kaynak/evren/atlas.py).
    Renkler: #21080D zemin, #321922 ikinci yüzey, #F1E5D8 krem, #C3A16D şampanya, #C7B1A3 ikincil yazı. */
 body.gece.atlas{--g0:#21080D;--g1:#321922;--krem:#F1E5D8;--altin:#C3A16D;--parlak:#D9B77E;--sampanya:#C3A16D;--metin:#E4D5C7;--sonuk:#C7B1A3;--hat:rgba(195,161,109,.26);--fildisi:#F1E5D8;
- --gen:1320px;--kenar:max(22px,env(safe-area-inset-left),calc((100vw - var(--gen))/2 + 22px));background:var(--g0);accent-color:var(--altin);caret-color:var(--parlak)}
+ --gen:1240px;--kenar:max(22px,env(safe-area-inset-left),calc((100vw - var(--gen))/2 + 22px));background:var(--g0);accent-color:var(--altin);caret-color:var(--parlak)}
 html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .atlas ::selection{background:#C3A16D;color:#21080D}
 .atlas .bar.gece{--cam:rgba(33,8,13,.86);--zemin:#21080D}
@@ -44,8 +44,8 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .lejant .dolu{fill:var(--krem);stroke:none}.lejant .kesik{stroke:var(--krem);stroke-width:2;stroke-dasharray:.1 5;stroke-linecap:round}
 
 .hr-harita{position:absolute;inset:0;z-index:1}
-.sahne{position:absolute;top:50%;right:max(-6px,calc((100vw - 1700px)/2));width:min(108vw,calc(var(--h)*1.8));aspect-ratio:16/9;transform:translateY(-50%);container-type:inline-size}
-.sahne > img,.sahne > svg,.sahne > nav{position:absolute;inset:0;width:100%;height:100%}
+.at-sahne{position:absolute;top:50%;right:max(12px,calc((100vw - 1660px)/2));width:min(108vw,calc(var(--h)*1.8));aspect-ratio:16/9;transform:translateY(-50%);container-type:inline-size}
+.at-sahne > img,.at-sahne > svg,.at-sahne > nav{position:absolute;inset:0;width:100%;height:100%}
 .kbr.dogu{opacity:0}
 .kt,.tepeler{fill:none;overflow:visible}
 .kt{pointer-events:none}
@@ -55,12 +55,12 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .yz path{pointer-events:all;fill:#D9B77E;fill-opacity:0;cursor:pointer}
 .sn,.ky{stroke:var(--parlak);stroke-width:4;stroke-linejoin:round}.sn.alt{stroke:#14040A;stroke-width:13;stroke-opacity:.75}
 .rt path{stroke:#F1E5D8;stroke-width:4.4;stroke-dasharray:.1 12;stroke-linecap:round;stroke-opacity:.72}
-.kr text,.pusula text{fill:#C7B1A3;stroke:none;font:400 25px var(--serif);text-anchor:middle}
-.kr text{fill-opacity:.8}
+.kareler text,.pusula text{fill:#C7B1A3;stroke:none;font:400 25px var(--serif);text-anchor:middle}
+.kareler text{fill-opacity:.8}
 .pusula circle{stroke:#C3A16D;stroke-width:1.6;stroke-opacity:.6}.pusula path{stroke:#D9B77E;stroke-width:1.6}.pusula .d{fill:#D9B77E}.pusula text{font-size:30px}
 .tepeler{pointer-events:none}
 .tp circle{fill:transparent}.tp path{fill:var(--krem);stroke:#14040A;stroke-width:5;paint-order:stroke;transition:fill .2s}
-.tp text{fill:#EFE0D0;stroke:#1A060B;stroke-width:6;stroke-linejoin:round;paint-order:stroke;font:italic 400 31px/1 var(--serif)}
+.tp text{fill:#EFE0D0;stroke:#1A060B;stroke-width:6;stroke-linejoin:round;paint-order:stroke;font:italic 400 33px/1 var(--serif)}
 .tp.sonuk{opacity:.16}.tp.bulundu path{fill:#F4CF8C}.tp.bulundu text{fill:#fff}
 
 .bolgeler{margin:0;padding:0;list-style:none}
@@ -82,7 +82,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .bolgeler .etkin .say{background:var(--krem);color:#321922}
 
 @media(min-width:1000px){
- .kt{translate:var(--x1,0) var(--y1,0)}.tepeler{translate:var(--x2,0) var(--y2,0)}.sahne > nav{translate:var(--x3,0) var(--y3,0)}
+ .kt{translate:var(--x1,0) var(--y1,0)}.tepeler{translate:var(--x2,0) var(--y2,0)}.at-sahne > nav{translate:var(--x3,0) var(--y3,0)}
 }
 @media(hover:hover) and (pointer:fine){.tp{pointer-events:all;cursor:pointer}.tp:hover path{fill:#F4CF8C}.tp:hover text{fill:#fff}}
 @media(min-width:1000px) and (max-height:700px){.lejant li:nth-child(2){display:none}}
@@ -106,12 +106,12 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
  .hr-ozet{max-width:56ch}.hr-ara{max-width:560px}.hr-ara,.hr-ozet{width:auto}
  .hr-sayac{min-height:0}.hr-sayac:empty{display:none}
  .hr-harita{position:relative;inset:auto;order:1;margin-top:18px;height:calc(160vw*9/16*.965);max-height:none;overflow:clip}
- .sahne{top:-1.5vw;right:auto;left:-60vw;width:161.5vw;transform:none}
+ .at-sahne{top:-1.5vw;right:auto;left:-60vw;width:161.5vw;transform:none}
  .hr-panel{order:2;margin-block:16px 30px}
  .bolgeler b{font-size:clamp(15px,3.6vw,30px);letter-spacing:.05em}.bolgeler .say{font-size:clamp(12px,1.9vw,16px)}.bolgeler .no{font-size:clamp(12px,1.9vw,17px)}
  .bolgeler a{padding:10px 8px}
  .tp text{font-size:29px}
- .kr{display:none}
+ .kareler{display:none}
 }
 @media(max-width:700px){
  .yk .i,.dn path:nth-child(3),.tp text,.pusula,.bolgeler .no i{display:none}

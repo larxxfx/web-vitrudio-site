@@ -68,7 +68,7 @@ def harita(BL, L, H):
    </div>
   </div>
   <div class="hr-harita">
-   <div class="sahne">
+   <div class="at-sahne">
     <img class="kbr" src="/img/atlas/kabartma.webp" srcset="/img/atlas/kabartma-k.webp 1200w, /img/atlas/kabartma.webp 2400w" sizes="(max-width:999px) 160vw, min(108vw, 1620px)" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
     <img class="kbr dogu" data-isik="kabartma-dogu" width="2400" height="1350" alt="" hidden>
     <svg class="kt" viewBox="0 0 3200 1800" aria-hidden="true">
@@ -77,7 +77,7 @@ def harita(BL, L, H):
      <g class="yz">{"".join(f'<path class="{b}" data-b="{b}" d="{d}"/>' for b, d in H["yuzey"].items())}</g>
      <path class="sn alt" d="{H["sinir"]}"/><path class="sn" pathLength="1" d="{H["sinir"]}"/><path class="ky" pathLength="1" d="{H["kiyi"]}"/>
      <g class="rt">{"".join(f'<path d="{d}"/>' for d in H["rota"])}</g>
-     <g class="kr">{harf}</g>{pusula}
+     <g class="kareler">{harf}</g>{pusula}
     </svg>
     <svg class="tepeler" viewBox="0 0 3200 1800" aria-hidden="true">{tepe}</svg>
     <nav aria-label="Bilgi bölgeleri"><ul class="bolgeler">{etiket}

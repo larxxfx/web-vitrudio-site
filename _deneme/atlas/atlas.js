@@ -74,7 +74,7 @@
   ilk(); addEventListener("pageshow", ilk);
 
   // Derinlik: imleçle çizgiler, tepeler ve adlar yüksekliklerine göre birkaç piksel kayar; ışık yönü döner. Yalnızca farede.
-  var sahne = hr.querySelector(".sahne"), dogu = hr.querySelector(".dogu"), hx = 0, hy = 0, x = 0, y = 0, donuyor = false;
+  var sahne = hr.querySelector(".at-sahne"), dogu = hr.querySelector(".dogu"), hx = 0, hy = 0, x = 0, y = 0, donuyor = false;
   function isigiGetir() {
     if (dogu.src) return;
     dogu.onload = function () { dogu.hidden = false; };

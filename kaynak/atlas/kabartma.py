@@ -61,7 +61,7 @@ def yerlestir(b, L):
                 if i != j:
                     ux, uy = p[0] - o[0], (p[1] - o[1]) * 1.2; d = math.hypot(ux, uy) or 1
                     if d < ara: f = (ara - d) / ara * 9; dx += ux / d * f; dy += uy / d * f
-            ux, uy = (p[0] - ex) / 205, (p[1] - ey) / 125; d = math.hypot(ux, uy) or .01
+            ux, uy = (p[0] - ex) / 262, (p[1] - ey) / 128; d = math.hypot(ux, uy) or .01
             if d < 1: dx += ux / d * (1 - d) * 40; dy += uy / d * (1 - d) * 40
             ux, uy = (p[0] - mx) / rx, (p[1] - my) / ry; d = math.hypot(ux, uy)
             if d > .84: dx -= ux / d * (d - .84) * 120; dy -= uy / d * (d - .84) * 120
@@ -203,15 +203,15 @@ def main():
                         if len(p) > 6: sin += yol(p, 1.4)
                         p = []
     # ---- Adlar, rotalar, koordinatlar
-    adlandir(T, [(b["etiket"][0] - 190, b["etiket"][1] - 105, b["etiket"][0] + 190, b["etiket"][1] + 112) for b in B], 29)
+    adlandir(T, [(b["etiket"][0] - 240, b["etiket"][1] - 100, b["etiket"][0] + 240, b["etiket"][1] + 108) for b in B], 32)
     nokta = {t["yol"]: t for t in T}; rota = []
     for y in V.rotalar():
         P = [(nokta[a]["x"], nokta[a]["y"]) for a in y if a in nokta]; s = f"M{P[0][0]} {P[0][1]}"
         for (x0, y0), (x1, y1) in zip(P, P[1:]):
             def uzak(k):   # rota bölge adının üstünden geçmesin
                 qx, qy = (x0 + x1) / 2 - (y1 - y0) * k, (y0 + y1) / 2 + (x1 - x0) * k
-                return min(math.hypot(((1 - u) ** 2 * x0 + 2 * u * (1 - u) * qx + u * u * x1 - b["etiket"][0]) / 230, ((1 - u) ** 2 * y0 + 2 * u * (1 - u) * qy + u * u * y1 - b["etiket"][1]) / 105) for b in B for u in (i / 16 for i in range(17))) - abs(k) * .5
-            k = max((i / 20 for i in range(-16, 17) if abs(i) > 2), key=uzak)
+                return min(math.hypot(((1 - u) ** 2 * x0 + 2 * u * (1 - u) * qx + u * u * x1 - b["etiket"][0]) / 230, ((1 - u) ** 2 * y0 + 2 * u * (1 - u) * qy + u * u * y1 - b["etiket"][1]) / 105) for b in B for u in (i / 16 for i in range(17))) - abs(k) * 1.1
+            k = max((i / 20 for i in range(-10, 11) if abs(i) > 1), key=uzak)
             s += f"Q{round((x0 + x1) / 2 - (y1 - y0) * k)} {round((y0 + y1) / 2 + (x1 - x0) * k)} {x1} {y1}"
         rota.append(s)
     cikti = {"aciklama": "kaynak/atlas/kabartma.py üretir, elle değiştirmeyin.", "tepeler": {t["yol"]: {"x": t["x"], "y": t["y"], "kare": "ABCDEFGHIJKLMNOP"[int(t["x"] // KARE)] + str(int(t["y"] // KARE) + 1), **({"yazi": t["yazi"]} if "yazi" in t else {})} for t in T},
