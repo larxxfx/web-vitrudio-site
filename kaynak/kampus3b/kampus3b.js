@@ -1,6 +1,6 @@
 /* VİTRUDİO Academy kampüsü: sahnenin kendisi. Işık ve gölge Blender'da hesaplandı, burada yalnız gösterilir.
    kur(kap, secenek) -> { git(ad|null), dur(), olc() } */
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, InstancedBufferGeometry, InstancedBufferAttribute, PlaneGeometry, ShaderMaterial, Texture, Vector3, Vector2, Vector4, Raycaster, BoxGeometry, MeshBasicMaterial, RepeatWrapping, ClampToEdgeWrapping, NoColorSpace, DoubleSide, GLSL3, ColorManagement, Color, LinearMipmapLinearFilter } from "three";
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, InstancedBufferGeometry, InstancedBufferAttribute, PlaneGeometry, ShaderMaterial, Texture, Vector3, Vector2, Vector4, Raycaster, BoxGeometry, MeshBasicMaterial, RepeatWrapping, ClampToEdgeWrapping, NoColorSpace, DoubleSide, FrontSide, GLSL3, ColorManagement, Color, LinearMipmapLinearFilter } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import gsap from "gsap";
 ColorManagement.enabled = false;
@@ -52,11 +52,11 @@ export async function kur(kap, { kok = "", hafif = false, sakin = false, boyutla
   cizer.setClearColor(new Color(0x21080d), 1); const tuval = cizer.domElement; const enb = cizer.capabilities.getMaxAnisotropy();
   const sr = surum ? "?v=" + surum : "";
   const [bina, isik, zemin, agac, desen, logo, yer, ince] = await Promise.all([glb(kok + "kampus.bin" + sr, il), doku(kok + `isik${ek}.webp` + sr, il), doku(kok + `zemin${ek}.webp` + sr, il), doku(kok + `agac${ek}.webp` + sr, il), doku(kok + "desen.webp" + sr, il, true), doku(kok + "logo.webp" + sr, il), fetch(kok + "yerler.json" + sr).then((r) => r.json()), hafif ? null : glb(kok + "ince.bin" + sr, il)]);
-  zemin.anisotropy = Math.min(8, enb); desen.anisotropy = Math.min(4, enb); isik.anisotropy = Math.min(4, enb);
+  zemin.anisotropy = Math.min(4, enb); desen.anisotropy = Math.min(4, enb); isik.anisotropy = Math.min(2, enb);
   const S = new Scene(), K = new PerspectiveCamera(18, 1, 20, 700), sis = { value: new Vector2(200, 460) }, kenar = { value: new Vector4(1, 1, gomulu ? 0 : 1, 0) }, U = {};
 
   /* --- binalar */
-  const binaMat = (v, o) => new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { isik: { value: isik }, desen: { value: desen }, sis, kenar, vurgu: v, olcek: { value: o } },
+  const binaMat = (v, o) => new ShaderMaterial({ glslVersion: GLSL3, side: FrontSide, uniforms: { isik: { value: isik }, desen: { value: desen }, sis, kenar, vurgu: v, olcek: { value: o } },
     vertexShader: `in vec4 color; in vec2 uv1; uniform float olcek; out vec2 a; out vec2 b; out vec3 r; out float d; flat out float k;
       void main(){k=floor(color.a*255./32.+.5);float m=mod(k,4.);vec2 s=m<1.5?vec2(3.8,3.36):m<2.5?vec2(2.88,1.92):vec2(2.);a=uv*olcek/s;b=uv1;r=color.rgb;vec4 p=modelViewMatrix*vec4(position,1.);d=length(p.xyz);gl_Position=projectionMatrix*p;}`,
     fragmentShader: `precision highp float; in vec2 a; in vec2 b; in vec3 r; in float d; flat in float k; out vec4 cik; uniform sampler2D isik; uniform sampler2D desen; uniform float vurgu; ${HAVA}

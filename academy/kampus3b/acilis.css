@@ -37,7 +37,7 @@
 @media(max-width:640px){
  .kp-3b .kp-sahne{width:100%;margin-left:0;aspect-ratio:13/10}
  .kp-3b .kp-t.rehber{--y:21%}.kp-3b .kp-t.arac{--x:78%;--y:40%}.kp-3b .kp-t.yazi{--x:87%;--y:59%}.kp-3b .kp-t.lab{--x:15%;--y:50%}
- .kp-kart{left:12px;bottom:10px;padding:6px 16px 8px}.kp-kart h2{margin:0;font-size:1.5rem}.kp-kart a{margin-top:0}
+ .kp-kart{left:12px;right:12px;bottom:8px;width:auto;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:2px 14px 4px}.kp-kart[hidden]{display:none}.kp-kart button{grid-column:1/-1;justify-self:start}.kp-kart h2{margin:0;font-size:1.4rem}.kp-kart p{display:none}.kp-kart a{margin-top:0}
  .kp-ipucu{font-size:.95rem;bottom:1%}
 }
 @media(prefers-reduced-motion:reduce){.kp-3b .kp-t,.kp-kap,.kp-ipucu{transition:none}}
