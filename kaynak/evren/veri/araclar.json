@@ -36,7 +36,7 @@
    "guclu": ["Metin, ses ve görseli birlikte anlıyor", "API'nin ücretsiz katmanı küçük projelerde denemeye yetiyor", "Gem adı verilen özel yardımcılar kurulabiliyor"],
    "sinirlar": ["Google kendi sayfasında cevapların yanlış olabileceğini ve olmayan bilgi üretebildiğini yazıyor", "API'nin ücretsiz katmanında gönderilen içerik Google'ın ürünlerini geliştirmek için kullanılıyor. Müşteri verisi göndermeyin", "Ücretsiz katmanın günlük sınırı düşük"],
    "ornek": {"baslik": "Fotoğraftaki yazıyı metne geçirmek", "metin": "Bu fotoğraftaki yazıyı aynen metne geçir. Okuyamadığın yere [?] koy, tahmin yürütme. En sonda emin olmadığın yerleri ayrıca listele."},
-   "bizde": "ÇİZ HOCAM sorunun fotoğrafını Gemini API ile okuyor. Modelin \"eminim\" sözüne neden güvenmediğimizi deneyde yazdık.", "bizdeYol": "/experiments/eminim-diyen-model",
+   "bizde": "ÇİZ HOCAM sorunun fotoğrafını Gemini API ile okuyor. Modelin \"eminim\" demesine tek başına güvenmiyoruz.", "bizdeYol": "/experiments/eminim-diyen-model",
    "adres": "https://gemini.google/overview/", "kaynaklar": [["Gemini tanıtım sayfası", "https://gemini.google/overview/"], ["Gemini API ücret ve veri koşulları", "https://aistudio.google.com/docs/pricing"]],
    "ilgili": ["/experiments/eminim-diyen-model", "/experiments/reddetmek-yerine-sormak", "/toolbox/gemini-notebook"]
   },
