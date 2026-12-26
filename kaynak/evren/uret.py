@@ -74,7 +74,7 @@ def tablo(p, bicim, tembel=True):
 
 def projeler():
     P = acik_projeler()
-    dizin = "".join(f'<li><a href="#{p["slug"]}"><i>{i + 1:02d}</i><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for i, p in enumerate(P))
+    dizin = "".join(f'<li><a href="#{p["slug"]}"><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for p in P)
     bloklar = "".join(f'''
    <article class="ev-blok" id="{p["slug"]}" data-sira="{i}">
     <a class="ev-blok-gorsel" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true">{tablo(p, "kucuk")}</a>

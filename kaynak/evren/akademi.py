@@ -133,7 +133,7 @@ def kart():
     kapak += '<span class="eg-kapak k9"><img src="/img/egitim/muze.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>3B Galeri</b><i>7 salon</i></span>'
     h = f'''<section class="sec egitim" id="egitim">
  <a class="in eg-kart" href="{AKADEMI}/" data-r>
-  <span class="eg-yazi"><span class="eg-ust">VİTRUDİO Academy</span><b>Eğitim <em>alın.</em></b>
+  <span class="eg-yazi"><b>Eğitim <em>alın.</em></b>
    <span>{ozet}. Hepsi ücretsiz, üyelik istemez.</span>
    <em class="eg-git">Academy'yi açın</em></span>
   <span class="eg-kapaklar" aria-hidden="true">{kapak}</span>
