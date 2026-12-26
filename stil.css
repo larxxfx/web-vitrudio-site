@@ -547,3 +547,15 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
  .bar .pill.sm{box-shadow:none}
 }
 @media(min-width:1020px) and (max-width:1199.98px){.links{gap:16px;font-size:1rem}.links a{padding:0}}
+
+/* 26 Aralık 2026: "Eğitim alın" telefonda da üst çubukta, menüyü açmadan görünür. Yer açmak için dar ekranda logo yazısı kalkar, işaret kalır. */
+@media(max-width:599.98px){
+ .yan-dugme{display:inline-flex;padding-left:14px;font-size:1rem}
+ .yan-dugme::before{top:14px;bottom:14px}
+ .bar nav{gap:8px}
+ .bar nav:has(.yan-dugme) .logo span{display:none}
+ .bar .pill.sm{padding:0 12px;font-size:.84rem}
+}
+@media(max-width:350px){.yan-dugme{padding-left:10px;font-size:.92rem}.bar .pill.sm{padding:0 9px;font-size:.78rem}}
+.eg-tel a{gap:10px;padding:0;border:0;border-radius:0;font-family:var(--serif);font-size:1.05rem;border-bottom:1px solid var(--altin)}
+.eg-tel b{font-weight:400;font-style:italic}
