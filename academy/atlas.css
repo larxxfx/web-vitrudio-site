@@ -15,7 +15,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 
 /* ---------- 1. Harita ---------- */
 .hr{position:relative;isolation:isolate;overflow:hidden;--h:clamp(620px,calc(100svh - 61px),940px);height:var(--h);border-bottom:1px solid var(--hat)}
-.hr-yazi{position:relative;z-index:3;display:flex;flex-direction:column;width:min(31vw,430px);height:100%;margin-left:var(--kenar);padding-block:clamp(30px,6.4vh,68px) 26px;pointer-events:none}
+.hr-yazi{position:relative;z-index:3;display:flex;flex-direction:column;width:min(27.5vw,410px);height:100%;margin-left:var(--kenar);padding-block:clamp(30px,6.4vh,68px) 26px;pointer-events:none}
 .hr-yazi > *{pointer-events:auto}
 .hr h1{font-size:clamp(3.1rem,min(5.9vw,11.2vh),5.9rem);line-height:.96;letter-spacing:-.022em;text-wrap:balance}
 .hr-ozet{margin-top:clamp(14px,2.4vh,24px);font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.52;color:var(--metin);text-wrap:pretty}
