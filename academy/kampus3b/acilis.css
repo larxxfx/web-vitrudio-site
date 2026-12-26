@@ -1,0 +1,43 @@
+/* Academy ana sayfasındaki 3B kampüs. kampus.css'in (Emir'in yerleşimi) üstüne gelir; yalnız .kp-3b içinde geçerlidir.
+   Eski görsele dönmek için: bölümden kp-3b sınıfını ve bu iki dosyanın satırlarını kaldırın, kp-gorsel'i /img/kampus/ dosyalarına çevirin. */
+.kp-3b picture{display:contents}
+.kp-3b .kp-cizgi{display:none}
+.kp-3b .kp-sahne{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.kp-3b .kp-bina.rehber{left:41%;top:12%;width:18%;height:48%}
+.kp-3b .kp-bina.arac{left:70%;top:41%;width:27%;height:16%}
+.kp-3b .kp-bina.yazi{left:70%;top:58%;width:27%;height:22%}
+.kp-3b .kp-bina.lab{left:0;top:49%;width:17%;height:16%}
+.kp-3b .kp-t.rehber{--x:49.8%;--y:13%}
+.kp-3b .kp-t.arac{--x:75.4%;--y:38.6%}
+.kp-3b .kp-t.yazi{--x:87.5%;--y:52.4%}
+.kp-3b .kp-t.lab{--x:9.5%;--y:49%}
+.kp-3b .kp-t,.kp-3b .kp-t.alt{left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:calc(26px + var(--k,0px));transition:opacity .3s}
+.kp-3b .kp-t::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:calc(26px + var(--k,0px));background:var(--altin);opacity:.8}
+.kp-3b .kp-t.on a{border-color:var(--parlak);background:rgba(43,10,16,.97)}
+.kp-kap{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .9s}
+.kp-kap canvas{display:block}
+.uc .kp-kap{opacity:1}.uc .kp-bina{display:none}.hazir .kp-gorsel{visibility:hidden}
+.kp-3b .uc .kp-t{left:0;top:0;will-change:transform}
+.kp-3b .secili .kp-t{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.kp-ipucu{position:absolute;z-index:2;left:0;right:0;bottom:3%;margin:0;padding:0 16px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--krem);text-shadow:0 1px 8px #21080d,0 0 2px #21080d;pointer-events:none;opacity:0;transition:opacity .6s}
+.uc .kp-ipucu{opacity:1}.uc .kp-ipucu.bitti{opacity:0}
+.kp-kart{position:absolute;z-index:4;left:var(--kenar);bottom:7%;width:min(360px,calc(100% - 32px));padding:18px 24px 20px;border:1px solid rgba(195,161,109,.5);background:rgba(26,5,9,.94)}
+.kp-kart[hidden]{display:none}
+.kp-kart h2{margin:8px 0 4px;font-size:2rem;line-height:1.05;color:var(--krem)}
+.kp-kart p{margin:0;font-family:var(--serif);color:var(--parlak);font-style:italic}
+.kp-kart a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-family:var(--serif);font-size:1.12rem;color:var(--parlak);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.kp-kart button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--sonuk);font:italic 400 1rem var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:pointer}
+.kp-kart a:focus-visible,.kp-kart button:focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
+@media(max-width:1023.98px){
+ .kp-3b .kp-t,.kp-3b .kp-t.alt{padding-bottom:var(--k,0px)}
+ .kp-3b .kp-t::after{display:none}
+ .kp-3b .kp-t.arac{--x:77%;--y:41%}
+ .kp-3b .kp-t.yazi{--x:86%;--y:58%}
+}
+@media(max-width:640px){
+ .kp-3b .kp-sahne{width:100%;margin-left:0;aspect-ratio:13/10}
+ .kp-3b .kp-t.rehber{--y:21%}.kp-3b .kp-t.arac{--x:78%;--y:40%}.kp-3b .kp-t.yazi{--x:87%;--y:59%}.kp-3b .kp-t.lab{--x:15%;--y:50%}
+ .kp-kart{left:12px;bottom:10px;padding:6px 16px 8px}.kp-kart h2{margin:0;font-size:1.5rem}.kp-kart a{margin-top:0}
+ .kp-ipucu{font-size:.95rem;bottom:1%}
+}
+@media(prefers-reduced-motion:reduce){.kp-3b .kp-t,.kp-kap,.kp-ipucu{transition:none}}
