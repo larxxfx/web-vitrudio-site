@@ -273,7 +273,6 @@ def ana_sayfa():
  </picture>
  <canvas aria-hidden="true"></canvas>
  <div class="in cs-acilis-yazi">
-  <p class="cs-ust">VİTRUDİO Academy</p>
   <h1>İçerik <em>Stüdyosu</em></h1>
   <div class="cs-acilis-alt">
    <p class="cs-slogan">Fikir. Zekâ. Üretim.</p>
