@@ -79,3 +79,7 @@
 @media(max-width:820px){.kt-bolum,.kt-bolum:nth-child(even){grid-template-columns:minmax(0,1fr);gap:22px}.kt-bolum:nth-child(even) figure{order:0}}
 @media(max-width:560px){.kt-sonuclar a{grid-template-columns:minmax(0,1fr)}.kt-sonuclar .kt-tur{grid-row:auto;margin:0}}
 @media(prefers-reduced-motion:reduce){.kt-bolum img,.kt-bolum-git::after{transition:none}}
+
+/* Etiket ve numaralar sayfada dursa da gösterilmez (sayfanın yapısı Arif'in Bilgi Atlası çalışmasında yenileniyor). */
+.kt-kicker,.kt-yol-no,.kt-bolum-ust span{display:none}
+.kt-muze .kt-kicker{display:none}
