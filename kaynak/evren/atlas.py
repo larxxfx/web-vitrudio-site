@@ -26,9 +26,7 @@ def foto(i, boy, tembel=True):
     if i.get("gorsel"):
         g, y, kg = i["boy"]
         return f'<img src="{i["gorsel"]}.webp" srcset="{i["gorsel"]}-k.webp {kg}w, {i["gorsel"]}.webp {g}w" sizes="{boy}" width="{g}" height="{y}" alt=""{" loading=\"lazy\"" if tembel else ""} decoding="async">'
-    p = f'img/atlas/pafta-{i["yol"].split("/")[-1]}.webp'
-    if not os.path.exists(os.path.join(V.AKOK, p)): return ""   # haritası henüz çizilmemiş yeni içerik: düz zemin
-    return f'<img class="pafta" src="/{p}?v={surum()}" width="720" height="480" alt="" loading="lazy" decoding="async">'
+    return f'<span class="dz-yer" aria-hidden="true">{k(i["ad"])}</span>'   # fotoğrafı olmayan içerik: adı, düz zeminde (harita paftaları kullanılmıyor)
 
 def galeri(ad, alt, boy, tembel=True):
     from kabuk import kaynak_dosya
@@ -98,6 +96,44 @@ def harita(BL, L, H):
   </div>
  </section>'''
 
+# ---------------------------------------------------------------- 1b. Dizin açılışı (26 Aralık 2026, Emir'in seçtiği "Index" tasarımı; harita() kullanılmıyor ama silinmedi)
+DZ_FOTO = (  # (galeri fotoğrafı, bölge, sınıf): sahnede ince çizgilerle bağlanan parçalar
+    ("sayfalar", "rehber", "f1"), ("tavan", "", "f2"), ("kule", "arac", "f3"), ("konsept-4", "lab", "f4"), ("okuma", "yazi", "f5"))
+DZ_SATIR = {"rehber": "Öğrenin, uygulayın", "arac": "Karşılaştırın, seçin", "yazi": "Kaynaklı yazılar", "lab": "İçinde yürüyün"}
+
+def acilis(BL, L):
+    ks = V.kapali(); acik = [b for b in BL if b["id"] not in ks]
+    say = {b["id"]: sum(i["bolge"] == b["id"] for i in L) for b in acik}
+    yol = {b["id"]: b["yol"] for b in acik}
+    es = {e["dosya"]: e for e in __import__("json").load(open(V.KOK + "/kaynak/galeri3b/eserler.json", encoding="utf-8"))["gallery.html"] if "dosya" in e}
+    foto_ = "".join(f'<a class="dz-f {c}" href="{yol.get(b, "/gallery")}" tabindex="-1" aria-hidden="true">{galeri(x, "", "(max-width:760px) 46vw, 24vw", tembel=False)}</a>' for x, b, c in DZ_FOTO)
+    ad = "".join(f'<li class="dz-a {b["id"]}"><a href="{b["yol"]}"><b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {DZ_SATIR.get(b["id"], "").lower()}</span></a></li>' for b in acik)
+    n = sum(v for b, v in say.items() if b != "lab")
+    cizgi = ('<path class="iz" d="M0 250H1000M0 520H1000M330 0V720M700 0V720"/>'
+             '<path class="kes" d="M60 640C260 520 380 700 560 560S840 300 980 380"/><path class="kes" d="M40 120C220 60 420 160 520 60"/>'
+             '<path class="bag" d="M150 92 175 150M840 92 800 214M148 610 240 560M784 470 760 500"/>')
+    return f'''<section class="dz" aria-labelledby="dz-bas">
+  <div class="dz-yazi in">
+   <h1 id="dz-bas">Bilginin haritasını keşfedin.</h1>
+   <p class="dz-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. Yanlış çıkanları da yazıyoruz. Hepsi ücretsiz, üyelik yok.</p>
+   <div class="dz-ara"><label class="gizli" for="dz-q">Bütün içeriklerde ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="dz-q" type="search" placeholder="İçerik, konu ya da araç arayın" autocomplete="off" enterkeyhint="search"><button type="button" data-git aria-label="Sonuçları göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></div>
+   <p class="dz-sayac" data-dz-sayac role="status"></p>
+  </div>
+  <div class="dz-sahne">
+   <svg class="dz-cizgi" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">{cizgi}</svg>
+   {foto_}
+   <nav aria-label="Academy bölümleri"><ul>{ad}</ul></nav>
+  </div>
+ </section>'''
+
+def rota():
+    r = ""
+    for y in U.veri("yollar")["yollar"]:
+        adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
+        if len(adim) < 2: continue
+        r += f'<li><h3>{k(y["soru"])}</h3><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
+    return f'''<section class="dz-rota in" aria-labelledby="dz-rota-bas"><h2 id="dz-rota-bas">Bir soruyla <em>başlayın.</em></h2><ul>{r}</ul></section>'''
+
 # ---------------------------------------------------------------- 2. Dizin
 def dizin(BL, L, H):
     b = {x["id"]: x for x in BL}; say = {x["id"]: sum(i["bolge"] == x["id"] for i in L) for x in BL}
@@ -139,11 +175,11 @@ def one(L):
     g = o["gorsel"].split("/")[-1]
     return f'''<section class="on" aria-labelledby="on-bas">
   <a class="on-foto" href="{i["yol"]}" tabindex="-1" aria-hidden="true">{galeri(g, "", "(max-width:900px) 100vw, 62vw") if "galeri3b" in o["gorsel"] else foto(i, "(max-width:900px) 100vw, 62vw")}</a>
-  <div class="on-yazi"><p class="on-et">Öne çıkan araştırma</p>
+  <div class="on-yazi"><p class="on-et">Öne çıkan yazı</p>
    <h2 id="on-bas"><a href="{i["yol"]}">{k(i["ad"])}</a></h2><p class="on-ozet">{k(i["ozet"])}</p>
    {B.noktalar(B.ALAN, 33, "291 noktalık alan: 285 dolu nokta doğru cevap, 6 halka yanlış cevap") if i["yol"].endswith("291-soru") else ""}
    <dl><div><dt>Kategori</dt><dd>{TEKIL[i["bolge"]]}, {k(i["kat"].lower())}</dd></div><div><dt>Yayın</dt><dd>{B.zaman(i["tarih"])}</dd></div><div><dt>Okuma</dt><dd>{dakika(i)} dakika</dd></div></dl>
-   <a class="pill acik" href="{i["yol"]}">Araştırmayı inceleyin</a></div>
+   <a class="dz-git" href="{i["yol"]}">Yazıyı okuyun</a></div>
  </section>'''
 
 # ---------------------------------------------------------------- 4. Son yayınlar
@@ -183,7 +219,7 @@ def lab(L):
     return f'''<section class="lb" id="creative-lab" aria-labelledby="lb-bas">
   <a class="lb-muze" href="/gallery" tabindex="-1" aria-hidden="true"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"></a>
   <div class="in lb-ic">
-   <header><h2 id="lb-bas" lang="en">Creative Lab</h2><p>Yedi salonlu, içinde yürünen bir müze. {n} eser asılı: fotoğraflar, dijital tasarım ve deneysel işler. Tarayıcıda açılır, kurulum istemez.</p><a class="pill" href="/gallery">3B galeriyi açın</a></header>
+   <header><h2 id="lb-bas">3B Galeri</h2><p>Yedi salonlu, içinde yürünen bir müze. {n} eser asılı: fotoğraflar, dijital tasarım ve deneysel işler. Tarayıcıda açılır, kurulum istemez.</p><a class="dz-git" href="/gallery">Galeriyi açın</a></header>
    <div class="lb-kareler">{kare}</div>
    <div class="lb-alt"><ul class="lb-salon" aria-label="Müzenin salonları">{salon}</ul>
     <p>Yaratıcı işlerin nasıl yapıldığını yazılarda anlatıyoruz: <a href="/content-studio/project-showcase">Proje Vitrini</a> ve <a href="/content-studio/before-after">Önce / Sonra</a>.</p></div>
@@ -192,14 +228,14 @@ def lab(L):
 
 def govde():
     BL, L, H = V.bolgeler(), V.icerikler(), V.oku("atlas-harita")
-    g = f'''<main id="ana" class="at">
- {harita(BL, L, H)}
-
- {dizin(BL, L, H)}
+    g = f'''<main id="ana" class="at dz-sayfa">
+ {acilis(BL, L)}
 
  {one(L)}
 
- {arsiv(BL, L, H)}
+ {arsiv(BL, L, {"tepeler": {}})}
+
+ {rota()}
 
  {lab(L)}
 

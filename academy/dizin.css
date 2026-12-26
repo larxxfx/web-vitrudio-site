@@ -1,0 +1,106 @@
+/* Academy ana sayfası, Dizin açılışı (26 Aralık 2026). Kutu, hap düğme ve büyük harf etiket yok: başlık, ince çizgiler ve kendi fotoğraflarımız.
+   atlas.css'teki öne çıkan yazı, son yayınlar ve 3B galeri bölümlerinin üstüne yazar. */
+.dz{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,3vw,48px);min-height:min(820px,calc(100svh - 61px));padding:clamp(40px,5vw,80px) 0 clamp(48px,5vw,80px) var(--kenar);border-bottom:1px solid var(--hat);overflow:hidden}
+.dz-yazi.in{max-width:none;margin:0;padding:0;z-index:2}
+.dz h1{font-size:clamp(3.4rem,6.4vw,6.6rem);line-height:.94;letter-spacing:-.025em;text-wrap:balance}
+.dz-ozet{margin-top:clamp(18px,2vw,28px);max-width:40ch;font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.55;color:var(--metin)}
+.dz-ara{position:relative;display:flex;align-items:center;gap:12px;max-width:520px;margin-top:clamp(26px,3vw,40px);border-bottom:1px solid var(--altin)}
+.dz-ara:focus-within{border-bottom-color:var(--krem)}
+.dz-ara > svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--altin);stroke-width:1.5;stroke-linecap:round}
+.dz-ara input{flex:1;min-width:0;min-height:58px;padding:0;border:0;background:none;color:var(--krem);font:italic 400 clamp(1.2rem,1.6vw,1.45rem)/1.3 var(--serif);-webkit-appearance:none;appearance:none}
+.dz-ara input::placeholder{color:var(--sonuk);opacity:1}
+.dz-ara input:focus{outline:0}
+.dz-ara:has(input:focus-visible){outline:2px solid var(--parlak);outline-offset:6px}
+.dz-ara button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.dz-ara button svg{width:26px;height:26px;fill:none;stroke:var(--krem);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--yay)}
+.dz-ara button:hover svg{transform:translateX(4px)}
+.dz-sayac{min-height:1.5em;margin-top:12px;font-size:.95rem;color:var(--sonuk)}
+
+/* Sahne: ince çizgiler üstünde farklı boylarda fotoğraf parçaları, bölümlerin adları yanlarında */
+.dz-sahne{position:relative;aspect-ratio:1000/720;min-height:440px}
+.dz-cizgi{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dz-cizgi path{fill:none;vector-effect:non-scaling-stroke}
+.dz-cizgi .iz{stroke:var(--hat);stroke-width:1}
+.dz-cizgi .kes{stroke:rgba(195,161,109,.42);stroke-width:1;stroke-dasharray:2 6}
+.dz-cizgi .bag{stroke:var(--altin);stroke-width:1;stroke-dasharray:3 5;opacity:.75}
+.dz-f{position:absolute;display:block;overflow:hidden;background:var(--g1);box-shadow:0 24px 50px -30px rgba(0,0,0,.8)}
+.dz-f::after{content:"";position:absolute;inset:0;border:1px solid rgba(195,161,109,.4);pointer-events:none}
+.dz-f img{width:100%;height:100%;object-fit:cover;filter:var(--sepya);transition:filter .5s,scale 1.1s var(--yay)}
+.dz-f:hover img{filter:none;scale:1.03}
+.dz-f.f1{left:15%;top:21%;width:24%;height:27%}
+.dz-f.f2{left:41%;top:4%;width:21%;height:36%}
+.dz-f.f3{left:64%;top:30%;width:27%;height:29%}
+.dz-f.f4{left:24%;top:55%;width:30%;height:26%}
+.dz-f.f5{left:57%;top:64%;width:19%;height:24%}
+.dz-sahne nav ul{margin:0;padding:0;list-style:none}
+.dz-a{position:absolute;z-index:1}
+.dz-a a{display:block;padding:6px 0}
+.dz-a b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.05;color:var(--krem)}
+.dz-a span{display:block;margin-top:5px;font-family:var(--serif);font-style:italic;font-size:clamp(.98rem,1.1vw,1.1rem);color:var(--parlak)}
+.dz-a a:hover b{text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:.16em}
+.dz-a.rehber{left:4%;top:3%}
+.dz-a.arac{left:72%;top:3%}
+.dz-a.lab{left:2%;top:84%}
+.dz-a.yazi{left:79%;top:62%}
+@media(prefers-reduced-motion:reduce){.dz-f img,.dz-ara button svg{transition:none}}
+
+/* Öne çıkan yazı: fotoğraf, yazı ve künye üç sütunda */
+.dz-sayfa .on{grid-template-columns:minmax(0,38fr) minmax(0,62fr);border-bottom:1px solid var(--hat)}
+.dz-sayfa .on-foto{min-height:clamp(300px,30vw,460px)}
+.dz-sayfa .on-yazi{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(28px,4vw,64px);align-items:start}
+.dz-sayfa .on-yazi > :not(dl){grid-column:1}
+.dz-sayfa .on dl{grid-column:2;grid-row:1/5;flex-direction:column;gap:14px;margin:0;padding-left:clamp(20px,2.4vw,36px);border-left:1px solid var(--hat)}
+.dz-git{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--krem)}
+.dz-git::after{content:"";width:34px;height:1px;background:var(--altin);transition:width .3s var(--yay)}
+.dz-git:hover::after{width:52px}
+
+/* Son yayınlar: kategoriler hap değil, kelime; arama yazı satırı */
+.dz-sayfa .ar-kat{gap:6px 26px}
+.dz-sayfa .ar-kat button{min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--metin);font:400 1.15rem/1.2 var(--serif)}
+.dz-sayfa .ar-kat button:hover{color:var(--krem)}
+.dz-sayfa .ar-kat button[aria-pressed=true]{background:none;color:var(--krem);font-style:italic;text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:7px}
+.dz-sayfa .ar-suz .hr-ara{border:0;border-bottom:1px solid var(--altin);border-radius:0;background:none}
+.dz-sayfa .ar-suz .hr-ara:focus-within{outline:0;border-bottom-color:var(--krem)}
+.dz-sayfa .ar-suz .hr-ara > svg{margin-left:0}
+.dz-sayfa .ar-suz .hr-ara input{font:italic 400 1.15rem/1.3 var(--serif)}
+.dz-sayfa .ar-dahasi{border:0;border-bottom:1px solid var(--altin);border-radius:0;padding:0 2px;font:italic 400 1.15rem/1.2 var(--serif);color:var(--krem)}
+
+/* Bir soruyla başlayın */
+.dz-rota{padding-block:clamp(64px,7vw,110px);border-top:1px solid var(--hat)}
+.dz-rota h2 em{font-style:italic;color:var(--parlak)}
+.dz-rota > ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(30px,3.4vw,48px) 0 0;padding:0;list-style:none;border-top:1px solid var(--altin)}
+.dz-rota > ul > li{padding:24px clamp(18px,2.4vw,34px) 0 0}
+.dz-rota > ul > li + li{padding-left:clamp(18px,2.4vw,34px);border-left:1px solid var(--hat)}
+.dz-rota h3{font-size:clamp(1.4rem,1.9vw,1.75rem);line-height:1.15;text-wrap:balance}
+.dz-rota ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:r}
+.dz-rota ol li{counter-increment:r;border-top:1px solid var(--hat)}
+.dz-rota ol a{display:grid;grid-template-columns:28px minmax(0,1fr);padding:12px 0}
+.dz-rota ol a::before{content:counter(r) ".";font-family:var(--serif);font-style:italic;color:var(--parlak)}
+.dz-rota ol b{font-weight:400;color:var(--krem)}
+.dz-rota ol span{grid-column:2;font-size:.88rem;color:var(--sonuk)}
+.dz-rota ol a:hover b{text-decoration:underline;text-decoration-color:var(--altin);text-underline-offset:4px}
+
+@media(max-width:999.98px){
+ .dz{grid-template-columns:minmax(0,1fr);min-height:0;padding-right:var(--kenar)}
+ .dz-sahne{min-height:0}
+ .dz-sayfa .on{grid-template-columns:minmax(0,1fr)}
+ .dz-sayfa .on-yazi{padding-inline:var(--kenar)}
+ .dz-rota > ul{grid-template-columns:minmax(0,1fr)}
+ .dz-rota > ul > li + li{padding-left:0;border-left:0;margin-top:28px}
+}
+/* Telefon: parçalar üst üste binmez; iki sütunlu bir fotoğraf dizisi, altında bölümlerin adları satır satır */
+@media(max-width:640px){
+ .dz h1{font-size:clamp(2.9rem,13vw,4rem)}
+ .dz-sahne{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dz-cizgi{display:none}
+ .dz-f{position:relative;inset:auto;width:auto;height:auto;aspect-ratio:4/3}
+ .dz-f.f1,.dz-f.f2,.dz-f.f3,.dz-f.f4,.dz-f.f5{left:auto;top:auto;width:auto;height:auto}
+ .dz-f.f2{grid-row:span 2;aspect-ratio:auto}
+ .dz-f.f5{display:none}
+ .dz-sahne nav{grid-column:1/-1;margin-top:18px}
+ .dz-a{position:static}
+ .dz-a a{padding:14px 0;border-top:1px solid var(--hat)}
+ .dz-sayfa .on-yazi{grid-template-columns:minmax(0,1fr)}
+ .dz-sayfa .on dl{grid-column:1;grid-row:auto;flex-direction:row;padding-left:0;border-left:0;margin:20px 0 22px}
+}
+.dz-sayfa .ar-liste .dz-yer{position:absolute;inset:0;display:grid;place-items:center;padding:12px;font-family:var(--serif);font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1;color:var(--parlak);text-align:center;background:radial-gradient(120% 90% at 30% 20%,#3A1D26,var(--g1))}

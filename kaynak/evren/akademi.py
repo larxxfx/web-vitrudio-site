@@ -6,7 +6,7 @@ import __main__ as U
 import bolumler_ek as B
 import atlas
 
-ATLAS = "1"  # atlas.css, atlas.js ya da img/atlas değişince artırın
+ATLAS = "2"  # atlas.css, atlas.js ya da img/atlas değişince artırın
 
 # Search Console sahiplik etiketi. Silinirse Google doğrulamayı düşürür.
 GOOGLE = "VfJsTfKw3FREH5LICER1l07hSob4RuN4_Srxy1q43GM"
@@ -33,7 +33,7 @@ def ana():
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(L), "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["ad"], "url": AKADEMI + i["yol"]} for n, i in enumerate(L)]}}]}
     h = sayfa("/", "VİTRUDİO Academy: yapay zekâ, tasarım ve yazılım rehberleri", f"Yapay zekâ, tasarım ve yazılım üstüne ücretsiz rehberler, {'' if B.deney_gizli() else 'kaydı duran deneyler, '}araç notları, dergi yazıları ve içinde gezilen 3B müze.",
         govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", sinif="gece atlas", veri=v,
-        ek_bas=f'\n<link rel="stylesheet" href="/atlas.css?v={ATLAS}">\n<script src="/atlas.js?v={ATLAS}" defer></script>\n<meta name="google-site-verification" content="{GOOGLE}">')
+        ek_bas=f'\n<link rel="stylesheet" href="/atlas.css?v={ATLAS}">\n<link rel="stylesheet" href="/dizin.css?v={ATLAS}">\n<script src="/dizin.js?v={ATLAS}" defer></script>\n<meta name="google-site-verification" content="{GOOGLE}">')
     h = h.replace('<meta name="theme-color" content="#1C060C">', '<meta name="theme-color" content="#21080D">')
     open(os.path.join(AKOK, "index.html"), "w", encoding="utf-8").write(h)
 
@@ -46,9 +46,9 @@ def B_boy(yol):
 
 def yok():
     govde = '''<main id="ana" class="ev kt"><section class="in kt-studyo">
-  <h1>Bu sayfa haritada yok.</h1>
-  <p>Taşınmış ya da adresi yanlış yazılmış olabilir. Atlasta arayabilirsiniz.</p>
-  <div class="cta"><a class="pill acik" href="/">Atlası açın</a></div>
+  <h1>Bu sayfa burada yok.</h1>
+  <p>Taşınmış ya da adresi yanlış yazılmış olabilir. Academy'nin ana sayfasında arayabilirsiniz.</p>
+  <div class="cta"><a class="link" href="/">Academy'ye dönün</a></div>
  </section></main>'''
     h = sayfa("/", "Sayfa bulunamadı | VİTRUDİO Academy", "Aradığınız sayfa bulunamadı.", govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", noindex=True)
     h = h.replace(f'<link rel="canonical" href="{AKADEMI}/">\n', "").replace('aria-current="page"', "")
