@@ -559,3 +559,33 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 @media(max-width:350px){.yan-dugme{padding-left:10px;font-size:.92rem}.bar .pill.sm{padding:0 9px;font-size:.78rem}}
 .eg-tel a{gap:10px;padding:0;border:0;border-radius:0;font-family:var(--serif);font-size:1.05rem;border-bottom:1px solid var(--altin)}
 .eg-tel b{font-weight:400;font-style:italic}
+
+/* 27 Aralık 2026: ana sayfa açılışı Blender'da hazırlanan vitrin sahnesiyle. Koyu bordo zemin görselin perdesiyle birleşir;
+   bilgisayarda yazı solda, görsel sağda; telefonda görsel yazının altında. Dönen vitrin hemen altta (.hero-vitrin). */
+.acilis{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:#240504;color:#F3E6D6;overflow:hidden}
+.acilis-yazi{position:relative;z-index:1;padding:clamp(40px,7vw,72px) max(22px,env(safe-area-inset-left)) 8px;text-align:center}
+.acilis h1{color:#FFF8EE;text-shadow:none}
+.acilis .sub{color:#E2D0BE;text-shadow:none}
+.acilis .ust-baslik{color:#D8B77C}
+.acilis .hero-fiyat{margin-inline:auto;color:#F3E3C6}
+.acilis .hero-fiyat a{text-decoration-color:#D8B77C}
+.acilis .pill{background:#F3E6D6;color:var(--bordo-koyu)}
+.acilis .pill:hover{background:#fff}
+.acilis .link{color:#F3E6D6}
+.acilis .eg-tel a{color:#E2D0BE;border-bottom-color:#D8B77C}
+.acilis .eg-tel b{color:#F3E3C6}
+.acilis a:focus-visible{outline-color:#D8B77C}
+.acilis-gorsel{position:relative;margin:0;aspect-ratio:4/5;max-height:760px}
+.acilis-gorsel img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+ -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.hero-vitrin{padding-top:clamp(36px,5vw,64px)}
+@media(min-width:1000px){
+ .acilis{grid-template-columns:minmax(0,11fr) minmax(0,10fr);align-items:center;min-height:min(880px,calc(100svh - 61px))}
+ .acilis-yazi{padding:clamp(56px,6vw,96px) clamp(24px,3vw,48px) clamp(56px,6vw,96px) max(22px,calc((100vw - 1120px)/2 + 22px));text-align:left}
+ .acilis h1,.acilis .sub,.acilis .hero-fiyat{margin-left:0}
+ .acilis .cta{justify-content:flex-start}
+ .acilis-gorsel{align-self:stretch;aspect-ratio:auto;max-height:none;min-height:100%}
+ .acilis-gorsel img{position:absolute;inset:0;object-position:50% 60%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+}
