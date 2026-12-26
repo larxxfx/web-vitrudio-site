@@ -534,8 +534,9 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .bar::after{background:var(--altin);opacity:.35}
 .bar.kaydi{box-shadow:none}.bar.kaydi::after{opacity:.5}
 .links-iz{display:none}
-.yan-dugme{min-height:44px;padding:0 4px;border:0;border-radius:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08rem;color:var(--murekkep);text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .2s}
-.yan-dugme:hover{background:none;color:var(--altin)}
+.yan-dugme{position:relative;min-height:44px;padding:0 0 0 22px;border:0;border-radius:0;font-family:var(--serif);font-weight:400;font-size:1.08rem;color:var(--altin);transition:color .2s}
+.yan-dugme::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:var(--cizgi)}
+.yan-dugme:hover{background:none;color:var(--murekkep)}
 .bar .pill.sm{border-radius:2px;box-shadow:none;min-height:44px;padding:0 18px;font-weight:500}
 @media(min-width:1020px){
  .links{gap:clamp(18px,2.2vw,32px);padding:0;border-radius:0;background:none;box-shadow:none;font-family:var(--serif);font-size:1.08rem;letter-spacing:0}
