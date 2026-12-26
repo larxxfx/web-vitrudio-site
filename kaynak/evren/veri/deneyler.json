@@ -1,4 +1,6 @@
 {
+ "gizli": true,
+ "gizliNot": "26 Aralık 2026: Emir'in isteğiyle Deneyler bölümü şimdilik yayında değil. Geri açmak için gizli satırını false yapıp uret.py çalıştırın; sayfalar yeniden üretilir.",
  "aciklama": "AI Experiment Lab. Buraya yalnızca gerçekten yapılmış, kaydı duran deney yazılır. sayi/sayiAlt listede görünen sonuçtur. grafik: bolumler_ek.py içindeki çizimin adı. Kategoriler doldukça kendiliğinden görünür (görsel üretimi, video üretimi ve istem deneyleri için henüz kayıt yok).",
  "kategoriler": {
   "gorsel": "Görsel üretimi", "video": "Video üretimi", "kod": "Yapay zekâ ile kod", "otomasyon": "Otomasyon",

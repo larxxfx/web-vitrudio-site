@@ -1,0 +1,5 @@
+# 26 Aralık 2026: Deneyler bölümü şimdilik yayında değil (kaynak/evren/veri/deneyler.json, "gizli"). Eski adresler Academy ana sayfasına gider.
+# Bölüm geri açılınca bu üç satır silinir.
+/experiments / 302
+/experiments.html / 302
+/experiments/* / 302

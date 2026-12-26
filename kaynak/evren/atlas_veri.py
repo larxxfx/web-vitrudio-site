@@ -15,7 +15,12 @@ def kelime(yol):
     s = re.sub(r'<(script|style|svg|nav|template|button)\b.*?</\1>|<section class="(?:ev-ilgili|cs-kapanis|cs-ilgili)[^>]*>.*?</section>', " ", s, flags=re.S)
     return len(re.sub(r"<[^>]+>", " ", s).split())
 
-def icerikler():
+def kapali():
+    """Yayında olmayan bölgeler. Haritada yerleri durur, içerikleri listelenmez, bağlantıları olmaz."""
+    return {"deney"} if oku("deneyler").get("gizli") else set()
+
+def icerikler(hepsi=False):
+    """hepsi=True yalnız harita hesabı içindir: kapalı bölgenin tepeleri arazide kalır, bölge geri açılınca harita yeniden çizilmez."""
     A = oku("atlas"); ad = A["adlar"]; tarih = A["yayin"]
     cs = json.load(open(os.path.join(KOK, "kaynak", "content-studio", "icerik.json"), encoding="utf-8")); kat = {c["kod"]: c["ad"] for c in cs["kategoriler"]}
     L = [{"bolge": "rehber", "yol": f"/content-studio/{i['slug']}", "ad": i["baslik"].rstrip("."), "ozet": i["ozet"], "kat": kat[i["kategori"]], "tarih": i["tarih"] or tarih.get(i["slug"], ""), "seri": i["kategori"],
@@ -33,5 +38,5 @@ def icerikler():
     L += [{"bolge": "lab", "yol": "/gallery" + (f"#salon-{n}" if n else ""), "ad": s, "ozet": f"{eser[n]} eser", "kat": "3B Dijital Galeri", "tarih": "", "eser": eser[n]} for n, s in enumerate(salon)]
     for i in L: i["kelime"] = 0 if i["bolge"] == "lab" else kelime(i["yol"]); i["harita"] = ad.get(i["yol"], i["ad"])
     en = max(i["kelime"] for i in L); az = min(i["kelime"] for i in L if i["kelime"])
-    for i in L: i["agirlik"] = .5 if i["bolge"] == "lab" else (i["kelime"] - az) / (en - az)
-    return L
+    for i in L: i["agirlik"] = .5 if i["bolge"] == "lab" or not i["kelime"] else (i["kelime"] - az) / (en - az)
+    return L if hepsi else [i for i in L if i["bolge"] not in kapali()]

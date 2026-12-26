@@ -17,14 +17,12 @@ def rehberler():
     return [{"yol": f"/content-studio/{i['slug']}", "ad": i["baslik"].rstrip("."), "ozet": i["ozet"], "kat": kat[i["kategori"]]} for i in v["icerikler"]]
 
 def raflar():
+    """Academy'nin bölümleri: (kod, ad, yol, birim, içerikler). Gizlenen Deneyler bölümü burada yer almaz."""
     D, Y, A = U.veri("deneyler"), U.veri("dergi"), U.veri("araclar")
     al = lambda V, l, yer: [{"yol": f"/{yer}/{x['slug']}", "ad": x["ad"], "ozet": x["ozet"], "kat": V["kategoriler"][x["kategori"]]} for x in V[l]]
-    return [("rehber", "İçerik Stüdyosu", "/content-studio", "rehber", rehberler()), ("deney", "Deneyler", "/experiments", "deney", al(D, "deneyler", "experiments")),
-            ("yazi", "Dergi", "/journal", "yazı", al(Y, "yazilar", "journal")), ("arac", "Araç Kutusu", "/toolbox", "araç", al(A, "araclar", "toolbox"))]
-
-def boy(ad, n):
-    """Sırtın yüksekliği başlığın uzunluğundan gelir; komşular aynı boyda durmasın diye küçük bir fark eklenir."""
-    return min(100, 58 + len(ad) * .85 + (n * 7) % 9)
+    R = [("rehber", "İçerik Stüdyosu", "/content-studio", "rehber", rehberler())]
+    if not B.deney_gizli(): R.append(("deney", "Deneyler", "/experiments", "deney", al(D, "deneyler", "experiments")))
+    return R + [("yazi", "Dergi", "/journal", "yazı", al(Y, "yazilar", "journal")), ("arac", "Araç Kutusu", "/toolbox", "araç", al(A, "araclar", "toolbox"))]
 
 def ana():
     """Bilgi Atlası. Sayfanın bölümleri atlas.py içindedir."""
@@ -33,7 +31,7 @@ def ana():
         {"@type": "WebSite", "@id": f"{AKADEMI}/#site", "url": f"{AKADEMI}/", "name": "VİTRUDİO Academy", "inLanguage": "tr", "publisher": {**U.STUDYO, "url": f"{SITE}/"}},
         {"@type": "CollectionPage", "@id": f"{AKADEMI}/#sayfa", "url": f"{AKADEMI}/", "name": "VİTRUDİO Academy", "inLanguage": "tr", "isPartOf": {"@id": f"{AKADEMI}/#site"},
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(L), "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["ad"], "url": AKADEMI + i["yol"]} for n, i in enumerate(L)]}}]}
-    h = sayfa("/", "VİTRUDİO Academy: yapay zekâ, tasarım ve yazılım rehberleri", "Yapay zekâ, tasarım ve yazılım üstüne ücretsiz rehberler, kaydı duran deneyler, araç notları, dergi yazıları ve içinde gezilen 3B müze.",
+    h = sayfa("/", "VİTRUDİO Academy: yapay zekâ, tasarım ve yazılım rehberleri", f"Yapay zekâ, tasarım ve yazılım üstüne ücretsiz rehberler, {'' if B.deney_gizli() else 'kaydı duran deneyler, '}araç notları, dergi yazıları ve içinde gezilen 3B müze.",
         govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", sinif="gece atlas", veri=v,
         ek_bas=f'\n<link rel="stylesheet" href="/atlas.css?v={ATLAS}">\n<script src="/atlas.js?v={ATLAS}" defer></script>\n<meta name="google-site-verification" content="{GOOGLE}">')
     h = h.replace('<meta name="theme-color" content="#1C060C">', '<meta name="theme-color" content="#21080D">')
@@ -57,16 +55,18 @@ def yok():
     open(os.path.join(AKOK, "404.html"), "w", encoding="utf-8").write(h)
 
 def kart():
-    """Satış sitesinin ana sayfasındaki "Eğitim alın" kartı: <!--egitim--> işaretinin arası. Raftaki adlar gerçek içeriklerdir."""
-    R = raflar()[:3]; n = [len(r[4]) for r in raflar()]
-    sirt = "".join(f'<i class="{id_} r{j % 4}" style-boy="{int(boy(x["ad"], j) // 5 * 5)}">{k(x["ad"])}</i>' for id_, _, _, _, L in R for j, x in enumerate(L))
-    sirt = re.sub(r'class="([^"]+)" style-boy="(\d+)"', r'class="\1 b\2"', sirt)
+    """Satış sitesinin ana sayfasındaki "Eğitim alın" kartı: <!--egitim--> işaretinin arası. Sayılar gerçek içeriklerden gelir."""
+    R = raflar()
+    ozet = ", ".join(f"{len(L)} {birim}" for _, _, _, birim, L in R[:-1]) + f" ve {len(R[-1][4])} {R[-1][3]} notu"
+    gorsel = {"rehber": ("rehber", "Rehberler"), "deney": ("rehber", "Deneyler"), "yazi": ("dergi", "Dergi"), "arac": ("arac", "Araç Kutusu")}
+    kapak = "".join(f'<span class="eg-kapak k{i}"><img src="/img/egitim/{gorsel[id_][0]}.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>{gorsel[id_][1]}</b><i>{len(L)} {birim}</i></span>' for i, (id_, _, _, birim, L) in enumerate(R))
+    kapak += '<span class="eg-kapak k9"><img src="/img/egitim/muze.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>3B Galeri</b><i>7 salon</i></span>'
     h = f'''<section class="sec egitim" id="egitim">
  <a class="in eg-kart" href="{AKADEMI}/" data-r>
-  <span class="eg-yazi"><b>Eğitim alın.</b>
-   <span>{n[0]} rehber, {n[1]} deney, {n[2]} dergi yazısı ve {n[3]} araç notu. Hepsi ücretsiz, üyelik istemez.</span>
-   <em>VİTRUDİO Academy'yi açın</em></span>
-  <span class="eg-raf" aria-hidden="true"><span class="eg-sira">{sirt}{sirt}</span></span>
+  <span class="eg-yazi"><span class="eg-ust">VİTRUDİO Academy</span><b>Eğitim <em>alın.</em></b>
+   <span>{ozet}. Hepsi ücretsiz, üyelik istemez.</span>
+   <em class="eg-git">Academy'yi açın</em></span>
+  <span class="eg-kapaklar" aria-hidden="true">{kapak}</span>
  </a>
 </section>
 '''

@@ -176,5 +176,10 @@
   "gorsel": "/galeri3b/foto/okuma",
   "alt": "Karanlıkta ışık alan açık bir kitabın sayfaları",
   "aciklama": "Öne çıkan araştırma. Başka bir sayfa seçmek için yol ve fotoğrafı değiştirin; başlık, tarih ve süre sayfadan gelir."
+ },
+ "oneYedek": {
+  "yol": "/journal/dort-saniyeden-bire",
+  "gorsel": "/img/evren/dergi-hiz",
+  "aciklama": "Öne çıkan sayfanın bölgesi kapalıysa (deneyler.json, gizli) bu sayfa gösterilir."
  }
 }

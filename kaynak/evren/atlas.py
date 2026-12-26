@@ -8,6 +8,7 @@ import atlas_veri as V
 import bolumler_ek as B
 
 TEKIL = {"rehber": "Rehber", "deney": "Deney", "arac": "AI aracı", "yazi": "Dergi"}
+KAPALI = "Bu bölüm şu an yayında değil."
 AC = {"rehber": "Rehberleri açın", "deney": "Deneyleri açın", "arac": "Araç kutusunu açın", "yazi": "Dergiyi açın", "lab": "3B galeriyi açın"}
 
 def dakika(i):
@@ -45,10 +46,15 @@ def harita(BL, L, H):
         tepe += f'<a class="tp {i["bolge"]}" href="{i["yol"]}" tabindex="-1" data-b="{i["bolge"]}" data-ad="{k(i["ad"])}, {ek}"><circle cx="{t["x"]}" cy="{t["y"]}" r="30"/><path d="M{t["x"]} {t["y"] - 14}l11 20h-22z"/>{ad}</a>'
     harf = "".join(f'<text x="{n * 200 + 100}" y="1788">{h}</text>' for n, h in enumerate("ABCDEFGHIJKLMNOP") if n > 4) + "".join(f'<text x="3184" y="{n * 200 + 108}">{n + 1}</text>' for n in range(9))
     pusula = '<g class="pusula" transform="translate(3010 196)"><circle r="62"/><path d="M0-92 11-11 92 0 11 11 0 92-11 11-92 0-11-11z"/><path class="d" d="M0-92 11-11 0 0zM92 0 11 11 0 0zM0 92-11 11 0 0zM-92 0-11-11 0 0z"/><text y="-104">K</text><text y="128">G</text><text x="114" y="10">D</text><text x="-114" y="10">B</text></g>'
+    ks = V.kapali()
     etiket = "".join(f'''
+    <li class="{b["id"]} kapali"><span class="yer" data-b="{b["id"]}"><span class="no">{b["no"]} <i lang="en">{b["ad"]}</i></span><b>{k(b["tr"])}</b><span class="say">Şimdilik kapalı</span></span></li>''' if b["id"] in ks else f'''
     <li class="{b["id"]}"><a href="{b["yol"]}" data-b="{b["id"]}" aria-describedby="b-{b["id"]}"><span class="no">{b["no"]} <i lang="en">{b["ad"]}</i></span><b>{k(b["tr"])}</b><span class="say">{say[b["id"]]} {b["birim"]}</span></a></li>''' for b in BL)
     bilgi = ""
     for b in BL:
+        if b["id"] in ks:
+            bilgi += f'''
+    <div class="bilgi" data-bilgi="{b["id"]}"><h2><span>{b["no"]}</span>{k(b["tr"])}</h2><p>{KAPALI}</p></div>'''; continue
         U_ = [i for i in L if i["bolge"] == b["id"]]; en = max(U_, key=lambda i: i["kelime"])
         sat = f"En yüksek tepe: {en['ad']}, {dakika(en)} dk okuma" if b["id"] != "lab" else f"{sum(i['eser'] for i in U_)} eser, {len(U_)} salon"
         bilgi += f'''
@@ -57,7 +63,7 @@ def harita(BL, L, H):
     return f'''<section class="hr" data-atlas aria-labelledby="hr-bas">
   <div class="hr-yazi">
    <h1 id="hr-bas">Bilginin haritasını keşfedin.</h1>
-   <p class="hr-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. Yanlış çıkan deneyler de burada. Hepsi ücretsiz, üyelik yok.</p>
+   <p class="hr-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. {"Yanlış çıkanları da yazıyoruz." if "deney" in ks else "Yanlış çıkan deneyler de burada."} Hepsi ücretsiz, üyelik yok.</p>
    <div class="hr-ara"><label class="gizli" for="hr-q">Bütün içeriklerde ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hr-q" type="search" placeholder="Ne öğrenmek istiyorsunuz?" autocomplete="off" enterkeyhint="search"><button type="button" data-git aria-label="Sonuçları göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
    <p class="hr-sayac" data-hr-sayac role="status"></p>
    <div class="hr-panel" aria-live="polite">
@@ -74,9 +80,9 @@ def harita(BL, L, H):
     <svg class="kt" viewBox="0 0 3200 1800" aria-hidden="true">
      <g class="dn">{"".join(f'<path d="{d}"/>' for d in H["derin"])}</g>
      {yk}
-     <g class="yz">{"".join(f'<path class="{b}" data-b="{b}" d="{d}"/>' for b, d in H["yuzey"].items())}</g>
+     <g class="yz">{"".join(f'<path class="{b}{" kapali" if b in ks else ""}" data-b="{b}" d="{d}"/>' for b, d in H["yuzey"].items())}</g>
      <path class="sn alt" d="{H["sinir"]}"/><path class="sn" pathLength="1" d="{H["sinir"]}"/><path class="ky" pathLength="1" d="{H["kiyi"]}"/>
-     <g class="rt">{"".join(f'<path d="{d}"/>' for d in H["rota"])}</g>
+     <g class="rt">{"".join(f'<path d="{d}"/>' for d, y in zip(H["rota"], V.rotalar()) if all(U.var(a) for a in y))}</g>
      <g class="kareler">{harf}</g>{pusula}
     </svg>
     <svg class="tepeler" viewBox="0 0 3200 1800" aria-hidden="true">{tepe}</svg>
@@ -106,7 +112,7 @@ def dizin(BL, L, H):
   <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler. Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</p></header>
   <article class="ix-rehber" data-kare="{kare("rehber")}"><a class="ix-foto" href="/content-studio" tabindex="-1" aria-hidden="true"><img src="/img/cs/kutuphane.webp" srcset="/img/cs/kutuphane-k.webp 720w, /img/cs/kutuphane.webp 1200w" sizes="(max-width:760px) 92vw, 680px" width="1200" height="960" alt="" loading="lazy" decoding="async"></a>
    <div>{bas("rehber")}<ul class="ix-liste">{seriler}</ul></div></article>
-  <article class="ix-deney" data-kare="{kare("deney")}"><div>{bas("deney")}<ul class="ix-sayilar">{deney}</ul></div></article>
+  {f'<article class="ix-deney kapali" data-kare="{kare("deney")}"><h3><span class="no">{b["deney"]["no"]}</span>{k(b["deney"]["tr"])}<i lang="en">{b["deney"]["ad"]}</i></h3><p class="ix-yazi">{KAPALI}</p></article>' if "deney" in V.kapali() else f'<article class="ix-deney" data-kare="{kare("deney")}"><div>{bas("deney")}<ul class="ix-sayilar">{deney}</ul></div></article>'}
   <article class="ix-arac" data-kare="{kare("arac")}"><div>{bas("arac")}<ul class="ix-liste cift">{arac}</ul></div></article>
   <article class="ix-dergi" data-kare="{kare("yazi")}"><a class="ix-foto" href="/journal" tabindex="-1" aria-hidden="true"><img src="/img/evren/dergi-etiket.webp" srcset="/img/evren/dergi-etiket-k.webp 750w, /img/evren/dergi-etiket.webp 1500w" sizes="(max-width:760px) 70vw, 460px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></a>
    <div>{bas("yazi")}<ul class="ix-adlar">{yazi}</ul></div></article>
@@ -117,9 +123,11 @@ def dizin(BL, L, H):
 
 # ---------------------------------------------------------------- 3. Öne çıkan araştırma
 def one(L):
-    o = V.oku("atlas")["one"]; i = next(x for x in L if x["yol"] == o["yol"]); g = o["gorsel"].split("/")[-1]
+    A = V.oku("atlas"); o = A["one"]; i = next((x for x in L if x["yol"] == o["yol"]), None)
+    if not i: o = A["oneYedek"]; i = next(x for x in L if x["yol"] == o["yol"])   # öne çıkan içerik kapalı bölgedeyse
+    g = o["gorsel"].split("/")[-1]
     return f'''<section class="on" aria-labelledby="on-bas">
-  <a class="on-foto" href="{i["yol"]}" tabindex="-1" aria-hidden="true">{galeri(g, "", "(max-width:900px) 100vw, 62vw")}</a>
+  <a class="on-foto" href="{i["yol"]}" tabindex="-1" aria-hidden="true">{galeri(g, "", "(max-width:900px) 100vw, 62vw") if "galeri3b" in o["gorsel"] else foto(i, "(max-width:900px) 100vw, 62vw")}</a>
   <div class="on-yazi"><p class="on-et">Öne çıkan araştırma</p>
    <h2 id="on-bas"><a href="{i["yol"]}">{k(i["ad"])}</a></h2><p class="on-ozet">{k(i["ozet"])}</p>
    {B.noktalar(B.ALAN, 33, "291 noktalık alan: 285 dolu nokta doğru cevap, 6 halka yanlış cevap") if i["yol"].endswith("291-soru") else ""}
@@ -140,7 +148,7 @@ def arsiv(BL, L, H):
         kart += f'''
    <li data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
     adlar = {b["id"]: b["tr"] for b in BL}
-    d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{x}" aria-pressed="false">{k(adlar[x])}</button>' for x in ("rehber", "deney", "arac", "yazi"))
+    d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{x}" aria-pressed="false">{k(adlar[x])}</button>' for x in ("rehber", "deney", "arac", "yazi") if x not in V.kapali())
     return f'''<section class="ar in" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
   <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2>
    <div class="ar-suz"><div class="ar-kat" role="group" aria-label="Kategori">{d}</div>

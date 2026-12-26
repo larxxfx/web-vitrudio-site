@@ -166,7 +166,7 @@ def pafta(a):
     return t["yol"], round((t["x"] - x0) / (w * o) * 100, 1), round((t["y"] - y0) / (h * o) * 100, 1)
 
 def main():
-    B, L = V.bolgeler(), V.icerikler(); T = []
+    B, L = V.bolgeler(), V.icerikler(hepsi=True); T = []
     for n, b in enumerate(B):
         U = [i for i in L if i["bolge"] == b["id"]]
         for i, (x, y) in zip(U, yerlestir(b, U)): T.append({**i, "x": x, "y": y, "r": n})

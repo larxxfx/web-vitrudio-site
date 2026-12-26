@@ -40,7 +40,7 @@
     if (!x) { if (dokunma) sec(""); return; }
     var b = x.getAttribute("data-b");
     if (dokunma && b !== simdi) { e.preventDefault(); sec(b); return; }
-    if (!e.target.closest("a")) bag[b].click();
+    if (!e.target.closest("a") && bag[b]) bag[b].click(); // kapalı bölgenin bağlantısı yoktur
   });
   Object.keys(bag).forEach(function (b) {
     bag[b].addEventListener("focus", function () { if (bag[b].matches(":focus-visible")) sec(b); });

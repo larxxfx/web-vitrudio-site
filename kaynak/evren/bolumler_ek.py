@@ -11,21 +11,27 @@ def zaman(t): return f'<time datetime="{t}">{tarih(t)}</time>'
 def ara(*s): return k(" ".join(s))
 def yayinci(): return {**U.STUDYO, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}}
 
+def deney_gizli():
+    """Deneyler bölümü gizliyse sayfaları üretilmez, eski çıktılar silinir; içerik veri/deneyler.json'da durur."""
+    return bool(U.veri("deneyler").get("gizli"))
+
 def dizin(ad):
-    for d in U.veri("deneyler")["deneyler"]: ad[f"/experiments/{d['slug']}"] = (d["ad"], "Deney Atölyesi")
+    for d in ([] if deney_gizli() else U.veri("deneyler")["deneyler"]): ad[f"/experiments/{d['slug']}"] = (d["ad"], "Deney Atölyesi")
     A = U.veri("araclar")
     for a in A["araclar"]: ad[f"/toolbox/{a['slug']}"] = (a["ad"], "Yapay Zekâ Araç Kutusu")
     for y in U.veri("dergi")["yazilar"]: ad[f"/journal/{y['slug']}"] = (y["ad"], "Dergi")
 
 def suzgec(kat, kullanilan, etiket, yer):
-    """Arama kutusu ve kategori düğmeleri. Yalnızca içeriği olan kategoriler görünür."""
-    d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>'
-    d += "".join(f'<button type="button" data-kat="{i}" aria-pressed="false">{k(a)}</button>' for i, a in kat.items() if i in kullanilan)
+    """Arama kutusu ve kategori düğmeleri. kullanilan: her içeriğin kategori kodu (liste); sayılar buradan gelir, boş kategori görünmez."""
+    say = {i: list(kullanilan).count(i) for i in kat}
+    d = f'<button type="button" data-kat="" aria-pressed="true"><span>Tümü</span><i>{len(list(kullanilan))}</i></button>'
+    d += "".join(f'<button type="button" data-kat="{i}" aria-pressed="false"><span>{k(a)}</span><i>{say[i]}</i></button>' for i, a in kat.items() if say[i])
     return f'''<div class="ev-suzgec">
-  <label class="ev-ara"><span class="gizli">{etiket}</span><input type="search" placeholder="{yer}" autocomplete="off" enterkeyhint="search"></label>
+  <label class="ev-ara"><span class="gizli">{etiket}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="{yer}" autocomplete="off" enterkeyhint="search"></label>
   <div class="ev-katlar" role="group" aria-label="Kategori">{d}</div>
   <p class="ev-sayac" data-sayac role="status"></p>
  </div>'''
+
 BOS = '<p class="ev-bos" data-bos hidden>Buna uyan bir şey yok. <button type="button" data-temizle>Aramayı temizle</button></p>'
 
 # ---------------------------------------------------------------- Çizimler
@@ -221,7 +227,7 @@ def deneyler():
  <figure class="in ev-alan-cizim"><a href="/experiments/291-soru" aria-label="291 soruluk deneyi aç">{noktalar(ALAN, 33, "291 noktalık alan: 285 dolu nokta doğru cevap, 6 halka yanlış cevap", "acilis")}</a>
   <figcaption>Her nokta bir sınav sorusu, halkalar yapay zekânın yanlış yaptıkları. 291 soruda 6 yanlış.</figcaption></figure>
  <section class="in ev-deneyler" data-suz aria-label="Deneyler">
- {suzgec(K, {d["kategori"] for d in D}, "Deneylerde ara", "Deneylerde ara")}
+ {suzgec(K, [d["kategori"] for d in D], "Deneylerde ara", "Deneylerde ara")}
   <ol class="ev-deney-liste">{satir}
   </ol>
   {BOS}
@@ -266,12 +272,12 @@ def araclar():
         g = [a for a in A if a["kategori"] == i]
         if not g: continue
         gruplar += f'''
-  <section class="ev-grup" data-grup><h2 id="{i}">{k(ad)}</h2><ul>{"".join(f'<li data-ara="{ara(a["ad"], a["uretici"], a["ozet"], ad, *a["kullanim"])}" data-kategori="{i}"><a href="/toolbox/{a["slug"]}"><b>{k(a["ad"])}</b><span>{k(a["ozet"])}</span>{"<em>Projelerimizde kullanıyoruz</em>" if a.get("bizde") else ""}</a></li>' for a in g)}</ul></section>'''
+  <section class="ev-grup" data-grup><h2 id="{i}">{k(ad)}<span>{len(g)} araç</span></h2><ul>{"".join(f'<li data-ara="{ara(a["ad"], a["uretici"], a["ozet"], ad, *a["kullanim"])}" data-kategori="{i}"><a href="/toolbox/{a["slug"]}"><small lang="en">{k(a["uretici"])}</small><b>{k(a["ad"])}</b><span>{k(a["ozet"])}</span>{"<em>Projelerimizde kullanıyoruz</em>" if a.get("bizde") else ""}</a></li>' for a in g)}</ul></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-giris ev-iki"><h1>Yapay Zekâ Araç Kutusu</h1><p>Hangi iş için hangi araç? {len(A)} aracın ne işe yaradığını, nerede zorlandığını ve nasıl kullanıldığını yazdık. Bilgiler araçların kendi sayfalarından.</p></div>
  <figure class="ev-serit">{U.resim("/img/evren/arac-duvar.webp", 2000, 760, "Ahşap duvarda asılı bir kürek, çerçeveler ve rafta duran çantalar", False)}</figure>
  <div class="in ev-araclar" data-suz>
- {suzgec(K, {a["kategori"] for a in A}, "Araçlarda ara", "Araç ya da iş arayın")}{gruplar}
+ {suzgec(K, [a["kategori"] for a in A], "Araçlarda ara", "Araç adı ya da yapmak istediğiniz iş")}{gruplar}
   {BOS}
   <p class="ev-not">Bu sayfada reklam ya da ortaklık bağlantısı yok. Fiyatlar sık değiştiği için yazmıyoruz, güncel bilgi aracın kendi sayfasında.</p>
  </div>
@@ -317,7 +323,8 @@ def arac(a, K):
 
 # ---------------------------------------------------------------- Dergi
 def satirici(s):
-    return re.sub(r"\[([^\]]+)\]\((/[^)\s]+|https://[^)\s]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', k(s))
+    # Yayında olmayan bir bölüme giden bağlantı düz yazıya döner (ör. gizlenen Deneyler)
+    return re.sub(r"\[([^\]]+)\]\((/[^)\s]+|https://[^)\s]+)\)", lambda m: m[1] if m[2].startswith("/experiments") and deney_gizli() else f'<a href="{m[2]}">{m[1]}</a>', k(s))
 
 def blok(b):
     t, c = b
@@ -348,7 +355,7 @@ def dergi():
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-giris ev-iki"><h1>VİTRUDİO Dergi</h1><p>Teknoloji, tasarım ve yapay zekâ üstüne yazılar. Her iddianın kaynağı ve ne zaman okunduğu yazının altında.</p></div>
  <div class="in ev-dergi" data-suz>
- {suzgec(K, {y["kategori"] for y in Y}, "Yazılarda ara", "Yazılarda ara")}
+ {suzgec(K, [y["kategori"] for y in Y], "Yazılarda ara", "Konu, araç ya da soru yazın")}
   <ul class="ev-yazilar">{"".join(kart(y, i) for i, y in enumerate(Y))}</ul>
   {BOS}
  </div>
@@ -387,4 +394,10 @@ def yazi(y, K):
     U.yaz(yol, sayfa(yol, f"{y['ad']} | VİTRUDİO Dergi", y["ozet"], govde, "journal", f"/img/evren/{y['gorsel']}-paylas.jpg", y["gorselAlt"], sinif="kagit", veri=v, tur="article", gece=False))
 
 def uret():
-    deneyler(); araclar(); dergi()
+    if deney_gizli():
+        import glob, os
+        from kabuk import AKOK
+        for f in [os.path.join(AKOK, "experiments.html")] + glob.glob(os.path.join(AKOK, "experiments", "*.html")):
+            if os.path.exists(f): os.remove(f)
+    else: deneyler()
+    araclar(); dergi()
