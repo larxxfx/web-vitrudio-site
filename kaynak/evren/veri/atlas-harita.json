@@ -124,7 +124,12 @@
 "/experiments/291-soru": {
 "x": 1893,
 "y": 504,
-"kare": "J3"
+"kare": "J3",
+"yazi": [
+1872,
+513,
+"end"
+]
 },
 "/experiments/iki-okuma": {
 "x": 2160,
@@ -361,9 +366,9 @@
 "y": 1453,
 "kare": "H8",
 "yazi": [
-1419,
+1461,
 1462,
-"end"
+"start"
 ]
 },
 "/journal/dort-saniyeden-bire": {
@@ -371,9 +376,9 @@
 "y": 1489,
 "kare": "J8",
 "yazi": [
-1916,
-1529,
-"middle"
+1937,
+1498,
+"start"
 ]
 },
 "/journal/isletmeyi-aramada-gostermek": {

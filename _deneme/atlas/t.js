@@ -44,7 +44,7 @@ async function test(w){
   }
   k.replaceChildren();return R;
 }
-(async()=>{
+(async()=>{await bekle(1800);
   if(q.get("test")){for(const w of L("w","1440,1180,820,390,320"))o.textContent+=JSON.stringify(await test(+w),null,1)+"\n";o.textContent+="BITTI";return}
   const ws=L("w","1440"),ys=L("y","0");for(const w of ws)for(const y of ys)await ac(+w,+q.get("h")||840,y);
   await bekle(+q.get("bekle")||1200);document.title="hazir";

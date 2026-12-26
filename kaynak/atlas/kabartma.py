@@ -120,7 +120,7 @@ def adlandir(tepeler, engeller, punto):
     rota = {a for y in V.rotalar() for a in y}   # rotadaki içerik adını önce alır
     for t in sorted(tepeler, key=lambda t: (t["yol"] not in rota, -t["kelime"])):
         g = len(t["harita"]) * punto * .44 + 6; x, y = t["x"], t["y"]
-        for ax, ay, h in ((x + 21, y + 9, "start"), (x - 21, y + 9, "end"), (x, y - 27, "middle"), (x, y + 40, "middle"), (x + 18, y - 15, "start"), (x + 18, y + 33, "start"), (x - 18, y - 15, "end"), (x - 18, y + 33, "end")):
+        for ax, ay, h in ((x + 21, y + 9, "start"), (x - 21, y + 9, "end"), (x, y - 27, "middle"), (x, y + 40, "middle"), (x + 18, y - 15, "start"), (x + 18, y + 33, "start"), (x - 18, y - 15, "end"), (x - 18, y + 33, "end"), (x - 30, y - 34, "middle"), (x + 30, y - 34, "middle"), (x - 34, y + 46, "middle")):
             x0 = ax if h == "start" else ax - g if h == "end" else ax - g / 2; k = (x0 - 3, ay - punto * .74, x0 + g + 3, ay + punto * .26)
             if any(k[0] < d[2] and k[2] > d[0] and k[1] < d[3] and k[3] > d[1] for d in dolu): continue
             dolu.append(k); t["yazi"] = [ax, ay, h]; break
@@ -204,7 +204,7 @@ def main():
                         if len(p) > 6: sin += yol(p, 1.4)
                         p = []
     # ---- Adlar, rotalar, koordinatlar
-    adlandir(T, [(b["etiket"][0] - 240, b["etiket"][1] - 100, b["etiket"][0] + 240, b["etiket"][1] + 108) for b in B], 32)
+    adlandir(T, [(b["etiket"][0] - len(b["tr"]) * 24, b["etiket"][1] - 100, b["etiket"][0] + len(b["tr"]) * 24, b["etiket"][1] + 108) for b in B], 32)
     nokta = {t["yol"]: t for t in T}; rota = []
     for y in V.rotalar():
         P = [(nokta[a]["x"], nokta[a]["y"]) for a in y if a in nokta]; s = f"M{P[0][0]} {P[0][1]}"
