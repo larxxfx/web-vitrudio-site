@@ -272,7 +272,7 @@ def araclar():
         g = [a for a in A if a["kategori"] == i]
         if not g: continue
         gruplar += f'''
-  <section class="ev-grup" data-grup><h2 id="{i}">{k(ad)}<span>{len(g)} araç</span></h2><ul>{"".join(f'<li data-ara="{ara(a["ad"], a["uretici"], a["ozet"], ad, *a["kullanim"])}" data-kategori="{i}"><a href="/toolbox/{a["slug"]}"><small>{k(a["uretici"])}</small><b>{k(a["ad"])}</b><span>{k(a["ozet"])}</span>{"<em>Projelerimizde kullanıyoruz</em>" if a.get("bizde") else ""}</a></li>' for a in g)}</ul></section>'''
+  <section class="ev-grup" data-grup><h2 id="{i}">{k(ad)}<span>{len(g)} araç</span></h2><ul>{"".join(f'<li data-ara="{ara(a["ad"], a["uretici"], a["ozet"], ad, *a["kullanim"])}" data-kategori="{i}"><a href="/toolbox/{a["slug"]}"><small lang="en">{k(a["uretici"])}</small><b>{k(a["ad"])}</b><span>{k(a["ozet"])}</span>{"<em>Projelerimizde kullanıyoruz</em>" if a.get("bizde") else ""}</a></li>' for a in g)}</ul></section>'''
     govde = f'''<main id="ana" class="ev">
  <div class="in ev-giris ev-iki"><h1>Yapay Zekâ Araç Kutusu</h1><p>Hangi iş için hangi araç? {len(A)} aracın ne işe yaradığını, nerede zorlandığını ve nasıl kullanıldığını yazdık. Bilgiler araçların kendi sayfalarından.</p></div>
  <figure class="ev-serit">{U.resim("/img/evren/arac-duvar.webp", 2000, 760, "Ahşap duvarda asılı bir kürek, çerçeveler ve rafta duran çantalar", False)}</figure>
