@@ -44,7 +44,7 @@ def harita(BL, L, H):
         ad = f'<text x="{t["yazi"][0]}" y="{t["yazi"][1]}"{"" if t["yazi"][2] == "start" else f" text-anchor=\"{t["yazi"][2]}\""}>{k(i["harita"])}</text>' if "yazi" in t else ""
         ek = f'{i["eser"]} eser' if i["bolge"] == "lab" else f"{dakika(i)} dk okuma"
         tepe += f'<a class="tp {i["bolge"]}" href="{i["yol"]}" tabindex="-1" data-b="{i["bolge"]}" data-ad="{k(i["ad"])}, {ek}"><circle cx="{t["x"]}" cy="{t["y"]}" r="30"/><path d="M{t["x"]} {t["y"] - 14}l11 20h-22z"/>{ad}</a>'
-    harf = "".join(f'<text x="{n * 200 + 100}" y="1788">{h}</text>' for n, h in enumerate("ABCDEFGHIJKLMNOP") if n > 4) + "".join(f'<text x="3184" y="{n * 200 + 108}">{n + 1}</text>' for n in range(9))
+    harf = "".join(f'<text x="{n * 200 + 100}" y="1788">{h}</text>' for n, h in enumerate("ABCDEFGHIJKLMNOP") if n > 5) + "".join(f'<text x="3184" y="{n * 200 + 108}">{n + 1}</text>' for n in range(9))
     pusula = '<g class="pusula" transform="translate(3010 196)"><circle r="62"/><path d="M0-92 11-11 92 0 11 11 0 92-11 11-92 0-11-11z"/><path class="d" d="M0-92 11-11 0 0zM92 0 11 11 0 0zM0 92-11 11 0 0zM-92 0-11-11 0 0z"/><text y="-104">K</text><text y="128">G</text><text x="114" y="10">D</text><text x="-114" y="10">B</text></g>'
     ks = V.kapali()
     etiket = "".join(f'''
@@ -66,7 +66,7 @@ def harita(BL, L, H):
    <p class="hr-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. {"Yanlış çıkanları da yazıyoruz." if "deney" in ks else "Yanlış çıkan deneyler de burada."} Hepsi ücretsiz, üyelik yok.</p>
    <div class="hr-ara"><label class="gizli" for="hr-q">Bütün içeriklerde ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hr-q" type="search" placeholder="Ne öğrenmek istiyorsunuz?" autocomplete="off" enterkeyhint="search"><button type="button" data-git aria-label="Sonuçları göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
    <p class="hr-sayac" data-hr-sayac role="status"></p>
-   <div class="hr-panel" aria-live="polite">
+   <div class="hr-panel">
     <div class="bilgi lejant acik" data-bilgi=""><ul aria-label="Harita işaretleri">
      <li><svg viewBox="0 0 40 20" aria-hidden="true"><path class="dolu" d="M20 2l7 13H13z"/></svg>Her tepe bir içerik, yükseldikçe yazı uzar</li>
      <li><svg viewBox="0 0 40 20" aria-hidden="true"><path class="kesik" d="M2 14q18-14 36-4"/></svg>Bir soruyla başlayan okuma rotaları</li>
@@ -104,12 +104,13 @@ def dizin(BL, L, H):
     deney = "".join(f'<li><a href="{i["yol"]}"><b>{k(i["ham"]["sayi"])}</b><span>{k(i["ad"])}<small>{k(i["ham"]["sayiAlt"])}</small></span></a></li>' for i in L if i["bolge"] == "deney")
     A = V.oku("araclar"); arac = "".join(f'<li><a href="/toolbox?kategori={i}">{k(ad)}</a><span>{k(", ".join(a["ad"] for a in A["araclar"] if a["kategori"] == i))}</span></li>' for i, ad in A["kategoriler"].items() if any(a["kategori"] == i for a in A["araclar"]))
     yazi = "".join(f'<li><a href="{i["yol"]}">{k(i["ad"])}</a></li>' for i in L if i["bolge"] == "yazi")
-    rota = ""
+    rota = ""; rn = 0
     for y in U.veri("yollar")["yollar"]:
         adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
-        rota += f'<li><h4>{k(y["soru"])}</h4><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
+        if len(adim) < 2: continue   # tek adım rota değildir; haritada da çizilmez
+        rn += 1; rota += f'<li><h4>{k(y["soru"])}</h4><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
     return f'''<section class="ix in" aria-labelledby="ix-bas">
-  <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler. Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</p></header>
+  <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler.<span class="kare-not"> Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</span></p></header>
   <article class="ix-rehber" data-kare="{kare("rehber")}"><a class="ix-foto" href="/content-studio" tabindex="-1" aria-hidden="true"><img src="/img/cs/kutuphane.webp" srcset="/img/cs/kutuphane-k.webp 720w, /img/cs/kutuphane.webp 1200w" sizes="(max-width:760px) 92vw, 680px" width="1200" height="960" alt="" loading="lazy" decoding="async"></a>
    <div>{bas("rehber")}<ul class="ix-liste">{seriler}</ul></div></article>
   {f'<article class="ix-deney kapali" data-kare="{kare("deney")}"><h3><span class="no">{b["deney"]["no"]}</span>{k(b["deney"]["tr"])}<i lang="en">{b["deney"]["ad"]}</i></h3><p class="ix-yazi">{KAPALI}</p></article>' if "deney" in V.kapali() else f'<article class="ix-deney" data-kare="{kare("deney")}"><div>{bas("deney")}<ul class="ix-sayilar">{deney}</ul></div></article>'}
@@ -118,13 +119,17 @@ def dizin(BL, L, H):
    <div>{bas("yazi")}<ul class="ix-adlar">{yazi}</ul></div></article>
   <article class="ix-lab" data-kare="{kare("lab")}"><a class="ix-foto" href="#creative-lab" tabindex="-1" aria-hidden="true">{galeri("tavan", "", "(max-width:760px) 92vw, 460px")}</a>
    <div>{bas("lab")}</div></article>
-  <div class="ix-rota"><h3>Bir soruyla başlayın.</h3><ul>{rota}</ul></div>
+  <div class="ix-rota"><h3>Bir soruyla başlayın.</h3><ul class="r{rn}">{rota}</ul></div>
  </section>'''
 
 # ---------------------------------------------------------------- 3. Öne çıkan araştırma
-def one(L):
+def one_sec(L):
     A = V.oku("atlas"); o = A["one"]; i = next((x for x in L if x["yol"] == o["yol"]), None)
     if not i: o = A["oneYedek"]; i = next(x for x in L if x["yol"] == o["yol"])   # öne çıkan içerik kapalı bölgedeyse
+    return o, i
+
+def one(L):
+    o, i = one_sec(L)
     g = o["gorsel"].split("/")[-1]
     return f'''<section class="on" aria-labelledby="on-bas">
   <a class="on-foto" href="{i["yol"]}" tabindex="-1" aria-hidden="true">{galeri(g, "", "(max-width:900px) 100vw, 62vw") if "galeri3b" in o["gorsel"] else foto(i, "(max-width:900px) 100vw, 62vw")}</a>
@@ -141,12 +146,12 @@ def arsiv(BL, L, H):
     for i in D: i["n"] = sira.setdefault((i["tarih"], i["bolge"]), 0); sira[(i["tarih"], i["bolge"])] += 1
     oncelik = {"yazi": 0, "rehber": 1, "deney": 2, "arac": 3}
     D.sort(key=lambda i: (i["n"], oncelik[i["bolge"]])); D.sort(key=lambda i: i["tarih"], reverse=True)   # aynı gün çıkanlar türlere göre karışık durur
-    kart = ""
+    kart = ""; onde = one_sec(L)[1]["yol"]
     for i in D:
         sayi = f'<b class="ar-sayi">{k(i["ham"]["sayi"])}</b>' if i["bolge"] == "deney" else ""
         t = H["tepeler"].get(i["yol"], {}).get("kare", "")
         kart += f'''
-   <li data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
+   <li{" class=\"one-tekrar\"" if i["yol"] == onde else ""} data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span class="kare" title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
     adlar = {b["id"]: b["tr"] for b in BL}
     d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{x}" aria-pressed="false">{k(adlar[x])}</button>' for x in ("rehber", "deney", "arac", "yazi") if x not in V.kapali())
     return f'''<section class="ar in" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
@@ -157,7 +162,7 @@ def arsiv(BL, L, H):
   <ul class="ar-liste">{kart}
   </ul>
   {B.BOS.replace("ev-bos", "ar-bos")}
-  <button class="ar-dahasi" type="button" data-dahasi hidden>Kalan {len(D) - 9} yayını göster</button>
+  <button class="ar-dahasi" type="button" data-dahasi hidden>Bütün yayınları göster ({len(D)})</button>
  </section>'''
 
 # ---------------------------------------------------------------- 5. Creative Lab

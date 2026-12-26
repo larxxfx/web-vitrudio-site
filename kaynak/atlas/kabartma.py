@@ -1,6 +1,6 @@
 """Bilgi Atlası'nın haritasını hesaplar: kabartma görseli, eş yükselti çizgileri, bölge sınırları, tepeler ve okuma rotaları.
 
-  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow); --veri görselleri yeniden çizmez
+  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow); --veri görselleri yeniden çizmez, --ad yalnız adları yeniden yerleştirir
 
 Ne zaman: yeni rehber, deney, araç ya da yazı eklenince; veri/atlas.json içinde bölge yeri değişince. Ardından kaynak/evren/uret.py.
 Her tepe gerçek bir içeriktir, yüksekliği sayfadaki kelime sayısından gelir. Kabartma bu yükseklik alanının kuzeybatıdan
@@ -115,6 +115,20 @@ def bulanik(a, r):
         a = (p[2 * n + 1:] - p[:-2 * n - 1] if e == 0 else p[:, 2 * n + 1:] - p[:, :-2 * n - 1]) / (2 * n + 1)
     return a
 
+def engel(B): return [(b["etiket"][0] - len(b["tr"]) * 24, b["etiket"][1] - 110, b["etiket"][0] + len(b["tr"]) * 24, b["etiket"][1] + 108) for b in B]   # bölge adının kapladığı yer
+
+def yalniz_ad():
+    """--ad: araziye dokunmadan tepe adlarını yeniden yerleştirir."""
+    d = os.path.join(EVREN, "veri", "atlas-harita.json"); H = json.load(open(d, encoding="utf-8")); T = []
+    for i in V.icerikler(hepsi=True):
+        if i["yol"] in H["tepeler"]: T.append({**i, "x": H["tepeler"][i["yol"]]["x"], "y": H["tepeler"][i["yol"]]["y"]})
+    adlandir(T, engel(V.bolgeler()), 32)
+    for t in T:
+        h = H["tepeler"][t["yol"]]; h.pop("yazi", None)
+        if "yazi" in t: h["yazi"] = t["yazi"]
+    json.dump(H, open(d, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("adı yazılamayan:", [t["harita"] for t in T if "yazi" not in t])
+
 def adlandir(tepeler, engeller, punto):
     dolu = list(engeller) + [(t["x"] - 14, t["y"] - 18, t["x"] + 14, t["y"] + 12) for t in tepeler]
     rota = {a for y in V.rotalar() for a in y}   # rotadaki içerik adını önce alır
@@ -204,7 +218,7 @@ def main():
                         if len(p) > 6: sin += yol(p, 1.4)
                         p = []
     # ---- Adlar, rotalar, koordinatlar
-    adlandir(T, [(b["etiket"][0] - len(b["tr"]) * 24, b["etiket"][1] - 100, b["etiket"][0] + len(b["tr"]) * 24, b["etiket"][1] + 108) for b in B], 32)
+    adlandir(T, engel(B), 32)
     nokta = {t["yol"]: t for t in T}; rota = []
     for y in V.rotalar():
         P = [(nokta[a]["x"], nokta[a]["y"]) for a in y if a in nokta]; s = f"M{P[0][0]} {P[0][1]}"
@@ -220,4 +234,4 @@ def main():
     json.dump(cikti, open(os.path.join(EVREN, "veri", "atlas-harita.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(T), "tepe;", {k: len(json.dumps(v)) // 1024 for k, v in cikti.items()}, "KB; adı yazılamayan:", [t["harita"] for t in T if "yazi" not in t])
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": yalniz_ad() if "--ad" in sys.argv else main()
