@@ -59,20 +59,33 @@
   var arsiv = document.getElementById("son-yayinlar"), liste = arsiv.querySelector(".ar-liste"), dahasi = arsiv.querySelector("[data-dahasi]"), acik = false;
   var satir = {}, tepeler = hepsi(".tp", hr);
   hepsi("[data-ara]", liste).forEach(function (l) { satir[l.querySelector("a").getAttribute("href")] = l; });
+  function sade(s) { return s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i"); }
   function yenile() {
-    var q = alt.value.trim(), kat = arsiv.querySelector("[data-kat][aria-pressed=true]"), suzulu = !!q || !!(kat && kat.getAttribute("data-kat")), n = 0;
+    var q = alt.value.trim(), kd = arsiv.querySelector("[data-kat][aria-pressed=true]"), kat = kd ? kd.getAttribute("data-kat") : "", suzulu = !!(q || kat);
+    var soz = sade(q).split(/\s+/), n = hepsi("[data-ara]:not([hidden])", liste).length;
     tepeler.forEach(function (t) {
-      var l = satir[t.getAttribute("href")], var_ = !!l && !l.hidden; if (var_) n++;
-      t.classList.toggle("bulundu", suzulu && var_); t.classList.toggle("sonuk", suzulu && !var_);
+      var l = satir[t.getAttribute("href")], v = l ? !l.hidden : false;
+      if (!l && q && !kat) { // müzenin salonları listede yoktur, haritada aranır
+        var ad = sade("3b galeri müze creative lab " + t.getAttribute("data-ad"));
+        v = soz.every(function (p) { return ad.indexOf(p) > -1; }); if (v) n++;
+      }
+      t.classList.toggle("bulundu", suzulu && v); t.classList.toggle("sonuk", suzulu && !v);
     });
-    sayac.textContent = q ? (n ? n + " yayın bulundu, haritada işaretli" : "Haritada böyle bir yer yok. Başka bir sözcük deneyin.") : "";
+    sayac.textContent = q ? (n ? n + " sonuç bulundu, haritada işaretli" : "Haritada böyle bir yer yok. Başka bir sözcük deneyin.") : "";
     liste.classList.toggle("onde", !suzulu); liste.classList.toggle("kisa", !acik && !suzulu); dahasi.hidden = acik || suzulu;
   }
-  function esle(a, b) { a.addEventListener("input", function () { if (b.value === a.value) return; b.value = a.value; if (b === alt) alt.dispatchEvent(new Event("input", { bubbles: true })); }); }
-  esle(ust, alt); esle(alt, ust);
+  // Üstteki kutu her şeyde arar: aşağıda seçili kalmış kategori varsa kalkar
+  ust.addEventListener("input", function () {
+    if (alt.value === ust.value) return;
+    alt.value = ust.value;
+    var t = arsiv.querySelector('[data-kat=""]');
+    if (t && t.getAttribute("aria-pressed") !== "true") t.click();
+    alt.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  alt.addEventListener("input", function () { ust.value = alt.value; });
   alt.addEventListener("input", yenile);
   arsiv.addEventListener("click", function (e) { if (e.target.closest("[data-kat],[data-temizle]")) { ust.value = alt.value; yenile(); } });
-  dahasi.addEventListener("click", function () { var ilk = hepsi("li", liste).filter(function (l) { return !l.offsetParent; })[0]; acik = true; yenile(); if (ilk) ilk.querySelector("a").focus({ preventScroll: true }); });
+  dahasi.addEventListener("click", function () { var ilk = hepsi("li", liste).filter(function (l) { return !l.offsetParent && !l.classList.contains("one-tekrar"); })[0]; acik = true; yenile(); if (ilk) ilk.querySelector("a").focus({ preventScroll: true }); });
   function git() { document.getElementById("ar-bas").focus({ preventScroll: true }); arsiv.scrollIntoView({ behavior: az.matches ? "auto" : "smooth" }); }
   alt.addEventListener("keydown", function (e) { if (e.key === "Enter") alt.blur(); }); // telefonda klavye sonuçların önünden çekilir
   ust.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); git(); } });
@@ -88,7 +101,7 @@
   function isigiGetir() {
     if (dogu.src) return;
     hr.classList.add("derin"); dogu.hidden = false;
-    dogu.src = "img/atlas/" + dogu.getAttribute("data-isik") + (sahne.offsetWidth * devicePixelRatio > 1300 ? ".webp" : "-k.webp");
+    dogu.src = "img/atlas/" + dogu.getAttribute("data-isik") + (sahne.offsetWidth * devicePixelRatio > 1300 ? ".webp" : "-k.webp") + "?v=" + dogu.getAttribute("data-v");
     dogu.decode().then(function () { isikH = 1; baslat(); }, function () {});
   }
   function kare(t) {

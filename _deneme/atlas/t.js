@@ -36,9 +36,9 @@ async function test(w){
     const p=D.querySelector(".yz path.rehber");p.dispatchEvent(new W.PointerEvent("pointerdown",{bubbles:true,pointerType:"touch"}));gitti=null;p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true,detail:1}));S("dokun1",[gitti,etk()].join());p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true,detail:1}));S("dokun2",gitti);
     const t=D.querySelector(".tp.arac");over(t);S("tepe",[etk(),D.querySelector(".bilgi.acik [data-tepe]").textContent].join(": "));hr.dispatchEvent(new W.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     S("ilkGorunen",gor());const i=D.getElementById("hr-q"),yaz=v=>{i.value=v;i.dispatchEvent(new W.Event("input",{bubbles:true}))};
-    S("arama",["figma","istem","google","İŞLETME","zzz",""].map(v=>{yaz(v);return v+"="+gor()+"/"+D.querySelectorAll(".tp.bulundu").length+"/"+D.querySelector("[data-hr-sayac]").textContent}).join(" | "));
+    S("arama",["figma","istem","İŞLETME","müze","ana salon","zzz",""].map(v=>{yaz(v);return v+"="+gor()+"/"+D.querySelectorAll(".tp.bulundu").length+"/"+D.querySelector("[data-hr-sayac]").textContent}).join(" | "));
     S("suzgec",["rehber","deney","arac","yazi",""].map(v=>{const d=D.querySelector('[data-kat="'+v+'"]');if(!d)return v+"=yok";d.click();return v+"="+gor()}).join());S("adres",W.location.search);
-    D.querySelector("[data-dahasi]").click();S("hepsi",gor());S("odakSonra",ad(D.activeElement));
+    D.querySelector('[data-kat="yazi"]').click();yaz("claude");S("kategoriSonraUstArama",gor()+"/"+D.querySelector("[data-hr-sayac]").textContent);yaz("");D.querySelector("[data-dahasi]").click();S("hepsi",gor());S("odakSonra",ad(D.activeElement));
     S("sekmeDurak",[...D.querySelectorAll(".hr a,.hr button,.hr input")].filter(e=>e.tabIndex>=0&&W.getComputedStyle(e).visibility!=="hidden").length);
     S("adsizBag",[...D.querySelectorAll("main a:not([aria-hidden])")].filter(a=>!a.textContent.trim()&&!a.getAttribute("aria-label")).map(ad));
     S("dom",D.querySelectorAll("*").length);const n=W.performance.getEntriesByType("largest-contentful-paint");
