@@ -560,8 +560,8 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .eg-tel a{gap:10px;padding:0;border:0;border-radius:0;font-family:var(--serif);font-size:1.05rem;border-bottom:1px solid var(--altin)}
 .eg-tel b{font-weight:400;font-style:italic}
 
-/* 27 Aralık 2026: ana sayfa açılışı Blender'da hazırlanan vitrin sahnesiyle. Koyu bordo zemin görselin perdesiyle birleşir;
-   bilgisayarda yazı solda, görsel sağda; telefonda görsel yazının altında. Dönen vitrin hemen altta (.hero-vitrin). */
+/* 27 Aralık 2026: koyu bordo ana sayfa açılışı. Bilgisayarda yazı solda, dönen vitrin (vitrin3b) sağda; telefonda vitrin yazının altında.
+   Vitrinin tuvali saydam, gölgeleri koyu; zemin doğrudan açılışın bordosu. Blender görseli img/vitrin içinde duruyor, kullanılmıyor. */
 .acilis{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:#240504;color:#F3E6D6;overflow:hidden}
 .acilis-yazi{position:relative;z-index:1;padding:clamp(40px,7vw,72px) max(22px,env(safe-area-inset-left)) 8px;text-align:center}
 .acilis h1{color:#FFF8EE;text-shadow:none}
@@ -574,18 +574,22 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .acilis .link{color:#F3E6D6}
 .acilis .eg-tel a{color:#E2D0BE;border-bottom-color:#D8B77C}
 .acilis .eg-tel b{color:#F3E3C6}
-.acilis a:focus-visible{outline-color:#D8B77C}
-.acilis-gorsel{position:relative;margin:0;aspect-ratio:4/5;max-height:760px}
-.acilis-gorsel img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
- -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.hero-vitrin{padding-top:clamp(36px,5vw,64px)}
+.acilis a:focus-visible,.acilis button:focus-visible{outline-color:#D8B77C}
+.acilis{background:radial-gradient(ellipse 60% 55% at 72% 52%,#3A0A0E,transparent 70%),#240504}
+.acilis .vitrin{position:relative;margin:0 0 clamp(28px,5vw,56px)}
+.acilis .slayt-ad{color:#CDB8A6}
+.acilis .ok-dugme{border-color:rgba(216,183,124,.45);background:transparent;color:#F3E6D6}
+.acilis .ok-dugme:hover{background:#F3E6D6;color:var(--bordo-koyu)}
+.acilis .ok-dugme[aria-disabled=true]{background:transparent;color:#F3E6D6}
+.acilis .noktalar button{color:#CDB8A6}
+.acilis .noktalar button:hover,.acilis .noktalar button[aria-pressed=true]{color:#FFF8EE}
+.acilis .noktalar button::after{background:#D8B77C}
+.acilis .vitrin3b:focus-visible{outline-color:#D8B77C}
 @media(min-width:1000px){
  .acilis{grid-template-columns:minmax(0,11fr) minmax(0,10fr);align-items:center;min-height:min(880px,calc(100svh - 61px))}
  .acilis-yazi{padding:clamp(56px,6vw,96px) clamp(24px,3vw,48px) clamp(56px,6vw,96px) max(22px,calc((100vw - 1120px)/2 + 22px));text-align:left}
  .acilis h1,.acilis .sub,.acilis .hero-fiyat{margin-left:0}
  .acilis .cta{justify-content:flex-start}
- .acilis-gorsel{align-self:stretch;aspect-ratio:auto;max-height:none;min-height:100%}
- .acilis-gorsel img{position:absolute;inset:0;object-position:50% 60%;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+ .acilis .vitrin{margin:0;padding-right:max(12px,calc((100vw - 1120px)/2 - 40px))}
+ .acilis .vitrin3b{height:clamp(420px,62vh,600px);height:clamp(420px,62svh,600px)}
 }
