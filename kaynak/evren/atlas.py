@@ -1,7 +1,7 @@
 """Academy ana sayfası: Bilgi Atlası. akademi.py çağırır.
 Bölümler: harita, dizin, öne çıkan araştırma, son yayınlar, Creative Lab. Hepsi atlas_veri.py'deki gerçek içerikten kurulur.
 Haritanın kendisi kaynak/atlas/kabartma.py ile hesaplanır; görünüm academy/atlas.css, etkileşim academy/atlas.js içindedir."""
-import re, sys
+import os, re, sys
 from html import escape as k
 import __main__ as U
 import atlas_veri as V
@@ -12,17 +12,23 @@ KAPALI = "Bu bölüm şu an yayında değil."
 AC = {"rehber": "Rehberleri açın", "deney": "Deneyleri açın", "arac": "Araç kutusunu açın", "yazi": "Dergiyi açın", "lab": "3B galeriyi açın"}
 
 def dakika(i):
-    """Dergi kendi sayfasındaki süreyi kullanır; ötekiler sayfadaki kelime sayısından, dakikada 190 kelime."""
-    return B.sure(i["ham"]) if i["bolge"] == "yazi" else max(1, round(i["kelime"] / 190))
+    """Dergi kendi sayfasındaki süreyi kullanır; ötekiler sayfadaki kelime sayısından, dakikada 190 kelime (rehberler kendi sayfalarındaki gibi en az 2)."""
+    return B.sure(i["ham"]) if i["bolge"] == "yazi" else max(2 if i["bolge"] == "rehber" else 1, round(i["kelime"] / 190))
 
 def meta(i):
     return (B.zaman(i["tarih"]) if i["tarih"] else "") + f"<span>{dakika(i)} dk okuma</span>"
+
+def surum():
+    from akademi import ATLAS
+    return ATLAS
 
 def foto(i, boy, tembel=True):
     if i.get("gorsel"):
         g, y, kg = i["boy"]
         return f'<img src="{i["gorsel"]}.webp" srcset="{i["gorsel"]}-k.webp {kg}w, {i["gorsel"]}.webp {g}w" sizes="{boy}" width="{g}" height="{y}" alt=""{" loading=\"lazy\"" if tembel else ""} decoding="async">'
-    return f'<img class="pafta" src="/img/atlas/pafta-{i["yol"].split("/")[-1]}.webp" width="720" height="480" alt="" loading="lazy" decoding="async">'
+    p = f'img/atlas/pafta-{i["yol"].split("/")[-1]}.webp'
+    if not os.path.exists(os.path.join(V.AKOK, p)): return ""   # haritası henüz çizilmemiş yeni içerik: düz zemin
+    return f'<img class="pafta" src="/{p}?v={surum()}" width="720" height="480" alt="" loading="lazy" decoding="async">'
 
 def galeri(ad, alt, boy, tembel=True):
     from kabuk import kaynak_dosya
@@ -75,8 +81,8 @@ def harita(BL, L, H):
   </div>
   <div class="hr-harita">
    <div class="at-sahne">
-    <img class="kbr" src="/img/atlas/kabartma.webp" srcset="/img/atlas/kabartma-k.webp 1200w, /img/atlas/kabartma.webp 2400w" sizes="(max-width:999px) 160vw, min(108vw, 1620px)" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
-    <img class="kbr dogu" data-isik="kabartma-dogu" width="2400" height="1350" alt="" hidden>
+    <img class="kbr" src="/img/atlas/kabartma.webp?v={surum()}" srcset="/img/atlas/kabartma-k.webp?v={surum()} 1200w, /img/atlas/kabartma.webp?v={surum()} 2400w" sizes="(max-width:700px) 92vw, (max-width:999px) 160vw, min(108vw, 1620px)" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+    <img class="kbr dogu" data-isik="kabartma-dogu" data-v="{surum()}" width="2400" height="1350" alt="" hidden>
     <svg class="kt" viewBox="0 0 3200 1800" aria-hidden="true">
      <g class="dn">{"".join(f'<path d="{d}"/>' for d in H["derin"])}</g>
      {yk}
@@ -146,6 +152,8 @@ def arsiv(BL, L, H):
     for i in D: i["n"] = sira.setdefault((i["tarih"], i["bolge"]), 0); sira[(i["tarih"], i["bolge"])] += 1
     oncelik = {"yazi": 0, "rehber": 1, "deney": 2, "arac": 3}
     D.sort(key=lambda i: (i["n"], oncelik[i["bolge"]])); D.sort(key=lambda i: i["tarih"], reverse=True)   # aynı gün çıkanlar türlere göre karışık durur
+    bos = [i["yol"] for i in D if not i["tarih"]]
+    if bos: print("atlas: yayın günü yok, veri/atlas.json içindeki yayin listesine ekleyin:", ", ".join(bos), file=sys.stderr)
     kart = ""; onde = one_sec(L)[1]["yol"]
     for i in D:
         sayi = f'<b class="ar-sayi">{k(i["ham"]["sayi"])}</b>' if i["bolge"] == "deney" else ""

@@ -23,7 +23,7 @@ def icerikler(hepsi=False):
     """hepsi=True yalnız harita hesabı içindir: kapalı bölgenin tepeleri arazide kalır, bölge geri açılınca harita yeniden çizilmez."""
     A = oku("atlas"); ad = A["adlar"]; tarih = A["yayin"]
     cs = json.load(open(os.path.join(KOK, "kaynak", "content-studio", "icerik.json"), encoding="utf-8")); kat = {c["kod"]: c["ad"] for c in cs["kategoriler"]}
-    L = [{"bolge": "rehber", "yol": f"/content-studio/{i['slug']}", "ad": i["baslik"].rstrip("."), "ozet": i["ozet"], "kat": kat[i["kategori"]], "tarih": i["tarih"] or tarih.get(i["slug"], ""), "seri": i["kategori"],
+    L = [{"bolge": "rehber", "yol": f"/content-studio/{i['slug']}", "ad": i["baslik"].rstrip("."), "ozet": i["ozet"], "kat": kat[i["kategori"]], "tarih": tarih.get(i["slug"]) or i["tarih"], "seri": i["kategori"],
           "gorsel": f"/img/cs/{i['gorsel']}", "boy": (1200, 960, 720), "alt": i["alt"]} for i in cs["icerikler"]]
     for bolge, dosya, liste, yer in (("deney", "deneyler", "deneyler", "experiments"), ("arac", "araclar", "araclar", "toolbox"), ("yazi", "dergi", "yazilar", "journal")):
         v = oku(dosya)
