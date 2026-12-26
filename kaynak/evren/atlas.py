@@ -1,0 +1,191 @@
+"""Academy ana sayfası: Bilgi Atlası. akademi.py çağırır.
+Bölümler: harita, dizin, öne çıkan araştırma, son yayınlar, Creative Lab. Hepsi atlas_veri.py'deki gerçek içerikten kurulur.
+Haritanın kendisi kaynak/atlas/kabartma.py ile hesaplanır; görünüm academy/atlas.css, etkileşim academy/atlas.js içindedir."""
+import re, sys
+from html import escape as k
+import __main__ as U
+import atlas_veri as V
+import bolumler_ek as B
+
+TEKIL = {"rehber": "Rehber", "deney": "Deney", "arac": "AI aracı", "yazi": "Dergi"}
+AC = {"rehber": "Rehberleri açın", "deney": "Deneyleri açın", "arac": "Araç kutusunu açın", "yazi": "Dergiyi açın", "lab": "3B galeriyi açın"}
+
+def dakika(i):
+    """Dergi kendi sayfasındaki süreyi kullanır; ötekiler sayfadaki kelime sayısından, dakikada 190 kelime."""
+    return B.sure(i["ham"]) if i["bolge"] == "yazi" else max(1, round(i["kelime"] / 190))
+
+def meta(i):
+    return (B.zaman(i["tarih"]) if i["tarih"] else "") + f"<span>{dakika(i)} dk okuma</span>"
+
+def foto(i, boy, tembel=True):
+    if i.get("gorsel"):
+        g, y, kg = i["boy"]
+        return f'<img src="{i["gorsel"]}.webp" srcset="{i["gorsel"]}-k.webp {kg}w, {i["gorsel"]}.webp {g}w" sizes="{boy}" width="{g}" height="{y}" alt=""{" loading=\"lazy\"" if tembel else ""} decoding="async">'
+    return f'<img class="pafta" src="/img/atlas/pafta-{i["yol"].split("/")[-1]}.webp" width="720" height="480" alt="" loading="lazy" decoding="async">'
+
+def galeri(ad, alt, boy, tembel=True):
+    from kabuk import kaynak_dosya
+    from akademi import B_boy
+    s = B_boy(f"galeri3b/foto/{ad}-b.webp"); w = re.search(r'width="(\d+)"', s)[1]
+    return f'<img src="/galeri3b/foto/{ad}-o.webp" srcset="/galeri3b/foto/{ad}-k.webp 640w, /galeri3b/foto/{ad}-o.webp 1280w, /galeri3b/foto/{ad}-b.webp {w}w" sizes="{boy}" {s} alt="{k(alt)}"{" loading=\"lazy\"" if tembel else ""} decoding="async">'
+
+# ---------------------------------------------------------------- 1. Harita
+def harita(BL, L, H):
+    say = {b["id"]: sum(i["bolge"] == b["id"] for i in L) for b in BL}
+    yer = {b["id"]: b for b in BL}
+    eksik = [i["yol"] for i in L if i["yol"] not in H["tepeler"]]
+    if eksik: print("atlas: haritada olmayan içerik var, python3 kaynak/atlas/kabartma.py çalıştırın:", ", ".join(eksik), file=sys.stderr)
+    yk = "".join(f'<g class="yk {b}"><path class="i" d="{c["i"]}"/><path class="a" d="{c["a"]}"/></g>' for b, c in H["yukselti"].items())
+    tepe = ""
+    for i in L:
+        t = H["tepeler"].get(i["yol"])
+        if not t: continue
+        ad = f'<text x="{t["yazi"][0]}" y="{t["yazi"][1]}"{"" if t["yazi"][2] == "start" else f" text-anchor=\"{t["yazi"][2]}\""}>{k(i["harita"])}</text>' if "yazi" in t else ""
+        ek = f'{i["eser"]} eser' if i["bolge"] == "lab" else f"{dakika(i)} dk okuma"
+        tepe += f'<a class="tp {i["bolge"]}" href="{i["yol"]}" tabindex="-1" data-b="{i["bolge"]}" data-ad="{k(i["ad"])}, {ek}"><circle cx="{t["x"]}" cy="{t["y"]}" r="30"/><path d="M{t["x"]} {t["y"] - 14}l11 20h-22z"/>{ad}</a>'
+    harf = "".join(f'<text x="{n * 200 + 100}" y="1788">{h}</text>' for n, h in enumerate("ABCDEFGHIJKLMNOP") if n > 4) + "".join(f'<text x="3184" y="{n * 200 + 108}">{n + 1}</text>' for n in range(9))
+    pusula = '<g class="pusula" transform="translate(3010 196)"><circle r="62"/><path d="M0-92 11-11 92 0 11 11 0 92-11 11-92 0-11-11z"/><path class="d" d="M0-92 11-11 0 0zM92 0 11 11 0 0zM0 92-11 11 0 0zM-92 0-11-11 0 0z"/><text y="-104">K</text><text y="128">G</text><text x="114" y="10">D</text><text x="-114" y="10">B</text></g>'
+    etiket = "".join(f'''
+    <li class="{b["id"]}"><a href="{b["yol"]}" data-b="{b["id"]}" aria-describedby="b-{b["id"]}"><span class="no">{b["no"]} <i lang="en">{b["ad"]}</i></span><b>{k(b["tr"])}</b><span class="say">{say[b["id"]]} {b["birim"]}</span></a></li>''' for b in BL)
+    bilgi = ""
+    for b in BL:
+        U_ = [i for i in L if i["bolge"] == b["id"]]; en = max(U_, key=lambda i: i["kelime"])
+        sat = f"En yüksek tepe: {en['ad']}, {dakika(en)} dk okuma" if b["id"] != "lab" else f"{sum(i['eser'] for i in U_)} eser, {len(U_)} salon"
+        bilgi += f'''
+    <div class="bilgi" data-bilgi="{b["id"]}"><h2><span>{b["no"]}</span>{k(b["tr"])}</h2><p id="b-{b["id"]}">{k(b["yazi"])}</p><p class="tepe" data-tepe>{k(sat)}</p><a class="link" href="{b["yol"]}" tabindex="-1">{AC[b["id"]]}</a></div>'''
+    n = sum(v for b, v in say.items() if b != "lab")
+    return f'''<section class="hr" data-atlas aria-labelledby="hr-bas">
+  <div class="hr-yazi">
+   <h1 id="hr-bas">Bilginin haritasını keşfedin.</h1>
+   <p class="hr-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. Yanlış çıkan deneyler de burada. Hepsi ücretsiz, üyelik yok.</p>
+   <div class="hr-ara"><label class="gizli" for="hr-q">Bütün içeriklerde ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hr-q" type="search" placeholder="Ne öğrenmek istiyorsunuz?" autocomplete="off" enterkeyhint="search"><button type="button" data-git aria-label="Sonuçları göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+   <p class="hr-sayac" data-hr-sayac role="status"></p>
+   <div class="hr-panel" aria-live="polite">
+    <div class="bilgi lejant acik" data-bilgi=""><ul aria-label="Harita işaretleri">
+     <li><svg viewBox="0 0 40 20" aria-hidden="true"><path class="dolu" d="M20 2l7 13H13z"/></svg>Her tepe bir içerik, yükseldikçe yazı uzar</li>
+     <li><svg viewBox="0 0 40 20" aria-hidden="true"><path class="kesik" d="M2 14q18-14 36-4"/></svg>Bir soruyla başlayan okuma rotaları</li>
+     <li><svg viewBox="0 0 40 20" aria-hidden="true"><path class="duz" d="M2 12l8-4 9 5 8-6 11 3"/></svg>Bölge sınırı; bölgeye dokununca arşivi açılır</li></ul></div>{bilgi}
+   </div>
+  </div>
+  <div class="hr-harita">
+   <div class="at-sahne">
+    <img class="kbr" src="/img/atlas/kabartma.webp" srcset="/img/atlas/kabartma-k.webp 1200w, /img/atlas/kabartma.webp 2400w" sizes="(max-width:999px) 160vw, min(108vw, 1620px)" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+    <img class="kbr dogu" data-isik="kabartma-dogu" width="2400" height="1350" alt="" hidden>
+    <svg class="kt" viewBox="0 0 3200 1800" aria-hidden="true">
+     <g class="dn">{"".join(f'<path d="{d}"/>' for d in H["derin"])}</g>
+     {yk}
+     <g class="yz">{"".join(f'<path class="{b}" data-b="{b}" d="{d}"/>' for b, d in H["yuzey"].items())}</g>
+     <path class="sn alt" d="{H["sinir"]}"/><path class="sn" pathLength="1" d="{H["sinir"]}"/><path class="ky" pathLength="1" d="{H["kiyi"]}"/>
+     <g class="rt">{"".join(f'<path d="{d}"/>' for d in H["rota"])}</g>
+     <g class="kareler">{harf}</g>{pusula}
+    </svg>
+    <svg class="tepeler" viewBox="0 0 3200 1800" aria-hidden="true">{tepe}</svg>
+    <nav aria-label="Bilgi bölgeleri"><ul class="bolgeler">{etiket}
+    </ul></nav>
+   </div>
+  </div>
+ </section>'''
+
+# ---------------------------------------------------------------- 2. Dizin
+def dizin(BL, L, H):
+    b = {x["id"]: x for x in BL}; say = {x["id"]: sum(i["bolge"] == x["id"] for i in L) for x in BL}
+    def bas(id_): return f'<h3><a href="{b[id_]["yol"]}"><span class="no">{b[id_]["no"]}</span>{k(b[id_]["tr"])}<i lang="en">{b[id_]["ad"]}</i></a></h3><p class="ix-yazi">{k(b[id_]["yazi"])}</p>'
+    kare = lambda id_: "ABCDEFGHIJKLMNOP"[b[id_]["etiket"][0] // 200] + str(b[id_]["etiket"][1] // 200 + 1)
+    seri = {}
+    for i in L:
+        if i["bolge"] == "rehber": seri.setdefault((i["seri"], i["kat"]), []).append(i)
+    seriler = "".join(f'<li><a href="/content-studio/{s}">{k(ad)}</a><span>{len(v)} rehber</span></li>' for (s, ad), v in seri.items())
+    deney = "".join(f'<li><a href="{i["yol"]}"><b>{k(i["ham"]["sayi"])}</b><span>{k(i["ad"])}<small>{k(i["ham"]["sayiAlt"])}</small></span></a></li>' for i in L if i["bolge"] == "deney")
+    A = V.oku("araclar"); arac = "".join(f'<li><a href="/toolbox?kategori={i}">{k(ad)}</a><span>{k(", ".join(a["ad"] for a in A["araclar"] if a["kategori"] == i))}</span></li>' for i, ad in A["kategoriler"].items() if any(a["kategori"] == i for a in A["araclar"]))
+    yazi = "".join(f'<li><a href="{i["yol"]}">{k(i["ad"])}</a></li>' for i in L if i["bolge"] == "yazi")
+    rota = ""
+    for y in U.veri("yollar")["yollar"]:
+        adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
+        rota += f'<li><h4>{k(y["soru"])}</h4><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
+    return f'''<section class="ix in" aria-labelledby="ix-bas">
+  <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler. Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</p></header>
+  <article class="ix-rehber" data-kare="{kare("rehber")}"><a class="ix-foto" href="/content-studio" tabindex="-1" aria-hidden="true"><img src="/img/cs/kutuphane.webp" srcset="/img/cs/kutuphane-k.webp 720w, /img/cs/kutuphane.webp 1200w" sizes="(max-width:760px) 92vw, 680px" width="1200" height="960" alt="" loading="lazy" decoding="async"></a>
+   <div>{bas("rehber")}<ul class="ix-liste">{seriler}</ul></div></article>
+  <article class="ix-deney" data-kare="{kare("deney")}"><div>{bas("deney")}<ul class="ix-sayilar">{deney}</ul></div></article>
+  <article class="ix-arac" data-kare="{kare("arac")}"><div>{bas("arac")}<ul class="ix-liste cift">{arac}</ul></div></article>
+  <article class="ix-dergi" data-kare="{kare("yazi")}"><a class="ix-foto" href="/journal" tabindex="-1" aria-hidden="true"><img src="/img/evren/dergi-etiket.webp" srcset="/img/evren/dergi-etiket-k.webp 750w, /img/evren/dergi-etiket.webp 1500w" sizes="(max-width:760px) 70vw, 460px" width="1500" height="1000" alt="" loading="lazy" decoding="async"></a>
+   <div>{bas("yazi")}<ul class="ix-adlar">{yazi}</ul></div></article>
+  <article class="ix-lab" data-kare="{kare("lab")}"><a class="ix-foto" href="#creative-lab" tabindex="-1" aria-hidden="true">{galeri("tavan", "", "(max-width:760px) 92vw, 460px")}</a>
+   <div>{bas("lab")}</div></article>
+  <div class="ix-rota"><h3>Bir soruyla başlayın.</h3><ul>{rota}</ul></div>
+ </section>'''
+
+# ---------------------------------------------------------------- 3. Öne çıkan araştırma
+def one(L):
+    o = V.oku("atlas")["one"]; i = next(x for x in L if x["yol"] == o["yol"]); g = o["gorsel"].split("/")[-1]
+    return f'''<section class="on" aria-labelledby="on-bas">
+  <a class="on-foto" href="{i["yol"]}" tabindex="-1" aria-hidden="true">{galeri(g, "", "(max-width:900px) 100vw, 62vw")}</a>
+  <div class="on-yazi"><p class="on-et">Öne çıkan araştırma</p>
+   <h2 id="on-bas"><a href="{i["yol"]}">{k(i["ad"])}</a></h2><p class="on-ozet">{k(i["ozet"])}</p>
+   {B.noktalar(B.ALAN, 33, "291 noktalık alan: 285 dolu nokta doğru cevap, 6 halka yanlış cevap") if i["yol"].endswith("291-soru") else ""}
+   <dl><div><dt>Kategori</dt><dd>{TEKIL[i["bolge"]]}, {k(i["kat"].lower())}</dd></div><div><dt>Yayın</dt><dd>{B.zaman(i["tarih"])}</dd></div><div><dt>Okuma</dt><dd>{dakika(i)} dakika</dd></div></dl>
+   <a class="pill acik" href="{i["yol"]}">Araştırmayı inceleyin</a></div>
+ </section>'''
+
+# ---------------------------------------------------------------- 4. Son yayınlar
+def arsiv(BL, L, H):
+    D = [i for i in L if i["bolge"] != "lab"]; sira = {}
+    for i in D: i["n"] = sira.setdefault((i["tarih"], i["bolge"]), 0); sira[(i["tarih"], i["bolge"])] += 1
+    oncelik = {"yazi": 0, "rehber": 1, "deney": 2, "arac": 3}
+    D.sort(key=lambda i: (i["n"], oncelik[i["bolge"]])); D.sort(key=lambda i: i["tarih"], reverse=True)   # aynı gün çıkanlar türlere göre karışık durur
+    kart = ""
+    for i in D:
+        sayi = f'<b class="ar-sayi">{k(i["ham"]["sayi"])}</b>' if i["bolge"] == "deney" else ""
+        t = H["tepeler"].get(i["yol"], {}).get("kare", "")
+        kart += f'''
+   <li data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
+    adlar = {b["id"]: b["tr"] for b in BL}
+    d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{x}" aria-pressed="false">{k(adlar[x])}</button>' for x in ("rehber", "deney", "arac", "yazi"))
+    return f'''<section class="ar in" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
+  <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2>
+   <div class="ar-suz"><div class="ar-kat" role="group" aria-label="Kategori">{d}</div>
+    <div class="hr-ara"><label class="gizli" for="ar-q">Yayınlarda ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="ar-q" type="search" placeholder="Başlık, konu ya da araç" autocomplete="off" enterkeyhint="search"></div></div>
+   <p class="ar-sayac" data-sayac role="status"></p></header>
+  <ul class="ar-liste">{kart}
+  </ul>
+  {B.BOS.replace("ev-bos", "ar-bos")}
+  <button class="ar-dahasi" type="button" data-dahasi hidden>Kalan {len(D) - 9} yayını göster</button>
+ </section>'''
+
+# ---------------------------------------------------------------- 5. Creative Lab
+def lab(L):
+    S = [i for i in L if i["bolge"] == "lab"]; n = sum(i["eser"] for i in S)
+    from akademi import B_boy
+    salon = "".join(f'<li><b>{k(i["ad"])}</b><span>{i["eser"]} eser</span></li>' for i in S)
+    es = {e["dosya"]: e for e in __import__("json").load(open(V.KOK + "/kaynak/galeri3b/eserler.json", encoding="utf-8"))["gallery.html"] if "dosya" in e}
+    kare = "".join(f'<figure class="lb-{x}">{galeri(x, es[x]["alt"], boy)}<figcaption><b>{k(es[x]["ad"])}</b><span>{k(es[x]["kategori"]) if es[x].get("kategori") else ""}</span></figcaption></figure>' for x, boy in (("metal-cephe", "(max-width:760px) 92vw, 52vw"), ("kule", "(max-width:760px) 60vw, 30vw"), ("haritalar", "(max-width:760px) 60vw, 30vw")))
+    return f'''<section class="lb" id="creative-lab" aria-labelledby="lb-bas">
+  <a class="lb-muze" href="/gallery" tabindex="-1" aria-hidden="true"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"></a>
+  <div class="in lb-ic">
+   <header><h2 id="lb-bas" lang="en">Creative Lab</h2><p>Yedi salonlu, içinde yürünen bir müze. {n} eser asılı: fotoğraflar, dijital tasarım ve deneysel işler. Tarayıcıda açılır, kurulum istemez.</p><a class="pill" href="/gallery">3B galeriyi açın</a></header>
+   <div class="lb-kareler">{kare}</div>
+   <div class="lb-alt"><ul class="lb-salon" aria-label="Müzenin salonları">{salon}</ul>
+    <p>Yaratıcı işlerin nasıl yapıldığını yazılarda anlatıyoruz: <a href="/content-studio/project-showcase">Proje Vitrini</a> ve <a href="/content-studio/before-after">Önce / Sonra</a>.</p></div>
+  </div>
+ </section>'''
+
+def govde():
+    BL, L, H = V.bolgeler(), V.icerikler(), V.oku("atlas-harita")
+    g = f'''<main id="ana" class="at">
+ {harita(BL, L, H)}
+
+ {dizin(BL, L, H)}
+
+ {one(L)}
+
+ {arsiv(BL, L, H)}
+
+ {lab(L)}
+
+ <section class="in at-studyo">
+  <h2>Bunları işinizde de kurabiliriz.</h2>
+  <div><p>Academy, VİTRUDİO stüdyosunun not defteri. Web sitesi, e-ticaret, özel yazılım ve otomasyon işlerini stüdyoda yapıyoruz.</p>
+  <div class="cta"><a class="pill acik" href="/contact">Projenizi Başlatın</a><a class="link" href="/hizmetler">Hizmetlerimizi inceleyin</a></div></div>
+ </section>
+</main>'''
+    return g, [i for i in L if i["bolge"] != "lab"]
