@@ -1,0 +1,33 @@
+/* Sürpriz, davetiye ve panel örneklerinin ortak parçaları: yazı tipleri, üst şerit, temel kurallar. */
+@font-face{font-family:"Instrument Serif";src:url(yazi/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(yazi/instrument-serif-tr-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"Caveat";src:url(yazi/caveat-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";src:url(yazi/caveat-tr-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"Imperial Script";src:url(yazi/imperial-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Imperial Script";src:url(yazi/imperial-script-tr-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"EB Garamond";src:url(yazi/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(yazi/eb-garamond-tr-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"EB Garamond";font-weight:500;src:url(yazi/eb-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";font-weight:500;src:url(yazi/eb-garamond-tr-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"EB Garamond";font-style:italic;src:url(yazi/eb-garamond-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";font-style:italic;src:url(yazi/eb-garamond-tr-400-italic.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"Fraunces";font-weight:100 900;src:url(yazi/fraunces-latin-wght-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fraunces";font-weight:100 900;src:url(yazi/fraunces-tr-wght-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+:root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--yay:cubic-bezier(.2,.7,.2,1);--serit:46px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.serit{position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;min-height:var(--serit);padding:6px max(18px,env(safe-area-inset-right)) 6px max(18px,env(safe-area-inset-left));background:#490A18;color:#F1E7DA;font:400 .85rem/1.35 var(--sans)}
+.serit b{font-weight:600;color:#D2B077;margin-right:8px}
+.serit nav{display:flex;gap:16px}
+.serit a{display:inline-flex;align-items:center;min-height:32px;color:#FFFDF8;text-underline-offset:4px;text-decoration-color:rgba(210,176,119,.7)}
+:focus-visible{outline:2px solid #D2B077;outline-offset:3px}
+@media(max-width:560px){:root{--serit:70px}.serit{font-size:.8rem}.serit nav{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}

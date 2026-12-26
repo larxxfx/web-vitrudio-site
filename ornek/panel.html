@@ -2,38 +2,121 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kişisel panel · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa. İçerik uydurmadır.">
+<meta name="description" content="VİTRUDİO kişisel panel paketi için örnek sayfa: kişisel asistan ekranı ve şirket merkezi.">
+<meta name="theme-color" content="#06070d">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=17">
-<script src="ornek.js?v=17" defer></script>
+<link rel="stylesheet" href="ornek.css?v=31">
+<link rel="stylesheet" href="panel.css?v=31">
+<script src="panel.js?v=31" defer></script>
 </head>
-<body>
-<div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Ki%C5%9Fisel%20panel%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="sahne">
-<div class="panel">
- <div class="bas"><div><p class="ust">Günaydın</p><h1>Bugünün planı</h1></div><p data-tarih></p></div>
- <section class="kutu"><h2>Yapılacaklar</h2>
-  <ul class="liste">
-   <li><label><input type="checkbox"> Sabah yürüyüşü</label></li>
-   <li><label><input type="checkbox"> İki saat çalışma</label></li>
-   <li><label><input type="checkbox"> Faturayı kontrol et</label></li>
-   <li><label><input type="checkbox"> Akşam kitap oku</label></li>
-  </ul>
+<body class="p-sayfa">
+<div class="serit"><p><a class="serit-marka" href="../index.html"><img src="../img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a><b>Örnek sayfa</b></p><nav><a href="../index.html#kucuk-paketler">Siteye dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Ki%C5%9Fisel%20panel%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
+
+<main class="p-ana">
+ <header class="p-bas">
+  <p class="p-ust">Kişisel panel</p>
+  <h1>Her şey tek ekranda.</h1>
+  <p class="p-alt">İki örnek: masada sürekli açık duran bir kişisel asistan ve bütün işlerin yönetildiği bir şirket merkezi. İçlerindeki her bilgi örnektir.</p>
+  <div class="p-sec" role="tablist" aria-label="Örnek paneli seçin">
+   <button type="button" role="tab" id="t-arlo" aria-controls="arlo" aria-selected="true">ARLO <span>kişisel asistan</span></button>
+   <button type="button" role="tab" id="t-ofice" aria-controls="ofice" aria-selected="false" tabindex="-1">OFICE <span>şirket merkezi</span></button>
+  </div>
+ </header>
+
+ <!-- 1. ARLO: kişisel asistan ekranı -->
+ <section class="ekran arlo" id="arlo" role="tabpanel" aria-labelledby="t-arlo">
+  <div class="a-ust">
+   <p class="a-marka"><i class="canli" aria-hidden="true"></i>ARLO</p>
+   <div class="a-log" aria-hidden="true"><p><span>09:02 sabah özeti hazırlandı</span><span>09:15 hava durumu yenilendi</span><span>09:40 ders hatırlatması kuruldu</span><span>10:05 iki not eşitlendi</span><span>10:30 su içme hatırlatması</span><span>11:00 akşam planı güncellendi</span><span>09:02 sabah özeti hazırlandı</span><span>09:15 hava durumu yenilendi</span><span>09:40 ders hatırlatması kuruldu</span><span>10:05 iki not eşitlendi</span><span>10:30 su içme hatırlatması</span><span>11:00 akşam planı güncellendi</span></p></div>
+   <p class="a-saat" id="a-saat">--:--</p>
+  </div>
+
+  <div class="a-govde">
+   <div class="a-sol">
+    <article class="cam a-selam">
+     <p class="cam-ust" id="a-gun">Bugün</p>
+     <h2 id="a-merhaba">Günaydın, Deniz.</h2>
+     <p class="soluk">Bugün üç işin var, ilki saat 10:00'da.</p>
+     <div class="a-sayilar">
+      <p><b>3</b><span>görev</span></p>
+      <p><b>2 sa</b><span>odak</span></p>
+      <p><b>6/8</b><span>bardak su</span></p>
+     </div>
+    </article>
+    <article class="cam a-hava">
+     <i class="gunes" aria-hidden="true"></i>
+     <div><p class="cam-ust">Hava</p><p class="a-derece">14°</p><p class="soluk">Parçalı bulutlu, akşam serin</p></div>
+    </article>
+    <article class="cam">
+     <p class="cam-ust">Hatırlatmalar</p>
+     <ul class="a-hatir">
+      <li><button type="button" aria-pressed="false"><i></i><span>10:00 Matematik tekrarı</span></button></li>
+      <li><button type="button" aria-pressed="false"><i></i><span>13:30 Kargo teslim</span></button></li>
+      <li><button type="button" aria-pressed="false"><i></i><span>19:00 Akşam yürüyüşü</span></button></li>
+     </ul>
+    </article>
+   </div>
+
+   <div class="a-orta">
+    <div class="kure-alan">
+     <canvas id="kure" aria-hidden="true"></canvas>
+     <button class="kure-dugme" type="button" id="kure-dugme"><span class="gizli">ARLO'yu uyandır</span></button>
+     <button class="dugum d1" type="button" data-d="0">Ders</button>
+     <button class="dugum d2" type="button" data-d="1">Spor</button>
+     <button class="dugum d3" type="button" data-d="2">Mağaza</button>
+     <button class="dugum d4" type="button" data-d="3">Video</button>
+     <button class="dugum d5" type="button" data-d="4">Ev</button>
+    </div>
+    <p class="a-yanit cam" id="a-yanit" aria-live="polite">Küreye ya da bir başlığa dokun.</p>
+   </div>
+
+   <div class="a-sag">
+    <article class="cam">
+     <p class="cam-ust">Sistem denetimi</p>
+     <ul class="denetim" id="denetim">
+      <li data-d="ok"><i></i><span>Takvim eşitlemesi</span></li>
+      <li data-d="ok"><i></i><span>Notlar yedeği</span></li>
+      <li data-d="ok"><i></i><span>Hatırlatma servisi</span></li>
+      <li data-d="ok"><i></i><span>Hava bilgisi</span></li>
+      <li data-d="ok"><i></i><span>Müzik bağlantısı</span></li>
+      <li data-d="ok"><i></i><span>Cihaz pili %82</span></li>
+     </ul>
+    </article>
+    <article class="cam a-hafta">
+     <p class="cam-ust">Bu hafta</p>
+     <div class="cubuklar" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i><i class="c7"></i></div>
+     <p class="soluk">Odak süresi geçen haftadan %18 fazla.</p>
+    </article>
+   </div>
+  </div>
+
+  <form class="a-dok" id="a-form" autocomplete="off">
+   <label class="gizli" for="a-giris">ARLO'ya yaz</label>
+   <input id="a-giris" type="text" placeholder="ARLO'ya yaz: bugün ne var?" maxlength="80">
+   <button type="submit" class="a-gonder" aria-label="Gönder"><i></i></button>
+   <div class="a-kisa"><button type="button" data-soru="Bugün ne var?">Bugün</button><button type="button" data-soru="Hava nasıl?">Hava</button><button type="button" data-soru="Bir şarkı aç">Müzik</button></div>
+  </form>
  </section>
- <section class="kutu"><h2>Haftalık hedef</h2>
-  <div class="halka-ilerleme" data-yazi="%60" role="img" aria-label="Haftalık hedefin yüzde 60'ı tamam"></div>
-  <p class="kucuk">5 günden 3'ü tamam</p>
+
+ <!-- 2. OFICE: şirket merkezi -->
+ <section class="ekran ofice" id="ofice" role="tabpanel" aria-labelledby="t-ofice" hidden>
+  <a class="of-kart" href="ofice.html">
+   <span class="of-gorsel"><img src="/img/evren/ofice-merkez.webp" srcset="/img/evren/ofice-merkez-k.webp 800w, /img/evren/ofice-merkez.webp 1360w" sizes="(max-width: 820px) 92vw, 760px" width="1360" height="860" loading="lazy" decoding="async" alt="OFICE örnek görünümü: ARLEUN yörüngesi, merkezde şirket, çevresinde yönetim, departmanlar ve projeler"></span>
+   <span class="of-metin">
+    <span class="of-ust">ARLEUN · OFICE</span>
+    <span class="of-bas">Şirketin <em>merkezi</em></span>
+    <span class="of-yazi">Yönetim, departmanlar ve projeler tek ekranda. Genel Müdür'le yazışma ve günlük raporlar da içinde.</span>
+    <span class="of-dugme">OFICE örneğini aç</span>
+   </span>
+  </a>
+  <p class="soluk kucuk of-not">Örnek görünüm: içindeki durumlar ve görevler uydurmadır.</p>
  </section>
- <section class="kutu"><h2>Hızlı bağlantılar</h2>
-  <div class="baglantilar"><span>Takvim</span><span>Notlar</span><span>Müzik</span><span>Hava</span></div>
- </section>
-</div>
 </main>
 </body>
 </html>

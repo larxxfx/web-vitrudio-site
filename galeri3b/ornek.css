@@ -1,0 +1,8 @@
+/* Yalnız ornek/galeri.html */
+.g3b-ornek{flex:1;display:flex;flex-direction:column;background:#1C060C}
+.g3b-ust{display:flex;align-items:end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;padding:clamp(18px,3vh,32px) max(20px,env(safe-area-inset-left)) clamp(16px,2.4vh,24px)}
+.g3b-ust h1{color:#FFFDF8;font-size:clamp(2.1rem,4.6vw,3.4rem);text-wrap:balance}
+.g3b-ust p{color:#E4D6C6;max-width:44ch;font-size:1.02rem}
+.g3b-ornek .g3b{flex:1;display:flex;flex-direction:column}
+.g3b-ornek .g3b-sahne:not(.g3b-tam){flex:1 0 430px;height:auto;max-height:max(430px,86vh)}
+@media(max-width:700px){.g3b-ornek .g3b-sahne:not(.g3b-tam){flex-basis:70svh}}

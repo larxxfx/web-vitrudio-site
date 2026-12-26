@@ -1,0 +1,10 @@
+{
+  // VİTRUDİO Academy: ayrı bir Cloudflare Workers projesi. Kök klasörü "academy" olarak ayarlanır, bu klasördeki dosyalar derlenmeden yayınlanır.
+  // Alan adı bilerek burada yazmıyor; onaydan sonra Cloudflare panelinden bağlanır.
+  "name": "vitrudio-academy",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

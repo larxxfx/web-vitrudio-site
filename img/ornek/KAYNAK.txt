@@ -1,0 +1,3 @@
+Örnek sayfaların görselleri
+
+panel/ev-acik, ev-kapali: VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi, betikleri kaynak/ornek-panel içinde. Hazır model, doku ya da yapay zekâ görseli yok.

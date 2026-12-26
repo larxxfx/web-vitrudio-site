@@ -2,33 +2,99 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Düğün ve davet sitesi · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa. İçerik uydurmadır.">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: mühürlü zarftan açılan davetiye, geri sayım, program, takvime ekleme ve WhatsApp ile katılım bildirimi. İsimler ve yer uydurmadır.">
+<meta name="theme-color" content="#F8F4EC">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornek.css?v=17">
-<script src="ornek.js?v=17" defer></script>
+<link rel="stylesheet" href="ornek.css?v=23">
+<link rel="stylesheet" href="davet.css?v=23">
+<script src="davet.js?v=23" defer></script>
 </head>
-<body class="davet">
+<body class="d-sayfa">
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20D%C3%BC%C4%9F%C3%BCn%20ve%20davet%20sitesi%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
-<main class="sahne">
-<div class="kart">
- <p class="ust">Düğünümüze davetlisiniz</p>
- <h1>Deniz <span class="ve">&amp;</span> Arda</h1>
- <p class="tarih">Cumartesi, 12 Haziran · 19.00</p>
- <ul class="program">
-  <li><b>Karşılama</b><span>19.00</span></li>
-  <li><b>Nikâh</b><span>19.45</span></li>
-  <li><b>Yemek</b><span>20.30</span></li>
-  <li><b>İlk dans</b><span>22.00</span></li>
- </ul>
- <p class="yer">Örnek Bahçe, Örnek Mahallesi</p>
- <span class="dugme" role="img" aria-label="Yol tarifi düğmesi, örnekte çalışmaz">Yol tarifi al</span>
-</div>
+<main class="d-sahne">
+
+ <section class="zarf-alan" aria-label="Davetiye zarfı">
+  <p class="ust">Size bir davetiye var</p>
+  <button class="zarf" id="zarf" type="button" aria-expanded="false" aria-controls="davetiye">
+   <span class="gizli">Zarfı açıp davetiyeyi gör</span>
+   <span class="z-arka" aria-hidden="true"></span>
+   <span class="z-kart" aria-hidden="true"><em>Deniz</em><i>&amp;</i><em>Arda</em></span>
+   <span class="z-on" aria-hidden="true"></span>
+   <span class="z-kapak" aria-hidden="true"></span>
+   <span class="muhur" aria-hidden="true">D<i>&amp;</i>A</span>
+  </button>
+  <p class="ipucu">Mühre dokunun</p>
+ </section>
+
+ <article class="davetiye" id="davetiye" tabindex="-1" hidden>
+  <header class="d-bas">
+   <p class="ust">Evleniyoruz</p>
+   <h1>Deniz <span class="ve">&amp;</span> Arda</h1>
+   <p class="d-tarih">Cumartesi, 12 Haziran 2027 · 19.00</p>
+  </header>
+
+  <div class="sayac" id="sayac" role="timer" aria-label="Düğüne kalan süre">
+   <div><b data-s="g">0</b><span>gün</span></div>
+   <div><b data-s="s">0</b><span>saat</span></div>
+   <div><b data-s="d">0</b><span>dakika</span></div>
+   <div><b data-s="n">0</b><span>saniye</span></div>
+  </div>
+
+  <section class="d-bolum" aria-labelledby="pr-b">
+   <h2 id="pr-b">Program</h2>
+   <ol class="akis-cizgi">
+    <li><time>19.00</time><div><b>Karşılama</b><span>Bahçede ikramlar ve müzik</span></div></li>
+    <li><time>19.45</time><div><b>Nikâh</b><span>Havuz başındaki çardakta</span></div></li>
+    <li><time>20.30</time><div><b>Yemek</b><span>Uzun masalarda akşam yemeği</span></div></li>
+    <li><time>22.00</time><div><b>İlk dans</b><span>Ardından gece boyunca dans</span></div></li>
+   </ol>
+  </section>
+
+  <section class="d-bolum yer" aria-labelledby="yer-b">
+   <h2 id="yer-b">Yer</h2>
+   <p class="d-adres">Örnek Bahçe<br><span>Örnek Mahallesi, Örnek Sokak No: 1</span></p>
+   <div class="d-dugmeler">
+    <button class="dugme" type="button" id="takvim">Takvime ekle</button>
+    <button class="dugme hafif" type="button" id="yol" aria-describedby="yol-not">Yol tarifi al</button>
+   </div>
+   <p class="d-not" id="yol-not" hidden>Örnekte yol tarifi açılmaz; gerçek sitede bu düğme haritada mekânı gösterir.</p>
+  </section>
+
+  <section class="d-bolum katil" aria-labelledby="lcv-b">
+   <h2 id="lcv-b">Katılım</h2>
+   <p class="d-alt">Lütfen 1 Haziran'a kadar haber verin.</p>
+   <form id="lcv" novalidate>
+    <label class="alan"><span>Adınız</span><input type="text" id="lcv-ad" name="ad" autocomplete="name" maxlength="60" placeholder="Adınız ve soyadınız"></label>
+    <fieldset class="secim">
+     <legend>Geliyor musunuz?</legend>
+     <label><input type="radio" name="gel" value="evet" checked><span>Geliyorum</span></label>
+     <label><input type="radio" name="gel" value="hayir"><span>Gelemiyorum</span></label>
+    </fieldset>
+    <div class="kisi" id="kisi-alan">
+     <span id="kisi-et">Kaç kişi?</span>
+     <div class="adim" role="group" aria-labelledby="kisi-et">
+      <button type="button" class="ok" data-kisi="-1" aria-label="Bir kişi azalt">−</button>
+      <output id="kisi" aria-live="polite">2</output>
+      <button type="button" class="ok" data-kisi="1" aria-label="Bir kişi ekle">+</button>
+     </div>
+    </div>
+    <button class="dugme genis" type="submit">WhatsApp'tan bildir</button>
+   </form>
+   <div class="onizleme" id="onizleme" hidden>
+    <p class="ust">Gidecek mesaj</p>
+    <p class="mesaj" id="mesaj"></p>
+    <p class="d-not">Örnekte mesaj gönderilmez. Gerçek sitede bu düğme mesajı çiftin WhatsApp'ına hazır olarak açar.</p>
+   </div>
+  </section>
+
+  <p class="d-son">Sizi aramızda görmek bizi çok mutlu eder.</p>
+ </article>
 </main>
 </body>
 </html>
