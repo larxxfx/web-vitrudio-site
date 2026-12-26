@@ -419,7 +419,12 @@
 "/gallery#salon-1": {
 "x": 2126,
 "y": 1367,
-"kare": "K7"
+"kare": "K7",
+"yazi": [
+2105,
+1376,
+"end"
+]
 },
 "/gallery#salon-2": {
 "x": 2498,

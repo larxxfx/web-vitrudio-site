@@ -1,6 +1,6 @@
 """Bilgi Atlası'nın haritasını hesaplar: kabartma görseli, eş yükselti çizgileri, bölge sınırları, tepeler ve okuma rotaları.
 
-  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow)
+  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow); --veri görselleri yeniden çizmez
 
 Ne zaman: yeni rehber, deney, araç ya da yazı eklenince; veri/atlas.json içinde bölge yeri değişince. Ardından kaynak/evren/uret.py.
 Her tepe gerçek bir içeriktir, yüksekliği sayfadaki kelime sayısından gelir. Kabartma bu yükseklik alanının kuzeybatıdan
@@ -117,7 +117,8 @@ def bulanik(a, r):
 
 def adlandir(tepeler, engeller, punto):
     dolu = list(engeller) + [(t["x"] - 14, t["y"] - 18, t["x"] + 14, t["y"] + 12) for t in tepeler]
-    for t in sorted(tepeler, key=lambda t: -t["kelime"]):
+    rota = {a for y in V.rotalar() for a in y}   # rotadaki içerik adını önce alır
+    for t in sorted(tepeler, key=lambda t: (t["yol"] not in rota, -t["kelime"])):
         g = len(t["harita"]) * punto * .44 + 6; x, y = t["x"], t["y"]
         for ax, ay, h in ((x + 21, y + 9, "start"), (x - 21, y + 9, "end"), (x, y - 27, "middle"), (x, y + 40, "middle"), (x + 18, y - 15, "start"), (x + 18, y + 33, "start"), (x - 18, y - 15, "end"), (x - 18, y + 33, "end")):
             x0 = ax if h == "start" else ax - g if h == "end" else ax - g / 2; k = (x0 - 3, ay - punto * .74, x0 + g + 3, ay + punto * .26)
@@ -171,11 +172,11 @@ def main():
         for i, (x, y) in zip(U, yerlestir(b, U)): T.append({**i, "x": x, "y": y, "r": n})
     X, YY = np.meshgrid(np.arange(G) * O, np.arange(Y) * O); A = arazi(X, YY, B, T, O); D, S, kara, _, Z = A[:5]; R = D.argmin(0)
     os.makedirs(os.path.join(V.AKOK, "img/atlas"), exist_ok=True)
-    for ad, isik in {"kabartma": KUZEYBATI, "kabartma-dogu": KUZEYDOGU}.items():   # ikinci ışık, imleç hareket edince araya girer
+    for ad, isik in {} if "--veri" in sys.argv else {"kabartma": KUZEYBATI, "kabartma-dogu": KUZEYDOGU}.items():   # ikinci ışık, imleç hareket edince araya girer
         im = renk(A, isik)
         im.save(os.path.join(V.AKOK, f"img/atlas/{ad}.webp"), quality=80, method=6)
         im.resize((1200, 675), Image.LANCZOS).save(os.path.join(V.AKOK, f"img/atlas/{ad}-k.webp"), quality=78, method=6)
-    if "--taslak" not in sys.argv:
+    if not {"--taslak", "--veri"} & set(sys.argv):
         with Pool() as h: h.map(pafta, [(B, T, t) for t in T if t["bolge"] in ("deney", "arac")])
     # ---- Çizgiler
     q = round(5 / O); z = bulanik(Z, 4 / O)[::q, ::q]; r = R[::q, ::q]; a = O * q; C = {b["id"]: {"i": "", "a": ""} for b in B}; ids = [b["id"] for b in B]
