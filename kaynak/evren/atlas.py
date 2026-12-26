@@ -127,7 +127,8 @@ def acilis(BL, L):
  </section>'''
 
 # ---------------------------------------------------------------- 1c. Kampüs açılışı (26 Aralık 2026, Emir'in seçtiği "Campus" tasarımı ve gönderdiği görsel; acilis() kullanılmıyor ama silinmedi)
-# Her bölüm görseldeki bir binada. Değerler görselin yüzdesi: bina alanı (x, y, en, boy), tabelanın yeri (x, y, hiza) ve çizginin bittiği nokta.
+# Her bölüm görseldeki bir binada. Sitenin güvenlik başlığı satır içi stile izin vermez; bu yüzden yerler kampus.css'te de yazılı, birini değiştirirseniz ötekini de değiştirin.
+# Değerler görselin yüzdesi: bina alanı (x, y, en, boy), tabelanın yeri (x, y, hiza) ve çizginin bittiği nokta.
 KP_BINA = {
     "rehber": {"alan": (46, 20, 14, 34), "tabela": (53, 6, "ust"), "uc": (53, 21), "tel": (53, 12), "satir": "kubbeli ana bina"},
     "arac":   {"alan": (77.5, 26, 15, 14), "tabela": (85, 11, "ust"), "uc": (85, 27), "tel": (77, 21), "satir": "arka sağdaki kütüphane"},
@@ -144,9 +145,9 @@ def kampus(BL, L):
     bina = cizgi = tabela = ""
     for b in acik:
         d = KP_BINA[b["id"]]; x, y, w, h = d["alan"]; tx, ty, hz = d["tabela"]; ux, uy = d["uc"]; px, py = d["tel"]
-        bina += f'<a class="kp-bina {b["id"]}" href="{b["yol"]}" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" tabindex="-1" aria-hidden="true"></a>'
+        bina += f'<a class="kp-bina {b["id"]}" href="{b["yol"]}" tabindex="-1" aria-hidden="true"></a>'
         cizgi += f'<line class="{b["id"]}" x1="{tx}" y1="{round(ty + (KP_TABELA if hz == "ust" else -KP_TABELA), 1)}" x2="{ux}" y2="{uy}"/><line class="uc {b["id"]}" x1="{ux}" y1="{uy}" x2="{ux + .01}" y2="{uy}"/>'
-        tabela += (f'<li class="kp-t {b["id"]} {hz}" style="--x:{tx}%;--y:{ty}%;--px:{px}%;--py:{py}%"><a href="{b["yol"]}">'
+        tabela += (f'<li class="kp-t {b["id"]} {hz}"><a href="{b["yol"]}">'
                    f'<b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {KP_ALT[b["id"]]}</span></a></li>')
     return f'''<section class="kp" aria-labelledby="dz-bas">
   <div class="kp-ust">
