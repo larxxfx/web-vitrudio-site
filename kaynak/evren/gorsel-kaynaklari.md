@@ -22,4 +22,4 @@ Gerçek görseli olmayan projede yalnızca adı yazar; sahte ekran üretilmez.
 | img/evren/cizhocam-tablo.webp | /experiments/isareti-kod-koyar | Uygulamadaki örnek çözümün ekranı | cizhocam.roveta.workers.dev, 24 Aralık 2026 | Bizim |
 | img/evren/paylas-experiments.jpg ve sayfalardaki grafikler | /experiments | Kendi ölçümlerimizden çizildi | veri/deneyler.json, bolumler_ek.py | Bizim |
 | img/evren/paylas-*.jpg | paylaşım görselleri | Yukarıdaki ekranlar, düz renk zemin (paylas.js üretir) | Kendi projelerimiz | Bizim |
-
+| academy/img/atlas/*.webp | Academy ana sayfasındaki harita ve araç kapakları | kaynak/atlas/kabartma.py ile hesaplandı; yapay zekâ ya da stok görsel değildir | Kendi hesabımız, 26 Aralık 2026 | Bizim |
