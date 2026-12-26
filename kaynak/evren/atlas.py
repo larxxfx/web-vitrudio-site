@@ -49,7 +49,7 @@ def harita(BL, L, H):
         if not t: continue
         ad = f'<text x="{t["yazi"][0]}" y="{t["yazi"][1]}"{"" if t["yazi"][2] == "start" else f" text-anchor=\"{t["yazi"][2]}\""}>{k(i["harita"])}</text>' if "yazi" in t else ""
         ek = f'{i["eser"]} eser' if i["bolge"] == "lab" else f"{dakika(i)} dk okuma"
-        tepe += f'<a class="tp {i["bolge"]}" href="{i["yol"]}" tabindex="-1" data-b="{i["bolge"]}" data-ad="{k(i["ad"])}, {ek}"><circle cx="{t["x"]}" cy="{t["y"]}" r="30"/><path d="M{t["x"]} {t["y"] - 14}l11 20h-22z"/>{ad}</a>'
+        tepe += f'<a class="tp {i["bolge"]}" href="{i["yol"]}" tabindex="-1" data-b="{i["bolge"]}" data-ad="{k(i["ad"])}{"" if i["ad"][-1] in "?!" else ","} {ek}"><circle cx="{t["x"]}" cy="{t["y"]}" r="30"/><path d="M{t["x"]} {t["y"] - 14}l11 20h-22z"/>{ad}</a>'
     harf = "".join(f'<text x="{n * 200 + 100}" y="1788">{h}</text>' for n, h in enumerate("ABCDEFGHIJKLMNOP") if n > 5) + "".join(f'<text x="3184" y="{n * 200 + 108}">{n + 1}</text>' for n in range(9))
     pusula = '<g class="pusula" transform="translate(3010 196)"><circle r="62"/><path d="M0-92 11-11 92 0 11 11 0 92-11 11-92 0-11-11z"/><path class="d" d="M0-92 11-11 0 0zM92 0 11 11 0 0zM0 92-11 11 0 0zM-92 0-11-11 0 0z"/><text y="-104">K</text><text y="128">G</text><text x="114" y="10">D</text><text x="-114" y="10">B</text></g>'
     ks = V.kapali()
@@ -62,7 +62,7 @@ def harita(BL, L, H):
             bilgi += f'''
     <div class="bilgi" data-bilgi="{b["id"]}"><h2><span>{b["no"]}</span>{k(b["tr"])}</h2><p>{KAPALI}</p></div>'''; continue
         U_ = [i for i in L if i["bolge"] == b["id"]]; en = max(U_, key=lambda i: i["kelime"])
-        sat = f"En yüksek tepe: {en['ad']}, {dakika(en)} dk okuma" if b["id"] != "lab" else f"{sum(i['eser'] for i in U_)} eser, {len(U_)} salon"
+        sat = f"En yüksek tepe: {en['ad']}{'' if en['ad'][-1] in '?!' else ','} {dakika(en)} dk okuma" if b["id"] != "lab" else f"{sum(i['eser'] for i in U_)} eser, {len(U_)} salon"
         bilgi += f'''
     <div class="bilgi" data-bilgi="{b["id"]}"><h2><span>{b["no"]}</span>{k(b["tr"])}</h2><p id="b-{b["id"]}">{k(b["yazi"])}</p><p class="tepe" data-tepe>{k(sat)}</p><a class="link" href="{b["yol"]}" tabindex="-1">{AC[b["id"]]}</a></div>'''
     n = sum(v for b, v in say.items() if b != "lab")
