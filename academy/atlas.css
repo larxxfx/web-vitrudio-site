@@ -22,7 +22,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .hr-ara{position:relative;display:flex;align-items:center;margin-top:clamp(16px,2.8vh,28px);border:1px solid rgba(195,161,109,.62);border-radius:99px;background:rgba(50,25,34,.72);transition:border-color .2s,background .2s}
 .hr-ara:focus-within{border-color:var(--krem);background:var(--g1);outline:2px solid var(--parlak);outline-offset:2px}
 .hr-ara > svg{flex:none;width:20px;height:20px;margin-left:18px;fill:none;stroke:var(--altin);stroke-width:1.6;stroke-linecap:round}
-.hr-ara input{flex:1;min-width:0;min-height:50px;padding:0 14px 0 12px;border:0;background:none;color:var(--krem);font:400 1rem/1.4 var(--sans);-webkit-appearance:none;appearance:none}
+.hr-ara input{flex:1;min-width:0;min-height:50px;padding:0 6px 0 12px;border:0;background:none;color:var(--krem);font:400 1rem/1.4 var(--sans);-webkit-appearance:none;appearance:none}
 .hr-ara input::placeholder{color:var(--sonuk);opacity:1}
 .hr-ara input:focus{outline:0}
 .hr-ara input::-webkit-search-cancel-button{-webkit-appearance:none;width:16px;height:16px;background:linear-gradient(45deg,transparent 46%,#C7B1A3 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#C7B1A3 46% 54%,transparent 54%);cursor:pointer}
@@ -67,7 +67,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .bolgeler li{position:absolute;transform:translate(-50%,-50%)}
 /* Yerler veri/atlas.json içindeki etiket noktalarıdır (x/3200, y/1800). */
 .bolgeler .rehber{left:51.875%;top:43.889%}.bolgeler .deney{left:65.938%;top:23.889%}.bolgeler .arac{left:85.938%;top:42.222%}.bolgeler .yazi{left:53.125%;top:76.111%}.bolgeler .lab{left:77.188%;top:76.111%}
-.bolgeler a{display:flex;flex-direction:column;align-items:center;padding:8px 14px;text-align:center;border-radius:6px;text-shadow:0 0 10px #1A060B,0 0 3px #1A060B}
+.bolgeler :is(a,.yer){display:flex;flex-direction:column;align-items:center;padding:8px 14px;text-align:center;border-radius:6px;text-shadow:0 0 10px #1A060B,0 0 3px #1A060B}
 .bolgeler .no{font-size:max(13px,1.02cqw);line-height:1.2;color:#DDBE8B}.bolgeler .no i{font-family:var(--serif);font-size:1.12em}
 .bolgeler b{font-family:var(--serif);font-weight:400;font-size:max(16px,2.24cqw);line-height:1.12;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:#FBF3E8}
 .bolgeler .say{margin-top:.4em;padding:.22em .9em .28em;border:1px solid rgba(217,183,126,.7);border-radius:99px;font-size:max(12px,.92cqw);line-height:1.3;color:var(--krem);background:rgba(26,6,11,.62);white-space:nowrap;transition:background .2s,color .2s}
@@ -79,19 +79,23 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .hr .yz .etkin{fill-opacity:.1}
 .hr.secili .rt path{stroke-opacity:.3}
 .bolgeler li{transition:opacity .3s}.hr.secili .bolgeler li:not(.etkin){opacity:.62}
-.bolgeler .etkin .say{background:var(--krem);color:#321922}
+.bolgeler .etkin .say{background:var(--krem);color:#321922;text-shadow:none}
+/* Kapalı bölge: arazisi durur, üstü örtülüdür, bağlantısı yoktur */
+.yz .kapali{fill:#21080D;fill-opacity:.62}.hr .yz .kapali.etkin{fill:#21080D;fill-opacity:.5}
+.bolgeler .kapali{cursor:default}.bolgeler .kapali b{color:#D9C6B6}.bolgeler .kapali .say{border-style:dashed}
 
 @media(min-width:1000px){
  .kt{translate:var(--x1,0) var(--y1,0)}.tepeler{translate:var(--x2,0) var(--y2,0)}.at-sahne > nav{translate:var(--x3,0) var(--y3,0)}
 }
 @media(hover:hover) and (pointer:fine){.tp{pointer-events:all;cursor:pointer}.tp:hover path{fill:#F4CF8C}.tp:hover text{fill:#fff}}
+@media(min-width:1000px) and (max-width:1279.98px){.hr-ara input{font-size:.94rem}.hr-ara > svg{margin-left:14px}}
 @media(min-width:1000px) and (max-height:700px){.lejant li:nth-child(2){display:none}}
 
 /* Açılış: kıyı ve sınırlar bir kez çizilir, sonra adlar gelir */
 @media(prefers-reduced-motion:no-preference){
  .ky,.sn:not(.alt){stroke-dasharray:1;animation:at-ciz 1.9s cubic-bezier(.5,0,.15,1) both}.sn:not(.alt){animation-delay:.5s}
  .yk,.dn{animation:at-gel 1.2s .35s both}.rt{animation:at-gel .9s 1.6s both}.tepeler{animation:at-gel .8s 1.1s both}
- .bolgeler a{animation:at-in .8s var(--yay) both}.bolgeler .deney a{animation-delay:.35s}.bolgeler .rehber a{animation-delay:.5s}.bolgeler .arac a{animation-delay:.6s}.bolgeler .yazi a{animation-delay:.75s}.bolgeler .lab a{animation-delay:.85s}
+ .bolgeler :is(a,.yer){animation:at-in .8s var(--yay) both}.bolgeler .deney :is(a,.yer){animation-delay:.35s}.bolgeler .rehber a{animation-delay:.5s}.bolgeler .arac a{animation-delay:.6s}.bolgeler .yazi a{animation-delay:.75s}.bolgeler .lab a{animation-delay:.85s}
 }
 @keyframes at-ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes at-gel{from{opacity:0}}
@@ -102,14 +106,14 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
  .hr{height:auto;overflow:clip;display:grid}
  .hr-yazi{display:contents}
  .hr-yazi > *{margin-inline:22px}
- .hr h1{margin-top:clamp(26px,6vw,54px);font-size:clamp(3rem,12.6vw,6.2rem);max-width:9ch}
+ .hr h1{margin:clamp(26px,6vw,54px) 22px 0;font-size:clamp(3rem,12.6vw,6.2rem);max-width:9ch}
  .hr-ozet{max-width:56ch}.hr-ara{max-width:560px}.hr-ara,.hr-ozet{width:auto}
  .hr-sayac{min-height:0}.hr-sayac:empty{display:none}
  .hr-harita{position:relative;inset:auto;order:1;margin-top:18px;height:calc(160vw*9/16*.965);max-height:none;overflow:clip}
  .at-sahne{top:-1.5vw;right:auto;left:-60vw;width:161.5vw;transform:none}
  .hr-panel{order:2;margin-block:16px 30px}
  .bolgeler b{font-size:clamp(15px,3.6vw,30px);letter-spacing:.05em}.bolgeler .say{font-size:clamp(12px,1.9vw,16px)}.bolgeler .no{font-size:clamp(12px,1.9vw,17px)}
- .bolgeler a{padding:10px 8px}
+ .bolgeler :is(a,.yer){padding:10px 8px}
  .tp text{font-size:29px}
  .kareler{display:none}
 }
@@ -131,7 +135,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .ix article::before{content:attr(data-kare);position:absolute;top:0;left:0;right:0;border-top:1px solid var(--altin);padding-top:5px;font:400 .95rem/1 var(--serif);color:var(--altin);text-align:right;font-variant-numeric:lining-nums}
 .ix article::after{content:"";position:absolute;left:0;top:-5px;width:1px;height:11px;background:var(--altin)}
 .ix h3{font-size:clamp(2.3rem,4vw,3.7rem);line-height:.98;letter-spacing:-.015em}
-.ix h3 a{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;padding-block:6px}
+.ix h3 a,.ix .kapali h3{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;padding-block:6px}
 .ix h3 .no{font-size:.42em;letter-spacing:0;translate:0 -.9em}.ix h3 i{font-size:.44em;letter-spacing:0;color:var(--sonuk)}
 .ix h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}.ix h3 .no,.ix h3 i{text-decoration:none}
 .ix-yazi{margin-top:10px;max-width:46ch;line-height:1.52;color:var(--metin);text-wrap:pretty}
@@ -147,6 +151,7 @@ html:has(body.atlas){background:#21080D;scrollbar-color:#6B4A3B #21080D}
 .ix-rehber .ix-foto{grid-column:1/-1;aspect-ratio:16/10}
 .ix-rehber > div{grid-column:2/-1;position:relative;margin-top:-54px;padding:26px 0 0 clamp(20px,2.4vw,34px);background:var(--g0)}
 .ix-deney{grid-column:9/-1;margin-top:clamp(60px,11vw,170px)}
+.ix-deney.kapali{border-bottom:1px solid var(--hat);padding-bottom:26px}
 .ix-sayilar a{display:grid;grid-template-columns:minmax(0,6.2em) minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0 13px;border-top:1px solid var(--hat)}
 .ix-sayilar b{font-family:var(--serif);font-weight:400;font-size:1.72rem;line-height:1;white-space:nowrap;color:var(--parlak);font-variant-numeric:lining-nums}
 .ix-sayilar span{line-height:1.32;color:var(--krem)}.ix-sayilar small{display:block;margin-top:3px;font-size:.86rem;color:var(--sonuk)}
