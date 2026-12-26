@@ -499,7 +499,6 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .yan-dugme:hover{background:color-mix(in srgb,var(--altin) 18%,transparent)}
 @media(min-width:600px){.yan-dugme{display:inline-flex}}
 @media(max-width:1164px){.egitim{padding-inline:22px}}
- background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 18%,rgba(255,255,255,.09) 38%,transparent 62%,rgba(0,0,0,.3)),linear-gradient(var(--c),var(--c)) 0 10px/100% 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 13px/100% 1px no-repeat,var(--s)}
 /* Eğitim alın kartı (26 Aralık 2026): solda yazı, sağda Academy bölümlerinin yelpaze gibi açılan kapakları. */
 .eg-kart{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,3vw,48px);padding:clamp(30px,4.4vw,64px);overflow:hidden;border-radius:32px;color:#E4D6C6;
  background:radial-gradient(70% 90% at 100% 0%,rgba(216,183,124,.16),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(122,26,48,.5),transparent 70%),#22060E;
