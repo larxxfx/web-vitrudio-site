@@ -146,9 +146,9 @@
 "y": 294,
 "kare": "J2",
 "yazi": [
-1816,
+1858,
 303,
-"end"
+"start"
 ]
 },
 "/experiments/eminim-diyen-model": {
@@ -274,7 +274,12 @@
 "/toolbox/n8n": {
 "x": 2888,
 "y": 658,
-"kare": "O4"
+"kare": "O4",
+"yazi": [
+2888,
+631,
+"middle"
+]
 },
 "/toolbox/workers-ai": {
 "x": 2999,
@@ -341,8 +346,8 @@
 "y": 651,
 "kare": "N4",
 "yazi": [
-2606,
-617,
+2636,
+624,
 "middle"
 ]
 },

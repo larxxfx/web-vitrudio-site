@@ -1,6 +1,6 @@
 """Bilgi Atlası'nın haritasını hesaplar: kabartma görseli, eş yükselti çizgileri, bölge sınırları, tepeler ve okuma rotaları.
 
-  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow); --veri görselleri yeniden çizmez
+  python3 kaynak/atlas/kabartma.py        numpy ve Pillow ister (pip install numpy pillow); --veri görselleri yeniden çizmez, --ad yalnız adları yeniden yerleştirir
 
 Ne zaman: yeni rehber, deney, araç ya da yazı eklenince; veri/atlas.json içinde bölge yeri değişince. Ardından kaynak/evren/uret.py.
 Her tepe gerçek bir içeriktir, yüksekliği sayfadaki kelime sayısından gelir. Kabartma bu yükseklik alanının kuzeybatıdan
@@ -115,7 +115,7 @@ def bulanik(a, r):
         a = (p[2 * n + 1:] - p[:-2 * n - 1] if e == 0 else p[:, 2 * n + 1:] - p[:, :-2 * n - 1]) / (2 * n + 1)
     return a
 
-def engel(B): return [(b["etiket"][0] - len(b["tr"]) * 24, b["etiket"][1] - 128, b["etiket"][0] + len(b["tr"]) * 24, b["etiket"][1] + 108) for b in B]   # bölge adının kapladığı yer
+def engel(B): return [(b["etiket"][0] - len(b["tr"]) * 24, b["etiket"][1] - 110, b["etiket"][0] + len(b["tr"]) * 24, b["etiket"][1] + 108) for b in B]   # bölge adının kapladığı yer
 
 def yalniz_ad():
     """--ad: araziye dokunmadan tepe adlarını yeniden yerleştirir."""
