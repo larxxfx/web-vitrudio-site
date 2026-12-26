@@ -11,7 +11,7 @@
 .kp-3b .kp-t.arac{--x:75.4%;--y:38.6%}
 .kp-3b .kp-t.yazi{--x:87.5%;--y:52.4%}
 .kp-3b .kp-t.lab{--x:9.5%;--y:49%}
-.kp-3b .kp-t,.kp-3b .kp-t.alt{left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:calc(26px + var(--k,0px));transition:opacity .3s}
+.kp-3b .kp-t,.kp-3b .kp-t.alt{background:none;left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:calc(26px + var(--k,0px));transition:opacity .3s}
 .kp-3b .kp-t::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:calc(26px + var(--k,0px));background:var(--altin);opacity:.8}
 .kp-3b .kp-t.on a{border-color:var(--parlak);background:rgba(43,10,16,.97)}
 .kp-kap{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .9s}

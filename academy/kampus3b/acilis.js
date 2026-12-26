@@ -1,7 +1,7 @@
 /* Academy ana sayfasındaki 3B kampüs. Sayfa önce sabit görselle açılır; cihaz uygunsa sahne sonra, sayfa boştayken yüklenir.
    Tabelalar sayfanın kendi bağlantılarıdır; sahne açılınca binaların üstünde gezinirler. Bir şey ters giderse sabit görsel kalır. */
 const sahne = document.querySelector(".kp-3b .kp-sahne"), li = {}, GIT = { rehber: "Rehberlere girin", arac: "Araçlara girin", yazi: "Dergiye girin", lab: "Galeriye girin" };
-const BOYUT = {"agac-k.webp":266970,"agac.webp":743032,"desen.webp":21206,"ince.bin":120894,"isik-k.webp":102982,"isik.webp":360320,"kampus.bin":566348,"logo.webp":7898,"zemin-k.webp":49538,"zemin.webp":178242}, SURUM = "2db59d8a", mm = (q) => matchMedia(q).matches, kok = new URL("./", import.meta.url).href;
+const BOYUT = {"agac-k.webp":266970,"agac.webp":743032,"desen.webp":21206,"ince.bin":120894,"isik-k.webp":102982,"isik.webp":360320,"kampus.bin":566348,"logo.webp":7898,"zemin-k.webp":49538,"zemin.webp":178242}, SURUM = "c8aed398", mm = (q) => matchMedia(q).matches, kok = new URL("./", import.meta.url).href;
 if (sahne) for (const l of sahne.querySelectorAll(".kp-t")) for (const b in GIT) if (l.classList.contains(b)) li[b] = l;
 
 function uygun() {
