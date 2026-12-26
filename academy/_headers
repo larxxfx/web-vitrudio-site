@@ -28,5 +28,7 @@
 # Bu klasörlerdeki görseller aynı adla değişmez; yenisi yeni adla konur. Bir gün yeniden sorulmadan açılır.
 /img/evren/*
   Cache-Control: public, max-age=86400
+/img/atlas/*
+  Cache-Control: public, max-age=86400
 /img/cs/*
   Cache-Control: public, max-age=86400

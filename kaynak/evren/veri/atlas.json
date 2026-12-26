@@ -1,0 +1,185 @@
+{
+ "aciklama": "Academy ana sayfasındaki Bilgi Atlası. Bölgelerin yeri, adı ve yazısı burada. Yeni içerik eklenince ya da bölge oynatılınca: python3 kaynak/atlas/kabartma.py, ardından uret.py. Harita 3200x1800 birimdir; merkez ve yaricap bölgenin yeri, etiket bölge adının ortası (atlas.css'teki yerle aynı olmalı). adlar: tepenin haritadaki kısa adı.",
+ "bolgeler": [
+  {
+   "id": "rehber",
+   "no": "01",
+   "ad": "Guides",
+   "tr": "Rehberler",
+   "yol": "/content-studio",
+   "birim": "rehber",
+   "merkez": [
+    1690,
+    770
+   ],
+   "yaricap": [
+    330,
+    300
+   ],
+   "etiket": [
+    1660,
+    790
+   ],
+   "yazi": "Yapay zekâyı, tasarımı ve üretimi baştan sona anlatan rehberler. Beş seri, her biri uygulanabilir."
+  },
+  {
+   "id": "deney",
+   "no": "02",
+   "ad": "Experiments",
+   "tr": "Deneyler",
+   "yol": "/experiments",
+   "birim": "deney",
+   "merkez": [
+    2120,
+    400
+   ],
+   "yaricap": [
+    400,
+    250
+   ],
+   "etiket": [
+    2110,
+    430
+   ],
+   "yazi": "Kendi projelerimizde yaptığımız, kaydı duran ölçümler. Yanlış çıkanlar da burada."
+  },
+  {
+   "id": "arac",
+   "no": "03",
+   "ad": "AI Tools",
+   "tr": "AI Araçları",
+   "yol": "/toolbox",
+   "birim": "araç",
+   "merkez": [
+    2760,
+    740
+   ],
+   "yaricap": [
+    330,
+    330
+   ],
+   "etiket": [
+    2750,
+    760
+   ],
+   "yazi": "Hangi iş için hangi araç? Ne işe yaradıkları, nerede zorlandıkları ve hazır birer örnek."
+  },
+  {
+   "id": "yazi",
+   "no": "04",
+   "ad": "Journal",
+   "tr": "Dergi",
+   "yol": "/journal",
+   "birim": "yazı",
+   "merkez": [
+    1690,
+    1360
+   ],
+   "yaricap": [
+    400,
+    250
+   ],
+   "etiket": [
+    1700,
+    1370
+   ],
+   "yazi": "Teknoloji, tasarım ve yapay zekâ üstüne kaynaklı yazılar. Her iddianın kaynağı altında."
+  },
+  {
+   "id": "lab",
+   "no": "05",
+   "ad": "Creative Lab",
+   "tr": "3B Galeri",
+   "yol": "/gallery",
+   "birim": "salon",
+   "merkez": [
+    2460,
+    1340
+   ],
+   "yaricap": [
+    400,
+    270
+   ],
+   "etiket": [
+    2470,
+    1370
+   ],
+   "yazi": "İçinde yürünen üç boyutlu müze. Fotoğraf, dijital tasarım ve deneysel işler yedi salonda."
+  }
+ ],
+ "adlar": {
+  "/content-studio/yapay-zeka-tek-basina-yetmez": "Niyet",
+  "/content-studio/bir-web-sitesi-nasil-donusur": "Dönüşüm",
+  "/content-studio/fikirden-yayina-bes-adim": "Beş adım",
+  "/content-studio/hangi-is-icin-hangi-arac": "Araç seçimi",
+  "/content-studio/yapay-zeka-hangi-isleri-degistiriyor": "Değişen işler",
+  "/content-studio/case-de-luevra": "Luevra",
+  "/content-studio/iyi-bir-istem-nasil-yazilir": "İyi istem",
+  "/content-studio/kendi-sitemizin-ilk-hali": "İlk hal",
+  "/content-studio/yapay-zekayla-kod-yazarken": "Altı basamak",
+  "/content-studio/karolivia": "Karolivia",
+  "/content-studio/sitenizi-yapay-zeka-da-okuyor": "Okunan site",
+  "/content-studio/roveta": "Roveta",
+  "/experiments/291-soru": "291 soru",
+  "/experiments/iki-okuma": "İki okuma",
+  "/experiments/reddetmek-yerine-sormak": "Sormak",
+  "/experiments/eminim-diyen-model": "Eminim",
+  "/experiments/isareti-kod-koyar": "İşaret tablosu",
+  "/experiments/genel-mudur": "Genel müdür",
+  "/journal/onay-insanda": "Onay",
+  "/journal/yapay-zeka-icerigini-etiketlemek": "Etiket",
+  "/journal/dort-saniyeden-bire": "Dört saniye",
+  "/journal/isletmeyi-aramada-gostermek": "Aramada",
+  "/journal/bordo-ustunde-okunur-yazi": "Bordo",
+  "/journal/tanitim-sitesinde-guvenlik": "Güvenlik",
+  "/toolbox/workers-ai": "Workers AI",
+  "/toolbox/github-copilot": "Copilot",
+  "/toolbox/gemini-notebook": "Notebook",
+  "/toolbox/adobe-firefly": "Firefly",
+  "/toolbox/google-flow": "Flow",
+  "/gallery#salon-1": "AI sanatı"
+ },
+ "yayin": {
+  "yapay-zeka-tek-basina-yetmez": "2026-12-24",
+  "bir-web-sitesi-nasil-donusur": "2026-12-24",
+  "fikirden-yayina-bes-adim": "2026-12-24",
+  "hangi-is-icin-hangi-arac": "2026-12-24",
+  "yapay-zeka-hangi-isleri-degistiriyor": "2026-12-24",
+  "case-de-luevra": "2026-12-24",
+  "iyi-bir-istem-nasil-yazilir": "2026-12-24",
+  "kendi-sitemizin-ilk-hali": "2026-12-24",
+  "yapay-zekayla-kod-yazarken": "2026-12-24",
+  "karolivia": "2026-12-24",
+  "sitenizi-yapay-zeka-da-okuyor": "2026-12-24",
+  "roveta": "2026-12-24",
+  "claude": "2026-12-24",
+  "chatgpt": "2026-12-24",
+  "gemini": "2026-12-24",
+  "midjourney": "2026-12-24",
+  "adobe-firefly": "2026-12-24",
+  "runway": "2026-12-24",
+  "google-flow": "2026-12-24",
+  "claude-code": "2026-12-24",
+  "github-copilot": "2026-12-24",
+  "n8n": "2026-12-24",
+  "workers-ai": "2026-12-24",
+  "elevenlabs": "2026-12-24",
+  "whisper": "2026-12-24",
+  "figma": "2026-12-24",
+  "blender": "2026-12-24",
+  "perplexity": "2026-12-24",
+  "gemini-notebook": "2026-12-24"
+ },
+ "yayinAciklama": "Rehberlerin ve araç notlarının siteye ilk girdiği gün (depo kaydından). araclar.json'daki tarih kaynakların kontrol günüdür, icerik.json'daki tarih Instagram paylaşımınındır; ikisi de yayın günü değildir.",
+ "one": {
+  "yol": "/experiments/291-soru",
+  "gorsel": "/galeri3b/foto/okuma",
+  "alt": "Karanlıkta ışık alan açık bir kitabın sayfaları",
+  "aciklama": "Öne çıkan araştırma. Başka bir sayfa seçmek için yol ve fotoğrafı değiştirin; başlık, tarih ve süre sayfadan gelir."
+ },
+ "oneYedek": {
+  "yol": "/journal/dort-saniyeden-bire",
+  "gorsel": "/img/evren/dergi-hiz",
+  "aciklama": "Öne çıkan sayfanın bölgesi kapalıysa (deneyler.json, gizli) bu sayfa gösterilir."
+ }
+}
