@@ -273,7 +273,8 @@ def ana_sayfa():
  </picture>
  <canvas aria-hidden="true"></canvas>
  <div class="in cs-acilis-yazi">
-  <h1>İÇERİK STÜDYOSU</h1>
+  <p class="cs-ust">VİTRUDİO Academy</p>
+  <h1>İçerik <em>Stüdyosu</em></h1>
   <div class="cs-acilis-alt">
    <p class="cs-slogan">Fikir. Zekâ. Üretim.</p>
    <p class="cs-tanim">Yapay zekâ, tasarım ve dijital üretimi bir araya getirerek fikirleri etkileyici içeriklere dönüştürüyoruz.</p>

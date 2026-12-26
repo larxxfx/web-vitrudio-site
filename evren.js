@@ -115,6 +115,7 @@
       dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-kat") === kat ? "true" : "false"); });
       if (sayac) sayac.textContent = (q || kat) ? n + " sonuç" : "";
       if (bos) bos.hidden = n > 0;
+      kok.classList.toggle("ariyor", !!(q || kat)); // Academy ana sayfası sonuç listesini yalnızca ararken gösterir
       if (yaz) {
         var u = new URL(location.href);
         q ? u.searchParams.set("ara", ara.value.trim()) : u.searchParams.delete("ara");

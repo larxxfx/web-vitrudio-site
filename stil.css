@@ -498,26 +498,35 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .yan-dugme{display:none;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--altin);color:var(--murekkep);font-weight:500;font-size:.875rem;white-space:nowrap;transition:background .2s}
 .yan-dugme:hover{background:color-mix(in srgb,var(--altin) 18%,transparent)}
 @media(min-width:600px){.yan-dugme{display:inline-flex}}
-.eg-kart{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;padding:0;overflow:hidden;border-radius:14px;background:#2B0811;color:#E4D6C6}
 @media(max-width:1164px){.egitim{padding-inline:22px}}
-.eg-yazi{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,4vw,56px)}
-.eg-yazi b{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,4.6vw,3.9rem);line-height:1;color:var(--fildisi)}
-.eg-yazi > span{margin-top:16px;max-width:34ch;font-size:1.08rem;line-height:1.5}
-.eg-yazi em{margin-top:22px;padding-bottom:4px;border-bottom:1px solid #D8B77C;font-style:normal;font-weight:500;color:#F3E3C6}
-.eg-kart:hover em{color:#fff;border-color:#fff}
-.eg-raf{--y:300px;display:flex;align-items:flex-end;overflow:hidden;padding-top:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
-.eg-sira{display:flex;align-items:flex-end;width:max-content;border-bottom:7px solid #5A1828;animation:eg-kay 80s linear infinite}
-.eg-raf.uyu .eg-sira,.eg-kart:hover .eg-sira{animation-play-state:paused}
-@keyframes eg-kay{to{transform:translateX(-50%)}}
-.eg-sira i{--s:#6B1226;--m:#F6E9D2;--c:rgba(216,183,124,.75);flex:none;width:44px;height:calc(var(--y)*.8);margin-right:2px;padding:22px 0 10px;writing-mode:vertical-rl;display:grid;align-content:center;overflow:hidden;font:400 1.02rem/1.02 var(--serif);text-wrap:balance;color:var(--m);border-radius:2px 2px 0 0;
  background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 18%,rgba(255,255,255,.09) 38%,transparent 62%,rgba(0,0,0,.3)),linear-gradient(var(--c),var(--c)) 0 10px/100% 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 13px/100% 1px no-repeat,var(--s)}
-.eg-sira .b70,.eg-sira .b65{height:calc(var(--y)*.76)}.eg-sira .b85{height:calc(var(--y)*.88)}.eg-sira .b90{height:calc(var(--y)*.94)}.eg-sira .b95,.eg-sira .b100{height:var(--y)}
-.eg-sira .r1{--s:#7E1A30}.eg-sira .r2{--s:#560C1D}.eg-sira .r3{--s:#73233A}
-.eg-sira .deney{--s:#D3B074;--m:#2B0811;--c:rgba(74,10,24,.55)}.eg-sira .deney.r1{--s:#C49E5E}
-.eg-sira .yazi{--s:#EFE4D0;--m:#490A18;--c:rgba(101,13,32,.5)}.eg-sira .yazi.r1{--s:#E4D5BB}
+/* Eğitim alın kartı (26 Aralık 2026): solda yazı, sağda Academy bölümlerinin yelpaze gibi açılan kapakları. */
+.eg-kart{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,3vw,48px);padding:clamp(30px,4.4vw,64px);overflow:hidden;border-radius:32px;color:#E4D6C6;
+ background:radial-gradient(70% 90% at 100% 0%,rgba(216,183,124,.16),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(122,26,48,.5),transparent 70%),#22060E;
+ box-shadow:0 50px 90px -60px rgba(28,6,12,.9),inset 0 0 0 1px rgba(216,183,124,.2)}
+.eg-kart::before{content:"";position:absolute;inset:0;background:url("img/v3/kadife.webp") center/cover;opacity:.1;mix-blend-mode:screen;pointer-events:none}
+.eg-yazi{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.eg-ust{font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#D8B77C}
+.eg-yazi b{margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5.4vw,4.6rem);line-height:.95;color:#FFFDF8}
+.eg-yazi b em{font-style:italic;color:#E9CF9F}
+.eg-yazi > span:not(.eg-ust){margin-top:18px;max-width:34ch;font-size:1.06rem;line-height:1.55}
+.eg-git{display:inline-flex;align-items:center;gap:12px;margin-top:26px;min-height:50px;padding:0 24px;border-radius:999px;background:#F3E3C6;color:#3A0913;font-style:normal;font-weight:500;transition:background .25s,gap .35s var(--yay)}
+.eg-git::after{content:"";width:18px;height:1px;background:currentColor;box-shadow:0 0 0 0 currentColor}
+.eg-kart:hover .eg-git{background:#FFF6E6;gap:16px}
+.eg-kapaklar{position:relative;display:flex;justify-content:center;align-items:center;min-height:clamp(260px,30vw,380px);padding-block:12px}
+.eg-kapak{--r:0deg;--y:0px;position:relative;flex:none;width:clamp(120px,14vw,190px);aspect-ratio:4/5;margin-left:clamp(-46px,-3.6vw,-28px);overflow:hidden;border-radius:18px;background:#12040A;
+ box-shadow:0 30px 50px -26px rgba(0,0,0,.8),inset 0 0 0 1px rgba(216,183,124,.25);transform:translateY(var(--y)) rotate(var(--r));transition:transform .6s var(--yay)}
+.eg-kapak:first-child{margin-left:0}
+.eg-kapak img{width:100%;height:100%;object-fit:cover}
+.eg-kapak::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(18,4,10,.88))}
+.eg-kapak b,.eg-kapak i{position:absolute;z-index:1;left:14px;right:12px}
+.eg-kapak b{bottom:30px;font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,1.5vw,1.36rem);line-height:1.05;color:#FFFDF8}
+.eg-kapak i{bottom:12px;font-style:normal;font-size:.72rem;letter-spacing:.06em;color:#D8B77C}
+.eg-kapak.k0{--r:-7deg;--y:14px;z-index:1}.eg-kapak.k1{--r:-2deg;--y:-6px;z-index:2}.eg-kapak.k2{--r:3deg;--y:-2px;z-index:3}.eg-kapak.k3,.eg-kapak.k9{--r:8deg;--y:16px;z-index:4}
+@media(hover:hover){.eg-kart:hover .k0{--r:-10deg;--y:4px}.eg-kart:hover .k1{--r:-3deg;--y:-16px}.eg-kart:hover .k2{--r:4deg;--y:-12px}.eg-kart:hover .k3,.eg-kart:hover .k9{--r:11deg;--y:6px}}
+@media(max-width:760px){.eg-kart{grid-template-columns:minmax(0,1fr);padding:28px 22px 18px;border-radius:26px}.eg-kapaklar{min-height:0;padding-block:18px 6px}.eg-kapak{width:clamp(92px,26vw,150px);margin-left:-22px}}
+@media(prefers-reduced-motion:reduce){.eg-kapak,.eg-git{transition:none}}
 .eg-tel{margin:18px auto 0}
 .eg-tel a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--altin);border-radius:999px;font-size:.95rem;color:var(--soft)}
 .eg-tel b{font-weight:600;color:var(--bordo)}
 @media(min-width:600px){.eg-tel{display:none}}
-@media(max-width:760px){.eg-kart{grid-template-columns:minmax(0,1fr)}.eg-yazi{padding-bottom:8px}.eg-raf{--y:260px;padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.eg-sira{animation:none}}
