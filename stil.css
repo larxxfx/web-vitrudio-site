@@ -528,3 +528,21 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .eg-tel a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--altin);border-radius:999px;font-size:.95rem;color:var(--soft)}
 .eg-tel b{font-weight:600;color:var(--bordo)}
 @media(min-width:600px){.eg-tel{display:none}}
+
+/* 26 Aralık 2026: üst menü kapsülsüz. Cam bulanıklık, hap kapsül ve kayan vurgu kalktı; bağlantılar düz serif yazı, bulunulan sayfa italik ve altı çizili. */
+.bar{background:var(--zemin);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar::after{background:var(--altin);opacity:.35}
+.bar.kaydi{box-shadow:none}.bar.kaydi::after{opacity:.5}
+.links-iz{display:none}
+.yan-dugme{min-height:44px;padding:0 4px;border:0;border-radius:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08rem;color:var(--murekkep);text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .2s}
+.yan-dugme:hover{background:none;color:var(--altin)}
+.bar .pill.sm{border-radius:2px;box-shadow:none;min-height:44px;padding:0 18px;font-weight:500}
+@media(min-width:1020px){
+ .links{gap:clamp(18px,2.2vw,32px);padding:0;border-radius:0;background:none;box-shadow:none;font-family:var(--serif);font-size:1.08rem;letter-spacing:0}
+ .links a{min-height:44px;padding:0;border-radius:0}
+ .links a::after{left:0;right:0;bottom:9px;width:auto;height:1px;margin:0;border-radius:0;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--yay)}
+ .links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}
+ .links a[aria-current]{font-style:italic}
+ .bar .pill.sm{box-shadow:none}
+}
+@media(min-width:1020px) and (max-width:1199.98px){.links{gap:16px;font-size:1rem}.links a{padding:0}}
