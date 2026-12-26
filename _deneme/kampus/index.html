@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy 3B kampüs denemesi</title>
+<meta name="claude:search" content="VİTRUDİO Academy kampüsünün üç boyutlu deneme sayfası. Kubbeli ana bina, cam galeri, kütüphane ve bordo ağaçlardan oluşan kampüs parmakla ya da fareyle döndürülür, binalara basılınca kamera yaklaşır ve bölümün adı açılır. Koyu bordo zemin, sepya taş, altın ince çizgi.">
+<link rel="stylesheet" href="kampus.css">
+</head>
+<body>
+<header>
+ <img src="logo.webp" width="36" height="34" alt="">
+ <p>VİTRUDİO <em>Academy</em></p>
+ <span>Deneme sayfası, yayında değil</span>
+</header>
+<main>
+ <section id="sahne" aria-label="Academy kampüsü, üç boyutlu">
+  <img id="sabit" src="kampus-1672.webp" srcset="kampus-900.webp 900w, kampus-1672.webp 1672w" sizes="(max-aspect-ratio:1/1) 160vh, 100vw" alt="Kuş bakışı kampüs: ortada kubbeli ana bina, solda cam galeri, sağda uzun bir kütüphane binası, aralarında bordo yapraklı ağaçlar ve çeşmeli bir meydan." fetchpriority="high">
+  <div id="kap" aria-hidden="true"></div>
+  <ul id="tabelalar" hidden></ul>
+  <div id="bekle" role="status"><i></i><span>Kampüs hazırlanıyor</span></div>
+  <p id="ipucu" hidden>Döndürmek için sürükleyin, bir binaya basın</p>
+  <aside id="kart" hidden aria-live="polite"><button type="button" id="kapat">Kampüse dön</button><h1></h1><p></p><a target="_blank" rel="noopener"></a></aside>
+  <output id="olcu" aria-hidden="true"></output>
+ </section>
+ <nav id="liste" hidden aria-label="Academy bölümleri"></nav>
+</main>
+<script type="module" src="sayfa.js"></script>
+</body>
+</html>
