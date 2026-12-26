@@ -6,7 +6,7 @@ import __main__ as U
 import bolumler_ek as B
 import atlas
 
-ATLAS = "3"  # atlas.css, atlas.js ya da img/atlas değişince artırın
+ATLAS = "4"  # atlas.css, atlas.js ya da img/atlas değişince artırın
 
 # Search Console sahiplik etiketi. Silinirse Google doğrulamayı düşürür.
 GOOGLE = "VfJsTfKw3FREH5LICER1l07hSob4RuN4_Srxy1q43GM"
@@ -33,7 +33,7 @@ def ana():
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(L), "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["ad"], "url": AKADEMI + i["yol"]} for n, i in enumerate(L)]}}]}
     h = sayfa("/", "VİTRUDİO Academy: yapay zekâ, tasarım ve yazılım rehberleri", f"Yapay zekâ, tasarım ve yazılım üstüne ücretsiz rehberler, {'' if B.deney_gizli() else 'kaydı duran deneyler, '}araç notları, dergi yazıları ve içinde gezilen 3B müze.",
         govde, "akademi", "/galeri3b/muze-paylasim.jpg", "Bordo kadife duvarlı üç boyutlu müze salonu", sinif="gece atlas", veri=v,
-        ek_bas=f'\n<link rel="stylesheet" href="/atlas.css?v={ATLAS}">\n<link rel="stylesheet" href="/dizin.css?v={ATLAS}">\n<script src="/dizin.js?v={ATLAS}" defer></script>\n<meta name="google-site-verification" content="{GOOGLE}">')
+        ek_bas=f'\n<link rel="stylesheet" href="/atlas.css?v={ATLAS}">\n<link rel="stylesheet" href="/dizin.css?v={ATLAS}">\n<link rel="stylesheet" href="/kampus.css?v={ATLAS}">\n<link rel="preload" as="image" href="/img/kampus/kampus-1200.webp" imagesrcset="/img/kampus/kampus-800.webp 800w, /img/kampus/kampus-1200.webp 1200w, /img/kampus/kampus-1672.webp 1672w" imagesizes="(max-width:640px) 114vw, (max-width:1672px) 100vw, 1672px">\n<script src="/dizin.js?v={ATLAS}" defer></script>\n<meta name="google-site-verification" content="{GOOGLE}">')
     h = h.replace('<meta name="theme-color" content="#1C060C">', '<meta name="theme-color" content="#21080D">')
     open(os.path.join(AKOK, "index.html"), "w", encoding="utf-8").write(h)
 

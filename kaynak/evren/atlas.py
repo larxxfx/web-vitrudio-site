@@ -99,7 +99,7 @@ def harita(BL, L, H):
 # ---------------------------------------------------------------- 1b. Dizin açılışı (26 Aralık 2026, Emir'in seçtiği "Index" tasarımı; harita() kullanılmıyor ama silinmedi)
 DZ_FOTO = (  # (galeri fotoğrafı, bölge, sınıf): sahnede ince çizgilerle bağlanan parçalar
     ("sayfalar", "rehber", "f1"), ("tavan", "", "f2"), ("kule", "arac", "f3"), ("konsept-4", "lab", "f4"), ("okuma", "yazi", "f5"))
-DZ_SATIR = {"rehber": "öğrenin, uygulayın", "arac": "karşılaştırın, seçin", "yazi": "kaynaklı yazılar", "lab": "içinde yürüyün"}
+DZ_SATIR = {"rehber": "öğrenip uygulayın", "arac": "karşılaştırıp seçin", "yazi": "kaynaklı yazılar", "lab": "içinde yürüyün"}
 
 def acilis(BL, L):
     ks = V.kapali(); acik = [b for b in BL if b["id"] not in ks]
@@ -123,6 +123,47 @@ def acilis(BL, L):
    <svg class="dz-cizgi" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">{cizgi}</svg>
    {foto_}
    <nav aria-label="Academy bölümleri"><ul>{ad}</ul></nav>
+  </div>
+ </section>'''
+
+# ---------------------------------------------------------------- 1c. Kampüs açılışı (26 Aralık 2026, Emir'in seçtiği "Campus" tasarımı ve gönderdiği görsel; acilis() kullanılmıyor ama silinmedi)
+# Her bölüm görseldeki bir binada. Değerler görselin yüzdesi: bina alanı (x, y, en, boy), tabelanın yeri (x, y, hiza) ve çizginin bittiği nokta.
+KP_BINA = {
+    "rehber": {"alan": (46, 20, 14, 34), "tabela": (53, 6, "ust"), "uc": (53, 21), "tel": (53, 12), "satir": "kubbeli ana bina"},
+    "arac":   {"alan": (77.5, 26, 15, 14), "tabela": (85, 11, "ust"), "uc": (85, 27), "tel": (77, 21), "satir": "arka sağdaki kütüphane"},
+    "lab":    {"alan": (12, 52, 14, 19), "tabela": (13, 88, "alt"), "uc": (17, 66), "tel": (19, 47), "satir": "camlı salon"},
+    "yazi":   {"alan": (69, 58, 22.5, 25), "tabela": (81, 96, "alt"), "uc": (81, 80), "tel": (80, 54), "satir": "sağ öndeki bina"},
+}
+KP_TABELA = 9.4  # tabelanın boyu, görsel yüksekliğinin yüzdesi (kampus.css'teki cqw ölçüleriyle aynı kalmalı)
+KP_ALT = {"rehber": "öğrenip uygulayın", "arac": "karşılaştırıp seçin", "yazi": "kaynaklı yazılar", "lab": "içinde yürüyün"}
+
+def kampus(BL, L):
+    ks = V.kapali(); acik = [b for b in BL if b["id"] not in ks and b["id"] in KP_BINA]
+    say = {b["id"]: sum(i["bolge"] == b["id"] for i in L) for b in acik}
+    n = sum(v for b, v in say.items() if b != "lab")
+    bina = cizgi = tabela = ""
+    for b in acik:
+        d = KP_BINA[b["id"]]; x, y, w, h = d["alan"]; tx, ty, hz = d["tabela"]; ux, uy = d["uc"]; px, py = d["tel"]
+        bina += f'<a class="kp-bina {b["id"]}" href="{b["yol"]}" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" tabindex="-1" aria-hidden="true"></a>'
+        cizgi += f'<line class="{b["id"]}" x1="{tx}" y1="{round(ty + (KP_TABELA if hz == "ust" else -KP_TABELA), 1)}" x2="{ux}" y2="{uy}"/><line class="uc {b["id"]}" x1="{ux}" y1="{uy}" x2="{ux + .01}" y2="{uy}"/>'
+        tabela += (f'<li class="kp-t {b["id"]} {hz}" style="--x:{tx}%;--y:{ty}%;--px:{px}%;--py:{py}%"><a href="{b["yol"]}">'
+                   f'<b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {KP_ALT[b["id"]]}</span></a></li>')
+    return f'''<section class="kp" aria-labelledby="dz-bas">
+  <div class="kp-ust">
+   <div class="dz-yazi">
+    <h1 id="dz-bas">Bilginin haritasını keşfedin.</h1>
+    <p class="dz-ozet">Yapay zekâ, tasarım ve yazılım üstüne {n} içerik ve içinde gezilen bir müze. Yanlış çıkanları da yazıyoruz. Hepsi ücretsiz, üyelik yok.</p>
+   </div>
+   <div class="kp-arama">
+    <div class="dz-ara"><label class="gizli" for="dz-q">Bütün içeriklerde ara</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="dz-q" type="search" placeholder="İçerik, konu ya da araç arayın" autocomplete="off" enterkeyhint="search"><button type="button" data-git aria-label="Sonuçları göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></div>
+    <p class="dz-sayac" data-dz-sayac role="status"></p>
+   </div>
+  </div>
+  <div class="kp-sahne">
+   <img class="kp-gorsel" src="/img/kampus/kampus-1200.webp" srcset="/img/kampus/kampus-800.webp 800w, /img/kampus/kampus-1200.webp 1200w, /img/kampus/kampus-1672.webp 1672w" sizes="(max-width:640px) 114vw, (max-width:1672px) 100vw, 1672px" width="1672" height="941" alt="Kuş bakışı VİTRUDİO Academy kampüsü: ortada kubbeli ana bina, solda camlı salon, sağda iki bina, aralarında selviler ve kırmızı yapraklı ağaçlar." fetchpriority="high" decoding="async">
+   {bina}
+   <svg class="kp-cizgi" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{cizgi}</svg>
+   <nav aria-label="Academy bölümleri"><ul class="kp-tabelalar">{tabela}</ul></nav>
   </div>
  </section>'''
 
@@ -229,7 +270,7 @@ def lab(L):
 def govde():
     BL, L, H = V.bolgeler(), V.icerikler(), V.oku("atlas-harita")
     g = f'''<main id="ana" class="at dz-sayfa">
- {acilis(BL, L)}
+ {kampus(BL, L)}
 
  {one(L)}
 

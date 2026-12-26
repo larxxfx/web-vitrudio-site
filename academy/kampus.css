@@ -1,0 +1,59 @@
+/* Academy ana sayfası, Kampüs açılışı (26 Aralık 2026). Görsel Emir'in; her bölüm bir binada.
+   Kutu-kart, yuvarlak cam, ikon ve büyük harf etiket yok: düz zeminli, ince çerçeveli tabelalar ve ince altın çizgiler. dizin.css'in arama stilini kullanır.
+   Tabelalar görselin enine göre (cqw) büyür, böylece her ekranda binalara göre aynı yerde ve boyda kalır. Boyu atlas.py'deki KP_TABELA ile eşleşir. */
+.kp{position:relative;overflow:hidden;padding-top:clamp(36px,4.5vw,72px);border-bottom:1px solid var(--hat)}
+.kp-ust{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:clamp(24px,4vw,64px);padding-inline:var(--kenar)}
+.kp .dz-yazi{max-width:none;margin:0;padding:0}
+.kp h1{font-size:clamp(3rem,5.6vw,5.8rem);line-height:.95;letter-spacing:-.025em;text-wrap:balance}
+.kp .dz-ozet{max-width:44ch}
+.kp-arama{justify-self:end;width:min(100%,460px);padding-bottom:6px}
+.kp-arama .dz-ara{margin-top:0}
+
+/* Sahne: görselin kenarları sayfa zeminine erir; binalar, çizgiler ve tabelalar görselin yüzdesine göre yerleşir */
+.kp-sahne{position:relative;container-type:inline-size;max-width:1672px;aspect-ratio:1672/941;margin:clamp(8px,1.4vw,20px) auto 0}
+.kp-gorsel{display:block;width:100%;height:100%;object-fit:cover;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 82%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 82%,transparent);mask-composite:intersect}
+.kp-bina{position:absolute;z-index:1;display:block}
+.kp-bina::before{content:"";position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(217,183,126,.34),rgba(217,183,126,0));mix-blend-mode:screen;opacity:0;transition:opacity .35s}
+.kp-cizgi{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;pointer-events:none}
+.kp-cizgi line{stroke:var(--altin);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.75}
+.kp-cizgi .uc{stroke:var(--parlak);stroke-width:7;stroke-linecap:round;opacity:.95}
+.kp-tabelalar{margin:0;padding:0;list-style:none}
+.kp-t{position:absolute;left:var(--x);top:var(--y);z-index:3;transform:translateX(-50%)}
+.kp-t.alt{transform:translate(-50%,-100%)}
+.kp-t a{display:block;min-width:16cqw;padding:.9cqw 1.5cqw;border:1px solid rgba(195,161,109,.62);outline:1px solid rgba(195,161,109,.16);outline-offset:.22cqw;background:rgba(26,5,9,.94);text-align:center;transition:border-color .25s,background-color .25s}
+.kp-t b{display:block;font-family:var(--serif);font-weight:400;font-size:1.75cqw;line-height:1.1;color:var(--krem);white-space:nowrap}
+.kp-t span{display:block;margin-top:.35cqw;font-family:var(--serif);font-style:italic;font-size:max(1.02cqw,.78rem);line-height:1.2;color:var(--parlak);white-space:nowrap}
+.kp-t a:focus-visible{border-color:var(--parlak);background:rgba(43,10,16,.97);outline:2px solid var(--parlak);outline-offset:4px}
+.kp-t a:focus-visible b{text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:.16em}
+/* Fareyle: binanın üstüne gelince tabelası, tabelanın üstüne gelince binası aydınlanır. Dokunmatik ekranda iz kalmasın diye yalnız fare varken. */
+@media(hover:hover){
+ .kp-t a:hover{border-color:var(--parlak);background:rgba(43,10,16,.97)}
+ .kp-t a:hover b{text-decoration:underline;text-decoration-color:var(--altin);text-decoration-thickness:1px;text-underline-offset:.16em}
+ .kp-sahne:has(.kp-bina.rehber:hover) .kp-t.rehber a,.kp-sahne:has(.kp-bina.arac:hover) .kp-t.arac a,.kp-sahne:has(.kp-bina.yazi:hover) .kp-t.yazi a,.kp-sahne:has(.kp-bina.lab:hover) .kp-t.lab a{border-color:var(--parlak);background:rgba(43,10,16,.97)}
+ .kp-bina:hover::before,
+ .kp-sahne:has(.kp-t.rehber a:hover) .kp-bina.rehber::before,.kp-sahne:has(.kp-t.arac a:hover) .kp-bina.arac::before,
+ .kp-sahne:has(.kp-t.yazi a:hover) .kp-bina.yazi::before,.kp-sahne:has(.kp-t.lab a:hover) .kp-bina.lab::before{opacity:1}
+}
+.kp-sahne:has(.kp-t.rehber a:focus-visible) .kp-bina.rehber::before,.kp-sahne:has(.kp-t.arac a:focus-visible) .kp-bina.arac::before,
+.kp-sahne:has(.kp-t.yazi a:focus-visible) .kp-bina.yazi::before,.kp-sahne:has(.kp-t.lab a:focus-visible) .kp-bina.lab::before{opacity:1}
+
+@media(max-width:999.98px){
+ .kp-ust{grid-template-columns:1fr;align-items:start}
+ .kp-arama{justify-self:start;width:min(100%,520px)}
+}
+/* Dar ekran (iPad dikey ve telefon): tabelalar binaların üstüne iner, yalnız adı gösterir, çizgi yok; yazı okunur boyda kalır */
+@media(max-width:1023.98px){
+ .kp-cizgi{display:none}
+ .kp-t,.kp-t.alt{left:var(--px);top:var(--py);transform:translate(-50%,-50%)}
+ .kp-t a{display:flex;align-items:center;min-width:0;min-height:44px;padding:0 14px;outline:0}
+ .kp-t b{font-size:1.08rem}
+ .kp-t span{display:none}
+}
+@media(max-width:640px){
+ .kp-sahne{width:114%;margin-left:-7%}
+ .kp-t b{font-size:1rem}
+ .kp-t a{padding:0 11px}
+}
+@media(prefers-reduced-motion:reduce){.kp-bina::before,.kp-t a{transition:none}}
