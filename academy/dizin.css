@@ -97,6 +97,7 @@
  .dz-f.f1,.dz-f.f2,.dz-f.f3,.dz-f.f4,.dz-f.f5{left:auto;top:auto;width:auto;height:auto}
  .dz-f.f2{grid-row:span 2;aspect-ratio:auto}
  .dz-f.f5{display:none}
+ .dz-f.f4{grid-column:1/-1;aspect-ratio:16/9}
  .dz-sahne nav{grid-column:1/-1;margin-top:18px}
  .dz-a{position:static}
  .dz-a a{padding:14px 0;border-top:1px solid var(--hat)}

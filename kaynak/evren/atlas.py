@@ -99,7 +99,7 @@ def harita(BL, L, H):
 # ---------------------------------------------------------------- 1b. Dizin açılışı (26 Aralık 2026, Emir'in seçtiği "Index" tasarımı; harita() kullanılmıyor ama silinmedi)
 DZ_FOTO = (  # (galeri fotoğrafı, bölge, sınıf): sahnede ince çizgilerle bağlanan parçalar
     ("sayfalar", "rehber", "f1"), ("tavan", "", "f2"), ("kule", "arac", "f3"), ("konsept-4", "lab", "f4"), ("okuma", "yazi", "f5"))
-DZ_SATIR = {"rehber": "Öğrenin, uygulayın", "arac": "Karşılaştırın, seçin", "yazi": "Kaynaklı yazılar", "lab": "İçinde yürüyün"}
+DZ_SATIR = {"rehber": "öğrenin, uygulayın", "arac": "karşılaştırın, seçin", "yazi": "kaynaklı yazılar", "lab": "içinde yürüyün"}
 
 def acilis(BL, L):
     ks = V.kapali(); acik = [b for b in BL if b["id"] not in ks]
@@ -107,7 +107,7 @@ def acilis(BL, L):
     yol = {b["id"]: b["yol"] for b in acik}
     es = {e["dosya"]: e for e in __import__("json").load(open(V.KOK + "/kaynak/galeri3b/eserler.json", encoding="utf-8"))["gallery.html"] if "dosya" in e}
     foto_ = "".join(f'<a class="dz-f {c}" href="{yol.get(b, "/gallery")}" tabindex="-1" aria-hidden="true">{galeri(x, "", "(max-width:760px) 46vw, 24vw", tembel=False)}</a>' for x, b, c in DZ_FOTO)
-    ad = "".join(f'<li class="dz-a {b["id"]}"><a href="{b["yol"]}"><b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {DZ_SATIR.get(b["id"], "").lower()}</span></a></li>' for b in acik)
+    ad = "".join(f'<li class="dz-a {b["id"]}"><a href="{b["yol"]}"><b>{k(b["tr"])}</b><span>{say[b["id"]]} {b["birim"]}, {DZ_SATIR.get(b["id"], "")}</span></a></li>' for b in acik)
     n = sum(v for b, v in say.items() if b != "lab")
     cizgi = ('<path class="iz" d="M0 250H1000M0 520H1000M330 0V720M700 0V720"/>'
              '<path class="kes" d="M60 640C260 520 380 700 560 560S840 300 980 380"/><path class="kes" d="M40 120C220 60 420 160 520 60"/>'

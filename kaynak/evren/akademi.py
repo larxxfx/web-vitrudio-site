@@ -6,7 +6,7 @@ import __main__ as U
 import bolumler_ek as B
 import atlas
 
-ATLAS = "2"  # atlas.css, atlas.js ya da img/atlas değişince artırın
+ATLAS = "3"  # atlas.css, atlas.js ya da img/atlas değişince artırın
 
 # Search Console sahiplik etiketi. Silinirse Google doğrulamayı düşürür.
 GOOGLE = "VfJsTfKw3FREH5LICER1l07hSob4RuN4_Srxy1q43GM"
