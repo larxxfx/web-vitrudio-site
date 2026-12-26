@@ -74,7 +74,7 @@ def tablo(p, bicim, tembel=True):
 
 def projeler():
     P = acik_projeler()
-    dizin = "".join(f'<li><a href="#{p["slug"]}"><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for p in P)
+    dizin = "".join(f'<li><a href="#{p["slug"]}"><i>{i + 1:02d}</i><b>{k(p["ad"])}</b><span>{k(p["tur"])}</span></a></li>' for i, p in enumerate(P))
     bloklar = "".join(f'''
    <article class="ev-blok" id="{p["slug"]}" data-sira="{i}">
     <a class="ev-blok-gorsel" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true">{tablo(p, "kucuk")}</a>
@@ -92,6 +92,7 @@ def projeler():
     <h1>Proje Evreni</h1>
     <p>Kendi geliştirdiğimiz projeler ve markalar. Her birinin durumu olduğu gibi yazıyor.</p>
     <ol class="ev-dizin">{dizin}</ol>
+    <a class="ev-kaydir" href="#{P[0]["slug"]}">Projeleri tek tek görün<i aria-hidden="true"></i></a>
    </header>{bloklar}
   </div>
   <div class="ev-sag" aria-hidden="true"><div class="ev-sahne">{sahne}</div></div>

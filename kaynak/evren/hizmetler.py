@@ -40,7 +40,7 @@ def uret():
     for h in HIZMETLER:
         s, ad, tarif = h["ornek"]
         g = U.resim(f"/img/v3/{s}-pc.webp", 1536, 1024, f"{ad} ekranı", boy="(max-width:900px) 92vw, 640px")
-        ek = f'<p class="ev-not"><a class="hz-alt" href="{h["ek"][0]}">{k(h["ek"][1])}</a></p>' if h.get("ek") else ""
+        ek = f'<p class="ev-not"><a class="hz-alt" href="{h["ek"][0]}">{k(h["ek"][1])}</a></p>' if h.get("ek") and U.var(h["ek"][0]) else ""
         paket = '<a class="link" href="/#paketler">Paketin içindekiler</a>' if h.get("paket") else ""
         blok += f'''
  <section class="hz" id="{h["id"]}"><div class="in">
