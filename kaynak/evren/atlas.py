@@ -109,7 +109,7 @@ def dizin(BL, L, H):
         adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
         rota += f'<li><h4>{k(y["soru"])}</h4><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
     return f'''<section class="ix in" aria-labelledby="ix-bas">
-  <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler. Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</p></header>
+  <header><h2 id="ix-bas">Bilgi dizini</h2><p>Haritadaki beş bölgenin içindekiler.<span class="kare-not"> Yanlarındaki harf ve rakam, bölgenin haritadaki karesidir.</span></p></header>
   <article class="ix-rehber" data-kare="{kare("rehber")}"><a class="ix-foto" href="/content-studio" tabindex="-1" aria-hidden="true"><img src="/img/cs/kutuphane.webp" srcset="/img/cs/kutuphane-k.webp 720w, /img/cs/kutuphane.webp 1200w" sizes="(max-width:760px) 92vw, 680px" width="1200" height="960" alt="" loading="lazy" decoding="async"></a>
    <div>{bas("rehber")}<ul class="ix-liste">{seriler}</ul></div></article>
   {f'<article class="ix-deney kapali" data-kare="{kare("deney")}"><h3><span class="no">{b["deney"]["no"]}</span>{k(b["deney"]["tr"])}<i lang="en">{b["deney"]["ad"]}</i></h3><p class="ix-yazi">{KAPALI}</p></article>' if "deney" in V.kapali() else f'<article class="ix-deney" data-kare="{kare("deney")}"><div>{bas("deney")}<ul class="ix-sayilar">{deney}</ul></div></article>'}
@@ -146,7 +146,7 @@ def arsiv(BL, L, H):
         sayi = f'<b class="ar-sayi">{k(i["ham"]["sayi"])}</b>' if i["bolge"] == "deney" else ""
         t = H["tepeler"].get(i["yol"], {}).get("kare", "")
         kart += f'''
-   <li data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
+   <li data-ara="{B.ara(i["ad"], i["ozet"], i["kat"], TEKIL[i["bolge"]], *(i.get("ham", {}).get("kullanim", [])))}" data-kategori="{i["bolge"]}"><a href="{i["yol"]}"><figure>{foto(i, "(max-width:560px) 92vw, (max-width:999px) 46vw, 390px")}{sayi}<figcaption>{TEKIL[i["bolge"]]}</figcaption></figure><h3>{k(i["ad"])}</h3><p class="ar-ozet">{k(i["ozet"])}</p><p class="ar-meta">{meta(i)}{f'<span class="kare" title="Haritadaki kare">{t}</span>' if t else ""}</p></a></li>'''
     adlar = {b["id"]: b["tr"] for b in BL}
     d = '<button type="button" data-kat="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-kat="{x}" aria-pressed="false">{k(adlar[x])}</button>' for x in ("rehber", "deney", "arac", "yazi") if x not in V.kapali())
     return f'''<section class="ar in" id="son-yayinlar" data-suz aria-labelledby="ar-bas">

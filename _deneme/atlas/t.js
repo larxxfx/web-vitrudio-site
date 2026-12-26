@@ -32,11 +32,11 @@ async function test(w){
     S("bolgeUstune",["rehber","deney","arac","yazi","lab"].map(b=>{over(D.querySelector(".yz path."+b));return etk()===b}).join());
     S("alanTik",["rehber","deney","arac","yazi","lab"].map(b=>{gitti=null;const p=D.querySelector(".yz path."+b);p.dispatchEvent(new W.PointerEvent("pointerdown",{bubbles:true,pointerType:"mouse"}));p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true}));return gitti}).join());
     hr.dispatchEvent(new W.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));S("escSonra",etk());
-    const p=D.querySelector(".yz path.deney");p.dispatchEvent(new W.PointerEvent("pointerdown",{bubbles:true,pointerType:"touch"}));gitti=null;p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true}));S("dokun1",[gitti,etk()].join());p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true}));S("dokun2",gitti);
+    const p=D.querySelector(".yz path.rehber");p.dispatchEvent(new W.PointerEvent("pointerdown",{bubbles:true,pointerType:"touch"}));gitti=null;p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true}));S("dokun1",[gitti,etk()].join());p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true}));S("dokun2",gitti);
     const t=D.querySelector(".tp.arac");over(t);S("tepe",[etk(),D.querySelector(".bilgi.acik [data-tepe]").textContent].join(": "));hr.dispatchEvent(new W.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     S("ilkGorunen",gor());const i=D.getElementById("hr-q"),yaz=v=>{i.value=v;i.dispatchEvent(new W.Event("input",{bubbles:true}))};
     S("arama",["figma","istem","google","İŞLETME","zzz",""].map(v=>{yaz(v);return v+"="+gor()+"/"+D.querySelectorAll(".tp.bulundu").length+"/"+D.querySelector("[data-hr-sayac]").textContent}).join(" | "));
-    S("suzgec",["rehber","deney","arac","yazi",""].map(v=>{D.querySelector('[data-kat="'+v+'"]').click();return v+"="+gor()}).join());S("adres",W.location.search);
+    S("suzgec",["rehber","deney","arac","yazi",""].map(v=>{const d=D.querySelector('[data-kat="'+v+'"]');if(!d)return v+"=yok";d.click();return v+"="+gor()}).join());S("adres",W.location.search);
     D.querySelector("[data-dahasi]").click();S("hepsi",gor());S("odakSonra",ad(D.activeElement));
     S("sekmeDurak",[...D.querySelectorAll(".hr a,.hr button,.hr input")].filter(e=>e.tabIndex>=0&&W.getComputedStyle(e).visibility!=="hidden").length);
     S("adsizBag",[...D.querySelectorAll("main a:not([aria-hidden])")].filter(a=>!a.textContent.trim()&&!a.getAttribute("aria-label")).map(ad));
