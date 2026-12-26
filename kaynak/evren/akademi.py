@@ -53,7 +53,7 @@ def ana():
    <article class="kt-bolum {id_}">
     <figure>{U.resim(g, w, h, alt, boy="(max-width:820px) 88vw, 400px")}</figure>
     <div class="kt-bolum-yazi">
-     <p class="kt-bolum-ust"><span>{i + 1:02d}</span>{len(L)} {birim}</p>
+     <p class="kt-bolum-ust">{len(L)} {birim}</p>
      <h2><a href="{yol}">{k(ad)}</a></h2>
      <p>{tarif}</p>
      <ul>{"".join(f"<li>{k(x['ad'])}</li>" for x in L[:3])}</ul>
@@ -64,12 +64,11 @@ def ana():
     for j, y in enumerate(U.veri("yollar")["yollar"]):
         adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
         if not adim: continue
-        yollar += f'<li><p class="kt-yol-no">Soru {j + 1}</p><h3>{k(y["soru"])}</h3><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(b.rstrip(chr(46)))}</b><span>{k(t)}</span></a></li>" for a, b, t in adim)}</ol></li>'
+        yollar += f'<li><h3>{k(y["soru"])}</h3><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(b.rstrip(chr(46)))}</b><span>{k(t)}</span></a></li>" for a, b, t in adim)}</ol></li>'
     ozet = ", ".join(f"{len(L)} {birim}" for _, _, _, birim, L in R[:-1]) + f" ve {len(R[-1][4])} {R[-1][3]} notu"
     govde = f'''<main id="ana" class="ev kt kt2">
  <section class="kt-giris" data-suz aria-label="Academy'de ara ve keşfedin">
   <div class="in kt-ust">
-   <p class="kt-kicker">VİTRUDİO Academy</p>
    <h1>Denedik, ölçtük, <em>yazdık.</em></h1>
    <p class="kt-on">Yapay zekâ, tasarım ve yazılım üstüne {ozet}. Yanlış çıkanları da yazıyoruz. Hepsi ücretsiz, üyelik yok.</p>
    <div class="kt-arama">
@@ -91,7 +90,7 @@ def ana():
  </div></section>
 
  <a class="kt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} loading="lazy" decoding="async" alt="Bordo kadife duvarlı yuvarlak müze salonu, duvarlarda çerçeveli eserler">
-  <span class="in"><i class="kt-kicker">3B Dijital Galeri</i><b>Yedi salonlu müzede yürüyün.</b><i class="kt-git">Galeriyi açın</i></span></a>
+  <span class="in"><b>3B Galeri: yedi salonlu müzede yürüyün.</b><i class="kt-git">Galeriyi açın</i></span></a>
 
  <section class="in kt-studyo">
   <h2>Bunları işinizde de <em>kurabiliriz.</em></h2>
@@ -133,7 +132,7 @@ def kart():
     kapak += '<span class="eg-kapak k9"><img src="/img/egitim/muze.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>3B Galeri</b><i>7 salon</i></span>'
     h = f'''<section class="sec egitim" id="egitim">
  <a class="in eg-kart" href="{AKADEMI}/" data-r>
-  <span class="eg-yazi"><span class="eg-ust">VİTRUDİO Academy</span><b>Eğitim <em>alın.</em></b>
+  <span class="eg-yazi"><b>Eğitim <em>alın.</em></b>
    <span>{ozet}. Hepsi ücretsiz, üyelik istemez.</span>
    <em class="eg-git">Academy'yi açın</em></span>
   <span class="eg-kapaklar" aria-hidden="true">{kapak}</span>
