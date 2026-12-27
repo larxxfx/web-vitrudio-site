@@ -1,6 +1,6 @@
 /* Raftan gelen gerçek kitap: sırtı raftaki görüntünün kendisidir; kitap öne çıkar, döner, kapağı açılır, yaprakları kıvrılarak düşer.
    kur(kap, { doku }) -> { ac(b, bitince), kapat(bitince), atla(), sur(x,y) }   b: { yer: DOMRect, sirt: tuval, kapak: tuval, sayfa: tuval, sol: tuval, ic, tek } */
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, SphereGeometry, Color, DirectionalLight, PMREMGenerator, CanvasTexture, SRGBColorSpace, PCFSoftShadowMap, DoubleSide, NoToneMapping } from "three";
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, SphereGeometry, Color, DirectionalLight, PMREMGenerator, CanvasTexture, SRGBColorSpace, VSMShadowMap, DoubleSide, NoToneMapping } from "three";
 const R = (h) => { const n = parseInt(h.slice(1), 16), f = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return new Color().setRGB(f(n >> 16), f((n >> 8) & 255), f(n & 255)); };
 const kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yum = (t) => t * t * (3 - 2 * t), PI = Math.PI, ara = (a, b, t) => a + (b - a) * t, dilim = (t, a, b) => yum(kis((t - a) / (b - a)));
 function studyo(cizer) {
@@ -15,9 +15,9 @@ function izgara(ny, nx, f, uv) {                                         // (ny+
 }
 const DER = .68, KB = .011, PAY = .013;                                  // cildin boyuna oranla: derinlik, kapak kalınlığı, kapağın sayfadan taşması
 export function kur(kap) {
-  const cizer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); cizer.toneMapping = NoToneMapping; cizer.shadowMap.enabled = true; cizer.shadowMap.type = PCFSoftShadowMap; kap.append(cizer.domElement);
-  const S = new Scene(), K = new PerspectiveCamera(26, 1, 10, 9000), L = new DirectionalLight(R("#ffe2bd"), 2.5); S.environment = studyo(cizer); S.environmentIntensity = .62; L.castShadow = true; L.shadow.mapSize.setScalar(matchMedia("(pointer: coarse)").matches ? 1024 : 2048); L.shadow.radius = 9; L.shadow.normalBias = .6; L.shadow.bias = -.0006; S.add(L, L.target);
-  const duvar = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ opacity: .55, transparent: true })); duvar.receiveShadow = true; S.add(duvar);
+  const cizer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); cizer.toneMapping = NoToneMapping; cizer.shadowMap.enabled = true; cizer.shadowMap.type = VSMShadowMap; kap.append(cizer.domElement);
+  const S = new Scene(), K = new PerspectiveCamera(26, 1, 10, 9000), L = new DirectionalLight(R("#fff0dc"), 1.9); S.environment = studyo(cizer); S.environmentIntensity = .78; L.castShadow = true; L.shadow.mapSize.setScalar(matchMedia("(pointer: coarse)").matches ? 1024 : 2048); L.shadow.radius = 14; L.shadow.blurSamples = 20; L.shadow.normalBias = .6; L.shadow.bias = -.0006; S.add(L, L.target);
+  const duvar = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ opacity: .5, transparent: true })); duvar.receiveShadow = true; S.add(duvar);
   let en = 0, boy = 0, G = null, B = null, t = 0, yon = 0, son = 0, bit = null, ex = 0, ey = 0, hx = 0, hy = 0, calis = false;
   const doku = (c) => { const x = new CanvasTexture(c); x.colorSpace = SRGBColorSpace; x.anisotropy = 8; return x; }, MF = (o) => new MeshPhysicalMaterial({ roughness: .55, side: DoubleSide, ...o });
   function olc() { en = innerWidth; boy = innerHeight; const u = boy / 2 / Math.tan(K.fov * PI / 360); cizer.setPixelRatio(Math.min(devicePixelRatio, en * boy > 1.6e6 ? 1.5 : 2)); cizer.setSize(en, boy, false); K.aspect = en / boy; K.position.z = u; K.updateProjectionMatrix(); duvar.scale.set(en * 1.4, boy * 1.4, 1); duvar.position.z = -30; const m = Math.max(en, boy) * .62; Object.assign(L.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 50, far: 4200 }); L.shadow.camera.updateProjectionMatrix(); L.position.set(-boy * .55, boy * .95, boy * 1.5); if (B) hedef(); }
@@ -40,7 +40,7 @@ export function kur(kap) {
   }
   function yaprak(m, p, sira, kal) {                                       // p 0 sağda, 1 solda; uç kısmı geriden gelir
     const P = m.geometry.attributes.position, N = 18, ds = 1 / N, top = 1 - 2 * PAY; let x = 0, z = 0; const A = (s) => { const L = .55; return PI * .985 * yum(kis(p * (1 + L) - L * s)); };
-    for (let i = 0; i <= N; i++) { if (i) { const a = A((i - .5) * ds), l = m.parent.userData.sw * ds; x += Math.sin(a) * l; z += -Math.cos(a) * l; } for (let j = 0; j < 2; j++) P.setXYZ(j * (N + 1) + i, x + p * (.004 + sira * .0009), (j - .5) * top, z); } P.needsUpdate = true; m.geometry.computeVertexNormals();
+    for (let i = 0; i <= N; i++) { if (i) { const a = A((i - .5) * ds), l = m.parent.userData.sw * ds; x += Math.sin(a) * l; z += -Math.cos(a) * l; } for (let j = 0; j < 2; j++) P.setXYZ(j * (N + 1) + i, x + kis(p * 1.6 - .6) * (KB + .0035) + p * sira * .0009, (j - .5) * top, z); } P.needsUpdate = true; m.geometry.computeVertexNormals();
   }
   function koy() {
     const Y = B.yer, u = G.userData, h0 = Y.height, cx = Y.left + Y.width / 2 - en / 2, cy = boy / 2 - Y.top - h0 / 2, T = t;

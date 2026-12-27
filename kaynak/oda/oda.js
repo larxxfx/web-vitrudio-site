@@ -5,7 +5,7 @@
   var az = matchMedia("(prefers-reduced-motion: reduce)").matches, kay = raf.parentNode, bolum = raf.closest("section"), KF = document.createElement("canvas"), son = null, SURUM = "/*SURUM*/";
   var RENK = { bordo: ["#5a1020", "#3b0a14"], taba: ["#70431f", "#3a2210"], krem: ["#b59a6c", "#5a0f1e"], yesil: ["#3c3a22", "#24220f"], koyu: ["#3a2117", "#1f100a"] };
   function el(e, c, ic) { var d = document.createElement(e); if (c) d.className = c; if (ic) d.innerHTML = ic; return d; }
-  function resim(y) { return new Promise(function (t, r) { var g = new Image(); g.onload = function () { t(g); }; g.onerror = r; g.src = y; }); }
+  function resim(y) { return new Promise(function (t, r) { var g = new Image(); g.crossOrigin = "anonymous"; g.onload = function () { t(g); }; g.onerror = r; g.src = y; }); }
   function yazi(b) { return Promise.all(["aeR", "ğşıİ"].map(function (s) { return document.fonts.load(b + ' 40px "EB Garamond"', s).catch(function () {}); })); }
   function tuval(w, h) { var c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h); return c; }
   if (kay.scrollWidth > kay.clientWidth + 40) kay.scrollLeft = raf.clientWidth * .1;   // telefonda ciltler görünür başlasın
