@@ -4,6 +4,7 @@
   var az = matchMedia("(prefers-reduced-motion: reduce)").matches, d = document.createElement("dialog"), son = null; d.className = "rf-ac"; d.setAttribute("aria-labelledby", "rf-ad");
   d.innerHTML = '<div class="rf-ic"><div class="rf-cilt" aria-hidden="true"><div class="rf-don"><div class="rf-yan"></div><div class="rf-on"><b></b></div></div></div><div><p class="rf-tur"></p><h3 class="gizli" id="rf-ad"></h3><p class="rf-oz"></p><a class="rf-oku">Okuyun</a><button type="button">Rafa koy</button></div></div>';
   raf.closest("section").append(d); var ic = d.firstChild, cilt = d.querySelector(".rf-cilt"), don = d.querySelector(".rf-don"), on = d.querySelector(".rf-on"), yan = d.querySelector(".rf-yan");
+  var kay = raf.parentNode; if (kay.scrollWidth > kay.clientWidth + 40) kay.scrollLeft = raf.clientWidth * .1;   // telefonda ciltler görünür başlasın
   function ac(k) {
     son = k; var ad = k.textContent.trim(), renk = k.dataset.kapak; ic.className = "rf-ic rf-" + renk; on.style.backgroundImage = "url(" + yer + "kapak-" + renk + ".webp)"; on.firstChild.textContent = ad;
     d.querySelector(".rf-tur").textContent = k.dataset.tur; d.querySelector("#rf-ad").textContent = ad; d.querySelector(".rf-oz").textContent = k.dataset.oz; var a = d.querySelector(".rf-oku"); a.href = k.getAttribute("href"); a.setAttribute("aria-label", ad + ", okuyun");
@@ -20,5 +21,5 @@
   raf.addEventListener("click", function (e) { var k = e.target.closest(".rf-k"); if (!k || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); ac(k); });
   d.addEventListener("cancel", function (e) { e.preventDefault(); kapat(); }); d.querySelector("button").onclick = kapat; d.addEventListener("click", function (e) { if (e.target === d || e.target === ic) kapat(); });
   addEventListener("pageshow", function (e) { if (e.persisted && d.open) { d.classList.remove("acik"); d.close(); if (son) son.style.visibility = ""; } });
-  raf.addEventListener("pointerenter", function () { ["bordo", "taba", "krem", "yesil", "koyu"].forEach(function (r) { new Image().src = yer + "kapak-" + r + ".webp"; }); }, { once: true });
+  new IntersectionObserver(function (g, o) { if (g[0].isIntersecting) { o.disconnect(); ["bordo", "taba", "krem", "yesil", "koyu"].forEach(function (r) { new Image().src = yer + "kapak-" + r + ".webp"; }); } }).observe(raf);
 })();

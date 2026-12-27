@@ -24,7 +24,7 @@
 .rf-k,.rf-c{position:absolute;display:grid;place-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .rf-k::before{content:"";position:absolute;inset:0;background-image:url(raf.webp);background-repeat:no-repeat;opacity:0;transition:opacity .2s;box-shadow:.5cqw 1cqw 1.6cqw rgba(8,1,2,.75)}
 .rf-k{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-.rf-k span{position:relative;writing-mode:vertical-rl;max-height:61%;max-width:86%;font:400 1.16cqw/1.1 var(--serif);color:#E6C78C;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.65),0 -1px 0 rgba(255,220,160,.12)}
+.rf-k span{position:relative;writing-mode:vertical-rl;max-height:61%;max-width:86%;font:400 1.27cqw/1.06 var(--serif);color:#EACB90;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.65),0 -1px 0 rgba(255,220,160,.12)}
 .rf-c span{font:400 1.02cqw/1.05 var(--serif);color:#3D0B15;text-align:center}
 .rf-c::after{content:"";position:absolute;inset:-65% -28% -150%}
 .rf-k:focus-visible,.rf-c:focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
@@ -65,11 +65,12 @@
 .rf-ic :is(a,button):focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
 
 @media(max-width:760px){
- .od-sayfa{gap:3cqw}
- .od-et{font-size:4cqw}.od-sayfa h2{font-size:10.4cqw}.od-sayfa p{font-size:4.5cqw}.od-git{font-size:4.8cqw;padding-bottom:.6cqw}
+ .od-sayfa{gap:2.1cqw}
+ .od-et{font-size:4cqw}.od-sayfa h2{font-size:9.6cqw}.od-sayfa p{font-size:4.2cqw;line-height:1.34}.od-git{font-size:4.6cqw;padding-bottom:.5cqw}
  .rf-ic{grid-template-columns:1fr;justify-items:center;align-content:center;gap:28px;text-align:center}
  .rf-cilt{--g:min(230px,58vw)}
  .rf > header{align-items:end}.rf-ipucu{text-align:right;font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rf-ic > div:last-child,.rf-ac::backdrop{transition:none}}
 .od-sayfa h2.uz{font-size:2.5cqw}@media(max-width:760px){.od-sayfa h2.uz{font-size:7cqw}}
+.rf-on{background-color:#4A0F1C}.rf-taba .rf-on{background-color:#6B3A1C}.rf-krem .rf-on{background-color:#CDB48A}.rf-yesil .rf-on{background-color:#2B3118}.rf-koyu .rf-on{background-color:#2C1A14}
