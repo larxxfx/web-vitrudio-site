@@ -15,6 +15,7 @@
 .z-tuval.var{opacity:1}
 .zarf{position:absolute;left:20%;right:20%;top:18%;bottom:17%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:6px}
 .zarf:focus-visible{outline:2px solid var(--murekkep);outline-offset:6px}
+.z-acik .zarf{outline:0}
 .z-soz,.ipucu{position:absolute;left:0;right:0;text-align:center;color:var(--murekkep);pointer-events:none;transition:opacity .3s}
 .z-soz{bottom:max(8.4svh,58px);font:400 clamp(2.1rem,4.4vw,3.3rem)/1 var(--el)}
 .ipucu{bottom:max(4svh,24px);font-size:1.12rem;line-height:1.2}

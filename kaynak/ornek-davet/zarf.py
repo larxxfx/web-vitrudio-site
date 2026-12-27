@@ -138,7 +138,7 @@ def build(w=1200,h=900,spp=32):
     # astar deseni: altın zeytin dalları (kabartma çizgiler) hem arka astarda hem kapakta
     G['orn']=[]
     # mühür
-    seal=muhur(mum_malzeme('wax',(.135,.0045,.015)),hinge,.345,muhur_harita('D&A','imperial-script-400.ttf',.275),5); G['seal']=seal
+    seal=muhur(mum_malzeme('wax',(.062,.0032,.0095)),hinge,.345,muhur_harita('D&A','instrument-serif-400.ttf',.36),5); G['seal']=seal
     # kart
     cw,ch=2.72,1.86
     c=box('card',cw,ch,.014,card,(0,0,0),.006); c.parent=root; G['card']=c; G['cs']=(cw,ch)
@@ -159,7 +159,7 @@ def build(w=1200,h=900,spp=32):
     else:
         olive((-2.75,-2.05,0),1.10,2.5,lm,sm,om,1,.09); None
     # güneş + yaprak gölgesi
-    sun=bpy.data.lights.new('sun','SUN'); sun.energy=5.0; sun.angle=math.radians(1.6); sun.color=(1,.84,.64)
+    sun=bpy.data.lights.new('sun','SUN'); sun.energy=5.0; sun.angle=math.radians(3.2); sun.color=(1,.84,.64)
     so=bpy.data.objects.new('sun',sun); s.collection.objects.link(so); d=Vector((.62,-.42,-.66)); so.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); G['sun']=so
     # gölge dalları kadraj dışında, ışığın önünde
     gob=bpy.data.objects.new('gobo',None); s.collection.objects.link(gob); G['gobo']=gob
