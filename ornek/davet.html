@@ -6,45 +6,48 @@
 <title>Düğün ve davet sitesi · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: mühürlü zarftan açılan davetiye, geri sayım, program, takvime ekleme ve WhatsApp ile katılım bildirimi. İsimler ve yer uydurmadır.">
-<meta name="theme-color" content="#F8F4EC">
+<meta name="theme-color" content="#CDB99F">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ornek.css?v=23">
-<link rel="stylesheet" href="davet.css?v=23">
-<script src="davet.js?v=23" defer></script>
+<link rel="stylesheet" href="davet.css?v=40">
+<link rel="preload" href="yazi/imperial-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="kare.js?v=1" defer></script>
+<script src="davet.js?v=40" defer></script>
 </head>
 <body class="d-sayfa">
 <div class="serit"><p><b>Örnek</b>Bu bir örnek sayfadır; isimler ve metinler uydurmadır.</p><nav><a href="../index.html#kucuk-paketler">VİTRUDİO'ya dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20D%C3%BC%C4%9F%C3%BCn%20ve%20davet%20sitesi%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
 <main class="d-sahne">
 
- <section class="zarf-alan" aria-label="Davetiye zarfı">
-  <p class="ust">Size bir davetiye var</p>
-  <button class="zarf" id="zarf" type="button" aria-expanded="false" aria-controls="davetiye">
-   <span class="gizli">Zarfı açıp davetiyeyi gör</span>
-   <span class="z-arka" aria-hidden="true"></span>
-   <span class="z-kart" aria-hidden="true"><em>Deniz</em><i>&amp;</i><em>Arda</em></span>
-   <span class="z-on" aria-hidden="true"></span>
-   <span class="z-kapak" aria-hidden="true"></span>
-   <span class="muhur" aria-hidden="true">D<i>&amp;</i>A</span>
-  </button>
-  <p class="ipucu">Mühre dokunun</p>
+ <section class="zarf-alan" id="zarf-alan" aria-label="Davetiye zarfı">
+  <picture>
+   <source media="(max-aspect-ratio: 1/1)" srcset="../img/ornek/davet/zarf-dik.webp" width="800" height="1422">
+   <img class="z-durgun" id="z-durgun" src="../img/ornek/davet/zarf-yan.webp" width="1440" height="900" fetchpriority="high" draggable="false" alt="Keten örtünün üstünde, D ve A harfli bordo mumla mühürlenmiş fildişi zarf. Üstüne zeytin yapraklarının gölgesi düşüyor.">
+  </picture>
+  <canvas class="z-tuval" id="z-tuval" aria-hidden="true"></canvas>
+  <p class="z-soz">Size bir davetiye var</p>
+  <button class="zarf" id="zarf" type="button" aria-expanded="false" aria-controls="davetiye"><span class="gizli">Mührü açıp davetiyeyi gör</span></button>
+  <p class="ipucu" id="ipucu">Mühre dokunun</p>
  </section>
 
  <article class="davetiye" id="davetiye" tabindex="-1" hidden>
   <header class="d-bas">
-   <p class="ust">Evleniyoruz</p>
-   <h1>Deniz <span class="ve">&amp;</span> Arda</h1>
-   <p class="d-tarih">Cumartesi, 12 Haziran 2027 · 19.00</p>
-  </header>
-
+   <div class="d-bas-ic">
+    <p class="ust">Evleniyoruz</p>
+    <h1>Deniz <span class="ve">&amp;</span> Arda</h1>
+    <p class="d-tarih">Cumartesi, 12 Haziran 2027 · 19.00</p>
   <div class="sayac" id="sayac" role="timer" aria-label="Düğüne kalan süre">
    <div><b data-s="g">0</b><span>gün</span></div>
    <div><b data-s="s">0</b><span>saat</span></div>
    <div><b data-s="d">0</b><span>dakika</span></div>
    <div><b data-s="n">0</b><span>saniye</span></div>
   </div>
+   </div>
+  </header>
+
+  <div class="d-iki">
 
   <section class="d-bolum" aria-labelledby="pr-b">
    <h2 id="pr-b">Program</h2>
@@ -56,6 +59,16 @@
    </ol>
   </section>
 
+  <figure class="sofra">
+   <picture>
+    <source media="(max-width: 860px)" srcset="../img/ornek/davet/sofra-dik.webp" width="1000" height="1250">
+    <img src="../img/ornek/davet/sofra-yan.webp" width="1500" height="1200" loading="lazy" alt="Altın kenarlı tabak, bordo peçete ve zeytin dalı; üstündeki kartta Yeriniz hazır yazıyor">
+   </picture>
+   <p class="sofra-ad" aria-hidden="true">Yeriniz hazır</p>
+  </figure>
+  </div>
+
+  <div class="d-iki d-alt-iki">
   <section class="d-bolum yer" aria-labelledby="yer-b">
    <h2 id="yer-b">Yer</h2>
    <p class="d-adres">Örnek Bahçe<br><span>Örnek Mahallesi, Örnek Sokak No: 1</span></p>
@@ -93,7 +106,10 @@
    </div>
   </section>
 
+  </div>
+
   <p class="d-son">Sizi aramızda görmek bizi çok mutlu eder.</p>
+  <p class="d-tekrar"><button class="dugme hafif" type="button" id="yeniden">Zarfı yeniden aç</button></p>
  </article>
 </main>
 </body>
