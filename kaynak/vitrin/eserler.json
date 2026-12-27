@@ -119,8 +119,8 @@
    {
     "p": "arka_cetvel",
     "y": [
-     0.205,
-     0.202,
+     -0.215,
+     0.188,
      -0.06
     ],
     "n": [
@@ -136,8 +136,8 @@
    {
     "p": "ana_govde",
     "y": [
-     -0.19,
-     0.3,
+     -0.193,
+     0.33,
      -0.018
     ],
     "n": [
@@ -576,7 +576,7 @@
   "oz": "Academy ana sayfasındaki kampüsün kubbeli binası, masaya sığacak boyda.",
   "az": 0.5,
   "el": 0.26,
-  "uz": 1.04,
+  "uz": 0.92,
   "ayir": {
    "kaide": [
     0,
