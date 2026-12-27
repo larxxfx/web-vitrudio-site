@@ -12,9 +12,10 @@
     var slug = makale.getAttribute("data-yazi"), govde = $(".cs-govde", makale), cizgi = $(".ra-cizgi"), dg = $(".ra-sakla"), bekle = 0, sonO = 0;
     var dgYaz = function (s) { dg.setAttribute("aria-pressed", s); $("span", dg).textContent = s ? "Kaydedildi" : "Kaydedin"; };
     dgYaz((oku().sakli || []).indexOf(slug) >= 0); dg.hidden = false; dg.onclick = function () { dgYaz(sakla(slug)); };
-    var olc = function () { var r = govde.getBoundingClientRect(), o = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / r.height)); if (scrollY < 80) o = 0; cizgi.style.setProperty("--o", o.toFixed(4)); if (o > sonO) { sonO = o; clearTimeout(bekle); bekle = setTimeout(kaydet, 500); } };
+    var ilerle = function (o) { cizgi.style.setProperty("--o", o.toFixed(4)); if (o > sonO) { sonO = o; clearTimeout(bekle); bekle = setTimeout(kaydet, 500); } };
+    var olc = function () { if (document.documentElement.classList.contains("ok-kitap")) return; var r = govde.getBoundingClientRect(), o = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / r.height)); if (scrollY < 80) o = 0; ilerle(o); };
     var kaydet = function () { if (sonO > .04) yaz(function (d) { var e = d.okuma[slug]; d.okuma[slug] = { o: Math.max(e ? e.o : 0, +sonO.toFixed(3)), t: Date.now() }; }); };
-    addEventListener("scroll", olc, { passive: true }); addEventListener("resize", olc); addEventListener("pagehide", kaydet); olc();
+    addEventListener("scroll", olc, { passive: true }); addEventListener("resize", olc); addEventListener("pagehide", kaydet); olc(); document.addEventListener("kitap-okuma", function (e) { ilerle(e.detail); });   // açık kitapta ilerleme sayfa sayfa
   }
 
   /* Ciltlerin üstündeki işaretler (arşiv ve ilgili yazılar) */

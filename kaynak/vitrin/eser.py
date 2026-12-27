@@ -1,7 +1,9 @@
 """3B Galeri'nin gerçek zamanlı modelleri. eser.py CIKTI_KLASORU [ad...] : her eser için GLB (köşe renginde AO) ve .blend. Malzeme adları sitede görünüşe çevrilir."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+KAY = [0.0]
 from oda import *
 CK = sys.argv[1]; SEC = sys.argv[2:]
+MERKEZ = {}                                                                 # dönen parçaların ekseni (x, y): siteye bin başlığıyla gider
 def m(ad): return bpy.data.materials.get(ad) or bpy.data.materials.new(ad)
 def cember(r, z, n=72, x=0, y=0): return [(x + r * math.cos(2 * PI * i / n), y + r * math.sin(2 * PI * i / n), z) for i in range(n)]
 def levha(o, dis, ic, z0, z1, mat, n=120, mer=(0, 0)):                        # delikli yuvarlak levha
@@ -19,17 +21,53 @@ class Parcali:                                                               # p
     def __getattr__(s, a): return getattr(s.L[-1], a)
     def bitir(s): return [o.nesne(False) for o in s.L if len(o.bm.faces)]
 
+RO = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
+def rakamlar(o, h0, h1, z, C, n=12, k=1.0):                                  # roma rakamları: çizgilerden, tepede XII
+    W_ = {"I": .0016 * k, "V": .0034 * k, "X": .0036 * k}; t1, t2, e = .00042 * k, .00022 * k, .0011 * k
+    for i in range(n):
+        s = RO[i % 12]; a = 2 * PI * i / n; x = -sum(W_[q] for q in s) / 2
+        for q in s:
+            w = W_[q]; cx = x + w / 2; x += w
+            for (p, r, t) in {"I": [(0, 0, t1)], "V": [(-e, 0, t1), (e, 0, t2)], "X": [(-e, e, t1), (e, -e, t2)]}[q]:
+                u0, u1 = V((cx + p, h1)), V((cx + r, h0)); f = lambda v: (v.x * math.cos(a) + v.y * math.sin(a), -v.x * math.sin(a) + v.y * math.cos(a), z); o.yuz([f(V((u0.x - t, u0.y))), f(V((u1.x - t, u1.y))), f(V((u1.x + t, u1.y))), f(V((u0.x + t, u0.y)))], C)
+
+def arka_yuz(o, R, A, B, C):
+    """Usturlabın arkası: derece çemberi, ay halkası, eşit olmayan saat yayları, gölge karesi ve nişangâhlı cetvel. Çizimler klasik kuruluşa göre."""
+    o.L.append(o.L[0]); zb, z = -.004, -.00425; levha(o, R, R * .90, -.0052, zb, A); ze = -.00545                                   # kabarık dış çember
+    def cz(r0, r1, a, t, zz): t *= 1.5; c, s = math.cos(a), math.sin(a); o.yuz([(c * r0 - s * t, s * r0 + c * t, zz), (c * r1 - s * t, s * r1 + c * t, zz), (c * r1 + s * t, s * r1 - c * t, zz), (c * r0 + s * t, s * r0 - c * t, zz)], C)
+    def yay(yol, en, zz=z): en *= 1.6; [o.yuz([(*(V(p) + n), zz), (*(V(q) + n), zz), (*(V(q) - n), zz), (*(V(p) - n), zz)], C) for p, q in zip(yol, yol[1:]) for n in [V((-(q[1] - p[1]), q[0] - p[0])).normalized() * en / 2]]
+    for i in range(180): cz(R * (.915 if i % 15 == 0 else .932 if i % 5 == 0 else .950), R * .972, 2 * PI * i / 180, .0004 if i % 15 == 0 else .00026 if i % 5 == 0 else .00015, ze)
+    for r, t in ((.978, .0003), (.909, .0003)): o.donel([(R * r - t, ze), (R * r + t, ze)], C, 120)
+    for r, t in ((.885, .0003), (.80, .0003), (.785, .00016)): o.donel([(R * r - t, z), (R * r + t, z)], C, 120)                          # ay halkası: on iki bölme, bölmede altı adım
+    for i in range(72): cz(R * (.80 if i % 6 == 0 else .858), R * .885, 2 * PI * i / 72, .0004 if i % 6 == 0 else .00016, z)
+    for i in range(12):                                                       # her bölmede küçük bir işaret: bir, iki, üç nokta
+        a = 2 * PI * (i + .5) / 12
+        for j in range(i % 3 + 1): b = a + (j - (i % 3) / 2) * .045; o.donel([(0, z), (.0011, z)], C, 12, (R * .829 * math.cos(b), R * .829 * math.sin(b), 0))
+    r0 = R * .775; yay([(-r0, 0), (r0, 0)], .0005); yay([(0, -r0), (0, r0)], .0005)
+    for n in range(1, 7):                                                     # eşit olmayan saatler: merkezden geçen yaylar, uçları on beşer derecede
+        al = math.radians(15 * n); c = r0 / (2 * math.sin(al)); b1 = 2 * al
+        for sx in (-1, 1): yay([(sx * c * math.sin(b1 * i / 40), c - c * math.cos(b1 * i / 40)) for i in range(41)], .00042)
+    k = r0 * .66; yay([(-k, 0), (-k, -k), (k, -k), (k, 0)], .0006); k2 = k * .90; yay([(-k2, 0), (-k2, -k2), (k2, -k2), (k2, 0)], .0003)      # gölge karesi: on ikişer bölme
+    for i in range(1, 12): q = k * i / 12; u = k * (.82 if i % 3 == 0 else .90); yay([(-k, -q), (-u, -q)], .0003 if i % 3 else .0005); yay([(k, -q), (u, -q)], .0003 if i % 3 else .0005); yay([(-q, -k), (-q, -u)], .0003 if i % 3 else .0005); yay([(q, -k), (q, -u)], .0003 if i % 3 else .0005)
+    o.L.pop(); o.p("arka_cetvel"); aci = math.radians(41); M = Matrix.Rotation(aci, 4, "Z"); o.L[-1].M = M; z0, z1 = -.0074, -.0058                # cetvel 41 derecede: İstanbul'un göğündeki Kutup Yıldızı yüksekliği
+    serit(o, [(-R * .93, 0), (-R * .80, 0), (-R * .62, 0), (-.013, 0)], [.0028, .0092, .0062, .0100], z0, z1, A); serit(o, [(.013, 0), (R * .62, 0), (R * .80, 0), (R * .93, 0)], [.0100, .0062, .0092, .0028], z0, z1, A)
+    levha(o, .0150, .0026, z0 - .0002, z1, A, 60); o.donel([(.0112, z0 - .00035), (.0118, z0 - .00035)], C, 60); [serit(o, [(.0045 * math.cos(a), .0045 * math.sin(a)), (.0075 * math.cos(a), .0075 * math.sin(a)), (.0105 * math.cos(a), .0105 * math.sin(a))], [.0008, .0026, .0006], z0 - .0006, z0 - .0001, B) for a in [2 * PI * i / 8 for i in range(8)]]
+    for x in (-R * .71, R * .71):                                             # nişangâhlar: iki delikli dik levha
+        for y0, y1, a, b in ((-.0075, .0075, -.0088, z0), (-.0075, -.0011, -.0122, -.0088), (.0011, .0075, -.0122, -.0088), (-.0075, .0075, -.0144, -.0122), (-.0058, -.0008, -.0162, -.0144), (.0008, .0058, -.0162, -.0144), (-.0040, .0040, -.0178, -.0162)): o.kutu(x - .0009, x + .0009, y0, y1, a, b, A)
+    o.donel([(0, -.0112), (.0032, -.0108), (.0046, -.0096), (.0046, -.0082), (.0075, -.0078), (.0078, z0)], A, 32); o.L[-1].M = Matrix.Identity(4)
+
 def usturlap():
-    o = Parcali("ana_govde"); A, B, C = m("ana"), m("ikinci"), m("cizgi"); R = .1
+    MERKEZ.update(ag=(0, 0), cetvel=(0, 0)); o = Parcali("ana_govde"); A, B, C = m("ana"), m("ikinci"), m("cizgi"); R = .1
     o.donel([(R * q / 10, -.0025) for q in range(11)] + [(R, -.004)] + [(R * q / 10, -.004) for q in range(9, -1, -1)], A, 120); levha(o, R, R * .885, -.0028, .0042, A); 
-    for i in range(72):                                                       # dış halkada derece çizgileri
-        a = 2 * PI * i / 72; k = R * (.905 if i % 6 == 0 else .945); c, s = math.cos(a), math.sin(a); t = .0004 if i % 6 else .0007; o.yuz([(c * k - s * t, s * k + c * t, .00425), (c * k + s * t, s * k - c * t, .00425), (c * R * .985 + s * t, s * R * .985 - c * t, .00425), (c * R * .985 - s * t, s * R * .985 + c * t, .00425)], C)
-    for r, t in ((.978, .0004), (.90, .0004)): o.donel([(R * r - t, .00425), (R * r + t, .00425)], C, 120)
+    for i in range(96):                                                       # dış halka: saat halkası, her uzun çizgi bir saat
+        a = 2 * PI * i / 96; k = R * (.967 if i % 4 == 0 else .976); c, s = math.cos(a), math.sin(a); t = .0002 if i % 4 else .0004; o.yuz([(c * k - s * t, s * k + c * t, .00425), (c * k + s * t, s * k - c * t, .00425), (c * R * .990 + s * t, s * R * .990 - c * t, .00425), (c * R * .990 - s * t, s * R * .990 + c * t, .00425)], C)
+    rakamlar(o, R * .908, R * .952, .00425, C, 24, .82)
+    for r, t in ((.962, .00022), (.898, .0003)): o.donel([(R * r - t, .00425), (R * r + t, .00425)], C, 120)
     o.p("levha"); levha(o, R * .883, .004, -.0024, .0004, B); o.donel([(R * .883 * q / 16 + .0015, .00042) for q in range(1, 17)][:-1] + [(R * .882, .00042)], B, 120)
     z = .00045                                                                # iklim levhası: ufuk ve yükseklik halkaları (stereografik izdüşüm, 41. enlem)
     f = math.radians(41); q = R * .87 / math.tan(math.radians((90 + 23.44) / 2)) * math.tan(math.radians(45)); q = R * .87 / math.tan(math.radians(56.72)); 
     for h in range(0, 90, 10):
-        hh = math.radians(h); p = math.sin(f) + math.sin(hh); yc, rr = q * math.cos(f) / p, q * math.cos(hh) / p; pts = [(rr * math.cos(a), -yc + rr * math.sin(a)) for a in [2 * PI * i / 160 for i in range(161)]]; par = []
+        hh = math.radians(h); p = math.sin(f) + math.sin(hh); yc, rr = q * math.cos(f) / p, q * math.cos(hh) / p; pts = [(rr * math.cos(a), yc + rr * math.sin(a)) for a in [2 * PI * i / 160 for i in range(161)]]; par = []
         for t in pts + [None]:
             if t and math.hypot(*t) < R * .868: par.append(t)
             else:
@@ -49,13 +87,13 @@ def usturlap():
         serit(o, [tuple(v) for v in yol], [.0058 * (1 - q / 16) ** .7 + .0004 for q in range(17)], z0, z1, A); levha(o, .0029, .0010, z0, z1 + .0002, A, 20, tuple(yol[5]))
     o.p("cetvel")
     serit(o, [(-R * .86, 0), (-.012, 0)], [.0035, .0085], z1 + .0004, z1 + .0018, A); serit(o, [(.012, 0), (R * .86, 0)], [.0085, .0035], z1 + .0004, z1 + .0018, A); levha(o, .0125, .0028, z1 + .0004, z1 + .0018, A, 48); o.donel([(0, .0072), (.0026, .007), (.0036, .006), (.0036, .0046), (.0064, .0044), (.0066, .0030)], A, 32); o.donel([(0, -.0072), (.004, -.007), (.0062, -.006), (.0062, -.004)], A, 32)
+    arka_yuz(o, R, A, B, C)
     o.L.append(o.L[0])
-    serit(o, [(-R * .97, 0), (R * .97, 0)], [.007, .007], -.0058, -.0042, A); [o.kutu(x - .0012, x + .0012, -.006, .006, -.012, -.0055, A) for x in (-.07, .07)]
     # taht ve askı
     tah = [(-.030, R * .955), (-.034, R * 1.02), (-.026, R * 1.09), (-.018, R * 1.12), (-.016, R * 1.18), (-.008, R * 1.235), (0, R * 1.25), (.008, R * 1.235), (.016, R * 1.18), (.018, R * 1.12), (.026, R * 1.09), (.034, R * 1.02), (.030, R * .955)]
     for zz, t in ((.0036, 1), (-.0036, 0)): o.yuz([(x, y, zz) for x, y in (tah if not t else tah[::-1])], A)
     o.izgara([[(x, y, -.0036), (x, y, .0036)] for x, y in tah], A, False); 
-    for x, y, r in ((0, R * 1.10, .0065), (-.017, R * 1.045, .0042), (.017, R * 1.045, .0042)): o.donel([(r - .0007, .0038), (r + .0007, .0038)], C, 32, (x, y, 0)); o.donel([(0, .0044), (r * .5, .0040), (r * .6, .0036)], A, 24, (x, y, 0))
+    for x, y, r in ((0, R * 1.10, .0065), (-.017, R * 1.045, .0042), (.017, R * 1.045, .0042)): o.donel([(r - .0007, .0038), (r + .0007, .0038)], C, 32, (x, y, 0)); o.donel([(0, .0044), (r * .5, .0040), (r * .6, .0036)], A, 24, (x, y, 0)); o.donel([(r - .0007, -.0038), (r + .0007, -.0038)], C, 32, (x, y, 0)); o.donel([(0, -.0044), (r * .5, -.0040), (r * .6, -.0036)], A, 24, (x, y, 0))
     o.boru([(.0085 * math.sin(a), R * 1.265 + .0085 * math.cos(a), 0) for a in [2 * PI * i / 36 for i in range(36)]], .0016, A, 10, True); o.boru([(0, R * 1.40 + .020 * math.cos(a), .020 * math.sin(a)) for a in [2 * PI * i / 56 for i in range(56)]], .0021, A, 12, True)
     o.L.pop(); return o.bitir(), (PI / 2, 0, 0)
 
@@ -104,10 +142,34 @@ def baslik():
     o.yuz([(-.130, -.130, .228), (.130, -.130, .228), (.130, .130, .228), (-.130, .130, .228)], T); o.yuz([(-.112, .112, .202), (.112, .112, .202), (.112, -.112, .202), (-.112, -.112, .202)], T); o.yuz([(-.130, .130, .216), (.130, .130, .216), (.130, -.130, .216), (-.130, -.130, .216)], T)
     return o.bitir(), None
 
+def kapak_arkasi(o, r, A, C):
+    """Cep saatinin arkası: menteşe, dönel oyma halkası, ortada kampüsün kubbesi"""
+    pr = [(0, -.0085), (r * .5, -.0083), (r * .86, -.0060), (r * .98, -.0025)]
+    def zz(x, y):
+        q = math.hypot(x, y)
+        for (a, za), (b, zb) in zip(pr, pr[1:]):
+            if q <= b: return za + (zb - za) * (q - a) / (b - a) - .00016
+        return -.0025
+    def cz(yol, en, ad=3):
+        P = []
+        for p, q in zip(yol, yol[1:]): P += [V(p).lerp(V(q), i / ad) for i in range(ad)]
+        P.append(V(yol[-1]))
+        for p, q in zip(P, P[1:]): n = V((-(q.y - p.y), q.x - p.x)).normalized() * en / 2; o.yuz([(*w, zz(*w)) for w in (p + n, q + n, q - n, p - n)], C)
+    cem = lambda q, n=72, x=0, y=0: [(x + q * math.cos(2 * PI * i / n), y + q * math.sin(2 * PI * i / n)) for i in range(n + 1)]
+    for q, e in ((.835, .0003), (.80, .00012), (.52, .00012), (.495, .0004)): cz(cem(r * q), e, 1)
+    for i in range(36): a = 2 * PI * i / 36; cz(cem(r * .134, 40, r * .66 * math.cos(a), r * .66 * math.sin(a)), .00009, 1)                          # makine oyması: kesişen halkalar
+    u = r * .0135; X = lambda x0, x1, y, e: cz([(x0 * u, y * u), (x1 * u, y * u)], e * u, 4); K_ = lambda x, y0, y1, e: cz([(x * u, y0 * u), (x * u, y1 * u)], e * u, 3)
+    X(-26, 26, -20, 2); X(-23.5, 23.5, -16.6, 1.6); [K_(-20 + 40 * i / 7, -15, -1, 1.7) for i in range(8)]; X(-23.5, 23.5, 1, 1.8); X(-21, 21, 3.6, 1); [K_(-13.5 + 27 * i / 9, 5, 11, 1.2) for i in range(10)]; X(-16, 16, 12.8, 1.7)
+    for f in (1, .62, .22): cz([(15 * f * math.cos(PI * i / 24) * u, (14.5 + 14 * math.sin(PI * i / 24)) * u) for i in range(25)], 1.05 * u, 1)
+    K_(0, 14.5, 28, .9); K_(0, 28.5, 33.5, 1.6); cz([(-2.2 * u, 31 * u), (2.2 * u, 31 * u)], .8 * u, 2)
+    for y0, y1 in ((-.0078, -.0028), (-.0025, .0025), (.0028, .0078)): o.donel([(0, y0), (.0019, y0), (.0021, y0 + .0004), (.0021, y1 - .0004), (.0019, y1), (0, y1)], A, 20, (-r - .0012, 0, -.0022), "y")
+    o.donel([(0, -.0084), (.0012, -.0083), (.0012, .0083), (0, .0084)], A, 14, (-r - .0012, 0, -.0022), "y")
+
 def kronometre():
     o = Parcali("kasa"); A, K_, C, X, D = m("ana"), m("kadran"), m("cizgi"), m("cam"), m("cark"); r = .05
     o.donel([(0, -.0085), (r * .5, -.0083), (r * .86, -.0060), (r * .98, -.0025), (r, .001), (r * .985, .0042), (r * .93, .0042), (r * .92, -.0020), (r * .82, -.0048), (0, -.0066)], A, 128)
     for i in range(96): a = 2 * PI * i / 96; o.boru([((r + .0002) * math.cos(a), (r + .0002) * math.sin(a), -.0015), ((r + .0002) * math.cos(a), (r + .0002) * math.sin(a), .0030)], .0009, A, 6)
+    kapak_arkasi(o, r, A, C)
     o.p("cark")                                                               # içindeki dişli takımı: köprü levha, dört çark, denge çarkı
     o.donel([(0, -.0046), (r * .84, -.0046), (r * .86, -.0040), (r * .84, -.0036), (0, -.0036)], D, 96)
     def disli(x, y, R_, dis, z0, z1, kol=5):
@@ -117,24 +179,19 @@ def kronometre():
         n_ = len(P); ic = [(R_ * .74 * math.cos(2 * PI * i / n_), R_ * .74 * math.sin(2 * PI * i / n_)) for i in range(n_)]; o.izgara([[(x + a, y + b, z0) for a, b in ic], [(x + a, y + b, z0) for a, b in P], [(x + a, y + b, z1) for a, b in P], [(x + a, y + b, z1) for a, b in ic], [(x + a, y + b, z0) for a, b in ic]], A, False, (False, True))
         for i in range(kol): a = 2 * PI * i / kol; serit(o, [(x + R_ * .1 * math.cos(a), y + R_ * .1 * math.sin(a)), (x + R_ * .77 * math.cos(a), y + R_ * .77 * math.sin(a))], [R_ * .13, R_ * .09], z0, z1, A)
         levha(o, R_ * .22, .0001, z0 - .0002, z1 + .0002, A, 28, (x, y)); o.donel([(0, z1 + .0010), (.0007, z1 + .0008), (.0009, z1), (.0009, -.0036)], C, 16, (x, y, 0)); levha(o, .0021, .0007, -.0036, -.0032, m("yakut"), 24, (x, y))
-    for v in ((.006, .008, .0165, 60, -.0022, -.0014), (-.0185, .004, .0100, 40, -.0010, -.0003, 4), (-.018, -.0155, .0088, 34, -.0022, -.0015, 4), (.0225, -.0105, .0082, 30, -.0010, -.0003, 4)): disli(*v)
-    levha(o, .0098, .0084, -.0016, -.0006, A, 72, (.0035, -.0245)); serit(o, [(.0035 - .0088, -.0245), (.0035 + .0088, -.0245)], .0012, -.0014, -.0008, A); o.boru([(.0035 + (.0012 + .0050 * i / 150) * math.cos(i * .25), -.0245 + (.0012 + .0050 * i / 150) * math.sin(i * .25), -.0004) for i in range(151)], .00014, C, 5)
+    for i, v in enumerate(((.006, .008, .0165, 60, -.0022, -.0014), (-.0185, .004, .0100, 40, -.0010, -.0003, 4), (-.018, -.0155, .0088, 34, -.0022, -.0015, 4), (.0225, -.0105, .0082, 30, -.0010, -.0003, 4))): o.p(f"cark{i + 1}"); MERKEZ[f"cark{i + 1}"] = v[:2]; disli(*v)
+    o.p("denge"); MERKEZ["denge"] = (.0035, -.0245); levha(o, .0098, .0084, -.0016, -.0006, A, 72, (.0035, -.0245)); serit(o, [(.0035 - .0088, -.0245), (.0035 + .0088, -.0245)], .0012, -.0014, -.0008, A); o.boru([(.0035 + (.0012 + .0050 * i / 150) * math.cos(i * .25), -.0245 + (.0012 + .0050 * i / 150) * math.sin(i * .25), -.0004) for i in range(151)], .00014, C, 5)
+    o.L.append(o.L[1])
     for i in range(6): a = 2 * PI * i / 6 + .4; o.donel([(0, -.0031), (.0013, -.0032), (.0014, -.0036)], C, 18, (r * .75 * math.cos(a), r * .75 * math.sin(a), 0))
-    o.p("kadran"); o.donel([(0, .0026), (r * .86, .0026), (r * .862, .0034)] + [(r * .862 * q / 12, .0034) for q in range(11, -1, -1)], K_, 96); z = .00355
+    o.L.pop(); o.p("kadran"); o.donel([(0, .0026), (r * .86, .0026), (r * .862, .0034)] + [(r * .862 * q / 12, .0034) for q in range(11, -1, -1)], K_, 96); z = .00355
     def ci(a, r0, r1, t, zz=z): c, s = math.sin(a), math.cos(a); o.yuz([(c * r0 + s * t, s * r0 - c * t, zz), (c * r1 + s * t, s * r1 - c * t, zz), (c * r1 - s * t, s * r1 + c * t, zz), (c * r0 - s * t, s * r0 + c * t, zz)], C)
     for i in range(60): ci(2 * PI * i / 60, r * (.79 if i % 5 else .75), r * .83, .0001 if i % 5 else .00035)
     o.donel([(r * .832, z), (r * .838, z)], C, 120)
-    RO = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]; W_ = {"I": .0016, "V": .0034, "X": .0036}
-    for i, s in enumerate(RO):                                                # roma rakamları: çizgilerden
-        a = 2 * PI * i / 12; to = sum(W_[k] for k in s); x = -to / 2; h0, h1 = r * .60, r * .72
-        for k in s:
-            w = W_[k]; cx = x + w / 2; x += w
-            for (p, q, t) in {"I": [(0, 0, .00042)], "V": [(-.0011, 0, .00042), (.0011, 0, .00022)], "X": [(-.0011, .0011, .00042), (.0011, -.0011, .00022)]}[k]:
-                u0, u1 = (V((cx + p, h1)), V((cx + q, h0))); f = lambda v: (v.x * math.cos(a) + v.y * math.sin(a), -v.x * math.sin(a) + v.y * math.cos(a), z); o.yuz([f(V((u0.x - t, u0.y))), f(V((u1.x - t, u1.y))), f(V((u1.x + t, u1.y))), f(V((u0.x + t, u0.y)))], C)
+    rakamlar(o, r * .60, r * .72, z, C)
     o.donel([(r * .20, z), (r * .206, z)], C, 60, (0, -r * .42, 0)); [ci(2 * PI * i / 12, 0, 0, 0) for i in ()]
     def ibre(a, b, t, zz, gen, mer=(0, 0)):
         c, s = math.sin(a), math.cos(a); g = lambda u, v, h: (mer[0] + c * u + s * v, mer[1] + s * u - c * v, zz + h); prof = [(-b * .16, t * .8), (0, t * 1.3), (b * .5, t * .8), (b * .62, gen), (b * .72, t * .7), (b, .00008)]; o.izgara([[g(u, -w, 0), g(u, 0, .0004), g(u, w, 0)] for u, w in prof], C, False)
-    o.p("ibre"); ibre(math.radians(305), r * .52, .0007, .0040, .0022); ibre(math.radians(48), r * .74, .00055, .0046, .0016); ibre(math.radians(150), r * .17, .0003, .0040, .0003, (0, -r * .42)); o.donel([(0, .0056), (.0012, .0055), (.0016, .0049), (.0016, .0036)], A, 24)
+    o.p("akrep"); ibre(math.radians(305), r * .52, .0007, .0040, .0022); o.p("yelkovan"); ibre(math.radians(48), r * .74, .00055, .0046, .0016); o.p("saniye"); ibre(math.radians(150), r * .17, .0003, .0040, .0003, (0, -r * .42)); MERKEZ.update(akrep=(0, 0), yelkovan=(0, 0), saniye=(0, -r * .42)); o.p("mil"); o.donel([(0, .0056), (.0012, .0055), (.0016, .0049), (.0016, .0036)], A, 24)
     o.p("cam"); o.donel([(r * .965, .0043), (r * .985, .0045), (r * .965, .0058), (r * .95, .0052), (r * .93, .0068), (r * .88, .0070), (r * .865, .0050), (r * .86, .0036)], A, 128); o.donel([(r * .90, .0068), (r * .7, .0088), (r * .4, .0101), (0, .0106)], X, 96); o.L.append(o.L[0]); o.donel([(.0052, 0), (.0052, .004), (.0066, .0048), (.0066, .0125), (.0055, .0140), (0, .0145)], A, 32, (0, r * .985, 0), "y")
     for i in range(20): a = 2 * PI * i / 20; o.boru([(.0066 * math.cos(a), r * .985 + .0052, .0066 * math.sin(a)), (.0066 * math.cos(a), r * .985 + .0122, .0066 * math.sin(a))], .0005, A, 6)
     o.boru([(.0125 * math.sin(a), r + .0175 - .0125 * math.cos(a) * .95, 0) for a in [.35 + (2 * PI - .7) * i / 48 for i in range(49)]], .0014, A, 12); [o.donel([(0, -.0026), (.0022, -.002), (.0026, 0), (.0022, .002), (0, .0026)], A, 16, (sx * .0055, r + .0055, 0)) for sx in (-1, 1)]
@@ -168,7 +225,7 @@ def kubbe():
 def paketle(ad, ns, ck):
     """Siteye giden biçim: her parça ve malzeme için konum u16, normal i8 (sekizyüzlü), AO u8, gerekirse uv u16; fark alınıp bayt düzlemlerine ayrılır, gzip. vitrin3b.js geri çözer."""
     import numpy as np, gzip, struct
-    bas, govde = {"p": []}, []; hep = np.array([n.matrix_world @ v.co for n in ns for v in n.data.vertices]); mn, mx = hep.min(0), hep.max(0); ol = float((mx - mn).max()); bas["mn"], bas["ol"], bas["boy"] = [round(float(x), 5) for x in mn], round(ol, 5), [round(float(x), 5) for x in mx - mn]
+    bas, govde = {"p": []}, []; hep = np.array([n.matrix_world @ v.co for n in ns for v in n.data.vertices]); mn, mx = hep.min(0), hep.max(0); ol = float((mx - mn).max()); bas["mk"] = {q: [round(float(x / ol), 5), round(float((y + KAY[0]) / ol), 5)] for q, (x, y) in MERKEZ.items()}; bas["mn"], bas["ol"], bas["boy"] = [round(float(x), 5) for x in mn], round(ol, 5), [round(float(x), 5) for x in mx - mn]
     def duzlem(a, bt):
         d = np.diff(a.astype(np.int64), axis=0, prepend=0); d = ((d + 32768) % 65536) - 32768 if bt == 2 else d; z = ((d << 1) ^ (d >> 63)).astype(np.uint64)
         if bt == 1: govde.append((np.diff(a.astype(np.int64), axis=0, prepend=0) & 255).astype(np.uint8).tobytes()); return
@@ -195,10 +252,10 @@ if __name__ == "__main__":
     import json; bil = {}
     for ad, f in LIST.items():
         if SEC and ad not in SEC: continue
-        S = basla(64, 64, 32); ns, don = f(); ns = ns if isinstance(ns, list) else [ns]
+        MERKEZ.clear(); S = basla(64, 64, 32); ns, don = f(); ns = ns if isinstance(ns, list) else [ns]
         if don:
             for n in ns: n.data.transform(Matrix.Rotation(don[0], 4, "X"))
-        alt = min((n.matrix_world @ v.co).z for n in ns for v in n.data.vertices); W = S.world.node_tree.nodes["Background"]; W.inputs[0].default_value = (1, 1, 1, 1); W.inputs[1].default_value = 1; S.cycles.samples = 48
+        alt = min((n.matrix_world @ v.co).z for n in ns for v in n.data.vertices); W = S.world.node_tree.nodes["Background"]; W.inputs[0].default_value = (1, 1, 1, 1); W.inputs[1].default_value = 1; S.cycles.samples = 48; KAY[0] = -alt
         for n in ns: n.data.transform(Matrix.Translation((0, 0, -alt)) if n.matrix_world.is_identity else n.matrix_world.inverted() @ Matrix.Translation((0, 0, -alt)) @ n.matrix_world); [n.data.color_attributes.remove(c) for c in list(n.data.color_attributes)]
         zem = None
         for n in ns:                                                          # AO köşe rengine

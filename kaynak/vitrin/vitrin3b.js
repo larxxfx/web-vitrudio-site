@@ -1,6 +1,6 @@
 /* VİTRUDİO 3B vitrin: elle çevrilen, yaklaşılan, parçalarına ayrılan eserler. Modeller kaynak/vitrin/eser.py ile Blender'da kuruldu.
    kur(kap, { kok, eserler, tam }) -> { ac(ad), gorunus(i), ayir(bool), yakin(oran), bak(not), dur(), basla(), tuval } */
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, CylinderGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, Vector2, Vector3, Color, DirectionalLight, PMREMGenerator, Texture, SRGBColorSpace, AgXToneMapping, PCFSoftShadowMap, DoubleSide, LinearMipmapLinearFilter, Quaternion } from "three";
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, BufferGeometry, BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, CylinderGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, Vector2, Vector3, Color, DirectionalLight, PMREMGenerator, Texture, SRGBColorSpace, AgXToneMapping, PCFSoftShadowMap, DoubleSide, LinearMipmapLinearFilter, Quaternion, Box3 } from "three";
 /* Kampüs sahnesiyle aynı three parçasını paylaşır; o sahne renk yönetimini kapattığı için renkler burada elle doğrusala çevrilir. */
 const R = (h) => { const n = parseInt(h.slice(1), 16), f = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return new Color().setRGB(f(n >> 16), f((n >> 8) & 255), f(n & 255)); };
 const kis = (x, a, b) => Math.min(b, Math.max(a, x)), yum = (t) => t * t * (3 - 2 * t), TAU = Math.PI * 2;
@@ -67,13 +67,13 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
   const ip = new Mesh(dolu(new CylinderGeometry(.0035, .0035, 6, 8)), malzeme("murekkep")); S.add(ip);
   const don = new Group(); S.add(don); const hazir = {}, dokular = {}, mal = {}; const M = (ad) => mal[ad] || (mal[ad] = malzeme(ad));
   let E = null, ad = "", ga = 0, gb = 0, ac = 0, acH = 0, gun = -1, dirty = true, gor = true, calis = false, son = 0, bekle = 0;
-  const c = { az: .5, el: .14, uz: 1, x: 0, y: 0, z: 0 }, h = { ...c }, ilk = { ...c }; let hiz = 0, oto = !sakin, en = 1, boy = 1;
+  const c = { az: .5, el: .14, uz: 1, x: 0, y: 0, z: 0 }, h = { ...c }, ilk = { ...c }; let hiz = 0, sal = null, salK = 0, oto = !sakin, en = 1, boy = 1;
 
   const doku = (yol) => dokular[yol] || (dokular[yol] = fetch(kok + yol + sr).then((r) => r.blob()).then((b) => createImageBitmap(b, { imageOrientation: "flipY" })).then((g) => { const t = new Texture(g); t.flipY = false; t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.needsUpdate = true; return t; }));
   async function yukle(a) {
     if (hazir[a]) return hazir[a]; const e = eserler[a]; return (hazir[a] = (async () => {
       const j = await paket(kok + a + ".bin" + sr), g = new Group(), par = {}; for (const p of j.p) { const m = new Mesh(p.g, M("mermer")); m.castShadow = p.m !== "cam"; m.receiveShadow = p.m !== "cam"; m.userData.m = p.m; if (!par[p.ad]) { par[p.ad] = new Group(); g.add(par[p.ad]); } par[p.ad].add(m); }
-      const b = j.boy.map((x) => x / j.ol), o = e.olcek || 1; g.scale.setScalar(o); g.userData = { par, boy: b[1 + 1] * o, en: Math.hypot(b[0], b[1]) * o, duz: b[0] * o }; g.position.y = e.asili ? .20 : 0; return g;
+      const b = j.boy.map((x) => x / j.ol), o = e.olcek || 1; g.scale.setScalar(o); const kt = {}; for (const q in par) { par[q].updateMatrixWorld(true); kt[q] = new Box3().setFromObject(par[q]); } g.userData = { par, kt, mk: j.mk || {}, boy: b[1 + 1] * o, en: Math.hypot(b[0], b[1]) * o, duz: b[0] * o }; g.position.y = e.asili ? .20 : 0; return g;
     })());
   }
   async function giydir(g, e, i) {
@@ -83,17 +83,37 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
     await Promise.all(is); cizer.shadowMap.needsUpdate = dirty = true;
   }
   const mer = () => { const e = eserler[ad]; return E.position.y + E.userData.boy * (e.orta || .5); };
-  function sigdir() { const e = eserler[ad], dar = en / boy, t = Math.tan(K.fov * Math.PI / 360), a = .5 * E.userData.boy + (e.asili ? .16 : .13), b = .5 * Math.max(E.userData.en * .93, .4) + .05; return Math.max(a / t, b / (t * Math.min(dar, 1.6))) * (e.uz || 1.12); }
+  function sigdir() { const e = eserler[ad], dar = en / boy, t = Math.tan(K.fov * Math.PI / 360), a = .5 * E.userData.boy + (e.asili ? .16 : .13), b = .5 * Math.max(E.userData.en * .93, .4) + .05; return Math.max(a / t, b / (t * Math.min(dar, alan ? alan / boy : 1.6))) * (e.uz || 1.12); }
   async function sec(a, i = 0) {
-    const g = await yukle(a), e = eserler[a]; await giydir(g, e, i); gun = i; if (ad === a) return; const once = E; ad = a; E = g; ac = acH = 0; ayarla();
+    const g = await yukle(a), e = eserler[a]; await giydir(g, e, i); gun = i; if (ad === a) return; const once = E; ad = a; E = g; ac = acH = 0; for (const q in donus) delete donus[q]; gece = geceH = kureA = kureH = 0; istGor = false; ist = null; sn = -1; aktif = -1; if (a === "cepsaati") saat(0); ayarla();
     if (once) don.remove(once); don.add(g); ip.visible = !!e.asili; if (e.asili) ip.position.y = g.position.y + g.userData.boy + 3 - (e.ip || .006);
     masa.scale.setScalar(kis(g.userData.en * .74, .5, .94)); Object.assign(h, { az: e.az ?? .5, el: e.el ?? .12, uz: 1, x: 0, y: 0, z: 0 }); Object.assign(ilk, h); if (once && !sakin) { c.az = h.az - 1.5; c.uz = 1.25; } else Object.assign(c, h); hiz = 0; bekle = performance.now() + 2500; cizer.shadowMap.needsUpdate = dirty = true;
   }
-  function ayarla() { if (!E) return; const A = eserler[ad].ayir || {}, sira = Object.keys(A); for (const p in E.userData.par) { const v = A[p]; if (!v) continue; const n = sira.indexOf(p) / Math.max(1, sira.length), t = yum(kis(ac * 1.45 - n * .45, 0, 1)); E.userData.par[p].position.set(v[0] * t, v[1] * t, v[2] * t); if (p === eserler[ad].ipP) ip.position.z = v[2] * t * E.scale.z; } cizer.shadowMap.needsUpdate = true; }
+  /* parçaların yeri: ayrılma kaydırması ve kendi ekseninde dönüş */
+  const donus = {}, ek0 = new Vector3(0, 0, 1), dq = new Quaternion(), dv = new Vector3(), dm = new Vector3(), EG = 23.44 * Math.PI / 180, eksen = new Vector3(Math.sin(EG), Math.cos(EG), 0);
+  function ayarla() {
+    if (!E) return; const A = eserler[ad].ayir || {}, sira = [...new Set(Object.values(A).map(String))];
+    for (const p in E.userData.par) {
+      const v = A[p] || [0, 0, 0], n = sira.indexOf(String(v)) / Math.max(1, sira.length), t = yum(kis(ac * 1.45 - n * .45, 0, 1)), g = E.userData.par[p], a = donus[p] || 0; g.position.set(v[0] * t, v[1] * t, v[2] * t);
+      if (a) { const m = E.userData.mk[p]; if (p === "kure") E.userData.kt.kure.getCenter(dm); else m ? dm.set(m[0], m[1], 0) : dm.set(0, 0, 0); dq.setFromAxisAngle(p === "kure" ? eksen : ek0, a); g.quaternion.copy(dq); g.position.add(dm).sub(dv.copy(dm).applyQuaternion(dq)); } else g.quaternion.identity();
+      if (p === eserler[ad].ipP) ip.position.z = v[2] * t * E.scale.z;
+    }
+    cizer.shadowMap.needsUpdate = true;
+  }
+  /* canlı parçalar: saat şimdiyi gösterir, çarklar kasa açıkken döner, küre İstanbul'u bulur */
+  let gece = 0, geceH = 0, kureA = 0, kureH = 0, ist = null, istGor = false, sn = -1, carkA = 0, aktif = -1, alan = 0, isO = 0;
+  function saat(dt) {
+    const z = new Date(), s = z.getSeconds(); let f = false; if (s !== sn) { sn = s; f = true; const D = z.getMinutes() + s / 60, r = (x) => -x * Math.PI / 180; donus.akrep = r((z.getHours() % 12) * 30 + D / 2 - 305); donus.yelkovan = r(D * 6 - 48); donus.saniye = r(s * 6 - 150); }
+    if (ac > .05 && !sakin) { carkA += dt * .55; donus.cark1 = carkA; donus.cark2 = -carkA * 60 / 40; donus.cark3 = carkA * 60 / 34; donus.cark4 = -carkA * 60 / 30; donus.denge = Math.sin(performance.now() / 1000 * 8) * .9; f = true; } return f;
+  }
+  function istBul() {                                                  // haritadaki yerinden (uv) küre üstündeki noktayı bulur
+    const g = E.userData.par.kure.children[0].geometry, u = g.attributes.uv, p = g.attributes.position; let en1 = 9; ist = new Vector3(); const U = (28.98 + 180) / 360, W = (41.01 + 90) / 180; for (let i = 0; i < u.count; i++) { const q = (u.getX(i) - U) ** 2 + (u.getY(i) - W) ** 2; if (q < en1) { en1 = q; ist.fromBufferAttribute(p, i); } }
+    E.userData.kt.kure.getCenter(dm); const r = dv.copy(ist).sub(dm), a = new Vector3(); let iyi = -9, ac0 = 0; for (let i = 0; i < 360; i++) { a.copy(r).applyAxisAngle(eksen, i * Math.PI / 180); if (a.z > iyi) { iyi = a.z; ac0 = i * Math.PI / 180; } } return ac0;
+  }
 
   /* el: yana sürükle döndür, yukarı aşağı eğ (küçük ekranda sayfa kaysın diye yalnız tam ekranda), iki parmak yaklaştır ve kaydır */
   const P = new Map(); let iki = null; tuval.style.touchAction = tam ? "none" : "pan-y"; tuval.style.cursor = "grab";
-  const el = (e) => { oto = false; bekle = performance.now() + 6000; oynadi(e); };
+  const el = (e) => { oto = false; bekle = performance.now() + 9000; oynadi(e); };
   tuval.addEventListener("pointerdown", (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); tuval.setPointerCapture(e.pointerId); tuval.style.cursor = "grabbing"; iki = null; hiz = 0; });
   tuval.addEventListener("pointermove", (e) => {
     const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; P.set(e.pointerId, [e.clientX, e.clientY]);
@@ -110,18 +130,25 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
   const v = new Vector3(), v2 = new Vector3(), sag = new Vector3(), yuk = new Vector3(0, 1, 0);
   function kare(t) {
     if (!calis) return; if (!gor || document.hidden) { calis = false; return; } requestAnimationFrame(kare); const dt = Math.min(.05, (t - son) / 1000 || .016); son = t; if (!E) return;
-    if (!sakin && t > bekle && !P.size && h.uz > .9 && acH === 0) { h.az += dt * .16; }
+    if (!sakin && t > bekle && !P.size && h.uz > .9 && acH === 0 && aktif < 0) { const on = Math.round(h.az / TAU) * TAU; if (sal === null) { sal = Math.asin(kis((h.az - on) / .61, -1, 1)); salK = 0; } sal += dt * .42; salK = Math.min(1, salK + dt / 2.5); h.az += (on + .61 * Math.sin(sal) - h.az) * Math.min(1, dt * 1.6 * salK + (salK >= 1 ? .06 : 0)); } else sal = null;
     const k = 1 - Math.exp(-dt * 6.5); let f = 0; for (const q in c) { const d = h[q] - c[q]; f += Math.abs(d); c[q] += d * k; }
     if (Math.abs(acH - ac) > .0004) { ac += Math.sign(acH - ac) * Math.min(Math.abs(acH - ac), dt / 1.5); ayarla(); f = 1; }
+    if (ad === "cepsaati" && saat(dt)) { ayarla(); f = 1; }
+    if (Math.abs(geceH - gece) > .0005) { gece += (geceH - gece) * (sakin ? 1 : 1 - Math.exp(-dt * 9)); donus.ag = donus.cetvel = -gece * Math.PI / 12; ayarla(); f = 1; }
+    if (Math.abs(kureH - kureA) > .0008) { const fk = kureH - kureA; kureA += sakin ? fk : Math.sign(fk) * Math.min(Math.abs(fk), Math.max(.12, Math.min(3.4, Math.abs(fk) * 1.7)) * dt); donus.kure = kureA; ayarla(); f = 1; if (Math.abs(kureH - kureA) <= .0008) istGor = true; }
     if (f < .00006 && !dirty) return; dirty = false; taban = sigdir(); const u = uzak() * (1 + .32 * yum(ac) * (eserler[ad].acUz ?? 1));
-    v.set(Math.sin(c.az) * Math.cos(c.el), Math.sin(c.el), Math.cos(c.az) * Math.cos(c.el)); sag.crossVectors(yuk, v).normalize(); v2.set(0, mer() + c.z, 0).addScaledVector(sag, c.x); v2.y += c.y + (eserler[ad].acY || 0) * yum(ac); K.position.copy(v2).addScaledVector(v, u); K.lookAt(v2); if (kaydir) K.setViewOffset(en, boy, en * kaydir[0], boy * kaydir[1], en, boy); K.near = u * .1; K.far = u * 6; K.updateProjectionMatrix(); cizer.render(S, K);
-    const N = eserler[ad].notlar; if (tam && N) N.forEach((n, i) => { const q = E.userData.par[n.p]; v2.set(...n.y).applyMatrix4(q ? q.matrixWorld : E.matrixWorld); sag.set(...n.n); const on = sag.dot(v) > .12; v2.project(K); isaret(i, (v2.x + 1) / 2 * en, (1 - v2.y) / 2 * boy, on && ac < .02 && Math.abs(v2.y) < .96 && Math.abs(v2.x) < .97); });
+    const isA = c.az - .42; S.environmentRotation.y = isA; if (Math.abs(isA - isO) > .012) { isO = isA; L.position.set(-1.6, 3.2, 1.9).applyAxisAngle(yuk, isA); cizer.shadowMap.needsUpdate = true; } v.set(Math.sin(c.az) * Math.cos(c.el), Math.sin(c.el), Math.cos(c.az) * Math.cos(c.el)); sag.crossVectors(yuk, v).normalize(); v2.set(0, mer() + c.z, 0).addScaledVector(sag, c.x); v2.y += c.y + (eserler[ad].acY || 0) * yum(ac); K.position.copy(v2).addScaledVector(v, u); K.lookAt(v2); if (kaydir) K.setViewOffset(en, boy, en * kaydir[0], boy * kaydir[1], en, boy); K.near = u * .1; K.far = u * 6; K.updateProjectionMatrix(); cizer.render(S, K);
+    const N = eserler[ad].notlar || [], AD = eserler[ad].ayirAd || {}, bir = boy / (2 * u * Math.tan(K.fov * Math.PI / 360)), li = [], ek = (id, p, o = {}) => { p.project(K); li.push({ id, x: (p.x + 1) / 2 * en, y: (1 - p.y) / 2 * boy, on: false, ...o }); return li[li.length - 1]; }, dunya = (p, q) => { q.updateWorldMatrix(true, false); return p.applyMatrix4(q.matrixWorld); };
+    const mx = ek("m", v2.set(0, mer(), 0)), kenar = mx.x + E.userData.en * .5 * bir + 24; li.length = 0; const yatay = !eserler[ad].acY || ad === "yerkure";
+    N.forEach((n, i) => { const q = E.userData.par[n.p], on = sag.set(...n.n).normalize().dot(v) > .3; ek("n" + i, dunya(v2.set(...n.y), q), { on: ac < .02 && !istGor && !(n.p === "ag" && geceH > 0 && aktif < 0) && (aktif < 0 ? on && h.uz > .85 : aktif === i), lx: aktif === i ? 0 : kenar }); });
+    Object.keys(AD).forEach((p, i) => { const b = E.userData.kt[p], q = E.userData.par[p], g = ac > .82 && acH === 1; b.getCenter(v2); if (yatay) v2.y = b.min.y; else v2.x = Math.max(0, 0); const k = ek("p" + p, dunya(v2, q), { on: g, alt: yatay ? 1 + i % 2 : 0, lx: kenar }); if (!yatay) k.x += b.getSize(sag).x * .5 * bir * .9; });
+    if (ad === "usturlap") ek("okuma", dunya(v2.set(.062 / .262, .1 / .262, .03), E.userData.par.cetvel), { on: ac < .02 && v.z > .35 && aktif < 0 && geceH > 0, uste: 1 }); if (ist) ek("ist", dunya(v2.copy(ist), E.userData.par.kure), { on: istGor && ac < .02 && v.z > .2, lx: kenar }); isaret(li);
   }
   let kaydir = null; const basla = () => { if (!calis) { calis = true; son = performance.now(); dirty = true; requestAnimationFrame(kare); } };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) basla(); });
-  return { tuval, basla, sec, dur: () => { calis = false; cizer.dispose(); }, gorunus: (i) => giydir(E, eserler[ad], (gun = i)), ayir: (b) => { acH = b ? 1 : 0; bekle = performance.now() + 4000; if (b) { h.az = eserler[ad].ayirAz ?? .95; h.el = eserler[ad].ayirEl ?? .2; h.uz = 1; h.x = h.y = 0; } else Object.assign(h, { az: ilk.az, el: ilk.el }); if (sakin) { ac = acH; Object.assign(c, h); ayarla(); } dirty = true; },
+  return { tuval, basla, sec, dur: () => { calis = false; cizer.dispose(); }, gorunus: (i) => giydir(E, eserler[ad], (gun = i)), ayir: (b) => { acH = b ? 1 : 0; aktif = -1; istGor = false; bekle = performance.now() + 4000; if (b) { h.az = eserler[ad].ayirAz ?? .95; h.el = eserler[ad].ayirEl ?? .2; h.uz = 1; h.x = h.y = 0; } else Object.assign(h, { az: ilk.az, el: ilk.el }); if (sakin) { ac = acH; Object.assign(c, h); ayarla(); } dirty = true; },
     basAyrik: () => { ac = 1; acH = 0; ayarla(); h.az = ilk.az; c.az = (eserler[ad].ayirAz ?? .95) + .6; c.el = .3; dirty = true; bekle = performance.now() + 3500; },
-    yakin: (k) => { h.uz = kis(h.uz * k, .28, 1.5); if (k > 1 && h.uz > .95) { h.uz = 1; h.x = h.y = 0; } bekle = performance.now() + 6000; dirty = true; }, bak: (i) => { const n = eserler[ad].notlar[i]; const p = v.set(...n.y).multiplyScalar(E.scale.x); h.az = Math.atan2(n.n[0], n.n[2]) + .35; h.el = n.el ?? .18; h.uz = n.uz || .5; h.x = 0; h.y = p.y + E.position.y - mer(); bekle = performance.now() + 20000; if (sakin) Object.assign(c, h); dirty = true; },
+    yakin: (k) => { h.uz = kis(h.uz * k, .28, 1.5); if (k > 1 && h.uz > .95) { h.uz = 1; h.x = h.y = 0; } bekle = performance.now() + 6000; dirty = true; }, bak: (i) => { aktif = i; const n = eserler[ad].notlar[i]; const p = v.set(...n.y).multiplyScalar(E.scale.x); h.az = Math.atan2(n.n[0], n.n[2]) + .35; h.el = n.el ?? .18; h.uz = en < 500 ? .82 : tam ? n.uz || .5 : .62; h.x = 0; h.y = p.y + E.position.y - mer(); bekle = performance.now() + 20000; if (sakin) Object.assign(c, h); dirty = true; },
     cevir: (a, b) => { h.az += a; h.el = kis(h.el + b, -.25, 1.35); bekle = performance.now() + 6000; dirty = true; },
-    sifirla: () => { Object.assign(h, ilk); acH = 0; dirty = true; bekle = performance.now() + 2500; }, kaydir: (a) => { kaydir = a; dirty = true; }, bilgi: () => ({ ucgen: cizer.info.render.triangles, ad, gun }), kare: async () => { dirty = true; } };
+    sifirla: () => { aktif = -1; const tr = Math.round(h.az / TAU) * TAU, ar = Math.cos(h.az) < 0; Object.assign(h, ilk); h.az = ar ? c.az : tr + ilk.az; acH = 0; dirty = true; bekle = performance.now() + 2500; }, kaydir: (a) => { kaydir = a; dirty = true; }, bilgi: () => ({ ucgen: cizer.info.render.triangles, ad, gun }), gece: (x) => { geceH = x; h.uz = 1; aktif = -1; const tr = Math.round(h.az / TAU) * TAU; h.az = tr + kis(h.az - tr, -.25, .25); if (Math.cos(h.az) < .9) h.az = tr; bekle = performance.now() + 7000; dirty = true; }, istanbul: () => { const a = istBul(); istGor = false; const tam_ = Math.ceil((kureA - a) / TAU + .55); kureH = a + TAU * tam_; h.az = Math.round(h.az / TAU) * TAU; h.el = .16; h.uz = 1; aktif = -1; if (ac) acH = 0; bekle = performance.now() + 12000; dirty = true; }, alan: (px) => { alan = px; dirty = true; }, kare: async () => { dirty = true; } };
 }

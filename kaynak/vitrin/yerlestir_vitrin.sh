@@ -1,6 +1,6 @@
 #!/bin/sh
 # yerlestir_vitrin.sh DEPO ESER_KLASORU : vitrini academy/kampus3b içine derler (kampüs sahnesiyle aynı three parçasını paylaşır), kaynakları kaynak/vitrin içine koyar
-set -e; K=$(cd "$(dirname "$0")" && pwd); D=$1; E=$2; H=$D/academy/kampus3b; Q=/mnt/project-files/3b-kampus/kaynak/web; T=/tmp/web/vitderle; rm -rf /tmp/web/vitderle; mkdir -p $T $D/kaynak/vitrin
+set -e; K=$(cd "$(dirname "$0")" && pwd); D=$1; E=$2; H=$D/academy/kampus3b; Q=/mnt/project-files/3b-kampus/kaynak/web; T=$(mktemp -d /tmp/web/vitderle.XXXX); mkdir -p $T $D/kaynak/vitrin
 rm -f $H/parca-*.js; NODE_PATH=/tmp/paket/node_modules /tmp/paket/node_modules/.bin/esbuild kampus3b=$Q/kampus3b.js vitrin3b=$K/vitrin3b.js --bundle --splitting --minify --format=esm --target=safari16 --legal-comments=inline --chunk-names=parca-[hash] --outdir=$T --log-level=warning
 cp $T/*.js $H/; for a in usturlap cepsaati yerkure baslik kubbe; do cp $E/$a.bin $H/; done; [ -f $H/dunya-bordo.webp ] || python3 $K/dunya_web.py $H; cp $K/vitrin.css $H/
 python3 - "$K" "$H" "$E" "$Q" <<'P'
