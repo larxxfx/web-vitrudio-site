@@ -1,5 +1,5 @@
 {
- "aciklama": "Yapay Zekâ Araç Kutusu. Her bilgi aracın kendi resmî sayfasından alınır; tarih, o sayfaların en son ne zaman kontrol edildiğidir. Fiyat yazılmaz, çabuk eskir. bizde: yalnızca gerçekten kullandığımız araçlarda doldurulur. Yeni araç için bir kayıt ekleyip uret.py çalıştırın.",
+ "aciklama": "Yapay Zekâ Araç Kutusu. Her bilgi aracın kendi resmî sayfasından alınır; tarih, o sayfaların en son ne zaman kontrol edildiğidir. fiyat: yalnız üreticinin kendi sayfasında okunan en küçük ücretli plan yazılır (metin, kaynak, bakildi); sayfa okunamadıysa alan boş bırakılır, tahmin yazılmaz. bizde: yalnızca gerçekten kullandığımız araçlarda doldurulur. Yeni araç için bir kayıt ekleyip uret.py çalıştırın; dolapta 18 çekmece var, sonuncusu karşılaştırma.",
  "kategoriler": {
   "asistan": "AI asistanları", "gorsel": "Görsel üretimi", "video": "Video üretimi", "kod": "Kod geliştirme",
   "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"
@@ -7,6 +7,7 @@
  "araclar": [
   {
    "slug": "claude", "ad": "Claude", "uretici": "Anthropic", "kategori": "asistan", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planı var, kullanım sınırlı",
+   "fiyat": {"metin": "Pro ayda 20 $", "kaynak": "https://claude.com/pricing", "bakildi": "2026-12-26"},
    "ozet": "Yazı, analiz ve dosya işlerinde birlikte çalıştığınız asistan.",
    "aciklama": "Claude'a dosya ve bağlam verip sonucu düz bir dille tarif ediyorsunuz. Belge, tablo ve sunum üretebiliyor, web'de arama yapıyor ve projeler sayesinde aynı bağlamda devam edebiliyor.",
    "kullanim": ["Uzun bir belgeyi özetlemek ve içinden karar çıkarmak", "Metin taslağı yazmak, düzeltmek, tonunu değiştirmek", "Tablo ve veri dosyalarından grafik ve yorum çıkarmak"],
@@ -30,6 +31,7 @@
   },
   {
    "slug": "gemini", "ad": "Gemini", "uretici": "Google", "kategori": "asistan", "tarih": "2026-12-23", "ucretsiz": "Ücretsiz kullanılabiliyor. Gemini API'nin de sınırlı bir ücretsiz katmanı var",
+   "fiyat": {"metin": "Google AI Pro ayda 19,99 $", "kaynak": "https://gemini.google/vg/subscriptions/?hl=en", "bakildi": "2026-12-23"},
    "ozet": "Google'ın asistanı. Aynı modeller API ile uygulamalara da bağlanıyor.",
    "aciklama": "Gemini metin, ses ve görselle çalışan bir asistan. Geliştiriciler aynı ailedeki modelleri Gemini API üzerinden kendi uygulamalarında kullanabiliyor.",
    "kullanim": ["Uzun belgeleri özetlemek", "Görsel üretmek ve görsel hakkında soru sormak", "Küçük bir uygulamaya yapay zekâ eklemek (API)"],
@@ -42,6 +44,7 @@
   },
   {
    "slug": "midjourney", "ad": "Midjourney", "uretici": "Midjourney", "kategori": "gorsel", "tarih": "2026-12-24", "ucretsiz": "Üretmek için abonelik gerekiyor",
+   "fiyat": {"metin": "Basic ayda 10 $", "kaynak": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans", "bakildi": "2026-12-26"},
    "ozet": "Yazıdan görsel ve kısa video üreten araç. Atmosfer ve üslup denemelerinde güçlü.",
    "aciklama": "Bir istem yazınca dört görsel birden üretiyor. Beğendiğinizi büyütebiliyor, çeşitlendirebiliyor, düzenleyebiliyor ya da kısa bir videoya çevirebiliyorsunuz.",
    "kullanim": ["Bir marka ya da sahne için ruh hâli panosu", "Çekimden önce kadraj ve ışık denemesi", "Kapak ve afiş için fikir aşaması"],
@@ -53,6 +56,7 @@
   },
   {
    "slug": "adobe-firefly", "ad": "Adobe Firefly", "uretici": "Adobe", "kategori": "gorsel", "tarih": "2026-12-22", "ucretsiz": "Üretimler kredi harcıyor. Güncel koşullar kendi sayfasında",
+   "fiyat": {"metin": "Standard ayda 9,99 $", "kaynak": "https://www.adobe.com/products/firefly/plans.html", "bakildi": "2026-12-27"},
    "ozet": "Adobe'nin görsel üretim aracı. Eğitim verisinin kaynağını açıkça yazıyor.",
    "aciklama": "Firefly tarayıcıda çalışıyor, aynı modeller Adobe'nin tasarım uygulamalarındaki özelliklerde de kullanılıyor. Photoshop ya da Illustrator kullanan ekipler için en kısa yol.",
    "kullanim": ["Bir fotoğrafın arka planını genişletmek ya da değiştirmek", "Kampanya görselinin farklı ölçülerini hazırlamak", "Sunum için hızlı görsel taslağı"],
@@ -64,6 +68,7 @@
   },
   {
    "slug": "runway", "ad": "Runway", "uretici": "Runway", "kategori": "video", "tarih": "2026-12-24", "ucretsiz": "Yazıdan video için en az Standard plan gerekiyor",
+   "fiyat": {"metin": "Standard ayda 15 $", "kaynak": "https://runway.com/pricing", "bakildi": "2026-12-26"},
    "ozet": "Yazıdan ya da tek bir görselden kısa video üretiyor.",
    "aciklama": "Gen-4.5 modeli yazıyla ya da bir başlangıç görseliyle çalışıyor. Kısa sahneler üretip kurguda birleştirmek üzere tasarlanmış.",
    "kullanim": ["Bir fotoğrafa hafif kamera hareketi vermek", "Reklam filmi öncesi hareketli storyboard", "Sosyal medya için birkaç saniyelik geçiş"],
@@ -75,6 +80,7 @@
   },
   {
    "slug": "google-flow", "ad": "Google Flow", "uretici": "Google", "kategori": "video", "tarih": "2026-12-20", "ucretsiz": "Aboneliksiz günde 50 kredi",
+   "fiyat": {"metin": "Google AI Pro ayda 19,99 $", "kaynak": "https://gemini.google/vg/subscriptions/?hl=en", "bakildi": "2026-12-23"},
    "ozet": "Klip, sahne ve hikâyeyi aynı yerde kuran film aracı.",
    "aciklama": "Flow, Google'ın Veo gibi modelleriyle klip üretip onları sahnelere diziyor. Görsel üretme ve düzenleme de içinde.",
    "kullanim": ["Kısa bir hikâyeyi sahne sahne denemek", "Aynı karakterle birden çok plan üretmek", "Tanıtım filmi için ön görselleştirme"],
@@ -86,6 +92,7 @@
   },
   {
    "slug": "claude-code", "ad": "Claude Code", "uretici": "Anthropic", "kategori": "kod", "tarih": "2026-12-24", "ucretsiz": "Çoğu yerde Claude aboneliği ya da API hesabı gerekiyor",
+   "fiyat": {"metin": "Claude Pro içinde, ayda 20 $", "kaynak": "https://claude.com/pricing", "bakildi": "2026-12-26"},
    "ozet": "Projenin tamamını okuyup dosya değiştiren, komut çalıştıran kod aracı.",
    "aciklama": "İşi düz bir dille anlatıyorsunuz, o ilgili dosyaları bulup değişikliği yapıyor ve çalıştırıp deniyor. Terminalde, kod düzenleyicide, masaüstünde ve tarayıcıda çalışıyor.",
    "kullanim": ["Bir hatanın nedenini bulup düzeltmek", "Eksik testleri yazmak", "Değişikliği dala alıp inceleme isteği açmak"],
@@ -98,6 +105,7 @@
   },
   {
    "slug": "github-copilot", "ad": "GitHub Copilot", "uretici": "GitHub", "kategori": "kod", "tarih": "2026-12-24", "ucretsiz": "Copilot Free planı var",
+   "fiyat": {"metin": "Pro ayda 10 $", "kaynak": "https://docs.github.com/en/copilot/get-started/plans", "bakildi": "2026-12-26"},
    "ozet": "Siz yazarken öneri veren, istenirse görevi baştan sona yürüten kod yardımcısı.",
    "aciklama": "Copilot kod düzenleyicinin içinde öneri veriyor, soruları cevaplıyor ve kodu açıklıyor. Daha uzun işlerde plan çıkarıp dosyaları değiştirebiliyor, inceleme isteklerini okuyabiliyor.",
    "kullanim": ["Tekrar eden kodu hızlı yazmak", "Yabancı bir projede kodu anlamak", "İnceleme isteğine ilk bakış"],
@@ -109,6 +117,7 @@
   },
   {
    "slug": "n8n", "ad": "n8n", "uretici": "n8n", "kategori": "otomasyon", "tarih": "2026-12-23", "ucretsiz": "Kendi sunucunuza kurarsanız şirket içi kullanım ücretsiz",
+   "fiyat": {"metin": "Bulut Starter ayda 20 €, yıllık ödemeyle", "kaynak": "https://n8n.io/pricing/", "bakildi": "2026-12-26"},
    "ozet": "Uygulamaları birbirine bağlayan, içine yapay zekâ adımı eklenebilen akış aracı.",
    "aciklama": "Bir olay olunca sırayla ne yapılacağını kutuları bağlayarak kuruyorsunuz. Hazır bulut sürümü de var, kendi sunucunuza kurulan sürümü de.",
    "kullanim": ["Formdan gelen talebi tabloya yazıp haber vermek", "Gelen e-postayı konusuna göre ayırmak", "Günlük raporu kendiliğinden hazırlamak"],
@@ -120,6 +129,7 @@
   },
   {
    "slug": "workers-ai", "ad": "Cloudflare Workers AI", "uretici": "Cloudflare", "kategori": "otomasyon", "tarih": "2026-12-24", "ucretsiz": "Günde 10.000 Neuron ücretsiz",
+   "fiyat": {"metin": "Sonraki her 1.000 Neuron 0,011 $", "kaynak": "https://developers.cloudflare.com/workers-ai/platform/pricing/", "bakildi": "2026-12-26"},
    "ozet": "Hazır yapay zekâ modellerini sunucu kurmadan kendi kodunuzdan çağırıyorsunuz.",
    "aciklama": "Cloudflare'in ağında çalışan 50'den fazla açık model var. Worker içinden ya da bir API isteğiyle kullanılıyor. Küçük bir siteye ya da iç araca yapay zekâ eklemenin sade yollarından biri.",
    "kullanim": ["Site içi soru cevap kutusu", "Gelen metni sınıflandırmak ya da özetlemek", "Şirket içi yardımcı"],
@@ -132,6 +142,7 @@
   },
   {
    "slug": "elevenlabs", "ad": "ElevenLabs", "uretici": "ElevenLabs", "kategori": "ses", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planı var, ticari kullanım hakkı içermiyor",
+   "fiyat": {"metin": "Starter ayda 6 $, ticari kullanım dahil", "kaynak": "https://elevenlabs.io/pricing", "bakildi": "2026-12-26"},
    "ozet": "Yazıyı doğal sesle okuyor. Türkçe sesleri var.",
    "aciklama": "Metni seçtiğiniz sesle seslendiriyor, konuşmayı yazıya çeviriyor ve ses efekti üretiyor. Uzun anlatımlar için Studio adlı bir düzenleyicisi var.",
    "kullanim": ["Tanıtım videosuna dış ses", "Eğitim içeriğini seslendirmek", "Yazıların dinlenebilir sürümü"],
@@ -155,6 +166,7 @@
   },
   {
    "slug": "figma", "ad": "Figma", "uretici": "Figma", "kategori": "tasarim", "tarih": "2026-12-24", "ucretsiz": "Starter planı ücretsiz, yapay zekâ özellikleri sınırlı",
+   "fiyat": {"metin": "Professional kişi başı ayda 16 $, yıllık ödemeyle", "kaynak": "https://www.figma.com/pricing/", "bakildi": "2026-12-27"},
    "ozet": "Ekran tasarımı aracı. Yazıyla çalışan taslak üreten Figma Make de içinde.",
    "aciklama": "Figma'da ekip aynı dosyada birlikte çiziyor. Figma Make yazılı tariften ya da var olan tasarımdan çalışan bir taslak çıkarıyor. Tasarım dosyasının içinde konuşarak çalışan bir yardımcı da var.",
    "kullanim": ["Bir fikri tıklanabilir taslağa çevirmek", "Tasarım sistemini tek yerde tutmak", "Müşteriyle ekran üstünde yorumlaşmak"],
@@ -189,6 +201,7 @@
   },
   {
    "slug": "gemini-notebook", "ad": "Gemini Notebook", "uretici": "Google", "kategori": "arastirma", "tarih": "2026-12-24", "ucretsiz": "Ücretsiz planda 100 defter, defter başına 50 kaynak",
+   "fiyat": {"metin": "Google AI Pro ayda 19,99 $", "kaynak": "https://gemini.google/vg/subscriptions/?hl=en", "bakildi": "2026-12-23"},
    "ozet": "Yalnızca sizin yüklediğiniz kaynaklardan cevap veren araştırma defteri. Eski adı NotebookLM.",
    "aciklama": "PDF, belge, web sayfası ve YouTube videosu gibi kaynakları bir deftere koyuyorsunuz, soruları o kaynaklar üzerinden cevaplıyor. Google adını 16 Temmuz 2026'da NotebookLM'den Gemini Notebook'a çevirdi.",
    "kullanim": ["Ders notlarını sorulabilir hâle getirmek", "Uzun bir sözleşme ya da rapor yığınında bilgi bulmak", "Notlardan sesli özet çıkarmak"],

@@ -1,0 +1,7 @@
+"""Yerkürenin üç haritası: dunya.png'nin kara maskesinden. dunya_web.py HEDEF"""
+import sys, numpy as np; from PIL import Image, ImageFilter; import os
+H = sys.argv[1]; im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../dunya.png")).convert("RGB"); print(im.size); im = im.resize((2048, 1024), Image.LANCZOS); a = np.asarray(im).astype("f4") / 255; l = a.mean(2); t = np.clip((l - .22) / .42, 0, 1)[..., None]; r = np.random.default_rng(3); g = np.asarray(Image.fromarray((r.random((128, 256)) * 255).astype("u1")).resize((2048, 1024), Image.BICUBIC)).astype("f4")[..., None] / 255
+kiyi = np.asarray(Image.fromarray((t[..., 0] * 255).astype("u1")).filter(ImageFilter.GaussianBlur(5))).astype("f4")[..., None] / 255; hal = np.clip(1 - abs(kiyi - .28) * 5, 0, 1) * (1 - t)
+en = np.zeros((1024, 2048, 1), "f4"); en[::1024 // 12] = 1; en[:, ::2048 // 24] = 1
+for ad, deniz, kara, cizgi, kn in (("bordo", (.30, .045, .085), (.86, .74, .53), (.85, .62, .34), .16), ("krem", (.80, .70, .52), (.50, .27, .13), (.35, .2, .1), .22), ("gece", (.045, .045, .075), (.60, .56, .50), (.75, .72, .66), .12)):
+    d, k, c = (np.array(q, "f4") for q in (deniz, kara, cizgi)); o = (d * (.86 + .28 * g) * (1 - t) + k * (.84 + .26 * g) * t); o = o * (1 - hal * .35) + c * hal * .35; o = o * (1 - en * kn) + c * en * kn; Image.fromarray((np.clip(o, 0, 1) * 255).astype("u1")).save(f"{H}/dunya-{ad}.webp", quality=82, method=6); print(ad, os.path.getsize(f"{H}/dunya-{ad}.webp") // 1024, "KB")

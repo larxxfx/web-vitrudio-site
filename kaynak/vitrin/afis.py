@@ -1,0 +1,14 @@
+"""Vitrin eserlerinin duran görselleri: afis.py ESER_KLASORU HEDEF [ornek]. Küçük resimler (320) ve ana sayfa afişi (usturlap, 900x1100), saydam zeminli."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from oda import *
+G, H = sys.argv[1:3]; ORN = int(sys.argv[3]) if len(sys.argv) > 3 else 64; EKSIK = sys.argv[4:]
+for ad in ("usturlap", "cepsaati", "yerkure", "baslik", "kubbe", "afis"):
+    if EKSIK and ad not in EKSIK: continue
+    d = "usturlap" if ad == "afis" else ad; bpy.ops.wm.open_mainfile(filepath=f"{G}/{d}.blend"); import oda; oda._M.clear(); S = bpy.context.scene; S.render.engine = "CYCLES"; S.cycles.samples = ORN; S.cycles.use_denoising = True; S.cycles.denoiser = "OPENIMAGEDENOISE"; S.render.film_transparent = True; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = .35
+    S.render.resolution_x, S.render.resolution_y = (900, 1100) if ad == "afis" else (320, 320); W = S.world.node_tree.nodes["Background"]; W.inputs[0].default_value = hx("#3a1a20"); W.inputs[1].default_value = .5
+    P = dict(ana=mermer() if ad in ("baslik", "kubbe") else yaldiz() if ad == "cepsaati" else pirinc(), ikinci=duz("#8f8b84", .32, 1.0), cizgi=duz("#1a0e0c", .5), ahsap=ceviz(1.6, "z"), kadran=duz("#efe6d2", .25), cam=cam(), cark=duz("#8a8680", .3), yakut=duz("#8a0a20", .1), cati=duz("#3a3a3e", .45), pencere=duz("#1a0f0c", .15), altin=yaldiz())
+    hr = bpy.data.materials.new("hrt"); n = N(hr); t = n.n("TexImage", {"Vector": n.n("TexCoord").outputs["UV"]}); t.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dunya.png")); n.renk(t.outputs[0]); n.koy(Roughness=.25); P["harita"] = hr; ns = [o for o in S.objects if o.type == "MESH"]
+    for o in ns:
+        for i, q in enumerate(o.data.materials): o.data.materials[i] = P.get(q.name.split(".")[0], P["ana"])
+    vs = [o.matrix_world @ v.co for o in ns for v in o.data.vertices]; mn, mx = [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]; c = V([(a + b) / 2 for a, b in zip(mn, mx)]); boy = mx[2] - mn[2]; en = max(math.hypot(v.x - c.x, v.y - c.y) for v in vs) * 2; az, el = dict(usturlap=(.42, .06), cepsaati=(-.42, .06), yerkure=(.35, .1), baslik=(.5, .1), kubbe=(.5, .26))[d]; D = max(boy, en * .97) / 2 / math.tan(math.radians(11)) * (1.10 if ad != "afis" else 1.12) + en * .3; yon = V((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
+    kamera(c + yon * D, c, 18 / math.tan(math.radians(11)), 0); r = max(boy, en); [isik(q, c + V(p) * r, c, b * r, g * r * r * 9, k) for q, p, b, g, k in (("a", (-1.6, -1.5, 1.7), 1.2, 9, "#ffe6c4"), ("b", (2, -.6, .8), .6, 6, "#ffd2a0"), ("c", (1, 1.9, 1.2), 1.1, 7, "#ffb488"), ("d", (0, -2.6, .4), .9, 1.6, "#fff2e0"))]; ciz(f"{H}/{ad}.png"); print("AFIS", ad)

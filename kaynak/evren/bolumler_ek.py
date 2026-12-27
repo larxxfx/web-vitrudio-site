@@ -401,4 +401,5 @@ def uret():
             if os.path.exists(f): os.remove(f)
     else: deneyler()
     import dergi as D  # kâğıt dergi; eski liste düzeni yukarıdaki dergi() ve yazi() içinde durur
-    araclar(); D.dergi()
+    import dolap as L  # çekmeceli araç dolabı; eski liste düzeni yukarıdaki araclar() ve arac() içinde durur
+    L.dolaplar(); D.dergi()
