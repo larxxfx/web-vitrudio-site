@@ -35,7 +35,7 @@
           k.appendChild(im); void im.offsetWidth; im.className = "gel";
           setTimeout(function () { eski.forEach(function (e) { e.remove(); }); }, hemen || az ? 0 : 900);
         };
-        im.src = "/larxxfx/web-vitrudio-site/claude/satis-deneme/img/v3/" + isler[i].g + "-" + t + (kucuk || t === "tel" ? "-k" : "") + ".webp";
+        im.src = "img/v3/" + isler[i].g + "-" + t + (kucuk || t === "tel" ? "-k" : "") + ".webp";
       });
     }
     function isaretle(i) {
@@ -97,12 +97,12 @@
     tutacak.addEventListener("pointerup", birak); tutacak.addEventListener("pointercancel", birak);
 
     function kare(i) {
-      return fetch("/larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/a" + (kucuk ? "k" : "") + "-" + (i < 10 ? "0" : "") + i + ".webp?v=" + veri.surum).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+      return fetch("img/sahne/a" + (kucuk ? "k" : "") + "-" + (i < 10 ? "0" : "") + i + ".webp?v=" + veri.surum).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
         .then(function (b) { return createImageBitmap(b); }).then(function (m) { kareler[i] = m; return m; });
     }
     isaretle(0);
     yuklenince(function () {
-      fetch("/larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/acilis.json?v=" + kok.getAttribute("data-surum")).then(function (r) { return r.json(); }).then(function (v) {
+      fetch("img/sahne/acilis.json?v=" + kok.getAttribute("data-surum")).then(function (r) { return r.json(); }).then(function (v) {
         veri = v; dinlenme = konum = hedef = veri.ilk; ekranKoy(0, true);
         return kare(veri.ilk);
       }).then(function (m) {
@@ -175,7 +175,7 @@
     }
     var on = new IntersectionObserver(function (g) {
       if (!g[0].isIntersecting) return; on.disconnect();
-      Promise.all(Array.apply(null, Array(n)).map(function (_, i) { return fetch("/larxxfx/web-vitrudio-site/claude/satis-deneme/img/kitap/k-" + (i < 10 ? "0" : "") + i + ".webp?v=" + v).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }); }))
+      Promise.all(Array.apply(null, Array(n)).map(function (_, i) { return fetch("img/kitap/k-" + (i < 10 ? "0" : "") + i + ".webp?v=" + v).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }); }))
         .then(function (f) {
           if (kok.getBoundingClientRect().top < window.innerHeight * .35) return; // ziyaretçi geçti; geri sarma
           film = f; tuval.width = f[0].width; tuval.height = f[0].height; ciz(0); kok.classList.add("oynuyor"); gor.observe(kok);

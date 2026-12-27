@@ -202,8 +202,8 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 .il-ikinci{background:transparent;color:var(--bordo-koyu);box-shadow:inset 0 0 0 1px var(--bordo-koyu)}
 .il-ikinci:hover{background:var(--bordo-koyu);color:#FFF8EE}
 .il-gonder p{margin-top:14px;max-width:56ch;font-size:.95rem;line-height:1.45;color:var(--soft)}
-@font-face{font-family:"Caveat";src:url(/larxxfx/web-vitrudio-site/claude/satis-deneme/font/caveat-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Caveat";src:url(/larxxfx/web-vitrudio-site/claude/satis-deneme/font/caveat-tr-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"Caveat";src:url(font/caveat-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";src:url(font/caveat-tr-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
 .il-mektup{position:relative;margin:0;container-type:inline-size}
 .il-mektup img{display:block;width:100%;height:auto}
 .il-kagit{--k:1;position:absolute;overflow:hidden;font-family:"Caveat",cursive;font-size:calc(var(--boy)*var(--k));line-height:1.24;color:#1F2A4D;overflow-wrap:anywhere;transform:rotate(1.6deg)}

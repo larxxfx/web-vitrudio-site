@@ -54,7 +54,7 @@
     var isler = dugmeler.map(function (b) {
       var g = b.getAttribute("data-gorsel");
       return { ad: b.getAttribute("data-ad"), tur: b.getAttribute("data-tur"), tarif: b.getAttribute("data-tarif"),
-        pc: "/larxxfx/web-vitrudio-site/claude/satis-deneme/img/v3/" + g + "-pc.webp", tel: "/larxxfx/web-vitrudio-site/claude/satis-deneme/img/v3/" + g + "-tel.webp", yedek: "/larxxfx/web-vitrudio-site/claude/satis-deneme/img/v3/yedek-" + g + ".webp" };
+        pc: "img/v3/" + g + "-pc.webp", tel: "img/v3/" + g + "-tel.webp", yedek: "img/v3/yedek-" + g + ".webp" };
     });
     var simdiki = 0, motor = null, yedekte = false, zamanlayici = null, gorunur = false, otomatik = !azHareket && isler.length > 1;
     function isaretle(i) {
@@ -149,9 +149,9 @@
       yedekGoster(simdiki);
     }
     function basla() {
-      import("/larxxfx/web-vitrudio-site/claude/satis-deneme/vitrin3b.js?v=22").then(function (m) {
+      import("vitrin3b.js?v=22").then(function (m) {
         var kurulan = m.kur({
-          kutu: kutu, isler: isler, logo: "/larxxfx/web-vitrudio-site/claude/satis-deneme/img/v3/logo-altin.webp",
+          kutu: kutu, isler: isler, logo: "img/v3/logo-altin.webp",
           hazir: function (api) {
             if (yedekte) return;
             motor = api; kutu.classList.add("hazir");
