@@ -312,9 +312,11 @@ def vitrin(L):
   <div class="vt-sahne">
    <img class="vt-afis" src="/kampus3b/vitrin-afis.webp" width="900" height="1100" alt="Pirinç bir usturlap: dereceli halka, delikli gökyüzü levhası ve askı halkası" loading="lazy" decoding="async">
    <div class="vt-kap"></div>
-   <div class="vt-yazi"><h2 id="lb-bas">3B Galeri</h2><p>Çevirin, yaklaşın, parçalarına ayırın.</p>
+   <div class="vt-yazi"><h2 id="lb-bas">3B Galeri</h2><p>Sürükleyip çevirin, arkasına da bakın.</p>
     <div class="vt-bilgi" aria-live="polite"><h3>{e["ad"]}</h3><p>{k(e["oz"])}</p>
-     <div class="vt-dug"><div class="vt-gor" role="group" aria-label="Malzeme"></div><button class="vt-d vt-ayir" type="button">Parçalarına ayırın</button><a class="vt-d" data-tam href="/gallery/modeller">Tam ekran inceleyin</a></div></div></div>
+     <div class="vt-dene" hidden></div>
+     <div class="vt-mal"><span aria-hidden="true">Malzeme</span><div class="vt-gor" role="group" aria-label="Malzeme"></div></div>
+     <div class="vt-dug"><button class="vt-b vt-ayir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.5 12 11.5 4 7.5z M4 12l8 4 8-4 M4 16.5l8 4 8-4"/></svg><span>Parçalarına ayırın</span></button><a class="vt-b" data-tam href="/gallery/modeller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tam ekran inceleyin</span></a></div></div></div>
    <ul class="vt-raf" aria-label="Eserler">{eser_raf()}</ul>
   </div>
   <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>{len(S)} salon, {n} eser</small></span></a>
