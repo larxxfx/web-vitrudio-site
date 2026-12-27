@@ -1,0 +1,77 @@
+/* Academy ana sayfası: çalışma masası (öne çıkan yazı) ve kitaplık (son yayınlar), 27 Aralık 2026.
+   Görseller Blender'da kuruldu: masa.webp, raf.webp, kapak-*.webp. Yazılar görselde değil, sayfadadır; yeni yazı eklenince ciltler kendiliğinden değişir.
+   Ciltlerin ve çekmecelerin yeri oda-yer.css içindedir (raf.py'nin ölçülerinden üretilir). */
+.od{position:relative;border-top:1px solid var(--hat)}
+.od-masa{position:relative;container-type:inline-size;overflow:hidden}
+.od-masa img{display:block;width:100%;height:auto}
+.od-sayfa{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.1cqw;color:#3A1512;text-decoration:none}
+.od-et{font:italic 400 1.15cqw/1.2 var(--serif);color:#7A2A20}
+.od-sayfa h2{font-size:3.35cqw;line-height:1.02;letter-spacing:-.015em;color:#3D0B15;text-wrap:balance}
+.od-sayfa p{margin:0;font:400 1.32cqw/1.42 var(--serif);color:#46201A;text-wrap:pretty}
+.od-git{font:italic 400 1.4cqw/1.2 var(--serif);color:#5A0F1E;border-bottom:1px solid #8A4A2E;padding-bottom:.25cqw}
+.od-sayfa:focus-visible{outline:2px solid #5A0F1E;outline-offset:8px}
+@media(hover:hover){.od-sayfa:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}}
+
+.rf{padding-block:clamp(56px,6.5vw,110px) clamp(40px,5vw,80px)}
+.rf > header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-inline:var(--kenar)}
+.rf > header h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1}
+.rf-ipucu{margin:0;font:italic 400 1.1rem/1.3 var(--serif);color:var(--sonuk)}
+.rf-kay{margin-top:clamp(18px,2.4vw,36px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rf-kay::-webkit-scrollbar{display:none}
+.rf-raf{position:relative;container-type:inline-size;width:max(100%,1090px);max-width:1760px;aspect-ratio:2;margin-inline:auto}
+.rf-raf > img{display:block;width:100%;height:100%}
+@media(min-width:1091px){.rf-raf > img{-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}}
+.rf-k,.rf-c{position:absolute;display:grid;place-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rf-k::before{content:"";position:absolute;inset:0;background-image:url(raf.webp);background-repeat:no-repeat;opacity:0;transition:opacity .2s;box-shadow:.5cqw 1cqw 1.6cqw rgba(8,1,2,.75)}
+.rf-k{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.rf-k span{position:relative;writing-mode:vertical-rl;max-height:61%;max-width:86%;font:400 1.27cqw/1.06 var(--serif);color:#EACB90;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.65),0 -1px 0 rgba(255,220,160,.12)}
+.rf-c span{font:400 1.02cqw/1.05 var(--serif);color:#3D0B15;text-align:center}
+.rf-c::after{content:"";position:absolute;inset:-65% -28% -150%}
+.rf-k:focus-visible,.rf-c:focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
+.rf-k:focus-visible,.rf-k.on{transform:translateY(-1.2%) scale(1.07);z-index:3}.rf-k:focus-visible::before,.rf-k.on::before{opacity:1}
+@media(hover:hover){.rf-k:hover{transform:translateY(-1.2%) scale(1.07);z-index:3}.rf-k:hover::before{opacity:1}.rf-c:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}}
+
+/* Liste: yalnız arayınca ya da "Bütün yayınlar" deyince açılır; görselsiz, tek satırlık başlıklar */
+.rf .ar-suz,.rf .ar-sayac{padding-inline:var(--kenar)}
+.rf:has(.ar-liste.kisa) .ar-suz,.rf .ar-liste.kisa,.rf .ar-liste .ar-ozet,.rf .ar-liste figure{display:none}
+.rf .ar-suz{margin-top:28px}
+.rf .ar-liste,.rf .ar-liste.onde{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 clamp(24px,4vw,64px);margin:18px 0 0;padding:0 var(--kenar);list-style:none}
+.rf .ar-liste.kisa{display:none}
+.rf .ar-liste li,.rf .ar-liste.onde li{grid-column:auto;border-bottom:1px solid var(--hat)}
+.rf .ar-liste li.one-tekrar:not([hidden]){display:block}
+.rf .ar-liste a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:14px 0;color:var(--krem)}
+.rf .ar-liste.onde li:nth-child(n) h3,.rf .ar-liste li:nth-child(n) h3{margin:0;font-size:1.22rem;line-height:1.25}
+.rf .ar-liste i{flex:none;font:italic 400 1rem/1.2 var(--serif);color:var(--sonuk)}
+.rf .ar-dahasi{display:block;margin:26px auto 0}
+.rf .ar-dahasi[hidden]{display:none}
+
+/* Raftan çekilen cilt */
+.rf-ac{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--krem);overflow:hidden}
+.rf-ac::backdrop{background:rgba(20,4,7,.86);opacity:0;transition:opacity .4s}
+.rf-ac.acik::backdrop{opacity:1}
+.rf-ic{display:grid;grid-template-columns:auto minmax(0,24rem);align-items:center;justify-content:center;gap:clamp(48px,7vw,120px);height:100%;padding:24px var(--kenar)}
+.rf-cilt{--g:min(330px,30vw);position:relative;width:var(--g);aspect-ratio:247/347;perspective:1500px}
+.rf-don{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(24deg)}
+.rf-on{position:absolute;inset:0;background-size:100% 100%;transform:translateZ(calc(var(--g)*.13));display:flex;justify-content:center;padding:13% 13% 0 17%}
+.rf-on b{font:400 calc(var(--g)*.094)/1.08 var(--serif);color:#E9CB92;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.rf-krem .rf-on b{color:#4A0D18;text-shadow:0 1px 0 rgba(255,240,210,.4)}
+.rf-yan{position:absolute;top:1.7%;bottom:1.7%;left:2.4%;width:calc(var(--g)*.26);background-image:url(raf.webp);background-repeat:no-repeat;transform-origin:0 50%;transform:translateZ(calc(var(--g)*-.13)) rotateY(-90deg)}
+.rf-ic > div:last-child{opacity:0;transform:translateY(14px);transition:opacity .4s .25s,transform .5s .25s cubic-bezier(.2,.8,.2,1)}
+.rf-ac.acik .rf-ic > div:last-child{opacity:1;transform:none}
+.rf-ic p{margin:0;font:400 1.28rem/1.5 var(--serif);color:var(--metin);text-wrap:pretty}
+.rf-ic .rf-tur{font-style:italic;font-size:1.1rem;color:var(--parlak);margin-bottom:10px}
+.rf-ic .rf-oku{display:inline-flex;align-items:center;min-height:50px;margin-top:22px;padding:0 26px;background:#F1E2C4;color:#3D0B15;font:400 1.2rem/1 var(--serif);text-decoration:none}
+.rf-ic button{display:inline-flex;align-items:center;min-height:50px;margin:22px 0 0 18px;padding:0 4px;border:0;background:none;color:var(--sonuk);font:italic 400 1.1rem/1 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.rf-ic :is(a,button):focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
+
+@media(max-width:760px){
+ .rf-raf{width:1250px}
+ .od-sayfa{gap:2.1cqw}
+ .od-et{font-size:4cqw}.od-sayfa h2{font-size:9.6cqw}.od-sayfa p{font-size:4.2cqw;line-height:1.34}.od-git{font-size:4.6cqw;padding-bottom:.5cqw}
+ .rf-ic{grid-template-columns:1fr;justify-items:center;align-content:center;gap:28px;text-align:center}
+ .rf-cilt{--g:min(230px,58vw)}
+ .rf > header{align-items:end}.rf-ipucu{text-align:right;font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rf-ic > div:last-child,.rf-ac::backdrop{transition:none}}
+.od-sayfa h2.uz{font-size:2.5cqw}@media(max-width:760px){.od-sayfa h2.uz{font-size:7cqw}}
+.rf-on{background-color:#4A0F1C}.rf-taba .rf-on{background-color:#6B3A1C}.rf-krem .rf-on{background-color:#CDB48A}.rf-yesil .rf-on{background-color:#2B3118}.rf-koyu .rf-on{background-color:#2C1A14}
