@@ -10,7 +10,7 @@ async function paket(yol) {
   const y = await fetch(yol); if (!y.ok) throw new Error(yol + " " + y.status); let a = await y.arrayBuffer(); const b = new Uint8Array(a, 0, 2);
   if (b[0] === 31 && b[1] === 139) a = await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   const n = new DataView(a).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(a, 4, n))), B = new Uint8Array(a, 4 + n); let k = 0;
-  const oku = (m, bt, T) => { const d = new T(m); let o = 0; if (bt === 1) { for (let i = 0; i < m; i++) d[i] = o = o + B[k + i]; } else for (let i = 0; i < m; i++) { let z = 0; for (let q = 0; q < bt; q++) z |= B[k + q * m + i] << (8 * q); d[i] = o = o + ((z >>> 1) ^ -(z & 1)); } k += m * bt; return d; };
+  const oku = (m, bt, T) => { const d = new T(m); let o = 0; if (bt === 1) { for (let i = 0; i < m; i++) d[i] = o = o + B[k + i]; } else for (let i = 0; i < m; i++) { let z = 0; for (let q = 0; q < bt; q++) z |= B[k + q * m + i] << (8 * q); o += (z >>> 1) ^ -(z & 1); d[i] = o = bt === 2 ? o & 65535 : o; } k += m * bt; return d; };
   for (const p of j.p) {
     const x = oku(p.n, 2, Int32Array), yy = oku(p.n, 2, Int32Array), z = oku(p.n, 2, Int32Array), nx = oku(p.n, 1, Int8Array), ny = oku(p.n, 1, Int8Array), ao = oku(p.n, 1, Uint8Array), P = new Float32Array(p.n * 3), N = new Float32Array(p.n * 3), s = 1 / 65535;
     for (let i = 0; i < p.n; i++) {                                   // Blender (z yukarı) -> three (y yukarı); boyu 1'e indirilir
@@ -26,9 +26,10 @@ async function paket(yol) {
 
 /* Malzemeler: renk, metal, pürüz, çukurlardaki koyuluk (kir) ve desen (1 mermer damarı, 2 traverten, 3 ahşap, 4 dövme metal) */
 const RECETE = {
-  pirinc: { c: "#c8973c", m: 1, r: .27, k: "#2c1a08", d: 4 }, bakir: { c: "#b4643c", m: 1, r: .30, k: "#2a1008", d: 4 }, gumus: { c: "#d6d4cf", m: 1, r: .22, k: "#17161a", d: 4 }, altin: { c: "#e0b050", m: 1, r: .18, k: "#4a2c0a", d: 4 }, bronz: { c: "#6d4a2a", m: 1, r: .40, k: "#24463c", d: 4 }, celik: { c: "#4a4744", m: 1, r: .34, k: "#0c0a0a", d: 4 },
+  pirinc: { c: "#dcae55", m: 1, r: .25, k: "#4a3010", d: 4 }, bakir: { c: "#cc7a50", m: 1, r: .30, k: "#2a1008", d: 4 }, gumus: { c: "#d6d4cf", m: 1, r: .22, k: "#17161a", d: 4 }, altin: { c: "#f0c668", m: 1, r: .18, k: "#4a2c0a", d: 4 }, bronz: { c: "#8a6440", m: 1, r: .40, k: "#24463c", d: 4 }, celik: { c: "#4a4744", m: 1, r: .34, k: "#0c0a0a", d: 4 },
   mermer: { c: "#ece6da", m: 0, r: .34, k: "#8a7460", d: 1, e: "#9a8f86" }, traverten: { c: "#d9bf98", m: 0, r: .62, k: "#6e4a2c", d: 2, e: "#b08a5c" }, porfir: { c: "#6a2028", m: 0, r: .24, k: "#240608", d: 1, e: "#b98a80" }, kum: { c: "#dcc7a2", m: 0, r: .7, k: "#6a4c30", d: 2, e: "#c2a070" },
   ceviz: { c: "#6b3a1e", m: 0, r: .30, k: "#1c0a04", d: 3, e: "#2e140a", l: .6 }, gurgen: { c: "#c69a62", m: 0, r: .42, k: "#5a3516", d: 3, e: "#a0713e", l: .3 }, abanoz: { c: "#1d1310", m: 0, r: .26, k: "#050302", d: 3, e: "#0b0605", l: .7 },
+  kaide: { c: "#1b0d10", m: 0, r: .16, k: "#050203", d: 1, e: "#6e4c44" },
   mine: { c: "#f1e8d6", m: 0, r: .22, k: "#8c7a60", l: .8 }, gece: { c: "#191114", m: 0, r: .2, k: "#000000", l: .9 }, bordo: { c: "#5a0c1c", m: 0, r: .2, k: "#1c0207", l: .9 }, murekkep: { c: "#1a0e0c", m: 0, r: .5, k: "#000000" }, yaldiz: { c: "#d9ac56", m: 1, r: .3, k: "#6a4414" }, yakut: { c: "#8a0a20", m: 0, r: .06, k: "#300008", l: 1 }, kursun: { c: "#3a3a3e", m: .6, r: .5, k: "#121214", d: 4 }, pencere: { c: "#1a0f0c", m: 0, r: .12, k: "#000000", l: 1 }, isikli: { c: "#1a0f0c", m: 0, r: .4, k: "#000000", isi: "#ffb860" }
 };
 const GURULTU = `varying vec3 vY; varying float vAo; uniform vec3 kir,ikinci; uniform float olc;
@@ -37,7 +38,7 @@ float gu(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 float fb(vec3 p){return .5*gu(p)+.25*gu(p*2.03+7.)+.125*gu(p*4.1+3.)+.0625*gu(p*8.3);}
 `;
 function malzeme(ad) {
-  const q = RECETE[ad], M = new MeshPhysicalMaterial({ color: R(q.c), metalness: q.m, roughness: q.r, clearcoat: q.l || 0, clearcoatRoughness: .12, side: DoubleSide, envMapIntensity: 1 }); if (q.isi) { M.emissive = R(q.isi); M.emissiveIntensity = 1.1; }
+  const q = RECETE[ad], M = new MeshPhysicalMaterial({ color: R(q.c), metalness: q.m, roughness: q.r, clearcoat: q.l || 0, clearcoatRoughness: .12, side: DoubleSide, envMapIntensity: q.m ? 1.35 : .95 }); if (q.isi) { M.emissive = R(q.isi); M.emissiveIntensity = 1.1; }
   const U = { kir: { value: R(q.k) }, ikinci: { value: R(q.e || q.c) }, olc: { value: 1 } };
   M.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float ao; varying vec3 vY; varying float vAo;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvY=position; vAo=ao;");
@@ -52,16 +53,16 @@ function malzeme(ad) {
 }
 function studyo(cizer) {                                             // yansıyan ışıklar: yumuşak kutular, sıcak pencere, altta bordo zemin
   const S = new Scene(), kutu = (x, y, z, w, h, c, g) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: R(c).multiplyScalar(g), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); S.add(m); };
-  const k = new Mesh(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({ color: R("#1c080c"), side: DoubleSide })); S.add(k);
-  kutu(-6, 5, 4, 5, 6, "#ffe6c4", 9); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#2a0a10", 1.2); kutu(1, 1, 10, 7, .7, "#fff2e0", 3);
+  const k = new Mesh(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({ color: R("#2e1a1c"), side: DoubleSide })); S.add(k);
+  kutu(-6, 5, 4, 6, 7, "#fff0da", 10); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#3a161c", 1.4); kutu(1, 1, 10, 7, .7, "#fff2e0", 3);
   const p = new PMREMGenerator(cizer), t = p.fromScene(S, .035).texture; p.dispose(); return t;
 }
 
 export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sakin = false, hafif = false, isaret = () => {}, oynadi = () => {} }) {
-  const cizer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); cizer.toneMapping = AgXToneMapping; cizer.toneMappingExposure = 1.05; cizer.shadowMap.enabled = true; cizer.shadowMap.type = PCFSoftShadowMap; cizer.shadowMap.autoUpdate = false;
+  const cizer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); cizer.toneMapping = AgXToneMapping; cizer.toneMappingExposure = 1.42; cizer.shadowMap.enabled = true; cizer.shadowMap.type = PCFSoftShadowMap; cizer.shadowMap.autoUpdate = false;
   const tuval = cizer.domElement, S = new Scene(), K = new PerspectiveCamera(22, 1, .05, 60), sr = surum ? "?v=" + surum : ""; S.environment = studyo(cizer); kap.append(tuval);
   const L = new DirectionalLight(R("#ffe0b8"), 2.1); L.position.set(-1.6, 3.2, 1.9); L.target.position.set(0, .4, 0); L.castShadow = true; L.shadow.mapSize.setScalar(hafif ? 1024 : 2048); L.shadow.radius = 7; L.shadow.bias = -.0004; L.shadow.normalBias = .004; Object.assign(L.shadow.camera, { left: -1.1, right: 1.1, top: 1.3, bottom: -1.1, near: 1, far: 7 }); S.add(L, L.target);
-  const masa = new Group(), mm = malzeme("porfir"), my = malzeme("pirinc"), dolu = (g) => { g.setAttribute("ao", new BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); return g; };
+  const masa = new Group(), mm = malzeme("kaide"), my = malzeme("pirinc"), dolu = (g) => { g.setAttribute("ao", new BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); return g; };
   const kaide = new Mesh(dolu(new LatheGeometry([[0, 0], [.70, 0], [.715, -.012], [.715, -.05], [.70, -.062], [.70, -.075], [.76, -.085], [.775, -.10], [.775, -.17], [0, -.17]].map(([x, y]) => new Vector2(x, y)), 128)), mm), halka = new Mesh(dolu(new LatheGeometry([[.7005, -.0625], [.708, -.064], [.708, -.073], [.7005, -.0745]].map(([x, y]) => new Vector2(x, y)), 128)), my); kaide.receiveShadow = true; masa.add(kaide, halka); S.add(masa);
   const ip = new Mesh(dolu(new CylinderGeometry(.0035, .0035, 6, 8)), malzeme("murekkep")); S.add(ip);
   const don = new Group(); S.add(don); const hazir = {}, dokular = {}, mal = {}; const M = (ad) => mal[ad] || (mal[ad] = malzeme(ad));

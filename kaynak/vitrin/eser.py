@@ -21,11 +21,11 @@ class Parcali:                                                               # p
 
 def usturlap():
     o = Parcali("ana_govde"); A, B, C = m("ana"), m("ikinci"), m("cizgi"); R = .1
-    levha(o, R, .0, -.004, -.0025, A); levha(o, R, R * .885, -.0028, .0042, A); 
+    levha(o, R, R * .4, -.004, -.0025, A); levha(o, R * .4, .0, -.004, -.0025, A); levha(o, R, R * .885, -.0028, .0042, A); 
     for i in range(72):                                                       # dış halkada derece çizgileri
         a = 2 * PI * i / 72; k = R * (.905 if i % 6 == 0 else .945); c, s = math.cos(a), math.sin(a); t = .0004 if i % 6 else .0007; o.yuz([(c * k - s * t, s * k + c * t, .00425), (c * k + s * t, s * k - c * t, .00425), (c * R * .985 + s * t, s * R * .985 - c * t, .00425), (c * R * .985 - s * t, s * R * .985 + c * t, .00425)], C)
     for r, t in ((.978, .0004), (.90, .0004)): o.donel([(R * r - t, .00425), (R * r + t, .00425)], C, 120)
-    o.p("levha"); levha(o, R * .883, .004, -.0024, .0004, B)
+    o.p("levha"); levha(o, R * .883, .004, -.0024, .0004, B); o.donel([(R * .883 * q / 16 + .0015, .00042) for q in range(1, 17)][:-1] + [(R * .882, .00042)], B, 120)
     z = .00045                                                                # iklim levhası: ufuk ve yükseklik halkaları (stereografik izdüşüm, 41. enlem)
     f = math.radians(41); q = R * .87 / math.tan(math.radians((90 + 23.44) / 2)) * math.tan(math.radians(45)); q = R * .87 / math.tan(math.radians(56.72)); 
     for h in range(0, 90, 10):
@@ -120,7 +120,7 @@ def kronometre():
     for v in ((.006, .008, .0165, 60, -.0022, -.0014), (-.0185, .004, .0100, 40, -.0010, -.0003, 4), (-.018, -.0155, .0088, 34, -.0022, -.0015, 4), (.0225, -.0105, .0082, 30, -.0010, -.0003, 4)): disli(*v)
     levha(o, .0098, .0084, -.0016, -.0006, A, 72, (.0035, -.0245)); serit(o, [(.0035 - .0088, -.0245), (.0035 + .0088, -.0245)], .0012, -.0014, -.0008, A); o.boru([(.0035 + (.0012 + .0050 * i / 150) * math.cos(i * .25), -.0245 + (.0012 + .0050 * i / 150) * math.sin(i * .25), -.0004) for i in range(151)], .00014, C, 5)
     for i in range(6): a = 2 * PI * i / 6 + .4; o.donel([(0, -.0031), (.0013, -.0032), (.0014, -.0036)], C, 18, (r * .75 * math.cos(a), r * .75 * math.sin(a), 0))
-    o.p("kadran"); o.donel([(0, .0026), (r * .86, .0026), (r * .862, .0034), (0, .0034)], K_, 96); z = .00355
+    o.p("kadran"); o.donel([(0, .0026), (r * .86, .0026), (r * .862, .0034)] + [(r * .862 * q / 12, .0034) for q in range(11, -1, -1)], K_, 96); z = .00355
     def ci(a, r0, r1, t, zz=z): c, s = math.sin(a), math.cos(a); o.yuz([(c * r0 + s * t, s * r0 - c * t, zz), (c * r1 + s * t, s * r1 - c * t, zz), (c * r1 - s * t, s * r1 + c * t, zz), (c * r0 - s * t, s * r0 + c * t, zz)], C)
     for i in range(60): ci(2 * PI * i / 60, r * (.79 if i % 5 else .75), r * .83, .0001 if i % 5 else .00035)
     o.donel([(r * .832, z), (r * .838, z)], C, 120)
@@ -170,7 +170,7 @@ def paketle(ad, ns, ck):
     import numpy as np, gzip, struct
     bas, govde = {"p": []}, []; hep = np.array([n.matrix_world @ v.co for n in ns for v in n.data.vertices]); mn, mx = hep.min(0), hep.max(0); ol = float((mx - mn).max()); bas["mn"], bas["ol"], bas["boy"] = [round(float(x), 5) for x in mn], round(ol, 5), [round(float(x), 5) for x in mx - mn]
     def duzlem(a, bt):
-        d = np.diff(a.astype(np.int64), axis=0, prepend=0); z = ((d << 1) ^ (d >> 63)).astype(np.uint64)
+        d = np.diff(a.astype(np.int64), axis=0, prepend=0); d = ((d + 32768) % 65536) - 32768 if bt == 2 else d; z = ((d << 1) ^ (d >> 63)).astype(np.uint64)
         if bt == 1: govde.append((np.diff(a.astype(np.int64), axis=0, prepend=0) & 255).astype(np.uint8).tobytes()); return
         for b in range(bt): govde.append(((z >> (8 * b)) & 255).astype(np.uint8).tobytes())
     for n in ns:
