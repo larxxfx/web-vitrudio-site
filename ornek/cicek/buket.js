@@ -44,7 +44,7 @@
     // Telefonda harfler okunacak kadar büyük, geniş ekranda buket ince işlenecek kadar küçük
     var cols = Math.max(74, Math.min(240, W / (W < 520 ? 4.7 : 4.05)));
     // Dar ekranda buketin iki yanı kesilmesin
-    user.fit = W / H < 0.98 ? 0.82 : 0.94;
+    user.fit = Math.min(W / 3.3, H / 3.5) / Math.min(W / 2.75, H / 3.45);
     cw = W / cols; fs = cw / 0.6; chh = fs;
     ctx.font = "700 " + fs.toFixed(2) + 'px Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace';
     ctx.textAlign = "left"; ctx.textBaseline = "top";
