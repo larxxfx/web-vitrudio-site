@@ -45,16 +45,16 @@ function malzeme(ad) {
     const desen = { 1: "vec3 w=vY*2.2+vec3(fb(vY*3.),fb(vY*3.+9.),fb(vY*3.+4.))*2.6; float v=1.-abs(2.*fb(w)-.94); v=smoothstep(.80,1.,v)*(.35+.65*gu(vY*5.)); diffuseColor.rgb=mix(diffuseColor.rgb*(.93+.12*fb(vY*4.)),ikinci,v*.75);",
       2: "float v=fb(vec3(vY.x*2.5,vY.y*26.,vY.z*2.5)); float g=smoothstep(.62,.72,fb(vec3(vY.x*20.,vY.y*70.,vY.z*20.))); diffuseColor.rgb=mix(diffuseColor.rgb,ikinci,smoothstep(.3,.65,v)*.75)*(1.-g*.55);",
       3: "vec3 w=vY*vec3(3.,1.,3.); float h=length(vY.xz*vec2(1.,.6)+.35+.05*fb(vY*3.))*34.+fb(w*4.)*3.; float v=.5+.5*sin(h); v=v*.55+.45*gu(vec3(vY.x*90.,vY.y*6.,vY.z*90.)); diffuseColor.rgb=mix(diffuseColor.rgb,ikinci,v*.8);",
-      4: "float v=fb(vY*9.); diffuseColor.rgb*=.86+.26*v;" }[q.d] || "";
+      4: "float v=fb(vY*9.); diffuseColor.rgb*=.93+.13*v;" }[q.d] || "";
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + GURULTU).replace("#include <color_fragment>", `#include <color_fragment>\n{${desen} diffuseColor.rgb=mix(kir,diffuseColor.rgb,smoothstep(.02,.62,vAo));}`)
-      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(${q.d === 4 ? ".72+.7*fb(vY*26.)+.35*smoothstep(.5,.75,fb(vY*7.+3.))" : ".85+.35*fb(vY*12.)"})+(1.-vAo)*.25,.04,1.);`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(${q.d === 4 ? ".80+.42*fb(vY*26.)+.22*smoothstep(.5,.75,fb(vY*7.+3.))" : ".85+.35*fb(vY*12.)"})+(1.-vAo)*.25,.04,1.);`)
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=vAo; reflectedLight.indirectSpecular*=mix(vAo,1.,.15);\n#ifdef USE_CLEARCOAT\nclearcoatSpecularIndirect*=mix(vAo,1.,.2);\n#endif");
   }; M.customProgramCacheKey = () => "v" + (q.d || 0) + (q.l ? "l" : ""); return M;
 }
 function studyo(cizer) {                                             // yansıyan ışıklar: yumuşak kutular, sıcak pencere, altta bordo zemin
   const S = new Scene(), kutu = (x, y, z, w, h, c, g) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: R(c).multiplyScalar(g), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); S.add(m); };
   const k = new Mesh(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({ color: R("#2e1a1c"), side: DoubleSide })); S.add(k);
-  kutu(-6, 5, 4, 6, 7, "#fff0da", 10); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#3a161c", 1.4); kutu(1, 1, 10, 7, .7, "#fff2e0", 3);
+  kutu(-6, 5, 4, 6, 7, "#fff0da", 10); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#3a161c", 1.4); kutu(1, 1, 10, 7, .7, "#fff2e0", 4); kutu(-3, 5, 8.5, 9, 4, "#ffe9cc", 2.6); kutu(5, -1.5, 9, 3, 5, "#ffcfa4", 1.1);
   const p = new PMREMGenerator(cizer), t = p.fromScene(S, .035).texture; p.dispose(); return t;
 }
 
@@ -89,7 +89,7 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
     if (once) don.remove(once); don.add(g); ip.visible = !!e.asili; if (e.asili) ip.position.y = g.position.y + g.userData.boy + 3 - (e.ip || .006);
     masa.scale.setScalar(kis(g.userData.en * .78, .5, 1.02)); Object.assign(h, { az: e.az ?? .5, el: e.el ?? .12, uz: 1, x: 0, y: 0, z: 0 }); Object.assign(ilk, h); if (once && !sakin) { c.az = h.az - 1.5; c.uz = 1.25; } else Object.assign(c, h); hiz = 0; bekle = performance.now() + 2500; cizer.shadowMap.needsUpdate = dirty = true;
   }
-  function ayarla() { if (!E) return; const A = eserler[ad].ayir || {}, sira = Object.keys(A); for (const p in E.userData.par) { const v = A[p]; if (!v) continue; const n = sira.indexOf(p) / Math.max(1, sira.length), t = yum(kis(ac * 1.45 - n * .45, 0, 1)); E.userData.par[p].position.set(v[0] * t, v[1] * t, v[2] * t); } cizer.shadowMap.needsUpdate = true; }
+  function ayarla() { if (!E) return; const A = eserler[ad].ayir || {}, sira = Object.keys(A); for (const p in E.userData.par) { const v = A[p]; if (!v) continue; const n = sira.indexOf(p) / Math.max(1, sira.length), t = yum(kis(ac * 1.45 - n * .45, 0, 1)); E.userData.par[p].position.set(v[0] * t, v[1] * t, v[2] * t); if (p === eserler[ad].ipP) ip.position.z = v[2] * t * E.scale.z; } cizer.shadowMap.needsUpdate = true; }
 
   /* el: yana sürükle döndür, yukarı aşağı eğ (küçük ekranda sayfa kaysın diye yalnız tam ekranda), iki parmak yaklaştır ve kaydır */
   const P = new Map(); let iki = null; tuval.style.touchAction = tam ? "none" : "pan-y"; tuval.style.cursor = "grab";

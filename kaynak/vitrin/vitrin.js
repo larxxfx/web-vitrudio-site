@@ -13,7 +13,7 @@ for (const kok of document.querySelectorAll("[data-vitrin]")) {
   }
   async function sec(a) { ad = a; ayrik = false; gun = 0; yaz(); if (tam) history.replaceState(null, "", "#" + a); await V.sec(a, 0); }
   function uygun() { if ((navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3 || typeof DecompressionStream === "undefined") return false; const g = document.createElement("canvas").getContext("webgl2"); if (!g) return false; const u = g.getExtension("WEBGL_debug_renderer_info"), r = u ? String(g.getParameter(u.UNMASKED_RENDERER_WEBGL)) : ""; g.getExtension("WEBGL_lose_context")?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(r); }
-  const kay = () => V.kaydir(mm("(max-width: 760px)") ? [0, tam ? 0 : .02] : [-.17, .035]);
+  const kay = () => V.kaydir(mm("(max-width: 760px)") ? [0, tam ? 0 : .02] : [-.10, .012]);
   async function ac() {
     const { kur } = await import(KOK + "vitrin3b.js?v=" + SURUM); V = await kur(kap, { kok: KOK, surum: SURUM, eserler: ES, tam, sakin, hafif: mm("(pointer: coarse)"), isaret: (i, x, y, on) => { const b = not[i]; if (b) { b.style.transform = `translate(${(kap.offsetLeft + x).toFixed(1)}px,${(kap.offsetTop + y).toFixed(1)}px)`; b.classList.toggle("on", on); } } });
     V.tuval.setAttribute("aria-hidden", "true"); kay(); addEventListener("resize", kay); yaz(); await V.sec(ad, 0); if (!sakin) V.basAyrik(); V.basla(); kok.classList.add("canli"); requestAnimationFrame(() => requestAnimationFrame(() => sahne.classList.add("uc")));
