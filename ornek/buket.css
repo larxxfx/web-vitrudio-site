@@ -39,5 +39,6 @@
  .kod-satir::before{width:1.4em;margin-right:.8em}
  .koyu-mektup{width:calc(100% - 32px);margin-top:18px}
 }
+@media(min-width:600px) and (max-width:860px){.cicek-sec{justify-content:center}.kod{width:min(560px,100% - 32px);justify-self:center}}
 @media(max-height:520px) and (min-width:861px){.cicek-iki .cicek-tuval{height:86vh}}
 @media(prefers-reduced-motion:reduce){.kod-satir.bekliyor{opacity:1}}
