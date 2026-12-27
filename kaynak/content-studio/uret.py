@@ -124,6 +124,10 @@ def blok(b):
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
     arsiv = f'\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv.css?v={AS}">\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv-yer.css?v={AS}">\n<script src="/content-studio/arsiv/arsiv.js?v={AS}" defer></script>' if "ra-raf" in govde else ""
+    # açık zeminli bölümün iki yanına yumuşak renk geçişi (studio.css, .gecis)
+    govde = re.sub(r'(<section class="(?:cs-bicim|cs-takvim)".*?</section>)', r'<div class="gecis" aria-hidden="true"></div>\n\1\n<div class="gecis ters" aria-hidden="true"></div>', govde, flags=re.S)
+    if "ra-salon" in govde: arsiv += f'\n<link rel="stylesheet" href="/content-studio/arsiv/salon.css?v={AS}">\n<script src="/content-studio/arsiv/salon.js?v={AS}" defer></script>'
+    okuma = f'\n<link rel="stylesheet" href="/content-studio/okuma/okuma.css?v={OK}">\n<script src="/content-studio/okuma/okuma-bas.js?v={OK}"></script>\n<script src="/content-studio/okuma/okuma.js?v={OK}" defer></script>' if "data-kitap" in govde else ""
     galeri = f'\n<link rel="stylesheet" href="/galeri3b/galeri3b.css?v={G3}">\n<script type="module" src="/galeri3b/galeri3b.js?v={G3}"></script>' if "data-g3b" in govde else ""
     baslik = re.sub(r"\| VİTRUDİO$", "| VİTRUDİO Academy", baslik)
     ld = f'\n<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>' if veri else ""
@@ -154,7 +158,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
 <link rel="stylesheet" href="/academy.css?v={SURUM}">
-<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}{arsiv}
+<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}{arsiv}{okuma}
 <script src="/site.js?v={SURUM}" defer></script>
 <script src="/content-studio/studio.js?v={CS}" defer></script>{ld}
 </head>
@@ -339,7 +343,8 @@ def ana_sayfa():
 
 
 # ---------------------------------------------------------------- Arşiv (27 Aralık 2026): kubbeli salon ve deri ciltler. Eski ana_sayfa() ve takvim() duruyor, kullanılmıyor.
-AS = "2"  # arsiv.css ve arsiv.js sürümü
+OK = "1"  # content-studio/okuma sürümü (açık kitap)
+AS = "4"  # arsiv.css ve arsiv.js sürümü
 KAPAK = {"ai-knowledge": "bordo", "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}
 KEMER = json.load(open(os.path.join(BURASI, "salon", "salon.json"), encoding="utf-8"))["kemer"]
 AYRAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'
@@ -459,8 +464,11 @@ def yazi_sayfa(i):
     dk = max(2, round(len(metin.split()) / 180))
     govde = f"""<div class="ra-cizgi" aria-hidden="true"></div>
 <article data-yazi="{i['slug']}">
+<div class="ok" data-kitap="{KAPAK[i['kategori']]}">
+<div class="ok-akis">
 <header class="cs-giris cs-yazi-giris">
  <div class="in cs-genis">
+  <figure>{gorsel(i['gorsel'], i['alt'], '', '(max-width:820px) 92vw, 560px', True)}</figure>
   <div class="cs-giris-yazi">
    {kirinti(("İçerik Stüdyosu", "/content-studio", ''), (k["ad"], "/content-studio/" + k["kod"], ''))}
    <h1>{e(i['baslik'])}</h1>
@@ -468,7 +476,6 @@ def yazi_sayfa(i):
    <p class="cs-giris-gun">{tarih(i) if i["tarih"] else ""}<span>{dk} dakikalık okuma</span></p>
    <button class="ra-sakla" type="button" aria-pressed="false" hidden>{AYRAC}<span>Kaydedin</span></button>
   </div>
-  <figure>{gorsel(i['gorsel'], i['alt'], '', '(max-width:820px) 92vw, 560px', True)}</figure>
  </div>
 </header>
 <div class="cs-oku">
@@ -487,6 +494,8 @@ def yazi_sayfa(i):
  </div>
 </div>
 {medya(i)}
+</div>
+</div>
 <section class="cs-paylasim" aria-labelledby="paylasim-ad">
  <div class="in cs-genis">
   <div class="cs-bas"><h2 id="paylasim-ad">Bu yazının paylaşım hali</h2>{demo_not}</div>

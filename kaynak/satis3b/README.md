@@ -1,14 +1,17 @@
 # Satış sitesinin 3B sahneleri
-27 Aralık 2026. Blender 5.3 (bpy, Cycles, işlemci) ile çekildi; dışarıdan model, doku ya da fotoğraf kullanılmadı. Cihazlar kendi çizimimizdir, gerçek bir ürünün kopyası değildir. Ekranlardaki siteler `img/v3` içindeki gerçek ekran görüntüleridir.
+27 Aralık 2026. Blender 5.3 (bpy, Cycles, işlemci) ile çekildi; dışarıdan model, doku ya da fotoğraf kullanılmadı; berber karesindeki ceviz, kendi formülümüzle Material Maker'da üretildi (`YUZ=ceviz`). İki istisna, ikisi de yalnız ışık ve yansıma içindir, arka plan olarak görünmez: `vitrin.py` Blender'la gelen `city.exr`, `dogal.py` ise `lobby.exr` kullanır (Poly Haven, CC0; `@pmndrs/assets` 1.7.0 paketinden). Cihazlar kendi çizimimizdir, gerçek bir ürünün kopyası değildir. Ekranlardaki siteler `img/v3` içindeki gerçek ekran görüntüleridir.
 
 | Dosya | Ne çeker | Nereye |
 |---|---|---|
 | `cihaz.py`, `malz.py`, `kam.py` | ortak: dizüstü, telefon, mermer, ahşap, pirinç, kamera | |
 | `arka.py` | bulanık dükkân fonu | öbür sahneler kullanır |
 | `acilis.py` | açılış: döner tablada cihazlar, 19 kare | `img/sahne` |
-| `pasaj.py` | proje sokağı: beş dükkân ve aradaki yürüyüş | `img/sokak` |
+| `vitrin.py` | ana sayfadaki vitrinler: her proje için tek dükkân, tam karşıdan (geniş ve dikey kare) | `img/vitrin2` |
+| `pasaj.py` | eski proje sokağı, sayfada kullanılmıyor (yedek) | `img/sokak` |
 | `kitap.py` | açık kitaptan yükselen Academy kampüsü (kampüs sahnesi: `kaynak/kampus3b`) | `img/kitap` |
-| `tezgah.py` | Hizmetler'deki dört sahne, not defteri, proje sayfasının cihazları | `img/hizmet`, `img/proje` |
+| `dogal.py` | gün ışığı stüdyosu: taş, kâğıt, deri, çelik, zeytin dalı, güneş ve pencere gölgesi | `hizmet2.py` kullanır |
+| `hizmet2.py` | Hizmetler'deki dört fotoğraf ve not defteri, İletişim'deki mektup | `img/h2`, `img/iletisim` |
+| `tezgah.py` | proje sayfasının cihazları (`img/proje`); eski Hizmetler sahneleri yedek (`img/hizmet`) | `img/proje` |
 | `ekranlar.py` | çekimden sonra ekran görüntüsünü yerine keskin oturtur | |
 | `bindir.py`, `renk.py`, `paketle.py` | ekran görüntüsünü köşelere oturtma, gövde bordosu, webp'ye çevirme | |
 

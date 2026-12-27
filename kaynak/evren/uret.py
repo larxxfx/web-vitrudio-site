@@ -105,7 +105,7 @@ def projeler():
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Proje Evreni: projelerimiz ve markalarımız | VİTRUDİO",
         f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
-        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=3">'))
+        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=7">'))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
 def proje(p, sonra):
@@ -141,46 +141,44 @@ def proje(p, sonra):
         {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"), (p["ad"], y))]}
     bos = not p.get("tablo")
-    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=3">'))
+    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=7">'))
 
 # ---------------------------------------------------------------- İletişim
 def iletisim():
     turler = ["Web sitesi", "Küçük paket", "Marka kimliği", "İçerik ve video", "Yapay zekâ projesi", "Başka bir konu"]
     deger = {"Web sitesi": "bir web sitesi", "Küçük paket": "küçük paketler", "Marka kimliği": "marka kimliği", "İçerik ve video": "içerik ve video", "Yapay zekâ projesi": "bir yapay zekâ projesi", "Başka bir konu": "bir konu"}
     govde = f'''<main id="ana" class="ev">
- <div class="in ev-iletisim">
-  <div>
-   <h1>İletişim</h1>
-   <p class="on">Ne yapmak istediğinizi birkaç cümleyle yazın. İlk görüşme 15 dakika ve ücretsiz.</p>
-   <div class="ev-yazici">
-    <fieldset><legend>Konu</legend>
-     <div class="ev-secim">{"".join(f'<label><input type="radio" name="tur" value="{deger[t]}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, t in enumerate(turler))}</div>
-    </fieldset>
-    <label class="ad" for="c-ad">Adınız ya da işletmeniz</label>
-    <input class="ev-alan" id="c-ad" name="ad" type="text" autocomplete="organization" maxlength="80">
-    <label class="ad" for="c-not">Aklınızdaki iş</label>
-    <textarea class="ev-alan" id="c-not" name="not" maxlength="900" placeholder="Örneğin: Kafem için menüsü ve WhatsApp düğmesi olan bir site istiyorum."></textarea>
-    <div class="ev-gonder"><a class="pill acik" data-ac="whatsapp" data-wa href="https://wa.me/905010683308" target="_blank" rel="noopener">WhatsApp'ta aç</a><a class="link" data-ac="eposta" data-ep href="mailto:vitrudio@gmail.com">E-posta olarak aç</a></div>
-    <p class="ev-not">Mesaj kendi WhatsApp ya da e-posta uygulamanızda hazır açılır, göndermek size kalır. Bu sayfa yazdıklarınızı kaydetmez.</p>
-   </div>
+ <div class="in il-bas"><h1>İletişim</h1><p>Ne yapmak istediğinizi birkaç cümleyle yazın. İlk görüşme 15 dakika ve ücretsiz.</p></div>
+ <div class="in ev-yazici il-form">
+  <div class="il-alanlar">
+   <fieldset><legend>Konu</legend>
+    <div class="il-secim">{"".join(f'<label><input type="radio" name="tur" value="{deger[t]}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, t in enumerate(turler))}</div>
+   </fieldset>
+   <label class="il-ad" for="c-ad">Adınız ya da işletmeniz</label>
+   <input class="il-kutu" id="c-ad" name="ad" type="text" autocomplete="organization" maxlength="80">
+   <label class="il-ad" for="c-not">Aklınızdaki iş</label>
+   <textarea class="il-kutu" id="c-not" name="not" maxlength="900" placeholder="Örneğin: Kafem için menüsü ve WhatsApp düğmesi olan bir site istiyorum."></textarea>
   </div>
-  <div class="ev-kanallar">
-   <figure>{resim("/img/evren/iletisim.webp", 1500, 1200, "Boş bir kâğıdın üstünde duran dolma kalem", False, boy="(max-width:560px) 62vw, (max-width:820px) 95vw, 462px")}</figure>
-   <dl>
-    <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/905010683308" data-k="whatsapp"></a></dd></div>
-    <div><dt>E-posta</dt><dd><a data-ep href="mailto:vitrudio@gmail.com" data-k="eposta"></a></dd></div>
-    <div><dt>Instagram</dt><dd><a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" data-k="instagram"></a></dd></div>
-    <div><dt>YouTube</dt><dd><a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" data-k="youtube"></a></dd></div>
-   </dl>
-   <p class="ev-not">Fiyatları mı merak ediyorsunuz? <a class="link" href="/#paketler">Paketlere bakın</a></p>
-  </div>
+  <figure class="il-mektup"><picture><source media="(max-width:899.98px)" srcset="/img/iletisim/mektup-d.webp" width="900" height="760"><img src="/img/iletisim/mektup.webp" srcset="/img/iletisim/mektup-k.webp 720w, /img/iletisim/mektup.webp 1150w" sizes="(max-width:1240px) 42vw, 520px" width="1150" height="1500" alt="Gün ışığında bordo bir sumenin üstünde mektup kâğıdı, dolma kalem ve mühürlü bir zarf" fetchpriority="high" decoding="async"></picture>
+   <div class="il-kagit" aria-hidden="true"><p>Merhaba, bir web sitesi hakkında görüşmek istiyorum.</p></div>
+   <figcaption>Mesajınız siz yazdıkça burada oluşur.</figcaption></figure>
+  <div class="il-gonder"><div><a class="pill" data-ac="whatsapp" data-wa href="https://wa.me/905010683308" target="_blank" rel="noopener">WhatsApp'ta aç</a><a class="pill il-ikinci" data-ac="eposta" data-ep href="mailto:vitrudio@gmail.com">E-posta olarak aç</a></div>
+   <p>Mesaj kendi WhatsApp ya da e-posta uygulamanızda hazır açılır, göndermek size kalır. Bu sayfa yazdıklarınızı kaydetmez.</p></div>
  </div>
+ <section class="in il-kanallar" aria-label="Doğrudan ulaşın"><dl>
+   <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/905010683308" data-k="whatsapp"></a></dd></div>
+   <div><dt>E-posta</dt><dd><a data-ep href="mailto:vitrudio@gmail.com" data-k="eposta"></a></dd></div>
+   <div><dt>Instagram</dt><dd><a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" data-k="instagram"></a></dd></div>
+   <div><dt>YouTube</dt><dd><a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" data-k="youtube"></a></dd></div>
+  </dl>
+  <p>Fiyatları mı merak ediyorsunuz? <a class="link" href="/#paketler">Paketlere bakın</a></p></section>
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
         {"@type": "ContactPage", "@id": f"{SITE}/contact", "url": f"{SITE}/contact", "name": "İletişim", "inLanguage": "tr", "about": STUDYO},
         kirinti(("Ana sayfa", "/"), ("İletişim", "/contact"))]}
     yaz("/contact", sayfa("/contact", "İletişim: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
-        govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", veri=v))
+        govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", sinif="kagit", veri=v, gece=False,
+        ek_bas='\n<link rel="stylesheet" href="/satis.css?v=7">\n<script src="/iletisim.js?v=1" defer></script>'))
 
 if __name__ == "__main__":
     for p in acik_projeler(): ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])

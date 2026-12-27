@@ -1,0 +1,19 @@
+/* Raftan çekilen cilt */
+.rf-ac{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--krem);overflow:hidden}
+.rf-ac::backdrop{background:rgba(20,4,7,.86);opacity:0;transition:opacity .4s}
+.rf-ac.acik::backdrop{opacity:1}
+.rf-ic{display:grid;grid-template-columns:auto minmax(0,24rem);align-items:center;justify-content:center;gap:clamp(48px,7vw,120px);height:100%;padding:24px var(--kenar)}
+.rf-cilt{--g:min(330px,30vw);position:relative;width:var(--g);aspect-ratio:247/347;perspective:1500px}
+.rf-don{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(24deg)}
+.rf-on{position:absolute;inset:0;background-size:100% 100%;transform:translateZ(calc(var(--g)*.13));display:flex;justify-content:center;padding:13% 13% 0 17%}
+.rf-on b{font:400 calc(var(--g)*.094)/1.08 var(--serif);color:#E9CB92;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.rf-krem .rf-on b{color:#4A0D18;text-shadow:0 1px 0 rgba(255,240,210,.4)}
+.rf-yan{position:absolute;top:1.7%;bottom:1.7%;left:2.4%;width:calc(var(--g)*.26);background-image:url(raf.webp);background-repeat:no-repeat;transform-origin:0 50%;transform:translateZ(calc(var(--g)*-.13)) rotateY(-90deg)}
+.rf-ic > div:last-child{opacity:0;transform:translateY(14px);transition:opacity .4s .25s,transform .5s .25s cubic-bezier(.2,.8,.2,1)}
+.rf-ac.acik .rf-ic > div:last-child{opacity:1;transform:none}
+.rf-ic p{margin:0;font:400 1.28rem/1.5 var(--serif);color:var(--metin);text-wrap:pretty}
+.rf-ic .rf-tur{font-style:italic;font-size:1.1rem;color:var(--parlak);margin-bottom:10px}
+.rf-ic .rf-oku{display:inline-flex;align-items:center;min-height:50px;margin-top:22px;padding:0 26px;background:#F1E2C4;color:#3D0B15;font:400 1.2rem/1 var(--serif);text-decoration:none}
+.rf-ic button{display:inline-flex;align-items:center;min-height:50px;margin:22px 0 0 18px;padding:0 4px;border:0;background:none;color:var(--sonuk);font:italic 400 1.1rem/1 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.rf-ic :is(a,button):focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
+
