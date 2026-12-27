@@ -94,12 +94,12 @@ for sx in (-1, 1):
 # Kurdele
 cu = bpy.data.curves.new("Kurdele", "CURVE"); cu.dimensions = "3D"; cu.extrude = .0045; sp = cu.splines.new("BEZIER"); pts = [(.004, -GD/2+.05, .0275), (.006, -GD/2-.004, .030), (.018, -GD/2-.035, .007), (.052, -GD/2-.085, .0012)]; sp.bezier_points.add(3)
 for q, p in zip(sp.bezier_points, pts): q.co = p; q.handle_left_type = q.handle_right_type = "AUTO"; q.tilt = math.pi/2
-q = bpy.data.objects.new("Kurdele", cu); cu.materials.append(s.malzeme("Saten", "#7A1428", 0, .35, **{"Sheen Weight": .5})); col.objects.link(q)
+q = bpy.data.objects.new("Kurdele", cu); cu.materials.append(s.malzeme("Saten", "#4A0B18", 0, .4)); col.objects.link(q)
 # --- masa, fon, ışık
-s.ata(s.kutu("Masa", (6, 4, .05), (0, .6, -.025), .004), z.ahsap("Masa", "#43261A", "#1A0C08", .7, .32, "X", .4))
+s.ata(s.kutu("Masa", (6, 4, .05), (0, .6, -.025), .004), z.ahsap("Masa", "#4A3020", "#2E1D12", 1.15, .34, "X", .35))
 w = sc.world; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs[0].default_value = s.renk("#2A1512"); bg.inputs[1].default_value = .35
 su = bpy.data.lights.new("Gunes", "SUN"); su.energy = 7.0; su.angle = .02; su.color = s.renk("#FFCB95")[:3]; so = bpy.data.objects.new("Gunes", su); col.objects.link(so); so.rotation_euler = Vector((.80, .42, -.50)).to_track_quat("-Z", "Y").to_euler()
-z.alan("Yumusak", (-.35, -1.35, .75), (0, 0, .07), .8, 13, "#FFE0C0", yansima=False); z.alan("Arka", (.7, .9, .55), (0, .05, .08), .35, 7, "#FFB878", .5); z.alan("Sol", (-1.0, .5, .5), (0, .05, .08), .3, 3.5, "#FFC68E", .5, yansima=False)
+z.alan("Yumusak", (-.35, -1.35, .75), (0, 0, .07), .8, 20, "#FFEAD6", yansima=False); z.alan("Arka", (.7, .9, .55), (0, .05, .08), .35, 7, "#FFB878", .5, yansima=False); z.alan("Sol", (-1.0, .5, .5), (0, .05, .08), .3, 3.5, "#FFC68E", .5, yansima=False)
 cd = bpy.data.cameras.new("Kamera"); cam = bpy.data.objects.new("Kamera", cd); col.objects.link(cam); sc.camera = cam; cd.lens = 60; cd.sensor_fit = "HORIZONTAL"; cd.clip_start = .05
 if A.dikey: cam.location = (.0, -1.45, .66); s._bak(cam, (0, .0, .060)); cd.lens = 58
 else: cam.location = (-.10, -1.50, .74); s._bak(cam, (0, .02, .055)); cd.shift_x = -.195; cd.lens = 44
@@ -108,7 +108,7 @@ sc.render.resolution_x, sc.render.resolution_y = A.en, A.boy; bpy.context.view_l
 fr = [cam.matrix_world@(Vector(p)*(3.0/-p.z)) for p in cd.view_frame(scene=sc)]; me = bpy.data.meshes.new("Fon"); me.from_pydata(fr, [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UV")
 for l, q in zip(uv.data, ((1, 1), (1, 0), (0, 0), (0, 1))): l.uv = q
 mt = bpy.data.materials.new("Fon"); mt.use_nodes = True; N = mt.node_tree.nodes; L = mt.node_tree.links; N.clear(); e = N.new("ShaderNodeEmission"); o_ = N.new("ShaderNodeOutputMaterial"); i = N.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(KL+"doku/arka.exr"); L.new(i.outputs[0], e.inputs[0]); L.new(e.outputs[0], o_.inputs[0]); e.inputs[1].default_value = .40; me.materials.append(mt); b = bpy.data.objects.new("Fon", me); col.objects.link(b); b.visible_shadow = False
-s.render_ayar(A.en, A.boy, A.ornek); sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.transparent_max_bounces = 6; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .03; sc.view_settings.exposure = .3
+s.render_ayar(A.en, A.boy, A.ornek); sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.transparent_max_bounces = 6; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .03; sc.view_settings.exposure = .45
 os.makedirs(A.cikti, exist_ok=True)
 if A.film:
     for k in range(A.film):

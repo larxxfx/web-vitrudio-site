@@ -35,7 +35,7 @@ def telefon(ad, konum, don, yat=False, guc=1.35, egim=-12, gorsel=None):
     if yat: k.rotation_euler = (math.radians(-90), 0, 0); g = bpy.data.objects.new("Yat", None); col.objects.link(g); k.parent = g; k.location = (0, -.0735, .0080); g.location = konum; g.rotation_euler.z = math.radians(don); return g
     y = c.loft("Yuva", [(.052, .030, .005, 0), (.054, .032, .006, .0006), (.054, .032, .006, .0072), (.0528, .0308, .0054, .0080)], mat=pr); y.location = konum; y.rotation_euler.z = math.radians(don); k.location = Vector(konum)+Vector((0, 0, .0048)); k.rotation_euler = (math.radians(egim), 0, math.radians(don)); return k
 def kutu_koli(w, d, h, konum, don, hx="#A87B4C", bant="#5E1524"):
-    kr = s.malzeme("Kraft", hx, 0, .85, .05, .035, 160); N, L, B = c.dugum(kr); ko = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 420; L.new(ko.outputs["Object"], n.inputs["Vector"]); r = z._ramp(N, L, n.outputs[0], [(.35, "#94693D"), (.65, hx)]); L.new(r.outputs[0], B.inputs["Base Color"])
+    kr = s.malzeme("Kraft", hx, 0, .85, 0, .012, 1400); N, L, B = c.dugum(kr); ko = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 420; L.new(ko.outputs["Object"], n.inputs["Vector"]); r = z._ramp(N, L, n.outputs[0], [(.35, "#9C7245"), (.65, hx)]); L.new(r.outputs[0], B.inputs["Base Color"])
     bn = s.malzeme("Bant", bant, 0, .28, **{"Coat Weight": .4}); P = [s.ata(s.kutu("Koli", (w, d, h), (0, 0, h/2), .0022), kr), s.ata(s.kutu("Bant ust", (w+.0008, .024, .0005), (0, 0, h+.0002), 0), bn)]
     P += [s.ata(s.kutu("Bant yan", (.0005, .024, .035), (sx*(w/2+.0003), 0, h-.0170), 0), bn) for sx in (-1, 1)]; P.append(s.ata(s.kutu("Kanat", (w*.995, .0008, .0006), (0, 0, h+.0001), 0), s.malzeme("Cizgi", "#3A2614", 0, 1)))
     return grup("Koli", *P, konum=konum, don=don)
@@ -46,7 +46,7 @@ def yazi_gorsel(yol, W, H, zemin, isler, cizgi=None):
     for x, y, t, f, b, r, a in isler: d.text((x, y), t, font=ImageFont.truetype(f, b), fill=r, anchor=a)
     im.save(yol); return yol
 
-TZ = ("#5A3420", "#24110A"); FON = KL+"doku/arka.exr"; fguc = 1.0; hedef = (0, 0, .06); kam = (0, -.95, .42); mercek = 60; fstop = 9; sx_ = 0; tez = None
+TZ = ("#57351F", "#35200F"); FON = KL+"doku/arka.exr"; fguc = 1.0; hedef = (0, 0, .06); kam = (0, -.95, .42); mercek = 60; fstop = 9; sx_ = 0; tez = None
 if SAHNE == "acik":
     # Dükkân kapısındaki tabela: AÇIK. Yanında aynı dükkânın sitesi
     laptop("karolivia", (.055, .06, 0), -12)
@@ -55,16 +55,15 @@ if SAHNE == "acik":
     yz = c.yaz("Acik", "AÇIK", .050, EBG, parlak, col, (0, -.001, .0042), kalin=.0008); cz = c.loft("Cizgi", [(.142, .070, .008, .0041), (.142, .070, .008, .0046), (.139, .067, .007, .0046), (.139, .067, .007, .0041)], False, False, pr)
     d1 = [s.ata(s.silindir("Direk", .0028, .150, (sx*.066, 0, 0), .0006, 32), pr) for sx in (-1, 1)]+[s.ata(s.kutu("Ust cubuk", (.138, .005, .005), (0, 0, .150), .0012), pr), s.ata(s.kutu("Ayak", (.150, .050, .006), (0, 0, .003), .002), pr)]
     zn = [s.ata(s.silindir("Zincir", .0009, .022, (sx*.058, 0, .128), 0, 12), pr) for sx in (-1, 1)]
-    t = grup("Levha", g, yz, cz); t.rotation_euler.x = math.radians(90); t.location = (0, -.001, .088); t2 = grup("Tabela ayak", t, *d1, *zn, konum=(-.135, -.115, 0), don=14); hedef = (-.022, -.02, .088); kam = (-.05, -.84, .25)
+    t = grup("Levha", g, yz, cz); t.rotation_euler.x = math.radians(90); t.location = (0, -.001, .088); t2 = grup("Tabela ayak", t, *d1, *zn, konum=(-.135, -.115, 0), don=14); hedef = (-.040, -.02, .086); kam = (-.07, -.98, .27)
 elif SAHNE == "paket":
     kutu_koli(.21, .16, .105, (-.10, .09, 0), 11); kutu_koli(.155, .125, .075, (-.085, .085, .106), -9); kutu_koli(.13, .10, .06, (-.155, -.085, 0), -17)
     telefon("luevra", (.085, -.030, 0), -16, guc=1.4)
     et = yazi_gorsel(KL+"doku/etiket.png", 700, 440, "#F3EBDD", [(50, 60, "KARGO", INT, 62, "#3A0913", "la"), (50, 360, "Teşekkür ederiz", CAV, 84, "#3A0913", "ls")], lambda d: ([d.rectangle((24, 24, 676, 416), outline="#3A0913", width=6)], [d.line((50, 165+i*46, 420-(i % 2)*90, 165+i*46), fill="#B8A98F", width=10) for i in range(3)], [d.rectangle((470+i*13, 150, 470+i*13+random.choice((4, 7, 9)), 290), fill="#1A1210") for i in range(14)]))
     E = levha_doku("Kargo etiketi", .072, .045, et); g = grup("Etiket", *E, konum=(-.072, .062, .1817), don=-9)
-    ip = c.loft("Kilif", [(.058, .096, .009, 0), (.060, .098, .010, .003), (.060, .098, .010, .013), (.058, .096, .009, .016)], mat=s.malzeme("Deri bordo", "#5B1020", 0, .5, .08, .25, 900)); ip.location = (.185, -.10, 0); ip.rotation_euler.z = .5
-    hedef = (.004, 0, .078); kam = (.02, -.84, .30)
+    hedef = (-.045, 0, .078); kam = (-.02, -.90, .30)
 elif SAHNE == "defter":
-    sat = [("09.00", "Mehmet"), ("10.00", "Ali"), ("11.00", ""), ("12.00", "Can"), ("13.00", ""), ("14.00", "Emre"), ("15.00", "Burak"), ("16.00", "")]
+    sat = [("09.00", "saç"), ("10.00", "sakal"), ("11.00", ""), ("12.00", "saç, sakal"), ("13.00", ""), ("14.00", "saç"), ("15.00", "çocuk"), ("16.00", "")]
     def cz(d):
         for i in range(9): d.line((60, 240+i*130, 1140, 240+i*130), fill="#C9B796", width=4)
         d.line((300, 170, 300, 1290), fill="#B98A8A", width=5)
@@ -75,7 +74,7 @@ elif SAHNE == "defter":
     for o in A1: o.location.x = -.0765; o.location.z = .0142
     for o in A2: o.location.x = .0765; o.location.z = .0142
     grup("Defter", kp, *bl, *A1, *A2, konum=(-.065, .0, 0), don=9); kalem((.060, .045, .0215), 128)
-    telefon("roveta", (.165, -.035, 0), -17, guc=1.4); hedef = (.012, .0, .050); kam = (.0, -.70, .38)
+    telefon("roveta", (.165, -.035, 0), -17, guc=1.4); hedef = (-.012, .0, .046); kam = (-.02, -.88, .50)
 elif SAHNE == "onay":
     def cz(d):
         d.rectangle((40, 40, 1160, 1560), outline="#C9B796", width=5)
@@ -92,7 +91,7 @@ elif SAHNE == "onay":
                         if x+dx < im2.width and y+dy < im2.height: px[x+dx, y+dy] = (r_, g_, b_, 40)
         d._image.paste(im2, (240, 1090), im2)
     P = yazi_gorsel(KL+"doku/onay.png", 1200, 1600, "#F1E8D6", [(110, 150, "Yapıldı, son söz sizde", EBG, 96, "#3A0913", "la")]+[(230, 444+i*170, t, INT, 58, "#3B302C", "ls") for i, t in enumerate(("Mesajı oku", "Cevabı hazırla", "Tarihi kontrol et"))], cz)
-    K_ = levha_doku("Kagit", .180, .240, P); alt = s.ata(s.kutu("Altlik", (.215, .285, .006), (0, 0, .003), .002), z.ahsap("Altlik", "#6B4026", "#2F180D", 1.6, .4, "Y")); kl = [s.ata(s.kutu("Klips", (.074, .020, .008), (0, .128, .011), .003), pr), s.ata(s.kutu("Klips2", (.050, .012, .016), (0, .137, .014), .004), pr)]
+    K_ = levha_doku("Kagit", .180, .240, P); alt = s.ata(s.kutu("Altlik", (.215, .285, .006), (0, 0, .003), .002), z.ahsap("Altlik", "#6B4026", "#40230F", 5, .4, "Y")); kl = [s.ata(s.kutu("Klips", (.074, .020, .008), (0, .128, .011), .003), pr), s.ata(s.kutu("Klips2", (.050, .012, .016), (0, .137, .014), .004), pr)]
     for o in K_: o.location = (0, -.006, .0062)
     grup("Klipsli altlik", alt, *K_, *kl, konum=(-.055, .02, 0), don=10)
     sp_ = z.ahsap("Kase sap", "#7A3324", "#3A120C", 4, .25, "Z", .8); P_ = [s.ata(s.kutu("Kase taban", (.064, .030, .012), (0, 0, .007), .003), sp_), s.ata(s.kutu("Lastik", (.062, .028, .003), (0, 0, .0010), .0005), m.lastik), s.ata(s.donel("Sap", [(.007, .012), (.0085, .018), (.0075, .032), (.012, .050), (.0165, .064), (.0150, .078), (.008, .086), (0, .088)], 64), sp_), s.ata(s.donel("Bilezik", [(.0092, .012), (.0100, .013), (.0100, .017), (.0090, .018)], 64), pr)]
@@ -105,7 +104,7 @@ elif SAHNE == "not":
     P = yazi_gorsel(KL+"doku/not.png", 1200, 1400, "#F4ECDB", [(230, 318+i*128, t, CAV, 122, "#1F2A4D", "ls") for i, t in enumerate(("Merhaba,", "küçük bir kafem var.", "Menü, fotoğraflar ve", "yol tarifi olan bir", "site istiyorum."))], cz)
     alt = [s.ata(s.kutu("Blok", (.1496, .1746, .012), (0, 0, .006), .0008), s.malzeme("Yaprak", "#E3D6BC", 0, .9)), s.ata(s.kutu("Sirt", (.1515, .020, .0145), (0, .0785, .0070), .002), s.malzeme("Sirt", "#4A0E1B", 0, .45, .08, .2, 300))]; K_ = levha_doku("Not", .150, .175, P)
     for o in K_: o.location.z = .0122
-    grup("Bloknot", *alt, *K_, konum=(.02, .0, 0), don=-8); kalem((.118, .060, .0065), 152); zil((.235, .070, 0), 1.25); hedef = (.080, .0, .02); kam = (.05, -.74, .55); mercek = 56; sx_ = -.17 if EN > BOY*1.5 else -.02
+    grup("Bloknot", *alt, *K_, konum=(.02, .0, 0), don=-8); kalem((.118, .060, .0065), 152); zil((.235, .070, 0), 1.25); hedef = (.080, .0, .02); kam = (.05, -.74, .55); mercek = 51 if EN > BOY*1.5 else 92; sx_ = -.17 if EN > BOY*1.5 else -.10
     kf = s.ata(s.donel("Fincan", [(0, .004), (.018, .004), (.024, .008), (.034, .030), (.0375, .052), (.0362, .052), (.0325, .030), (.022, .010), (0, .009)], 80), s.malzeme("Porselen", "#EFE7DA", 0, .15, **{"Coat Weight": .8})); kh = s.ata(s.donel("Kahve", [(0, .046), (.0355, .046)], 64), s.malzeme("Kahve", "#1A0B05", 0, .08)); tb = s.ata(s.donel("Tabak", [(0, 0), (.036, 0), (.040, .002), (.062, .008), (.062, .0095), (.040, .0045), (0, .0035)], 96), s.malzeme("Porselen2", "#EFE7DA", 0, .15, **{"Coat Weight": .8}))
     bpy.ops.mesh.primitive_torus_add(major_radius=.013, minor_radius=.003, major_segments=48, location=(.043, 0, .030), rotation=(math.pi/2, 0, 0)); kl = bpy.context.object; s.ata(kl, kf.data.materials[0]); grup("Kahve fincani", kf, kh, tb, kl, konum=(.215, -.075, 0), don=-30)
 elif PR:
@@ -113,8 +112,8 @@ elif PR:
     TZ = BG[PR][0]; bl = f"{KL}cikti/dikeyson/{PR}.png"
     if os.path.exists(bl): im = Image.open(bl).convert("RGB"); im = im.crop((0, int(im.height*.05), im.width, int(im.height*.80))).filter(ImageFilter.GaussianBlur(im.width*.013)); im.save(f"{KL}doku/fon-{PR}.png"); FON = f"{KL}doku/fon-{PR}.png"
     fguc = 1.5; laptop(PR, (-.015, .03, 0), -13, guc=1.0 if PR in ("cizhocam", "ofice") else 1.45); telefon(PR, (.150, -.115, 0), -22, guc=1.0 if PR in ("cizhocam", "ofice") else 1.45)
-    hedef = (.022, 0, .083); kam = (.03, -.98, .28); mercek = 60
-s.ata(s.kutu("Tezgah", (5, 1.7, .05), (0, .10, -.025), .005), tez or z.ahsap("Tezgah ceviz", *TZ, .45, .30, "X", .45))
+    hedef = (.022, 0, .097); kam = (.03, -.98, .28); mercek = 64
+s.ata(s.kutu("Tezgah", (5, 1.7, .05), (0, .10, -.025), .005), tez or z.ahsap("Tezgah ceviz", *TZ, 1.15, .34, "X", .35))
 cd = bpy.data.cameras.new("Kamera"); cam = bpy.data.objects.new("Kamera", cd); col.objects.link(cam); sc.camera = cam; cd.lens = mercek; cam.location = kam; s._bak(cam, hedef); cd.clip_start = .05; cd.shift_x = sx_
 cd.dof.use_dof = True; cd.dof.focus_distance = (Vector(hedef)-Vector(kam)).length-.03; cd.dof.aperture_fstop = fstop
 sc.render.resolution_x, sc.render.resolution_y = EN, BOY; bpy.context.view_layer.update()
@@ -124,7 +123,7 @@ me = bpy.data.meshes.new("Fon"); me.from_pydata(v, [], [(0, 1, 2, 3)]); uv = me.
 for l, q in zip(uv.data, ((1, 1), (1, 0), (0, 0), (0, 1))): l.uv = q
 mt = bpy.data.materials.new("Fon"); mt.use_nodes = True; N = mt.node_tree.nodes; L = mt.node_tree.links; N.clear(); e = N.new("ShaderNodeEmission"); o_ = N.new("ShaderNodeOutputMaterial"); i = N.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(FON); L.new(i.outputs[0], e.inputs[0]); L.new(e.outputs[0], o_.inputs[0]); e.inputs[1].default_value = fguc; me.materials.append(mt); b = bpy.data.objects.new("Fon", me); col.objects.link(b); b.visible_shadow = False
 w = sc.world; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs[0].default_value = s.renk("#3A2422"); bg.inputs[1].default_value = .30
-z.alan("Ana", (-.70, -.70, .95), (0, -.02, .05), .5, 11, "#FFE2C4", .5, yansima=False); z.alan("Kenar sol", (-.62, .55, .42), (-.05, .03, .10), .16, 5, "#FFC68A", .6, yansima=False); z.alan("Kenar sag", (.60, .60, .46), (.05, .03, .10), .16, 9, "#FFD9B0", .6, yansima=False); z.alan("Ust serit", (-.15, -.35, 1.1), (0, 0, 0), .9, 4, "#FFE9D6", .10)
+z.alan("Ana", (-.70, -.70, .95), (0, -.02, .05), .5, 14, "#FFEEDC", .5, yansima=False); z.alan("Kenar sol", (-.62, .55, .42), (-.05, .03, .10), .16, 5, "#FFC68A", .6, yansima=False); z.alan("Kenar sag", (.60, .60, .46), (.05, .03, .10), .16, 9, "#FFD9B0", .6, yansima=False); z.alan("Ust serit", (-.15, -.35, 1.1), (0, 0, 0), .9, 4, "#FFE9D6", .10)
 if "PC" in bpy.data.collections: ty = z.alan("Tabla yansimasi", (.05, .75, .42), (0, 0, .03), .75, 2.1, "#FFE4CC", .34); ty.visible_diffuse = False; ty.light_linking.receiver_collection = bpy.data.collections["PC"]
-s.render_ayar(EN, BOY, ORN); sc.cycles.max_bounces = 7; sc.cycles.diffuse_bounces = 3; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .02; sc.view_settings.exposure = .1
+s.render_ayar(EN, BOY, ORN); sc.cycles.max_bounces = 7; sc.cycles.diffuse_bounces = 3; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .02; sc.view_settings.exposure = .3
 t = time.time(); print(SAHNE, s.render(CIK), round(time.time()-t, 1))
