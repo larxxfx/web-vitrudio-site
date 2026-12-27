@@ -9,5 +9,5 @@ import sys, json
 s, k, h = sys.argv[1:]; Y = {t: {a: b if a == "oran" else [round(v, 2) for v in b] for a, b in json.load(open(f"{s}/{t}-bordo.json")).items()} for t in ("genis", "tek")}
 open(h + "/okuma.js", "w", encoding="utf-8").write(open(k + "/okuma.js", encoding="utf-8").read().replace("/*YERLER*/{}", json.dumps(Y, separators=(",", ":"))))
 P
-cp $K/okuma.css $K/okuma-bas.js $H/; cp $K/okuma.js $K/okuma.css $K/okuma-bas.js $K/karart.py $K/yerlestir_okuma.sh $K/../../acik_kitap.py $D/kaynak/content-studio/okuma/
+cp $K/okuma.css $K/okuma-bas.js $H/; cp $K/okuma.js $K/okuma.css $K/okuma-bas.js $K/karart.py $K/README.md $K/yerlestir_okuma.sh $K/../../acik_kitap.py $D/kaynak/content-studio/okuma/
 cd $D && python3 kaynak/content-studio/uret.py | head -c 200000 | tail -3; ls -la $H | awk '{print $5,$9}'
