@@ -35,13 +35,11 @@
 @media(hover:hover){.dl-hazir:not(.dl-acik) .dl-gozler li:hover .dl-cek{transform:translateZ(calc(var(--u)*.075))}}
 .dl-gozler a,.dl-son button{transition:filter .4s}
 .dl-sonuk a,.dl-suzuyor .dl-son button{filter:brightness(.34) saturate(.7)}
-.dl-ust,.dl-sol,.dl-sag,.dl-fis{position:absolute;display:none;background-size:100% 100%;backface-visibility:visible}
-.dl-secili .dl-ust,.dl-secili .dl-sol,.dl-secili .dl-sag,.dl-secili .dl-fis{display:block}
-.dl-ust{left:0;right:0;top:1.5%;height:var(--boy);transform-origin:50% 0;transform:translateZ(calc(var(--boy)*-1)) rotateX(90deg);background-image:url(/img/dolap/ust.webp)}
-.dl-sol,.dl-sag{top:0;bottom:0;width:var(--boy);transform-origin:0 50%;background-image:linear-gradient(90deg,rgba(12,4,3,.75),rgba(12,4,3,.15)),url(/img/dolap/yan.webp)}
-.dl-sol{left:0;transform:translateZ(calc(var(--boy)*-1)) rotateY(-90deg)}
-.dl-sag{left:100%;transform:translateZ(calc(var(--boy)*-1)) rotateY(-90deg)}
-.dl-fis{left:7%;right:7%;top:2%;height:96%;transform:translateZ(calc(var(--boy)*-.42));background:linear-gradient(#0000 21%,rgba(101,13,32,.75) 21% 22.2%,#0000 22.2%),linear-gradient(rgba(60,30,14,0) 45%,rgba(60,30,14,.34)),url(/img/dergi/kagit.webp) #EFE5D0;background-size:100% 100%,100% 100%,420px}
+/* Yakın plan: Blender'da çizilmiş fon ve çekmece kareleri; yerlerini dolap.js verir */
+.dl-yakin{position:fixed;inset:0;z-index:29;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden}
+.dl-sahne.dl-acik~.dl-yakin{visibility:visible}
+.dl-yakin>*{position:absolute;max-width:none;display:block}
+.dl-yazi{left:0;top:0;transform-origin:0 0;display:grid;place-items:center;text-align:center;padding:0 3px;font:500 20px/.98 var(--serif);letter-spacing:-.008em;color:#2B1A15;text-wrap:balance;mix-blend-mode:multiply}
 
 /* ---------- Üst tahta: ad, arama, kategori ---------- */
 .dl-friz{position:absolute;left:calc(var(--u)*.075);right:calc(var(--u)*.075);top:calc(var(--u)*.085);height:calc(var(--u)*.65);display:flex;flex-direction:column;justify-content:center;gap:18px;transform:translateZ(1px)}
@@ -101,7 +99,7 @@
 @media(max-width:559px){.dl-iki{grid-template-columns:1fr}.dl-para{gap:0 18px;margin-top:16px}.dl-para small{font-size:.86rem}.dl-kart{font-size:1.14rem}}
 
 /* ---------- Açılan kart ---------- */
-.dl-perde{position:fixed;inset:0;z-index:30;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s;background:radial-gradient(60% 70% at var(--px,24%) var(--py,64%),rgba(14,4,6,.05),rgba(14,4,6,.74))}
+.dl-perde{position:fixed;inset:0;z-index:30;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s;background:radial-gradient(74% 86% at var(--px,24%) var(--py,64%),rgba(14,4,6,0) 34%,rgba(14,4,6,.66))}
 .dl-acik .dl-perde{visibility:visible;opacity:1;transition:opacity .6s}
 .dl-yer{position:fixed;z-index:31;display:flex;flex-direction:column;pointer-events:none}
 .dl-yer[hidden]{display:none}

@@ -7,7 +7,7 @@ from kabuk import SITE, sayfa
 import bolumler_ek as B
 import __main__ as U
 
-S = "2"  # dolap.css ya da dolap.js değişince artırın
+S = "3"  # dolap.css ya da dolap.js değişince artırın
 EK = f'\n<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/dolap/dolap.css?v={S}">\n<script src="/dolap/dolap.js?v={S}" defer></script>'
 G = "/img/dolap/"
 KISA = {"asistan": "Asistan", "gorsel": "Görsel", "video": "Video", "kod": "Kod", "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"}
