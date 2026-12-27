@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageFilter, ImageEnhance
 from bindir import bindir
 from renk import bordo
+from ekranlar import keskin
 C = "/home/claude/is/cikti/"; R = "/home/claude/web-vitrudio-site/img/"; D = "/home/claude/is/doku/"
 def kay(im, yol, q=80, en=None):
     if en and en != im.width: im = im.resize((en, round(im.height*en/im.width)), Image.LANCZOS)
@@ -22,7 +23,7 @@ if "sokak" in sys.argv:
     for a in ("luevra", "karolivia", "kats", "roveta", "cizhocam"):
         for kl, ad, enler in (("pasajson", "", ((1760, ""), (1200, "-o"))), ("dikeyson", "-d", ((880, ""),))):
             y = f"{C}{kl}/{a}.png"
-            if os.path.exists(y): im = Image.open(y); print(a, ad, [kay(im, f"{R}sokak/{a}{ad}{s_}.webp", 80, e) for e, s_ in enler])
+            if os.path.exists(y): im = keskin(y); print(a, ad, [kay(im, f"{R}sokak/{a}{ad}{s_}.webp", 80, e) for e, s_ in enler])
     t = 0
     for y in glob.glob(C+"yol/*.png"): b = os.path.basename(y); t += kay(Image.open(y), f"{R}sokak/y{b[0]}-{int(b[3:5])}.webp", 72)
     print("yol", t, "KB")
@@ -31,6 +32,6 @@ if "kitap" in sys.argv:
     for y in glob.glob(C+"kitapfilm/*.png"): t += kay(Image.open(y), f"{R}kitap/k-{os.path.basename(y)[:2]}.webp", 72)
     print("film", t, [kay(Image.open(C+"kitapson/k100.png"), f"{R}kitap/son-{e}.webp", 80, e) for e in (2000, 1200)], kay(Image.open(C+"kitapson/d100.png"), R+"kitap/son-d.webp", 80))
 if "hizmet" in sys.argv:
-    for a in ("acik", "paket", "defter", "onay"): im = ton(bordo(Image.open(f"{C}hz/{a}.png"), .56)) if a == "acik" else ton(Image.open(f"{C}hz/{a}.png")); print(a, [kay(im, f"{R}hizmet/{a}{s_}.webp", 80, e) for e, s_ in ((1280, ""), (720, "-k"))])
+    for a in ("acik", "paket", "defter", "onay"): im = ton(bordo(keskin(f"{C}hz/{a}.png"), .56)) if a == "acik" else ton(keskin(f"{C}hz/{a}.png")); print(a, [kay(im, f"{R}hizmet/{a}{s_}.webp", 80, e) for e, s_ in ((1280, ""), (720, "-k"))])
     im = ton(Image.open(C+"hz/not.png")); print("not", [kay(im, f"{R}hizmet/not-{e}.webp", 80, e) for e in (2000, 1200)], kay(ton(Image.open(C+"hz/not-d.png")), R+"hizmet/not-d.webp", 80))
-    for a in ("luevra", "cizhocam", "roveta", "karolivia", "kats", "ofice"): im = ton(bordo(Image.open(f"{C}hz/p-{a}.png"), .565)); print(a, [kay(im, f"{R}proje/{a}{s_}.webp", 80, e) for e, s_ in ((1120, ""), (640, "-k"))])
+    for a in ("luevra", "cizhocam", "roveta", "karolivia", "kats", "ofice"): im = ton(bordo(keskin(f"{C}hz/p-{a}.png"), .565)); print(a, [kay(im, f"{R}proje/{a}{s_}.webp", 80, e) for e, s_ in ((1120, ""), (640, "-k"))])

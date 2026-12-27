@@ -57,12 +57,14 @@ if SAHNE == "acik":
     zn = [s.ata(s.silindir("Zincir", .0009, .022, (sx*.058, 0, .128), 0, 12), pr) for sx in (-1, 1)]
     t = grup("Levha", g, yz, cz); t.rotation_euler.x = math.radians(90); t.location = (0, -.001, .088); t2 = grup("Tabela ayak", t, *d1, *zn, konum=(-.135, -.115, 0), don=14); hedef = (-.040, -.02, .086); kam = (-.07, -.98, .27)
 elif SAHNE == "paket":
+    TZ = ("#8A6A48", "#5A4028"); FON = KL+"doku/fon-luevra.png"; fguc = 1.5
     kutu_koli(.21, .16, .105, (-.10, .09, 0), 11); kutu_koli(.155, .125, .075, (-.085, .085, .106), -9); kutu_koli(.13, .10, .06, (-.155, -.085, 0), -17)
     telefon("luevra", (.085, -.030, 0), -16, guc=1.4)
     et = yazi_gorsel(KL+"doku/etiket.png", 700, 440, "#F3EBDD", [(50, 60, "KARGO", INT, 62, "#3A0913", "la"), (50, 360, "Teşekkür ederiz", CAV, 84, "#3A0913", "ls")], lambda d: ([d.rectangle((24, 24, 676, 416), outline="#3A0913", width=6)], [d.line((50, 165+i*46, 420-(i % 2)*90, 165+i*46), fill="#B8A98F", width=10) for i in range(3)], [d.rectangle((470+i*13, 150, 470+i*13+random.choice((4, 7, 9)), 290), fill="#1A1210") for i in range(14)]))
     E = levha_doku("Kargo etiketi", .072, .045, et); g = grup("Etiket", *E, konum=(-.072, .062, .1817), don=-9)
     hedef = (-.045, 0, .078); kam = (-.02, -.90, .30)
 elif SAHNE == "defter":
+    TZ = ("#4A2A1A", "#241208"); FON = KL+"doku/fon-roveta.png"; fguc = 1.5
     sat = [("09.00", "saç"), ("10.00", "sakal"), ("11.00", ""), ("12.00", "saç, sakal"), ("13.00", ""), ("14.00", "saç"), ("15.00", "çocuk"), ("16.00", "")]
     def cz(d):
         for i in range(9): d.line((60, 240+i*130, 1140, 240+i*130), fill="#C9B796", width=4)
@@ -76,6 +78,7 @@ elif SAHNE == "defter":
     grup("Defter", kp, *bl, *A1, *A2, konum=(-.065, .0, 0), don=9); kalem((.060, .045, .0215), 128)
     telefon("roveta", (.165, -.035, 0), -17, guc=1.4); hedef = (-.012, .0, .046); kam = (-.02, -.88, .50)
 elif SAHNE == "onay":
+    TZ = ("#B9A284", "#8A7252")
     def cz(d):
         d.rectangle((40, 40, 1160, 1560), outline="#C9B796", width=5)
         for i, t in enumerate(("Mesajı oku", "Cevabı hazırla", "Tarihi kontrol et")):
@@ -126,4 +129,5 @@ w = sc.world; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.ty
 z.alan("Ana", (-.70, -.70, .95), (0, -.02, .05), .5, 14, "#FFEEDC", .5, yansima=False); z.alan("Kenar sol", (-.62, .55, .42), (-.05, .03, .10), .16, 5, "#FFC68A", .6, yansima=False); z.alan("Kenar sag", (.60, .60, .46), (.05, .03, .10), .16, 9, "#FFD9B0", .6, yansima=False); z.alan("Ust serit", (-.15, -.35, 1.1), (0, 0, 0), .9, 4, "#FFE9D6", .10)
 if "PC" in bpy.data.collections: ty = z.alan("Tabla yansimasi", (.05, .75, .42), (0, 0, .03), .75, 2.1, "#FFE4CC", .34); ty.visible_diffuse = False; ty.light_linking.receiver_collection = bpy.data.collections["PC"]
 s.render_ayar(EN, BOY, ORN); sc.cycles.max_bounces = 7; sc.cycles.diffuse_bounces = 3; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .02; sc.view_settings.exposure = .3
-t = time.time(); print(SAHNE, s.render(CIK), round(time.time()-t, 1))
+t = time.time(); MASKE = "--maske" in sys.argv; print(SAHNE, MASKE or s.render(CIK), round(time.time()-t, 1))
+import ekranlar; ekranlar.kaydet(CIK[:-4], EN, BOY)

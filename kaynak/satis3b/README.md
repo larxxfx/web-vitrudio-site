@@ -9,6 +9,7 @@
 | `pasaj.py` | proje sokağı: beş dükkân ve aradaki yürüyüş | `img/sokak` |
 | `kitap.py` | açık kitaptan yükselen Academy kampüsü (kampüs sahnesi: `kaynak/kampus3b`) | `img/kitap` |
 | `tezgah.py` | Hizmetler'deki dört sahne, not defteri, proje sayfasının cihazları | `img/hizmet`, `img/proje` |
+| `ekranlar.py` | çekimden sonra ekran görüntüsünü yerine keskin oturtur | |
 | `bindir.py`, `renk.py`, `paketle.py` | ekran görüntüsünü köşelere oturtma, gövde bordosu, webp'ye çevirme | |
 
 Betiklerin başındaki `KL` yolu çalışma klasörüdür; `studyo.py` depodaki `.claude/skills/blender-studyo/scripts` içindedir. Yazı tipleri Google Fonts'tan (Inter, Caveat, EB Garamond; SIL OFL).

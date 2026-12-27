@@ -6,7 +6,7 @@ import bpy, bmesh
 from mathutils import Vector
 import studyo as s, cihaz as c, malz as z
 KL = "/home/claude/is/"
-ap = argparse.ArgumentParser(); ap.add_argument("cikti"); ap.add_argument("en", type=int); ap.add_argument("boy", type=int); ap.add_argument("ornek", type=int)
+ap = argparse.ArgumentParser(); ap.add_argument("cikti"); ap.add_argument("en", type=int); ap.add_argument("boy", type=int); ap.add_argument("ornek", type=int); ap.add_argument("--maske", action="store_true")
 ap.add_argument("--dukkan"); ap.add_argument("--yol"); ap.add_argument("--dikey", action="store_true"); ap.add_argument("--blend"); ap.add_argument("--genel", action="store_true")
 A = ap.parse_args(); random.seed(11)
 sc = s.temiz_sahne(); col = sc.collection
@@ -222,7 +222,9 @@ os.makedirs(A.cikti, exist_ok=True)
 def git(x): cam.location = (x, CY, CZ)
 if A.dukkan:
     for i in map(int, A.dukkan.split(",")):
-        git(i*G); t = time.time(); print(s.render(f"{A.cikti}/{D[i]['id']}.png"), round(time.time()-t, 1), flush=True)
+        git(i*G); t = time.time(); print(A.maske or s.render(f"{A.cikti}/{D[i]['id']}.png"), round(time.time()-t, 1), flush=True)
+    import ekranlar
+    for i in map(int, A.dukkan.split(",")): git(i*G); ekranlar.kaydet(f"{A.cikti}/{D[i]['id']}", A.en, A.boy, lambda o: abs(o.matrix_world.translation.x-i*G) < G/2)
 if A.genel: git(2*G); print(s.render(A.cikti+"/genel.png"))
 if A.yol:
     a, b, n = A.yol.split(","); a, b, n = float(a), float(b), int(n); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5; e = lambda t: t*t*(3-2*t); bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
