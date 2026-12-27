@@ -162,7 +162,7 @@
 /* Çağrı: not defteri. Fotoğrafın üstü sayfanın kremine erir, düz çizgi kalmaz. */
 .nt{position:relative;overflow:hidden;background:#D6C8B3}
 .nt img{width:100%}
-.nt h2{max-width:13ch}
+.nt h2{max-width:13ch;text-wrap:balance}
 .nt p{margin-top:16px;font-size:1.15rem}
 .nt .cta{justify-content:flex-start}
 .nt .pill{border-radius:2px}
@@ -207,6 +207,7 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 .il-mektup{position:relative;margin:0;container-type:inline-size}
 .il-mektup img{display:block;width:100%;height:auto}
 .il-kagit{--k:1;position:absolute;overflow:hidden;font-family:"Caveat",cursive;font-size:calc(var(--boy)*var(--k));line-height:1.24;color:#1F2A4D;overflow-wrap:anywhere;transform:rotate(1.6deg)}
+.il-kagit.uzun{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .il-kagit p{margin:0 0 .7em;white-space:pre-line}
 .il-mektup figcaption{margin-top:10px;font-size:.95rem;color:var(--soft)}
 .il-kanallar{margin-top:clamp(44px,5.4vw,80px);padding-bottom:clamp(48px,6vw,88px)}
@@ -225,7 +226,7 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 }
 @media(max-width:899.98px){
  .il-secim{grid-template-columns:repeat(2,minmax(0,1fr))}
- .il-secim span{font-size:1.14rem;padding:8px 30px 8px 12px}
+ .il-secim span{font-size:1.08rem;padding:8px 30px 8px 12px}
  .il-kutu{font-size:1.0625rem}
  .il-mektup{margin-top:26px}
  .il-kagit{--boy:6.5cqw;left:17%;top:17.5cqw;width:61%;height:62cqw}
