@@ -37,8 +37,8 @@
   function kopya(i) {
     if (!KAL[i]) {
       var c = akis.cloneNode(true), A = c.querySelectorAll(ATOM), bas = -1, f = i; P.forEach(function (q, j) { if (q.a <= i && q.z >= i) { if (bas < 0) { bas = j; f = q.a; } } else A[j].remove(); });
-      if (bas >= 0) { var e = A[bas]; e.style.setProperty("margin-top", "0", "important"); e.style.setProperty("break-before", "auto", "important"); if (bas > 2 || P[bas].y > 1) { var b = el("ok-bosluk"); b.style.height = P[bas].y + "px"; e.before(b); } }
-      [].forEach.call(c.querySelectorAll("section,div,header,aside"), function (x) { if (!x.childElementCount && !x.textContent.trim() && !x.classList.contains("ok-bosluk")) x.remove(); }); [].forEach.call(c.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); }); css(c, { width: B.w }); kaydir(c, i - f); KAL[i] = c;
+      if (bas >= 0) { var e = A[bas]; e.style.setProperty("margin-top", "0", "important"); for (var u = e; u && u !== c; u = u.parentElement) u.style.setProperty("break-before", "auto", "important"); if (bas > 2 || P[bas].y > 1) { var b = el("ok-bosluk"); b.style.height = P[bas].y + "px"; e.before(b); } }
+      [].slice.call(c.querySelectorAll("section,div,header,aside")).reverse().forEach(function (x) { if (!x.childElementCount && !x.textContent.trim() && !x.classList.contains("ok-bosluk")) x.remove(); }); [].forEach.call(c.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); }); css(c, { width: B.w }); kaydir(c, i - f); KAL[i] = c;
     }
     return KAL[i].cloneNode(true);
   }
