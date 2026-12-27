@@ -78,7 +78,7 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
   }
   async function giydir(g, e, i) {
     const r = e.gorunus[i].m, is = []; g.traverse((m) => { if (!m.isMesh) return; const q = r[m.userData.m] ?? e.gorunus[0].m[m.userData.m];
-      if (m.userData.m === "cam") { m.material = mal._cam || (mal._cam = new MeshPhysicalMaterial({ color: R("#ffffff"), metalness: 0, roughness: .03, transparent: true, opacity: .16, envMapIntensity: 1.6, depthWrite: false })); m.renderOrder = 2; return; }
+      if (m.userData.m === "cam") { m.material = mal._cam || (mal._cam = new MeshPhysicalMaterial({ color: R("#ffffff"), metalness: 0, roughness: .03, transparent: true, opacity: .075, envMapIntensity: 2.2, depthWrite: false })); m.renderOrder = 2; return; }
       if (q.endsWith?.(".webp")) { is.push(doku(q).then((t) => { const M2 = mal[q] || (mal[q] = malzeme("mine")); M2.map = t; M2.color.setRGB(1, 1, 1); M2.needsUpdate = true; m.material = M2; })); return; } m.material = M(q); });
     await Promise.all(is); cizer.shadowMap.needsUpdate = dirty = true;
   }
