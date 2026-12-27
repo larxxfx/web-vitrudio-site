@@ -45,34 +45,33 @@
 .rf .ar-dahasi{display:block;margin:26px auto 0}
 .rf .ar-dahasi[hidden]{display:none}
 
-/* Raftan çekilen cilt */
-.rf-ac{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--krem);overflow:hidden}
-.rf-ac::backdrop{background:rgba(20,4,7,.86);opacity:0;transition:opacity .4s}
-.rf-ac.acik::backdrop{opacity:1}
-.rf-ic{display:grid;grid-template-columns:auto minmax(0,24rem);align-items:center;justify-content:center;gap:clamp(48px,7vw,120px);height:100%;padding:24px var(--kenar)}
-.rf-cilt{--g:min(330px,30vw);position:relative;width:var(--g);aspect-ratio:247/347;perspective:1500px}
-.rf-don{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(24deg)}
-.rf-on{position:absolute;inset:0;background-size:100% 100%;transform:translateZ(calc(var(--g)*.13));display:flex;justify-content:center;padding:13% 13% 0 17%}
-.rf-on b{font:400 calc(var(--g)*.094)/1.08 var(--serif);color:#E9CB92;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-.rf-krem .rf-on b{color:#4A0D18;text-shadow:0 1px 0 rgba(255,240,210,.4)}
-.rf-yan{position:absolute;top:1.7%;bottom:1.7%;left:2.4%;width:calc(var(--g)*.26);background-image:url(raf.webp);background-repeat:no-repeat;transform-origin:0 50%;transform:translateZ(calc(var(--g)*-.13)) rotateY(-90deg)}
-.rf-ic > div:last-child{opacity:0;transform:translateY(14px);transition:opacity .4s .25s,transform .5s .25s cubic-bezier(.2,.8,.2,1)}
-.rf-ac.acik .rf-ic > div:last-child{opacity:1;transform:none}
-.rf-ic p{margin:0;font:400 1.28rem/1.5 var(--serif);color:var(--metin);text-wrap:pretty}
-.rf-ic .rf-tur{font-style:italic;font-size:1.1rem;color:var(--parlak);margin-bottom:10px}
-.rf-ic .rf-oku{display:inline-flex;align-items:center;min-height:50px;margin-top:22px;padding:0 26px;background:#F1E2C4;color:#3D0B15;font:400 1.2rem/1 var(--serif);text-decoration:none}
-.rf-ic button{display:inline-flex;align-items:center;min-height:50px;margin:22px 0 0 18px;padding:0 4px;border:0;background:none;color:var(--sonuk);font:italic 400 1.1rem/1 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
-.rf-ic :is(a,button):focus-visible{outline:2px solid var(--parlak);outline-offset:3px}
+/* Raftan gelen kitap (kitap3b.js) */
+.rf-k.cekildi span{visibility:hidden}.rf-k.cekildi::before{opacity:1!important;background-image:url(raf-bos.webp);box-shadow:none;transition:none}.rf-k.cekildi{transform:none!important;transition:none}
+.rk,.rc{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--krem);overflow:hidden}
+.rk::backdrop,.rc::backdrop{background:radial-gradient(80% 80% at 50% 45%,rgba(24,5,9,.80),rgba(14,2,5,.94));opacity:0;transition:opacity .7s}.rk.acik::backdrop,.rc.acik::backdrop{opacity:1}
+.rk-kap{position:absolute;inset:0}.rk-kap canvas{display:block;width:100%;height:100%}
+.rk-alt,.rc-alt{position:absolute;z-index:2;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:26px;opacity:0;transition:opacity .4s}
+.rk.okunur .rk-alt,.rc.acik .rc-alt{opacity:1}.rc.acik .rc-alt{transition-delay:.9s}
+.rk-oku{display:inline-flex;align-items:center;min-height:52px;padding:0 34px;background:#F1E2C4;color:#3D0B15;font:400 1.25rem/1 var(--serif);text-decoration:none}
+:is(.rk-alt,.rc-alt) button,.rc-hepsi{display:inline-flex;align-items:center;min-height:52px;padding:0 4px;border:0;background:none;color:#E9D8BE;font:italic 400 1.16rem/1 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer}
+:is(.rk,.rc) :is(a,button):focus-visible{outline:2px solid var(--parlak);outline-offset:4px}
+
+/* Çekilen çekmece (cekmece.py kareleri) */
+.rc-sahne{position:absolute;left:50%;top:calc(50% - 40px);width:min(96vw,calc((100vh - 130px)*1.1),1000px);aspect-ratio:1.1;margin:0;translate:-50% -50%;transform-origin:50% 50%;will-change:transform}
+.rc-sahne canvas{display:block;width:100%;height:100%;-webkit-mask-image:radial-gradient(62% 60% at 50% 48%,#000 58%,transparent 100%);mask-image:radial-gradient(62% 60% at 50% 48%,#000 58%,transparent 100%)}
+.rc-et,.rc-fis{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;place-items:center;text-decoration:none;backface-visibility:hidden}
+.rc-et{width:416px;height:152px;font:400 54px/1 var(--serif);color:#3D0B15;pointer-events:none}.rc-et b{font-weight:400}
+.rc-fis{width:596px;height:84px;font:400 56px/1 var(--serif);color:#4A0D18;opacity:0}.rc-fis[hidden]{display:none}
+@media(hover:hover){.rc-fis:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}}
+@media(max-width:760px){.rc-sahne{width:min(150vw,calc((100vh - 200px)*1.1))}.rk-alt,.rc-alt{gap:18px}}
 
 @media(max-width:760px){
  .rf-raf{width:1250px}
  .od-sayfa{gap:2.1cqw}
  .od-et{font-size:4cqw}.od-sayfa h2{font-size:9.6cqw}.od-sayfa p{font-size:4.2cqw;line-height:1.34}.od-git{font-size:4.6cqw;padding-bottom:.5cqw}
- .rf-ic{grid-template-columns:1fr;justify-items:center;align-content:center;gap:28px;text-align:center}
- .rf-cilt{--g:min(230px,58vw)}
  .rf > header{align-items:end}.rf-ipucu{text-align:right;font-size:1rem}
 }
-@media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rf-ic > div:last-child,.rf-ac::backdrop{transition:none}}
+@media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rk::backdrop,.rc::backdrop,.rk-alt,.rc-alt{transition:none!important}}
 .od-sayfa h2.uz{font-size:2.5cqw}@media(max-width:760px){.od-sayfa h2.uz{font-size:7cqw}}
 @media(min-width:761px){.od-sayfa{padding-left:1cqw}}
 

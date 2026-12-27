@@ -274,13 +274,13 @@ def raf(BL, L, H):
     y, r = [i for i in D if i["bolge"] == "yazi"], [i for i in D if i["bolge"] == "rehber"]
     cilt = "".join(f'<a class="rf-k {s}" href="{i["yol"]}" data-kapak="{c}" data-tur="{TEKIL[i["bolge"]]}" data-oz="{k(tek(i["ozet"]))}"><span>{k(i["ad"].split(": ")[0])}</span></a>' for (s, c), i in [*zip([(d, "bordo") for d in ODA_DERGI], y), *zip(ODA_REHBER, r)])
     A = V.oku("araclar"); tur = [(i, ad) for i, ad in A["kategoriler"].items() if any(a["kategori"] == i for a in A["araclar"])][:8]
-    cek = "".join(f'<a class="rf-c c{n}" href="/toolbox?kategori={i}" aria-label="AI araçları: {k(ad)}"><span>{k(ad)}</span></a>' for n, (i, ad) in enumerate(tur))
+    cek = "".join(f'<a class="rf-c c{n}" href="/toolbox?kategori={i}" data-araclar="{k(__import__("json").dumps([[a["id"], a["ad"]] for a in A["araclar"] if a["kategori"] == i][:4], ensure_ascii=False))}" aria-label="AI araçları: {k(ad)}"><span>{k(ad)}</span></a>' for n, (i, ad) in enumerate(tur))
     eski = arsiv(BL, L, H); ic = eski[eski.index('   <div class="ar-suz">'):eski.index("</header>")]; liste = eski[eski.index("  <ul class=\"ar-liste\">"):eski.index(" </section>")]
     import re
     liste = re.sub(r"<figure>.*?</figure>", "", liste, flags=re.S); liste = re.sub(r'<p class="ar-ozet">.*?</p><p class="ar-meta">.*?</p>', "", liste, flags=re.S)
     liste = re.sub(r'(data-kategori="(\w+)">.*?</h3>)', lambda m: m[1] + f"<i>{TEKIL[m[2]]}</i>", liste, flags=re.S).replace("Bütün yayınları göster (", "Bütün yayınlar (")
     return f'''<section class="rf" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
-  <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2><p class="rf-ipucu">Bir cildi raftan çekin</p></header>
+  <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2><p class="rf-ipucu">Bir cildi ya da çekmeceyi çekin</p></header>
   <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp" srcset="/oda/raf-k.webp 1700w, /oda/raf.webp 2400w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
 {ic}{liste} </section>'''
 
