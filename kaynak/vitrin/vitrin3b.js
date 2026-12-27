@@ -29,7 +29,7 @@ const RECETE = {
   pirinc: { c: "#dcae55", m: 1, r: .25, k: "#4a3010", d: 4 }, bakir: { c: "#cc7a50", m: 1, r: .30, k: "#2a1008", d: 4 }, gumus: { c: "#d6d4cf", m: 1, r: .22, k: "#17161a", d: 4 }, altin: { c: "#f0c668", m: 1, r: .18, k: "#4a2c0a", d: 4 }, bronz: { c: "#8a6440", m: 1, r: .40, k: "#24463c", d: 4 }, celik: { c: "#4a4744", m: 1, r: .34, k: "#0c0a0a", d: 4 },
   mermer: { c: "#ece6da", m: 0, r: .34, k: "#8a7460", d: 1, e: "#9a8f86" }, traverten: { c: "#d9bf98", m: 0, r: .62, k: "#6e4a2c", d: 2, e: "#b08a5c" }, porfir: { c: "#6a2028", m: 0, r: .24, k: "#240608", d: 1, e: "#b98a80" }, kum: { c: "#dcc7a2", m: 0, r: .7, k: "#6a4c30", d: 2, e: "#c2a070" },
   ceviz: { c: "#6b3a1e", m: 0, r: .30, k: "#1c0a04", d: 3, e: "#2e140a", l: .6 }, gurgen: { c: "#c69a62", m: 0, r: .42, k: "#5a3516", d: 3, e: "#a0713e", l: .3 }, abanoz: { c: "#1d1310", m: 0, r: .26, k: "#050302", d: 3, e: "#0b0605", l: .7 },
-  kaide: { c: "#1b0d10", m: 0, r: .16, k: "#050203", d: 1, e: "#6e4c44" },
+  kaide: { c: "#14090c", m: 0, r: .3, k: "#050203", d: 1, e: "#54342f" },
   mine: { c: "#f1e8d6", m: 0, r: .22, k: "#8c7a60", l: .8 }, gece: { c: "#191114", m: 0, r: .2, k: "#000000", l: .9 }, bordo: { c: "#5a0c1c", m: 0, r: .2, k: "#1c0207", l: .9 }, murekkep: { c: "#1a0e0c", m: 0, r: .5, k: "#000000" }, yaldiz: { c: "#d9ac56", m: 1, r: .3, k: "#6a4414" }, yakut: { c: "#8a0a20", m: 0, r: .06, k: "#300008", l: 1 }, kursun: { c: "#3a3a3e", m: .6, r: .5, k: "#121214", d: 4 }, pencere: { c: "#1a0f0c", m: 0, r: .12, k: "#000000", l: 1 }, isikli: { c: "#1a0f0c", m: 0, r: .4, k: "#000000", isi: "#ffb860" }
 };
 const GURULTU = `varying vec3 vY; varying float vAo; uniform vec3 kir,ikinci; uniform float olc;
@@ -54,7 +54,7 @@ function malzeme(ad) {
 function studyo(cizer) {                                             // yansıyan ışıklar: yumuşak kutular, sıcak pencere, altta bordo zemin
   const S = new Scene(), kutu = (x, y, z, w, h, c, g) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: R(c).multiplyScalar(g), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); S.add(m); };
   const k = new Mesh(new SphereGeometry(20, 32, 16), new MeshBasicMaterial({ color: R("#2e1a1c"), side: DoubleSide })); S.add(k);
-  kutu(-6, 5, 4, 6, 7, "#fff0da", 10); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#3a161c", 1.4); kutu(1, 1, 10, 7, .7, "#fff2e0", 4); kutu(-3, 5, 8.5, 9, 4, "#ffe9cc", 2.6); kutu(5, -1.5, 9, 3, 5, "#ffcfa4", 1.1);
+  kutu(-6, 5, 4, 6, 7, "#fff0da", 10); kutu(7, 3, 2, 1.6, 8, "#ffd2a0", 10); kutu(0, 9, -1, 9, 2.4, "#fff0dc", 7); kutu(5, 4, -7, 4, 5, "#ffb488", 5); kutu(-8, 1, -5, 2, 7, "#ff9a7a", 3.4); kutu(0, -6, 0, 16, 16, "#3a161c", 1.4); kutu(1, 1, 10, 7, .7, "#fff2e0", 4); kutu(-4, 5, 8, 7, 3.4, "#ffeed4", 5.2); kutu(5, -1.5, 9, 3, 5, "#ffcfa4", 1.1);
   const p = new PMREMGenerator(cizer), t = p.fromScene(S, .035).texture; p.dispose(); return t;
 }
 
@@ -83,11 +83,11 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
     await Promise.all(is); cizer.shadowMap.needsUpdate = dirty = true;
   }
   const mer = () => { const e = eserler[ad]; return E.position.y + E.userData.boy * (e.orta || .5); };
-  function sigdir() { const e = eserler[ad], dar = en / boy, t = Math.tan(K.fov * Math.PI / 360), a = .5 * E.userData.boy + (e.asili ? .16 : .13), b = .5 * Math.max(E.userData.duz, .4) + .06; return Math.max(a / t, b / (t * Math.min(dar, 1.6))) * (e.uz || 1.12); }
+  function sigdir() { const e = eserler[ad], dar = en / boy, t = Math.tan(K.fov * Math.PI / 360), a = .5 * E.userData.boy + (e.asili ? .16 : .13), b = .5 * Math.max(E.userData.en * .93, .4) + .05; return Math.max(a / t, b / (t * Math.min(dar, 1.6))) * (e.uz || 1.12); }
   async function sec(a, i = 0) {
     const g = await yukle(a), e = eserler[a]; await giydir(g, e, i); gun = i; if (ad === a) return; const once = E; ad = a; E = g; ac = acH = 0; ayarla();
     if (once) don.remove(once); don.add(g); ip.visible = !!e.asili; if (e.asili) ip.position.y = g.position.y + g.userData.boy + 3 - (e.ip || .006);
-    masa.scale.setScalar(kis(g.userData.en * .78, .5, 1.02)); Object.assign(h, { az: e.az ?? .5, el: e.el ?? .12, uz: 1, x: 0, y: 0, z: 0 }); Object.assign(ilk, h); if (once && !sakin) { c.az = h.az - 1.5; c.uz = 1.25; } else Object.assign(c, h); hiz = 0; bekle = performance.now() + 2500; cizer.shadowMap.needsUpdate = dirty = true;
+    masa.scale.setScalar(kis(g.userData.en * .74, .5, .94)); Object.assign(h, { az: e.az ?? .5, el: e.el ?? .12, uz: 1, x: 0, y: 0, z: 0 }); Object.assign(ilk, h); if (once && !sakin) { c.az = h.az - 1.5; c.uz = 1.25; } else Object.assign(c, h); hiz = 0; bekle = performance.now() + 2500; cizer.shadowMap.needsUpdate = dirty = true;
   }
   function ayarla() { if (!E) return; const A = eserler[ad].ayir || {}, sira = Object.keys(A); for (const p in E.userData.par) { const v = A[p]; if (!v) continue; const n = sira.indexOf(p) / Math.max(1, sira.length), t = yum(kis(ac * 1.45 - n * .45, 0, 1)); E.userData.par[p].position.set(v[0] * t, v[1] * t, v[2] * t); if (p === eserler[ad].ipP) ip.position.z = v[2] * t * E.scale.z; } cizer.shadowMap.needsUpdate = true; }
 

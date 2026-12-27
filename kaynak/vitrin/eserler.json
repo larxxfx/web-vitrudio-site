@@ -1,5 +1,5 @@
 {
- "usturlap": {"ad": "Usturlap", "oz": "Yıldızlardan saati okuyan alet. Yay ve çizgileri İstanbul’un enlemine göre hesaplandı.", "asili": 1, "az": 0.42, "el": 0.06, "ipP": "ana_govde",
+ "usturlap": {"ad": "Usturlap", "oz": "Yıldızlardan saati okuyan alet. Yay ve çizgileri İstanbul’un enlemine göre hesaplandı.", "asili": 1, "az": 0.58, "el": 0.05, "ipP": "ana_govde",
   "ayir": {"ana_govde": [0, 0, -0.34], "levha": [0, 0, -0.06], "ag": [0, 0, 0.2], "cetvel": [0, 0, 0.44]}, "ayirAz": 1.0, "ayirEl": 0.16,
   "gorunus": [{"ad": "Pirinç", "r": "#c8973c", "m": {"ana": "pirinc", "ikinci": "gumus", "cizgi": "murekkep"}}, {"ad": "Gümüş", "r": "#cfcdc8", "m": {"ana": "gumus", "ikinci": "pirinc", "cizgi": "murekkep"}}, {"ad": "Yeşermiş bronz", "r": "#5d4a30", "m": {"ana": "bronz", "ikinci": "pirinc", "cizgi": "murekkep"}}],
   "notlar": [{"p": "ag", "y": [0.0, 0.62, 0.02], "n": [0, 0, 1], "uz": 0.42, "b": "Ağ", "m": "Üstteki delikli levha gökyüzüdür. Her kıvrık uç bir yıldızı gösterir; çevirdikçe gece ilerler."}, {"p": "levha", "y": [0.14, 0.50, 0.01], "n": [0, 0, 1], "uz": 0.36, "b": "Yükseklik halkaları", "m": "En kalın yay ufuk çizgisi. İçindeki her halka gökte on derece daha yukarısı."}, {"p": "ana_govde", "y": [0.0, 0.84, 0.02], "n": [0, 0, 1], "uz": 0.4, "b": "Taht", "m": "Alet buradan asılır. Kendi ağırlığıyla düz durur, ölçü de o zaman doğru çıkar."}]},
