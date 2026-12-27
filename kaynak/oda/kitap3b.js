@@ -13,6 +13,7 @@ function izgara(ny, nx, f, uv) {                                         // (ny+
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, k++) { P.set(f(i / nx, j / ny), 3 * k); U.set(uv(i / nx, j / ny), 2 * k); if (i < nx && j < ny) I.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1); }
   const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(P, 3)); g.setAttribute("uv", new BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
+const kabar = (u) => .030 * (1 - Math.exp(-13 * u)) * (1 - .55 * Math.pow(u, 1.6));          // açık sayfanın sırttan kabarması
 const DER = .68, KB = .011, PAY = .013;                                  // cildin boyuna oranla: derinlik, kapak kalınlığı, kapağın sayfadan taşması
 export function kur(kap) {
   const cizer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); cizer.toneMapping = NoToneMapping; cizer.shadowMap.enabled = true; cizer.shadowMap.type = VSMShadowMap; kap.append(cizer.domElement);
@@ -34,20 +35,25 @@ export function kur(kap) {
     const on = new Group(), onT = tahta([mk, icK, deri, deri, deri, deri]); on.position.x = x0 - KB / 2; on.add(onT); g.add(on);
     { const uv = onT.geometry.attributes.uv; for (let i = 0; i < 4; i++) uv.setXY(i, i % 2 ? .985 : .015, i < 2 ? .982 : .018); }
     const kal = w - 2 * KB - .002, blok = new Mesh(new BoxGeometry(kal, 1 - 2 * PAY, DER - PAY - .004), [MF({ map: sayD, roughness: .92 }), kenar, kenar, kenar, kenar, kenar]); blok.position.set(0, 0, -(DER - PAY) / 2 - .002); g.add(blok);
+    const st = new Mesh(izgara(1, 18, (u, v) => [0, 0, 0], (u, v) => [u, v]), MF({ map: sayD, roughness: .92 })), et1 = new Mesh(izgara(1, 18, () => [0, 0, 0], (u, v) => [u, v]), kenar), et2 = new Mesh(izgara(1, 18, () => [0, 0, 0], (u, v) => [u, v]), kenar); g.add(st, et1, et2);
     const yap2 = [], YN = 4, NS = 18, sw = DER - PAY - .006, kg = MF({ map: doku(b.bos), roughness: .92 }), sl = MF({ map: solD, roughness: .92 });
     for (let i = 0; i < YN; i++) { const m = new Mesh(izgara(1, NS, (u, v) => [0, (v - .5) * (1 - 2 * PAY), -u * sw], (u, v) => [i === YN - 1 ? u : u, v]), i === YN - 1 ? sl : kg); m.castShadow = m.receiveShadow = true; m.position.set(kal / 2 + .0012 - i * .0004, 0, -.002); g.add(m); yap2.push(m); }
-    g.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); Object.assign(g.userData, { on, ms, yap: yap2, w, kal, sw, NS, renk }); return g;
+    g.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); Object.assign(g.userData, { on, ms, st, et1, et2, yap: yap2, w, kal, sw, NS, renk }); return g;
   }
   function yaprak(m, p, sira, kal) {                                       // p 0 sağda, 1 solda; uç kısmı geriden gelir
     const P = m.geometry.attributes.position, N = 18, ds = 1 / N, top = 1 - 2 * PAY; let x = 0, z = 0; const A = (s) => { const L = .55; return PI * .985 * yum(kis(p * (1 + L) - L * s)); };
-    for (let i = 0; i <= N; i++) { if (i) { const a = A((i - .5) * ds), l = m.parent.userData.sw * ds; x += Math.sin(a) * l; z += -Math.cos(a) * l; } for (let j = 0; j < 2; j++) P.setXYZ(j * (N + 1) + i, x + kis(p * 1.6 - .6) * (KB + .0035) + p * sira * .0009, (j - .5) * top, z); } P.needsUpdate = true; m.geometry.computeVertexNormals();
+    for (let i = 0; i <= N; i++) { if (i) { const a = A((i - .5) * ds), l = m.parent.userData.sw * ds; x += Math.sin(a) * l; z += -Math.cos(a) * l; } for (let j = 0; j < 2; j++) P.setXYZ(j * (N + 1) + i, x + kis(p * 1.6 - .6) * (KB + .0035) + p * sira * .0009 + kabar(i * ds) * kis(p * 3 - 2), (j - .5) * top, z); } P.needsUpdate = true; m.geometry.computeVertexNormals();
+  }
+  function yuzler(u, a, b) {                                             // sağdaki açık sayfa kabarır; alt kenarda kâğıt kalınlığı
+    const y0 = .5 - PAY, bas = u.kal / 2 + .0006, ser = (m, f) => { const P = m.geometry.attributes.position; for (let i = 0; i <= 18; i++) for (let j = 0; j < 2; j++) P.setXYZ(j * 19 + i, ...f(i / 18, j)); P.needsUpdate = true; m.geometry.computeVertexNormals(); };
+    ser(u.st, (q, j) => [bas + kabar(q) * a, (j - .5) * 2 * y0, -.002 - q * u.sw]); ser(u.et1, (q, j) => [bas + kabar(q) * a * j, -y0, -.002 - q * u.sw]); ser(u.et2, (q, j) => [bas + (KB + .002 + kabar(q)) * b * j, -y0, .002 + q * u.sw]); u.et2.visible = b > .02;
   }
   function koy() {
     const Y = B.yer, u = G.userData, h0 = Y.height, cx = Y.left + Y.width / 2 - en / 2, cy = boy / 2 - Y.top - h0 / 2, T = t;
     const cik = dilim(T, 0, .26), don = dilim(T, .17, .56), git = dilim(T, .10, .58), ac = dilim(T, .52, .86), kay = dilim(T, .50, .86), H = ara(h0, B.H, git), d = DER * H;
-    const aci = -PI / 2 * don; G.scale.setScalar(H); G.rotation.set(.10 * Math.sin(PI * kis(cik * 1.0)) * (1 - don) + hy * don * .10 - .06 * ac, aci + .30 * don * (1 - ac) + hx * .12 * don, 0);
+    const aci = -PI / 2 * don; G.scale.setScalar(H); G.rotation.set(.10 * Math.sin(PI * kis(cik * 1.0)) * (1 - don) + hy * don * .10 - .20 * ac, aci + .30 * don * (1 - ac) + hx * .12 * don, 0);
     const mx = ara(-d / 2, B.sx, kay), sag = don * mx; G.position.set(ara(cx, 0, git) + sag, ara(cy, B.sy, git) + 14 * Math.sin(PI * git), ara(-u.w * .17 * h0, 0, cik) + d * .55 * cik * (1 - git) + 40 * git);
-    u.on.rotation.y = -PI * .985 * ac; u.on.position.x = u.w / 2 - KB / 2 + ac * .002; u.yap.forEach((m, i) => yaprak(m, dilim(T, .60 + i * .045, .88 + i * .04), 3 - i, u.kal));
+    u.on.rotation.y = -PI * .985 * ac; u.on.position.x = u.w / 2 - KB / 2 + ac * .002; u.yap.forEach((m, i) => yaprak(m, dilim(T, .60 + i * .045, .88 + i * .04), i, u.kal)); yuzler(u, ac, dilim(T, .86, 1));
     u.ms.color.setScalar(don * .95); u.ms.emissiveIntensity = 1 - don * .92; duvar.material.opacity = .5 * dilim(T, .02, .3) ;
   }
   function kare(z) { if (!calis) return; const dt = Math.min(.05, (z - son) / 1000 || 0); son = z; hx += (ex - hx) * Math.min(1, dt * 5); hy += (ey - hy) * Math.min(1, dt * 5); if (yon) { t = kis(t + yon * dt / (yon > 0 ? 2.35 : 1.35)); if ((yon > 0 && t >= 1) || (yon < 0 && t <= 0)) { yon = 0; const f = bit; bit = null; koy(); cizer.render(S, K); f && f(); if (!calis) return; } } koy(); cizer.render(S, K); requestAnimationFrame(kare); }
