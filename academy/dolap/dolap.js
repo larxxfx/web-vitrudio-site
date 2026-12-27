@@ -61,7 +61,7 @@ const komsu = y => { const g = LI.map((l, i) => i).filter(i => i < N && !LI[i].c
 async function karsi() {
   const A = LI[N - 0] && SL.slice(0, N), v = masa.filter(s => A.includes(s)); for (const s of ["claude", "chatgpt", "gemini", ...A]) if (v.length < 2 && !v.includes(s)) v.push(s);
   masa = v; const K = yap("div", "dl-kars"), h = yap("h2", "", "Yan yana"); h.id = "dl-baslik"; h.tabIndex = -1;
-  const t = yap("table"); K.append(h, t); const x = ikon("kapat", "Karşılaştırmayı kapat", "dl-kapat"); x.onclick = kapat;
+  const t = yap("table", "dl-kisa"), dv = yap("button", "dl-ince", "Hepsini göster"); dv.type = "button"; dv.onclick = () => { dv.textContent = t.classList.toggle("dl-kisa") ? "Hepsini göster" : "Kısalt"; }; K.append(h, t, dv); const x = ikon("kapat", "Karşılaştırmayı kapat", "dl-kapat"); x.onclick = kapat;
   const ciz = async odak => {
     const P = await Promise.all(masa.map(s => getir(s))), uc = masa.length < 3; t.textContent = "";
     t.innerHTML = `<colgroup><col>${"<col>".repeat(3)}</colgroup>`; const bas = t.createTHead().insertRow(); bas.append(yap("td"));
@@ -106,7 +106,7 @@ async function ac(i, hemen) {
   sabitle(dolap, dolap.animate([{ transform: eski >= 0 ? simdi : h.ilk }, { transform: h.son }], { duration: tez ? 0 : 1050, easing: "cubic-bezier(.45,.05,.15,1)" }), h.son);
   if (h.d) { cek.getAnimations().forEach(a => a.cancel()); cek.style.transition = "none"; sabitle(cek, cek.animate([{ transform: "translateZ(1.2px)" }, { transform: `translateZ(${h.d}px)` }], { duration: tez ? 0 : 900, delay: tez ? 0 : 230, easing: "cubic-bezier(.3,.9,.25,1)", fill: "backwards" }), `translateZ(${h.d}px)`); }
   const fis = $(".dl-fis", li); fis.getAnimations().forEach(a => a.cancel());
-  if (h.d) fis.animate([{ translate: "0 0" }, { translate: "0 -88%" }], { duration: tez ? 0 : 520, delay: tez ? 0 : 640, easing: "ease-out", fill: "both" });
+  if (h.d) fis.animate([{ translate: "0 0", opacity: 1 }, { translate: "0 -88%", opacity: 1, offset: .62 }, { translate: "0 -112%", opacity: 0 }], { duration: tez ? 0 : 620, delay: tez ? 0 : 560, easing: "ease-out", fill: "both" });
   Object.assign(yer.style, { left: h.k.l + "px", top: h.k.t + "px", width: h.k.w + "px", height: h.k.h + "px" }); yer.setAttribute("aria-labelledby", "dl-baslik");
   yer.replaceChildren(...ic); yer.hidden = false; for (const e of [sahne, $(".dl-not"), $("footer.foot")]) if (e) e.inert = true;
   const kx = h.px / 100 * H.clientWidth - (h.k.l + h.k.w / 2), ky = h.py / 100 * H.clientHeight - (h.k.t + h.k.h / 2);
