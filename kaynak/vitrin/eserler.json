@@ -79,7 +79,7 @@
     ],
     "uz": 0.42,
     "b": "Saat halkası",
-    "k": "XII, gece yarısı",
+    "k": "saat buradan okunur",
     "m": "Rakamlar kenarda döner. Üstteki XII öğleyi, alttaki XII gece yarısını gösterir."
    },
    {
@@ -253,7 +253,7 @@
    },
    {
     "ad": "Gümüş",
-    "r": "#2a2026",
+    "r": "#cfcdc8",
     "m": {
      "ana": "gumus",
      "kadran": "gece",
@@ -264,7 +264,7 @@
    },
    {
     "ad": "Bakır",
-    "r": "#5a0c1c",
+    "r": "#b86a44",
     "m": {
      "ana": "bakir",
      "kadran": "bordo",
@@ -507,7 +507,7 @@
   "acY": 0.2,
   "gorunus": [
    {
-    "ad": "Beyaz mermer",
+    "ad": "Mermer",
     "r": "#e9e2d6",
     "m": {
      "ana": "mermer"
@@ -521,7 +521,7 @@
     }
    },
    {
-    "ad": "Bordo porfir",
+    "ad": "Porfir",
     "r": "#6a2028",
     "m": {
      "ana": "porfir"

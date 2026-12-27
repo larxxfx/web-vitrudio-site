@@ -30,7 +30,7 @@ for (const kok of document.querySelectorAll("[data-vitrin]")) {
     clearInterval(saatNo); const n = ES[ad].dene; dene.replaceChildren(); dene.hidden = !n; if (!n) return;
     if (n.tur === "gece") { const r = el("input"), o = el("output", "", ["18.00"]), l = el("label", "", [el("span", "", [n.ad]), r]); r.type = "range"; r.min = 0; r.max = 12; r.step = .25; r.value = 0; r.setAttribute("aria-valuetext", "Saat 18.00"); r.oninput = () => { notKapat(); if (ayrik) { ayrik = false; V.ayir(false); ayirYaz(); } const t = saatYaz(+r.value); o.textContent = t; r.setAttribute("aria-valuetext", "Saat " + t); r.style.setProperty("--d", r.value / 12); etk.okuma.b.firstChild.textContent = t; V.gece(+r.value); }; dene.append(l, o); }
     if (n.tur === "saat") { const o = el("output", ""), y = () => { const z = new Date(), t = ss(z.getHours()) + "." + ss(z.getMinutes()); if (o.textContent !== t) o.textContent = t; }; y(); saatNo = setInterval(y, 1000); o.setAttribute("aria-live", "off"); dene.append(el("span", "", ["Sizin saatiniz"]), o); }
-    if (n.tur === "istanbul") { const b = el("button", "vt-b", [n.ad]); b.type = "button"; b.onclick = () => { notKapat(); if (ayrik) { ayrik = false; ayirYaz(); } V.istanbul(); }; dene.append(b); }
+    if (n.tur === "istanbul") { const b = el("button", "vt-b", [el("span", "", [n.ad])]); b.type = "button"; b.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0c0 4.800 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>'); b.onclick = () => { notKapat(); if (ayrik) { ayrik = false; ayirYaz(); } V.istanbul(); }; dene.append(b); }
   }
   const ayirYaz = () => { ayir.lastChild.textContent = ayrik ? "Birleştirin" : "Parçalarına ayırın"; ayir.setAttribute("aria-pressed", ayrik); };
   function yaz() {
@@ -40,10 +40,11 @@ for (const kok of document.querySelectorAll("[data-vitrin]")) {
   }
   async function sec(a) { ad = a; ayrik = false; gun = 0; yaz(); if (tam) try { history.replaceState(null, "", "#" + a); } catch {} await V.sec(a, 0); }
   function uygun() { if ((navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3 || typeof DecompressionStream === "undefined") return false; const g = document.createElement("canvas").getContext("webgl2"); if (!g) return false; const u = g.getExtension("WEBGL_debug_renderer_info"), r = u ? String(g.getParameter(u.UNMASKED_RENDERER_WEBGL)) : ""; g.getExtension("WEBGL_lose_context")?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(r); }
-  const kay = () => { V.kaydir(dar() ? [.13, tam ? 0 : .01] : [-.075, .012]); V.daralt(dar() ? 1.16 : 1.04); };
+  const kay = () => { const d = dar(), G = kap.clientWidth, k = kap.getBoundingClientRect(), orta = G * (d ? .37 : .575), sol = d ? 6 : q(".vt-yazi").getBoundingClientRect().right - k.left + 14, sg = d ? G - 112 : q(".vt-raf").getBoundingClientRect().left - k.left - 176; V.kaydir(d ? [.13, tam ? 0 : .01] : [-.075, .012]); V.alan(2 * Math.max(90, Math.min(orta - sol, sg - orta)));
+    for (const x of [cizim, et]) if (x) Object.assign(x.style, { left: kap.offsetLeft + "px", top: kap.offsetTop + "px", width: G + "px", height: kap.clientHeight + "px" }); };
   async function ac() {
     const { kur } = await import(KOK + "vitrin3b.js?v=" + SURUM); V = await kur(kap, { kok: KOK, surum: SURUM, eserler: ES, tam, sakin, hafif: mm("(pointer: coarse)"), isaret, oynadi: () => { if (secili >= 0) notKapat(); } });
-    et = el("div", "vt-etler"); cizim = document.createElementNS(SVG, "svg"); cizim.setAttribute("class", "vt-cizim"); cizim.setAttribute("aria-hidden", "true"); kap.append(cizim, et);
+    et = el("div", "vt-etler"); cizim = document.createElementNS(SVG, "svg"); cizim.setAttribute("class", "vt-cizim"); cizim.setAttribute("aria-hidden", "true"); sahne.append(cizim, et); new ResizeObserver(kay).observe(kap);
     V.tuval.setAttribute("aria-hidden", "true"); kay(); addEventListener("resize", kay); yaz(); await V.sec(ad, 0); if (!sakin) V.basAyrik(); V.basla(); kok.classList.add("canli"); requestAnimationFrame(() => requestAnimationFrame(() => sahne.classList.add("uc")));
     ayir.onclick = () => { ayrik = !ayrik; notKapat(); V.ayir(ayrik); ayirYaz(); }; document.fonts?.ready.then(() => { for (const k in etk) etk[k].w = etk[k].h = 0; V.kare(); }); raf.forEach((b) => { b.onclick = () => sec(b.dataset.eser); });
     V.tuval.addEventListener("webglcontextlost", () => { kok.classList.remove("canli"); sahne.classList.remove("uc"); }); window.__vitrin = V;
