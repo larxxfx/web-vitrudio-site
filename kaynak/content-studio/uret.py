@@ -123,6 +123,7 @@ def blok(b):
 
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
+    arsiv = f'\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv.css?v={AS}">\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv-yer.css?v={AS}">\n<script src="/content-studio/arsiv/arsiv.js?v={AS}" defer></script>' if "ra-raf" in govde else ""
     galeri = f'\n<link rel="stylesheet" href="/galeri3b/galeri3b.css?v={G3}">\n<script type="module" src="/galeri3b/galeri3b.js?v={G3}"></script>' if "data-g3b" in govde else ""
     baslik = re.sub(r"\| VİTRUDİO$", "| VİTRUDİO Academy", baslik)
     ld = f'\n<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>' if veri else ""
@@ -153,7 +154,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 <link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css?v={SURUM}">
 <link rel="stylesheet" href="/academy.css?v={SURUM}">
-<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}
+<link rel="stylesheet" href="/content-studio/studio.css?v={CS}">{galeri}{arsiv}
 <script src="/site.js?v={SURUM}" defer></script>
 <script src="/content-studio/studio.js?v={CS}" defer></script>{ld}
 </head>
@@ -337,6 +338,59 @@ def ana_sayfa():
                  govde, "cs-ana", "content-studio", "Bordo kadifenin önünde altın sarmal ve İçerik Stüdyosu yazısı", veri)
 
 
+# ---------------------------------------------------------------- Arşiv (27 Aralık 2026): kubbeli salon ve deri ciltler. Eski ana_sayfa() ve takvim() duruyor, kullanılmıyor.
+AS = "1"  # arsiv.css ve arsiv.js sürümü
+KAPAK = {"ai-knowledge": "bordo", "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}
+KEMER = json.load(open(os.path.join(BURASI, "salon", "salon.json"), encoding="utf-8"))["kemer"]
+AYRAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'
+
+
+def dakika(i):
+    metin = " ".join(str(x) for b in i["govde"] for x in (b.get("p"), b.get("h"), b.get("not"), " ".join(b.get("ul", []) + b.get("ol", []))) if x)
+    return max(2, round(len(metin.split()) / 180))
+
+
+def cilt(i, bas="h2"):
+    k = KAT[i["kategori"]]
+    return (f'<article class="ra-k {KAPAK[i["kategori"]]}" data-slug="{i["slug"]}" data-kat="{i["kategori"]}" data-ilgili="{" ".join(i["ilgili"])}" data-ara="{e(aranan(i) + " " + k["ad"])}"><a href="/content-studio/{i["slug"]}">'
+            f'<span class="ra-cilt"><i><h2>{e(i["baslik"].rstrip("."))}</h2></i><span class="ra-iz"></span><span class="ra-yol" hidden></span></span></a>'
+            f'<div class="ra-alt"><span data-dk="{dakika(i)} dakika">{dakika(i)} dakika</span><button type="button" aria-pressed="false" aria-label="{e(i["baslik"])}: kaydedin">{AYRAC}</button></div></article>').replace("h2>", bas + ">")
+
+
+def arsiv_sayfa():
+    say = {k["kod"]: sum(i["kategori"] == k["kod"] for i in V["icerikler"]) for k in V["kategoriler"]}; n = len(V["icerikler"])
+    tab = "".join(f'<li class="k{x}"><a href="/content-studio/{k["kod"]}" data-konu="{k["kod"]}">{e(k["ad"])}<small>{say[k["kod"]]} rehber</small></a></li>' for x, k in enumerate(V["kategoriler"]))
+    konu = '<button type="button" data-konu="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-konu="{k["kod"]}" aria-pressed="false">{e(k["ad"])}</button>' for k in V["kategoriler"]) + '<button type="button" data-konu="saklanan" aria-pressed="false" hidden>Kaydettiklerim</button>'
+    govde = f"""<section class="ra-salon" aria-labelledby="ra-ad">
+ <picture><source media="(max-width:760px)" srcset="/content-studio/arsiv/salon-dar.webp" width="900" height="1116"><img src="/content-studio/arsiv/salon.webp" srcset="/content-studio/arsiv/salon-k.webp 1280w, /content-studio/arsiv/salon.webp 2080w" sizes="100vw" width="2080" height="1040" fetchpriority="high" alt="Kubbeli arşiv salonu: iki katlı kitaplıklar, mermer sütunlar, ortada lambalı okuma masası ve büyük bir yerküre"></picture>
+ <div class="ra-bas"><h1 id="ra-ad">İçerik Stüdyosu</h1><p>{n} rehber, {len(V["kategoriler"])} konu. Hepsi ücretsiz.</p></div>
+ <ul class="ra-tab" aria-label="Konular">{tab}</ul>
+</section>
+
+<section class="ra" id="akis" aria-label="Rehberler">
+ <div class="ra-ic">
+  <div class="ra-ust"><label class="ra-ara"><span class="gizli">Rehberlerde ara</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" placeholder="Rehberlerde arayın" autocomplete="off" enterkeyhint="search"></label>
+   <div class="ra-konu" role="group" aria-label="Konu">{konu}</div></div>
+  <p class="gizli" role="status" data-sayac></p>
+  <a class="ra-devam" href="#" hidden><span>Kaldığınız yer</span><b></b><span data-oran></span><span>Devam edin</span></a>
+  <div class="ra-raf">{"".join(cilt(i) for i in V["icerikler"])}</div>
+  <p class="ra-bos" hidden>Buna uyan rehber yok. <button type="button">Hepsini gösterin</button></p>
+ </div>
+</section>
+
+{salon()}
+
+{kapanis()}"""
+    veri = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": ALAN + "/content-studio#sayfa", "url": ALAN + "/content-studio", "name": "İçerik Stüdyosu | VİTRUDİO", "inLanguage": "tr",
+         "isPartOf": {"@id": ALAN + "/#site"}, "publisher": {"@id": kabuk.SITE + "/#studyo"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": x, "url": f"{ALAN}/content-studio/{i['slug']}", "name": i["baslik"]} for x, i in enumerate(V["icerikler"], 1)]}},
+        kirinti_veri(("VİTRUDİO Academy", "/"), ("İçerik Stüdyosu", "/content-studio"))]}
+    return sayfa("/content-studio", "İçerik Stüdyosu: yapay zekâ, tasarım ve üretim yazıları | VİTRUDİO",
+                 "VİTRUDİO'nun içerik merkezi: yapay zekâ rehberleri, tasarım dönüşümleri, üretim süreçleri ve kendi projelerimiz. Arayın, kaydedin, kaldığınız yerden devam edin.",
+                 govde, "cs-ana", "content-studio", "Bordo kadifenin önünde altın sarmal ve İçerik Stüdyosu yazısı", veri)
+
+
 def kategori_sayfa(k):
     n = V["kategoriler"].index(k)
     son = V["kategoriler"][(n + 1) % 5]
@@ -405,7 +459,8 @@ def yazi_sayfa(i):
     yt = f'<p><a href="{i["youtube"]}" target="_blank" rel="noopener">Videoyu YouTube\'da açın</a></p>' if i["youtube"] else ""
     metin = " ".join(str(x) for b in i["govde"] for x in (b.get("p"), b.get("h"), b.get("not"), " ".join(b.get("ul", []) + b.get("ol", []))) if x)
     dk = max(2, round(len(metin.split()) / 180))
-    govde = f"""<article>
+    govde = f"""<div class="ra-cizgi" aria-hidden="true"></div>
+<article data-yazi="{i['slug']}">
 <header class="cs-giris cs-yazi-giris">
  <div class="in cs-genis">
   <div class="cs-giris-yazi">
@@ -413,6 +468,7 @@ def yazi_sayfa(i):
    <h1>{e(i['baslik'])}</h1>
    <p class="cs-giris-metin">{e(i['ozet'])}</p>
    <p class="cs-giris-gun">{tarih(i)}<span>{dk} dakikalık okuma</span></p>
+   <button class="ra-sakla" type="button" aria-pressed="false" hidden>{AYRAC}<span>Kaydedin</span></button>
   </div>
   <figure>{gorsel(i['gorsel'], i['alt'], '', '(max-width:820px) 92vw, 560px', True)}</figure>
  </div>
@@ -427,7 +483,6 @@ def yazi_sayfa(i):
   <aside class="cs-yan">
    <h2>Kullanılan araçlar</h2><ul>{arac}</ul>
    <h2>Kategori</h2><p><a href="/content-studio/{k['kod']}">{e(k['ad'])}</a></p>
-   <h2>Durum</h2><p>{DURUM[i["durum"]]}{", Instagram'da henüz yok" if demo(i) else ""}</p>
    <h2>Bağlantılar</h2><p><a {'data-ig ' if demo(i) else ''}href="{ig_url}" target="_blank" rel="noopener">{ig_ad}</a></p>{yt}
    <p><button class="cs-paylas" type="button" data-paylas hidden>Bu yazıyı paylaşın</button></p>
   </aside>
@@ -442,10 +497,9 @@ def yazi_sayfa(i):
  </div>
 </section>
 </article>
-<section class="cs-akis cs-ilgili">
- <div class="in cs-genis">
-  <h2>İlgili yazılar</h2>
-  <div class="cs-izgara">{"".join(kart(YAZI[s], bas="h3", acilir=False) for s in i["ilgili"])}</div>
+<section class="ra-ilgili">
+ <div class="ra-ic"><h2>Buradan sonra</h2>
+  <div class="ra-raf">{"".join(cilt(YAZI[s], "h3") for s in i["ilgili"])}</div>
  </div>
 </section>"""
     makale = {"@type": "Article", "headline": i["baslik"], "description": i["ozet"], "inLanguage": "tr", "image": f"{ALAN}/img/cs/{i['gorsel']}.webp",
@@ -455,7 +509,7 @@ def yazi_sayfa(i):
     return sayfa("/content-studio/" + i["slug"], f"{i['baslik'].rstrip('.')} | VİTRUDİO", i["ozet"], govde, "cs-yazi", i["slug"], i["alt"], veri, "article")
 
 
-cikti = {"content-studio.html": ana_sayfa()}
+cikti = {"content-studio.html": arsiv_sayfa()}
 for k in V["kategoriler"]: cikti[f"content-studio/{k['kod']}.html"] = kategori_sayfa(k)
 for i in V["icerikler"]: cikti[f"content-studio/{i['slug']}.html"] = yazi_sayfa(i)
 
