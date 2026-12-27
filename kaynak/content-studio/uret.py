@@ -124,6 +124,9 @@ def blok(b):
 def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=None, tur="website"):
     url = ALAN + yol
     arsiv = f'\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv.css?v={AS}">\n<link rel="stylesheet" href="/content-studio/arsiv/arsiv-yer.css?v={AS}">\n<script src="/content-studio/arsiv/arsiv.js?v={AS}" defer></script>' if "ra-raf" in govde else ""
+    # açık zeminli bölümün iki yanına yumuşak renk geçişi (studio.css, .gecis)
+    govde = re.sub(r'(<section class="(?:cs-bicim|cs-medya|cs-takvim)".*?</section>)', r'<div class="gecis" aria-hidden="true"></div>\n\1\n<div class="gecis ters" aria-hidden="true"></div>', govde, flags=re.S)
+    if "ra-salon" in govde: arsiv += f'\n<link rel="stylesheet" href="/content-studio/arsiv/salon.css?v={AS}">\n<script src="/content-studio/arsiv/salon.js?v={AS}" defer></script>'
     okuma = f'\n<link rel="stylesheet" href="/content-studio/okuma/okuma.css?v={OK}">\n<script src="/content-studio/okuma/okuma-bas.js?v={OK}"></script>\n<script src="/content-studio/okuma/okuma.js?v={OK}" defer></script>' if "data-kitap" in govde else ""
     galeri = f'\n<link rel="stylesheet" href="/galeri3b/galeri3b.css?v={G3}">\n<script type="module" src="/galeri3b/galeri3b.js?v={G3}"></script>' if "data-g3b" in govde else ""
     baslik = re.sub(r"\| VİTRUDİO$", "| VİTRUDİO Academy", baslik)

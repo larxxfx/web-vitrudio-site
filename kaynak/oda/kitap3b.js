@@ -27,7 +27,7 @@ export function kur(kap) {
   }
   function yap(b) {
     const g = new Group(), w = b.yer.width / b.yer.height, bel = w * .17, bant = [.055, .15, .85, .945], x0 = w / 2, renk = R(b.renk);
-    const sirtD = doku(b.sirt), kapD = doku(b.kapak), sayD = doku(b.sayfa), solD = doku(b.sol), deri = MF({ color: renk, roughness: .6, clearcoat: .12 }), icK = MF({ color: R(b.ic), roughness: .8 }), kenar = MF({ map: doku(b.kenar), roughness: .9 });
+    const sirtD = doku(b.sirt), kapD = doku(b.kapak), sayD = doku(b.sayfa), solD = doku(b.sol), deri = MF({ color: renk, roughness: .6, clearcoat: .12 }), icK = MF({ color: R(b.ic), roughness: .8 }), kd = doku(b.kenar), kenar = MF({ map: kd, emissiveMap: kd, emissive: new Color(.34, .30, .24), roughness: .9 });
     const ms = MF({ map: sirtD, emissiveMap: sirtD, emissive: new Color(1, 1, 1), color: new Color(0, 0, 0), roughness: .6 });
     const sirt = new Mesh(izgara(120, 24, (u, v) => { const a = PI * u, q = bant.reduce((s, f) => s + .0075 * Math.exp(-(((v - f) / .0085) ** 4)), 0); return [-(x0 + q * .3) * Math.cos(a), v - .5, (bel + q) * Math.sin(a)]; }, (u, v) => [.5 - .5 * Math.cos(PI * u), v]), ms); g.add(sirt);
     const tahta = (mat) => { const m = new Mesh(new BoxGeometry(KB, 1, DER, 1, 1, 1), mat); m.position.z = -DER / 2; return m; };

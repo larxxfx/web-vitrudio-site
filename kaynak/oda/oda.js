@@ -49,7 +49,7 @@
   }
   function ciz(Y) {
     var i = Math.round(p * (N - 1)), g = KR[i], W = sah.clientWidth, H = sah.clientHeight, x = cv.getContext("2d"), k = Y.kare[i]; if (cv.width !== g.naturalWidth) { cv.width = g.naturalWidth; cv.height = g.naturalHeight; } x.drawImage(g, 0, 0);
-    dortgen(et, k[0], W, H); fis.forEach(function (f, j) { if (!f.hidden) dortgen(f, k[1 + j], W, H); var o = Math.min(1, Math.max(0, (p - .60 - .05 * (3 - j)) / .12)); f.style.opacity = o; f.style.pointerEvents = p > .97 ? "auto" : "none"; });
+    dortgen(et, k[0], W, H); et.firstChild.style.transform = "scaleY(" + (1 + .42 * p) + ")"; fis.forEach(function (f, j) { if (!f.hidden) dortgen(f, k[1 + j], W, H); var o = Math.min(1, Math.max(0, (p - .60 - .05 * (3 - j)) / .12)); f.style.opacity = o; f.style.pointerEvents = p > .97 ? "auto" : "none"; });
     var r = sonC._r, u = Math.min(1, p / .7), e = u * u * (3 - 2 * u), s = r.o + (1 - r.o) * e; sah.style.transform = "translate(" + r.x * (1 - e) + "px," + r.y * (1 - e) + "px) scale(" + s + ")"; C.style.setProperty("--p", p);
   }
   function yeri(c, Y) { var i = +c.className.match(/ c(\d)/)[1], R = raf.getBoundingClientRect(), W = sah.offsetWidth, gen = 1.316 / 8, cx = R.left + R.width * ((-.658 + (i + .5) * gen) / 1.42 + .5), cy = R.top + R.height * (.5 - (.0915 - .345) / .71); c._r = { o: R.width * Y.gen / 1.42 / W, x: cx - innerWidth / 2, y: cy - sah.offsetTop }; }
