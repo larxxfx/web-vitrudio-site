@@ -19,14 +19,14 @@
     var gw = ok.clientWidth, gh = ok.clientHeight, tek = gw / gh < 1.06, Y = YER[tek ? "tek" : "genis"], k = Y.kitap, bos = gh - 64, W, H;
     if (tek) { H = (bos - 12) / (k[3] / 100); W = Math.min(gw, H * .67); H = Math.min(H, W / .47); } else { W = Math.min((bos - 14) / (k[3] / 100) * Y.oran, (gw - 28) / (k[2] / 100), 1960); H = W / Y.oran; }
     var p = function (r) { return { x: r[0] / 100 * W, y: r[1] / 100 * H, w: r[2] / 100 * W, h: r[3] / 100 * H }; }, sag = p(Y.sag), sol = tek ? null : p(Y.sol), ph = sag.h, pw = sag.w, ic = pw * (tek ? .075 : .115), dis = pw * (tek ? .07 : .10), us = ph * (tek ? .070 : .098), al = ph * (tek ? .068 : .092);
-    var w = Math.floor(pw - ic - dis), h = Math.floor(ph - us - al), g = tek ? 80 : Math.round(2 * ic), fs = kis(w * (tek ? .0505 : .0515), 17, tek ? 23 : 21.5);
+    var w = Math.floor(pw - ic - dis), h = Math.floor(ph - us - al), g = tek ? 80 : Math.round(2 * ic), fs = kis(w * (tek ? .0505 : .0515), 17, tek ? 26 : 21.5);
     B = { tek: tek, W: W, H: H, sag: sag, sol: sol, pw: pw, ph: ph, py: sag.y, x0: sag.x, tx: tek ? sag.x + ic : sag.x - ic - w, ty: sag.y + us, w: w, h: h, g: g, ic: ic, dis: dis, us: us, kitap: p(k), sy: tek ? 6 - k[1] / 100 * H : Math.max(8 - k[1] / 100 * H, (bos - k[3] / 100 * H) / 2 - k[1] / 100 * H) };
     css(sahne, { width: W, height: H, left: (gw - W) / 2, top: B.sy }); ok.classList.toggle("tek", tek);
     ok.style.setProperty("--fs", fs + "px"); ok.style.setProperty("--w", w + "px"); ok.style.setProperty("--h", h + "px");
     resim.style.backgroundImage = "url(" + yer + (tek ? "tek-" : "genis-") + renk + ".webp?" + surum + ")"; masa.style.backgroundImage = tek ? "none" : "url(" + yer + "masa.webp?" + surum + ")";
     css(pen, { left: B.tx - 10, top: B.ty - 6, width: (tek ? w : 2 * w + g) + 20, height: h + 12 }); akis.classList.toggle("ok-dar", w < 430);
     css(akis, { width: tek ? w : 2 * w + g, height: h, columnWidth: w, columnGap: g }); akis.style.transform = "none";
-    if (tek) { var gy = akis.querySelector(".cs-giris-yazi"); for (var im = .34; im > .12; im -= .03) { akis.style.setProperty("--im", im.toFixed(2)); if (gy.scrollHeight <= gy.clientHeight + 1) break; } }   // uzun adda resim küçülür
+    if (tek) { var gy = akis.querySelector(".cs-giris-yazi"); for (var im = .46; im > .12; im -= .03) { akis.style.setProperty("--im", im.toFixed(2)); if (gy.scrollHeight <= gy.clientHeight + 1) break; } }   // uzun adda resim küçülür
     n = Math.max(1, Math.round((akis.scrollWidth + g) / (w + g))); S = tek ? n : Math.ceil(n / 2); parcala();
   }
   /* Her sayfada hangi parçalar var: çevrilen yaprağa bütün yazı değil, yalnız o sayfa kopyalanır */

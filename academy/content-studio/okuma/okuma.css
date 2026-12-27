@@ -123,6 +123,7 @@
 .ok-kitap .ok.tek .cs-giris-yazi>:is(nav,h1,.cs-giris-metin){grid-column:1/-1;justify-self:center}.ok-kitap .ok.tek .cs-giris-yazi::after{content:none}
 .ok-kitap .ok.tek .ok-akis .cs-yazi-giris h1{font-size:2.05em}
 .ok-kitap .ok.tek .ok-akis :is(.cs-giris-gun,.ra-sakla,.cs-kirinti){margin:0}
+@media(min-width:700px){.ok-kitap .ok.tek .cs-karsi-alan{width:calc((var(--h)*.68 - 4.6em)*.745)}}
 
 /* ---- Düz okuma ---- */
 html:not(.ok-kitap) .ok .cs-yazi-giris figure{order:2}
