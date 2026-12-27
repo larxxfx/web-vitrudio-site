@@ -95,10 +95,11 @@
   /* Açılış: kapalı cilt açılır, ilk yaprak peşinden döner */
   function kapakAc() {
     var K = B.kitap, kw = B.tek ? B.pw * 1.03 : K.x + K.w - B.x0, d = el("ok-kapak"), on = el("ok-kon"), ar = el("ok-kar"); on.style.backgroundImage = "url(" + yer + "../../oda/kapak-" + renk + ".webp)"; on.append(el("")); on.firstChild.textContent = baslik; d.append(on, ar);
-    css(d, { left: B.x0, top: K.y, width: kw, height: K.h }); yaprakY.append(d); var L = B.tek ? null : yaprak(yuz(-1), yuz(ilk(s), true)), t0 = 0, bitti = false; if (L) L.koy(0); ok.classList.add("donuyor", "aciliyor");
+    css(d, { left: B.x0, top: K.y, width: kw, height: K.h }); yaprakY.append(d); var L = B.tek ? null : yaprak(yuz(-1), yuz(ilk(s), true)), t0 = 0, bitti = false, duz = null; if (L) L.koy(0); ok.classList.add("donuyor", "aciliyor");
     var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
     function koy(t) {
-      var u = ease(kis((t - 260) / 900, 0, 1)), v = kis((t - 640) / 900, 0, 1), a = PI * u; d.style.transform = "translateZ(" + (B.tek ? 3 : u > .5 ? .2 : 3) + "px) rotateY(" + (-a * (B.tek ? 1 : .9995)) + "rad)"; ar.style.setProperty("--g", (.55 * Math.sin(a)).toFixed(3)); on.style.setProperty("--g", (.5 * Math.sin(a)).toFixed(3));
+      var u = ease(kis((t - 260) / 900, 0, 1)), v = kis((t - 640) / 900, 0, 1), a = PI * u; if (!B.tek && u >= 1 && !duz) { duz = el("ok-kar duz"); css(duz, { left: B.x0 - kw, top: K.y, width: kw, height: K.h }); yuzey.append(duz); d.remove(); }   // yere yatan kapak düz katmana geçer; üst üste binen iki yüzey tarayıcıyı takıyordu
+      d.style.transform = "translateZ(" + (B.tek ? 3 : u > .5 ? .2 : 3) + "px) rotateY(" + (-a * (B.tek ? 1 : .9995)) + "rad)"; ar.style.setProperty("--g", (.55 * Math.sin(a)).toFixed(3)); on.style.setProperty("--g", (.5 * Math.sin(a)).toFixed(3));
       if (!B.tek) { sahne.style.transform = "translateX(" + (-(1 - u) * B.pw / 2) + "px)"; var acik = u > .5 ? -Math.cos(a) : 0; resim.style.clipPath = "inset(0 0 0 " + (B.x0 - acik * (B.x0 + 2)) + "px)"; if (L) L.koy(v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2); }
       else d.style.opacity = u > .92 ? (1 - u) / .08 : 1;
     }

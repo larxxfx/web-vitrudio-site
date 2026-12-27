@@ -38,6 +38,7 @@
 .ok-kon div{font:400 calc(var(--w)*.108)/1.1 var(--serif);color:#EFD39C;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.6)}
 [data-kitap=krem] .ok-kon div{color:#3D0610;text-shadow:0 1px 0 rgba(255,240,210,.4)}
 .ok-kar{transform:rotateY(180deg);background:radial-gradient(120% 90% at 30% 20%,#5a1524,#3a0a16 60%,#2a0610);box-shadow:inset 0 0 0 10px #2c0811,inset 0 0 0 11px rgba(201,160,92,.55),inset 0 0 60px rgba(0,0,0,.4)}
+.ok-kar.duz{inset:auto;transform:none;--g:0}
 .ok-kon::after,.ok-kar::after{content:"";position:absolute;inset:0;background:#140407;opacity:var(--g,0)}
 
 /* Alt çubuk */
