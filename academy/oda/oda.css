@@ -74,4 +74,4 @@
 }
 @media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rf-ic > div:last-child,.rf-ac::backdrop{transition:none}}
 .od-sayfa h2.uz{font-size:2.5cqw}@media(max-width:760px){.od-sayfa h2.uz{font-size:7cqw}}
-.rf-on{background-color:#4A0F1C}.rf-taba .rf-on{background-color:#6B3A1C}.rf-krem .rf-on{background-color:#CDB48A}.rf-yesil .rf-on{background-color:#2B3118}.rf-koyu .rf-on{background-color:#2C1A14}
+@media(min-width:761px){.od-sayfa{padding-left:1cqw}}
