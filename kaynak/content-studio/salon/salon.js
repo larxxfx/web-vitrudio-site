@@ -27,7 +27,7 @@
       new IntersectionObserver(function (g) { g[0].isIntersecting && !document.hidden ? s.basla() : s.dur(); }).observe(kap); document.addEventListener("visibilitychange", function () { document.hidden ? s.dur() : s.basla(); }); addEventListener("resize", s.olc);
       addEventListener("scroll", function () { s.kaydir(scrollY / kap.clientHeight); }, { passive: true });
       if (!sakin) salon.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = kap.getBoundingClientRect(); s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
-      kap.addEventListener("click", function (e) { if (acik >= 0) return kapat(); var r = kap.getBoundingClientRect(), i = s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); if (i >= 0) ac(i); });
+      kap.addEventListener("click", function (e) { if (acik >= 0) return kapat(); var r = kap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; if (s.kureCevir(x, y)) return; var i = s.fare(x, y); if (i >= 0) ac(i); });
       if (!dar) { var taban = tab.map(function (a, i) { return s.yer(i); }); s.her(function () { if (acik >= 0) return; tab.forEach(function (a, i) { var y = s.yer(i), W = kap.clientWidth, H = kap.clientHeight, b = ILK[i] || (ILK[i] = y); a.style.translate = ((y[0] - b[0]) * W / 100).toFixed(1) + "px " + ((y[1] - b[1]) * H / 100).toFixed(1) + "px"; }); }); }
       s.tuval.addEventListener("webglcontextlost", function () { salon.classList.remove("canli"); s.dur(); S = null; });
     });

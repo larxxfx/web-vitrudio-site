@@ -1,7 +1,7 @@
 // Kubbeli kütüphanenin canlı hali (27 Aralık 2026). Sahne hazır olunca aynı görüntünün yerine geçer: ışıklar sırayla yanar, yerküre döner, raftaki ciltler imlecin altında öne çıkar.
 // Bir konuya basınca o kemerin önüne yürünür, konunun rehberleri raftan çıkar. Aygıt uygun değilse Blender görseli kalır ve tabelalar listeyi süzer (arsiv.js). Kütüphane: three (kampüsle ortak parça).
 (function () {
-  var salon = document.querySelector(".ra-salon"), resim = salon && salon.querySelector("picture"), yer = document.currentScript.src.replace(/[^\/]*$/, ""), SURUM = "ef67df30", mm = function (q) { return matchMedia(q).matches; }; if (!salon || !window.IntersectionObserver) return;
+  var salon = document.querySelector(".ra-salon"), resim = salon && salon.querySelector("picture"), yer = document.currentScript.src.replace(/[^\/]*$/, ""), SURUM = "4efda121", mm = function (q) { return matchMedia(q).matches; }; if (!salon || !window.IntersectionObserver) return;
   var sakin = mm("(prefers-reduced-motion: reduce)"), dar = mm("(max-width:760px)"), tab = [].slice.call(salon.querySelectorAll(".ra-tab a")), S = null, acik = -1, mesgul = false;
   function uygun() { if ((navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3 || typeof DecompressionStream === "undefined") return false; var g = document.createElement("canvas").getContext("webgl2"); if (!g) return false; var u = g.getExtension("WEBGL_debug_renderer_info"), r = u ? String(g.getParameter(u.UNMASKED_RENDERER_WEBGL)) : "", x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(r); }
   var kap = document.createElement("div"); kap.className = "ra-canli"; kap.setAttribute("aria-hidden", "true"); resim.after(kap);
@@ -27,7 +27,7 @@
       new IntersectionObserver(function (g) { g[0].isIntersecting && !document.hidden ? s.basla() : s.dur(); }).observe(kap); document.addEventListener("visibilitychange", function () { document.hidden ? s.dur() : s.basla(); }); addEventListener("resize", s.olc);
       addEventListener("scroll", function () { s.kaydir(scrollY / kap.clientHeight); }, { passive: true });
       if (!sakin) salon.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = kap.getBoundingClientRect(); s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
-      kap.addEventListener("click", function (e) { if (acik >= 0) return kapat(); var r = kap.getBoundingClientRect(), i = s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); if (i >= 0) ac(i); });
+      kap.addEventListener("click", function (e) { if (acik >= 0) return kapat(); var r = kap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; if (s.kureCevir(x, y)) return; var i = s.fare(x, y); if (i >= 0) ac(i); });
       if (!dar) { var taban = tab.map(function (a, i) { return s.yer(i); }); s.her(function () { if (acik >= 0) return; tab.forEach(function (a, i) { var y = s.yer(i), W = kap.clientWidth, H = kap.clientHeight, b = ILK[i] || (ILK[i] = y); a.style.translate = ((y[0] - b[0]) * W / 100).toFixed(1) + "px " + ((y[1] - b[1]) * H / 100).toFixed(1) + "px"; }); }); }
       s.tuval.addEventListener("webglcontextlost", function () { salon.classList.remove("canli"); s.dur(); S = null; });
     });

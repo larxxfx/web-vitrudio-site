@@ -1,4 +1,5 @@
 /* Canlı salon (salon.js, salon3b.js) */
+.ra-salon{border-bottom:0}
 .ra-canli{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .8s;aspect-ratio:2;cursor:default}
 .ra-canli canvas{display:block;width:100%;height:100%}
 .ra-salon.canli .ra-canli{opacity:1}
@@ -11,4 +12,4 @@
 .ra-kraf .ra-k :is(h2,h3){font-size:clamp(.92rem,9.7cqw,1.6rem)}
 .ra-kemer button{min-height:46px;padding:0 6px;border:0;background:none;color:#FFF1D6;font:italic 400 1.2rem/1 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-shadow:0 1px 12px rgba(12,3,5,.95);cursor:pointer}
 .ra-kemer button:focus-visible{outline:2px solid #F4E3BF;outline-offset:3px}
-@media(max-width:760px){.ra-canli,.ra-kemer{aspect-ratio:900/1116}.ra-salon.yuruyor .ra-tab a{opacity:.45}.ra-kraf .ra-k{width:27cqw}.ra-kraf .ra-k :is(h2,h3){font-size:.92rem}.ra-kraf .ra-cilt i{padding:13% 7% 0 11%}}
+@media(max-width:760px){.ra-canli,.ra-kemer{aspect-ratio:900/1116}.ra-canli,.ra-salon picture img{-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}.ra-salon.yuruyor .ra-tab a{opacity:.45}.ra-kraf .ra-k{width:27cqw}.ra-kraf .ra-k :is(h2,h3){font-size:.92rem}.ra-kraf .ra-cilt i{padding:13% 7% 0 11%}}
