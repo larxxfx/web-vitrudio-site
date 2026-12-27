@@ -169,7 +169,7 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 {govde}
 </main>
 
-<!--alt-->
+<!--alt:gece-->
 {kabuk.alt(False, "akademi")}
 <!--/alt-->
 

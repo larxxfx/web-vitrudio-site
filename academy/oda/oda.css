@@ -75,3 +75,26 @@
 @media(prefers-reduced-motion:reduce){.rf-k,.rf-k::before,.rf-ic > div:last-child,.rf-ac::backdrop{transition:none}}
 .od-sayfa h2.uz{font-size:2.5cqw}@media(max-width:760px){.od-sayfa h2.uz{font-size:7cqw}}
 @media(min-width:761px){.od-sayfa{padding-left:1cqw}}
+
+/* Bir soruyla başlayın: her sorunun yanında üç cilt */
+.dz-rota > ul.rt{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));border-top:0;gap:clamp(40px,5vw,80px)}
+.dz-rota > ul.rt > li,.dz-rota > ul.rt > li + li{margin:0;padding:0;border:0}
+.dz-rota .rt h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.1;text-wrap:balance}
+.dz-rota .rt ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px);margin:clamp(20px,2.2vw,34px) 0 0}
+.dz-rota .rt ol li{border:0;container-type:inline-size}
+.dz-rota .rt ol a{position:relative;display:block;aspect-ratio:560/787;padding:0;perspective:900px;text-decoration:none}
+.dz-rota .rt ol a::before{content:"";position:absolute;inset:3% -1.6% 1.4% 4%;background:repeating-linear-gradient(90deg,#d9c8a6 0 1px,#b9a57f 1px 2px);box-shadow:14px 20px 34px rgba(8,1,2,.62),4px 6px 10px rgba(8,1,2,.5)}
+.rt-on{position:absolute;inset:0;display:flex;justify-content:center;padding:15% 10% 0 14%;background-size:100% 100%;transform-origin:3% 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.dz-rota .rt ol b{font:400 clamp(1rem,10.6cqw,1.42rem)/1.1 var(--serif);color:#EFD39C;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.55)}
+.dz-rota .rt ol .krem b{color:#3D0610;text-shadow:0 1px 0 rgba(255,240,210,.4)}
+.dz-rota .rt ol a:hover b{text-decoration:none}
+.rt-on.bordo{background-image:url(kapak-bordo.webp)}.rt-on.krem{background-image:url(kapak-krem.webp)}.rt-on.yesil{background-image:url(kapak-yesil.webp)}.rt-on.koyu{background-image:url(kapak-koyu.webp)}.rt-on.taba{background-image:url(kapak-taba.webp)}
+.dz-rota .rt ol a:focus-visible{outline:2px solid var(--parlak);outline-offset:6px}.dz-rota .rt ol a:focus-visible .rt-on{transform:rotateY(-24deg)}
+@media(hover:hover){.dz-rota .rt ol a:hover .rt-on{transform:rotateY(-24deg)}}
+@media(max-width:640px){
+ .od{margin-top:44px}
+ .dz-rota .rt ol{display:flex;gap:16px;margin-inline:calc(-1*var(--kenar));padding:0 var(--kenar) 34px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--kenar);scrollbar-width:none}.dz-rota .rt ol::-webkit-scrollbar{display:none}
+ .dz-rota .rt ol li{flex:0 0 40vw;scroll-snap-align:start}
+ .dz-rota > ul.rt{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.rt-on{transition:none}}

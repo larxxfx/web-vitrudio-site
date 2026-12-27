@@ -41,7 +41,7 @@
   var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), az = matchMedia("(prefers-reduced-motion: reduce)").matches, zam = 0; svg.setAttribute("class", "ra-ip"); svg.setAttribute("aria-hidden", "true"); raf.append(svg);
   function bagSil() { clearTimeout(zam); raf.classList.remove("bag"); svg.replaceChildren(); K.forEach(function (k) { k.classList.remove("bagli"); }); }
   function bag(k) {
-    bagSil(); var R = raf.getBoundingClientRect(), orta = function (x) { var r = $(".ra-cilt", x).getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height * .62, r.width]; }, a = orta(k), n = 0; k.classList.add("bagli");
+    bagSil(); var R = raf.getBoundingClientRect(), orta = function (x) { var r = $(".ra-cilt", x).getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height * .5, r.width]; }, a = orta(k), n = 0; k.classList.add("bagli");
     k.getAttribute("data-ilgili").split(" ").forEach(function (s) { var h = K.filter(function (x) { return x.getAttribute("data-slug") === s && !x.hidden; })[0]; if (!h) return; h.classList.add("bagli"); var b = orta(h), p = document.createElementNS(NS, "path"), sark = 50 + Math.abs(b[0] - a[0]) * .10; p.setAttribute("d", "M" + a[0] + " " + a[1] + "C" + (a[0] + (b[0] - a[0]) * .3) + " " + (a[1] + sark) + " " + (a[0] + (b[0] - a[0]) * .7) + " " + (b[1] + sark) + " " + b[0] + " " + b[1]); svg.append(p); var L = p.getTotalLength(); if (!az) p.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 650, delay: n * 90, easing: "cubic-bezier(.3,.7,.2,1)", fill: "backwards" }); n++; });
     if (n) raf.classList.add("bag");
   }

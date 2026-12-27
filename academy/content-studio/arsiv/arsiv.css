@@ -31,16 +31,16 @@
 .ra-devam:focus-visible{outline:2px solid #D9B77E;outline-offset:3px}
 
 .ra-raf{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42vw),1fr));gap:clamp(30px,3.6vw,56px) clamp(18px,2.8vw,44px);margin:clamp(28px,3.4vw,52px) 0 0;padding:0;list-style:none}
-.ra-ip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ra-ip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
 .ra-ip path{fill:none;stroke:#F0CE8E;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
-.ra-k{position:relative;margin:0;padding:0;background:none;container-type:inline-size;transition:opacity .3s}.ra-k::before,.ra-k::after{content:none}
+.ra-k{position:relative;margin:0;padding:0;background:none;container-type:inline-size;z-index:1;transition:filter .3s}.ra-k::before,.ra-k::after{content:none}
 .ra-k[hidden]{display:none}
 .ra-k > a{display:block;color:inherit;text-decoration:none;perspective:900px}
 .ra-cilt{position:relative;display:block;aspect-ratio:560/787;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .ra-cilt::before{content:"";position:absolute;inset:3% -1.6% 1.4% 4%;background:repeating-linear-gradient(90deg,#d9c8a6 0 1px,#b9a57f 1px 2px);border-radius:1px;box-shadow:14px 20px 34px rgba(8,1,2,.62),4px 6px 10px rgba(8,1,2,.5)}
 .ra-cilt i{position:absolute;inset:0;background-size:100% 100%;transform-origin:3% 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;justify-content:center;padding:15% 14% 0 18%}
 .ra-k :is(h2,h3){margin:0;font:400 clamp(1rem,9.7cqw,1.66rem)/1.1 var(--serif);letter-spacing:0;color:#EFD39C;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.55);font-style:normal;hyphens:manual}
-.ra-k.krem :is(h2,h3){color:#4A0D18;text-shadow:0 1px 0 rgba(255,240,210,.4)}
+.ra-k.taba :is(h2,h3){color:#FFEFCB}.ra-k.krem :is(h2,h3){color:#3D0610;text-shadow:0 1px 0 rgba(255,240,210,.4)}
 .bordo i{background-image:url(/oda/kapak-bordo.webp)}.krem i{background-image:url(/oda/kapak-krem.webp)}.yesil i{background-image:url(/oda/kapak-yesil.webp)}.koyu i{background-image:url(/oda/kapak-koyu.webp)}.taba i{background-image:url(/oda/kapak-taba.webp)}
 .ra-iz{position:absolute;right:-1.2%;top:-1.5%;z-index:1;width:9%;height:26%;background:linear-gradient(90deg,#7a1428,#9b2038 45%,#6a1022);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:translateY(-104%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .ra-k.sakli .ra-iz{transform:none;opacity:1}
@@ -51,7 +51,8 @@
 .ra-yol{position:absolute;z-index:1;left:4%;right:0;bottom:-.6%;height:4px;background:rgba(20,5,8,.6)}.ra-yol::before{content:"";display:block;height:100%;width:calc(var(--o,0)*100%);background:#E9C27A}.ra-yol[hidden]{display:none}
 .ra-k > a:focus-visible{outline:2px solid #F4E3BF;outline-offset:6px}
 .ra-k > a:focus-visible i{transform:rotateY(-24deg)}
-.ra-raf.bag .ra-k:not(.bagli){opacity:.32}
+.ra-raf.bag .ra-k:not(.bagli){filter:brightness(.6)}
+@media(max-width:1230px){.ra-konu{margin-left:0}}
 @media(hover:hover){.ra-k > a:hover i{transform:rotateY(-24deg)}.ra-k > a:hover .ra-cilt{transform:translateY(-6px)}.ra-alt button:hover{color:#FFF6E6}}
 .ra-bos{margin:44px 0 0;font:400 1.3rem/1.4 var(--serif)}.ra-bos[hidden]{display:none}
 .ra-bos button{min-height:44px;padding:0;border:0;background:none;color:#F4E3BF;font:italic 400 1.2rem/1 var(--serif);text-decoration:underline;text-underline-offset:.28em;cursor:pointer}
@@ -75,6 +76,6 @@
  .ra-konu button:not([data-konu=""],[data-konu=saklanan],[aria-pressed=true]){display:none}
  .ra-devam{flex-wrap:wrap;gap:4px 14px}.ra-devam b{flex-basis:100%}
  .ra-raf{grid-template-columns:1fr 1fr;gap:26px 20px}.ra-ilgili .ra-raf{grid-template-columns:1fr 1fr}
- .ra-alt{margin-top:6px;font-size:.98rem}
+ .ra-alt{margin-top:6px;font-size:.98rem}.ra-cilt i{padding:14% 9% 0 13%}.ra-k :is(h2,h3){font-size:clamp(1.06rem,11.4cqw,1.5rem)}
 }
 @media(prefers-reduced-motion:reduce){.ra-cilt,.ra-cilt i,.ra-iz,.ra-tab a{transition:none}}
