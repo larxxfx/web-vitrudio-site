@@ -182,6 +182,7 @@ def paketle(ad, ns, ck):
             uvli = mt.name == "harita"; K = [q[tri], o[tri]]
             if uvli: uv = np.empty(L * 2, "f4"); me.uv_layers[0].data.foreach_get("uv", uv); uv = np.round(np.clip(uv.reshape(-1, 2), 0, 1) * 65535).astype(np.int64); K.append(uv[tri])
             K = np.concatenate(K, 1); U, ilk, ters = np.unique(K, axis=0, return_index=True, return_inverse=True); ters = ters.ravel(); s_ = np.argsort(ilk); yer = np.empty(len(s_), np.int64); yer[s_] = np.arange(len(s_)); U = U[s_]; ix = yer[ters]; A = np.zeros(len(U)); C = np.zeros(len(U)); np.add.at(A, ix, ao[tri]); np.add.at(C, ix, 1); A = np.round(np.sqrt(np.clip(A / C, 0, 1)) * 63).astype(np.int64) * 4
+            if mt.name in ("cizgi", "cam"): A[:] = 252                                   # ince çizgilerin yüzü içe bakabilir
             g = ix.reshape(-1, 3); g = g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])]; ix = g.ravel(); bas["p"].append({"ad": n.name.split(".")[0], "m": mt.name, "n": len(U), "i": len(ix), **({"uv": 1} if uvli else {})})
             for e in range(3): duzlem(U[:, e], 2)
             duzlem(U[:, 3], 1); duzlem(U[:, 4], 1); duzlem(A, 1)
