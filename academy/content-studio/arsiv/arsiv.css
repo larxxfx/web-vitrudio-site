@@ -72,6 +72,7 @@
  .ra-tab li{position:static;transform:none}.ra-tab li:last-child{grid-column:1/-1}
  .ra-tab a{padding:12px 8px 10px;font-size:1.08rem;min-height:64px}.ra-tab a small{font-size:.95rem;margin-top:3px}
  .ra-ust{gap:6px}.ra-ara{max-width:none;flex-basis:100%}.ra-konu{margin:4px 0 0;gap:0 22px}
+ .ra-konu button:not([data-konu=""],[data-konu=saklanan],[aria-pressed=true]){display:none}
  .ra-devam{flex-wrap:wrap;gap:4px 14px}.ra-devam b{flex-basis:100%}
  .ra-raf{grid-template-columns:1fr 1fr;gap:26px 20px}.ra-ilgili .ra-raf{grid-template-columns:1fr 1fr}
  .ra-alt{margin-top:6px;font-size:.98rem}
