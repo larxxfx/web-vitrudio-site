@@ -306,3 +306,5 @@ body.gece main .lb a:focus-visible{outline-color:#650D20}
  @keyframes at-kadraj{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0)}}
 }}
 @media(prefers-reduced-motion:reduce){.at *,.at *::before,.at *::after{transition-duration:.01ms!important}.at img{scale:none!important}}
+
+body.gece.atlas .foot.gece{border-top:0;background:linear-gradient(var(--g0),#150409 110px)}
