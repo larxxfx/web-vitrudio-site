@@ -28,6 +28,7 @@
 }
 @media(max-width:599.98px){
  .sh-kontrol .ok-dugme,.acilis:has(.sh) .eg-tel{display:none}
+ .sh .noktalar{max-width:300px}
  .acilis:has(.sh) .acilis-yazi{padding-top:30px}
  .acilis:has(.sh) .hero-fiyat{margin-top:12px}
  .acilis:has(.sh) .cta{margin-top:20px;gap:10px 22px}
