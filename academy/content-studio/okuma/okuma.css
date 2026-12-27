@@ -97,9 +97,9 @@
 .ok-kitap .cs-tablo{overflow:visible}.ok-kitap .cs-tablo table{font-size:.88em;line-height:1.34}
 .ok-kitap .cs-tablo tr{break-inside:avoid}.ok-kitap .cs-tablo :is(th,td){padding:.55em .8em .55em 0;border-color:rgba(120,80,40,.3)}
 .ok-kitap .cs-tablo thead th{color:var(--mur2);font-weight:400;font-style:italic;border-color:var(--yal)}.ok-kitap .cs-tablo tbody th{font-weight:500;color:var(--bor)}.ok-kitap .cs-tablo tr>:last-child{padding-right:0}
-.ok-kitap .dar .cs-tablo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ok-kitap .dar .cs-tablo :is(table,tbody){display:block}.ok-kitap .dar .cs-tablo tr{display:block;padding:.45em 0;border-bottom:1px solid rgba(120,80,40,.3)}.ok-kitap .dar .cs-tablo :is(th,td){display:block;padding:.06em 0;border:0;font-size:1.06em}
-.ok-kitap .dar .cs-tablo td::before{content:attr(data-ad) ": ";font-style:italic;color:var(--mur2)}
+.ok-kitap .ok-dar .cs-tablo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ok-kitap .ok-dar .cs-tablo :is(table,tbody){display:block}.ok-kitap .ok-dar .cs-tablo tr{display:block;padding:.45em 0;border-bottom:1px solid rgba(120,80,40,.3)}.ok-kitap .ok-dar .cs-tablo :is(th,td){display:block;padding:.06em 0;border:0;font-size:1.06em}
+.ok-kitap .ok-dar .cs-tablo td::before{content:attr(data-ad) ": ";font-style:italic;color:var(--mur2)}
 /* önce / sonra: tam sayfa levha */
 .ok-kitap .cs-karsi{break-inside:avoid;margin-block:.6em!important}.ok-kitap .cs-karsi-alan{width:min(100%,calc((var(--h) - 4.6em)*.745));margin:0 auto;border-radius:0;box-shadow:0 0 0 5px #F7EFDD,0 0 0 6px #C6A468,0 12px 22px -6px rgba(70,34,14,.5)}
 .ok-kitap .cs-karsi figcaption{margin-top:.9em;text-align:center;font-style:italic;font-size:.9em;color:var(--mur2)}

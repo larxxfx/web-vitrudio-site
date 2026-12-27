@@ -24,7 +24,7 @@
     css(sahne, { width: W, height: H, left: (gw - W) / 2, top: B.sy }); ok.classList.toggle("tek", tek);
     ok.style.setProperty("--fs", fs + "px"); ok.style.setProperty("--w", w + "px"); ok.style.setProperty("--h", h + "px");
     resim.style.backgroundImage = "url(" + yer + (tek ? "tek-" : "genis-") + renk + ".webp?" + surum + ")"; masa.style.backgroundImage = tek ? "none" : "url(" + yer + "masa.webp?" + surum + ")";
-    css(pen, { left: B.tx - 10, top: B.ty - 6, width: (tek ? w : 2 * w + g) + 20, height: h + 12 }); akis.classList.toggle("dar", w < 430);
+    css(pen, { left: B.tx - 10, top: B.ty - 6, width: (tek ? w : 2 * w + g) + 20, height: h + 12 }); akis.classList.toggle("ok-dar", w < 430);
     css(akis, { width: tek ? w : 2 * w + g, height: h, columnWidth: w, columnGap: g }); akis.style.transform = "none";
     n = Math.max(1, Math.round((akis.scrollWidth + g) / (w + g))); S = tek ? n : Math.ceil(n / 2);
   }
@@ -114,7 +114,7 @@
   function kur() {
     KOK.classList.add("ok-kitap"); if (!sahne.isConnected) { pen.append(akis); sahne.append(masa, resim, pen, yuzey, yaprakY); ok.append(sahne, alt); } gecDuz.remove(); olc();
   }
-  function sok() { if (mesgul && mesgul.atla) mesgul.atla(); KOK.classList.remove("ok-kitap", "ok-bekle"); akis.removeAttribute("style"); akis.classList.remove("dar"); ok.prepend(akis); sahne.remove(); alt.remove(); makale.insertBefore(gecDuz, ok); }
+  function sok() { if (mesgul && mesgul.atla) mesgul.atla(); KOK.classList.remove("ok-kitap", "ok-bekle"); akis.removeAttribute("style"); akis.classList.remove("ok-dar"); ok.prepend(akis); sahne.remove(); alt.remove(); makale.insertBefore(gecDuz, ok); }
   alt.querySelector(".ok-gec").onclick = function () { var o = S > 1 ? s / (S - 1) : 0; depo("localStorage", "vitrudio-okuma-bicimi", "duz"); sok(); var g = makale.querySelector(".cs-govde").getBoundingClientRect(); scrollTo(0, o < .15 ? 0 : g.top + scrollY + g.height * o - innerHeight * .4); gecDuz.focus({ preventScroll: true }); };
   gecDuz.onclick = function () { depo("localStorage", "vitrudio-okuma-bicimi", "kitap"); scrollTo(0, 0); kur(); s = 0; yaz(); hazir(); alt.querySelector(".ok-gec").focus({ preventScroll: true }); };
   function hazir() { KOK.classList.remove("ok-bekle"); ok.classList.add("hazir"); }
