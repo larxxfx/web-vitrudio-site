@@ -1,6 +1,6 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><body style="margin:0;background:#777;font:13px/1.4 monospace"><iframe id=f aria-hidden=true tabindex=-1 style="border:0;display:block;margin:0 auto;background:#fff"></iframe><pre id=r style="position:fixed;left:4px;top:4px;margin:0;color:#fff;max-width:300px;white-space:pre-wrap"></pre><script>
-var q=new URLSearchParams(location.search),f=document.getElementById("f"),r=document.getElementById("r"),h=[];
-f.width=q.get("w")||1425;f.height=q.get("h")||900;
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><body style="margin:0;background:#777;font:13px/1.4 monospace"><div id=k></div><pre id=r style="position:fixed;left:4px;top:4px;margin:0;color:#fff;max-width:300px;white-space:pre-wrap"></pre><script>
+var q=new URLSearchParams(location.search),f=document.getElementById("k").attachShadow({mode:"closed"}).appendChild(document.createElement("iframe")),r=document.getElementById("r"),h=[];
+f.style="border:0;display:block;margin:0 auto;background:#fff";f.width=q.get("w")||1425;f.height=q.get("h")||900;
 fetch((q.get("p")||"index")+".html").then(function(x){return x.text()}).then(function(t){
  var w=f.contentWindow,d=f.contentDocument;
  var on="<script>window.__h=[];addEventListener('error',function(e){__h.push(e.message||('yuklenmedi '+(e.target.src||e.target.href)))},true);addEventListener('unhandledrejection',function(e){__h.push('soz: '+e.reason)});"+(q.get("az")?"var mm=matchMedia.bind(window);window.matchMedia=function(s){var m=mm(s);if(/reduced-motion/.test(s))return{matches:true,addEventListener:function(){},addListener:function(){}};return m};":"")+(q.get("kapali")?"":"")+"</"+"script>";
