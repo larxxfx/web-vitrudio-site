@@ -1,0 +1,32 @@
+"""Çekilen kareleri sitenin klasörlerine koyar: python paketle.py acilis|sokak|kitap|hizmet"""
+import sys, json, os, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image, ImageFilter
+from bindir import bindir
+C = "/home/claude/is/cikti/"; R = "/home/claude/web-vitrudio-site/img/"; D = "/home/claude/is/doku/"
+def kay(im, yol, q=80, en=None):
+    if en and en != im.width: im = im.resize((en, round(im.height*en/im.width)), Image.LANCZOS)
+    os.makedirs(os.path.dirname(yol), exist_ok=True); im.convert("RGB").save(yol, quality=q, method=6); return os.path.getsize(yol)//1024
+if "acilis" in sys.argv:
+    k = json.load(open(C+"kare/koseler.json")); top = 0; topk = 0
+    json.dump({"surum": 1, "ilk": 3, "dinlenme": [3, 14], "koseler": [{t: [round(v, 5) for p in q[t] for v in p] for t in ("pc", "tel")} for q in k]}, open(R+"sahne/acilis.json", "w") if os.path.isdir(R+"sahne") else (os.makedirs(R+"sahne"), open(R+"sahne/acilis.json", "w"))[1], separators=(",", ":"))
+    for i in range(len(k)):
+        im = Image.open(f"{C}kare/{i:03d}.png").convert("RGB"); top += kay(im, f"{R}sahne/a-{i:02d}.webp", 80); topk += kay(im, f"{R}sahne/ak-{i:02d}.webp", 76, 800)
+    pl = bindir(C+"plaka.png", [(D+"luevra-pc.png", k[3]["pc"]), (D+"luevra-tel.png", k[3]["tel"])], 2000, 1125, 0, 0)
+    print("kareler", top, "KB, telefon", topk, "KB, ilk", [kay(pl, f"{R}sahne/ilk-{e}.webp", 80, e) for e in (2000, 1400, 1000)]); pl.save(C+"ilk.png")
+if "sokak" in sys.argv:
+    for a in ("luevra", "karolivia", "kats", "roveta", "cizhocam"):
+        for kl, ad, enler in (("pasajson", "", ((1760, ""), (1200, "-o"))), ("dikeyson", "-d", ((880, ""),))):
+            y = f"{C}{kl}/{a}.png"
+            if os.path.exists(y): im = Image.open(y); print(a, ad, [kay(im, f"{R}sokak/{a}{ad}{s_}.webp", 80, e) for e, s_ in enler])
+    t = 0
+    for y in glob.glob(C+"yol/*.png"): b = os.path.basename(y); t += kay(Image.open(y), f"{R}sokak/y{b[0]}-{int(b[3:5])}.webp", 72)
+    print("yol", t, "KB")
+if "kitap" in sys.argv:
+    t = 0
+    for y in glob.glob(C+"kitapfilm/*.png"): t += kay(Image.open(y), f"{R}kitap/k-{os.path.basename(y)[:2]}.webp", 72)
+    print("film", t, [kay(Image.open(C+"kitapson/k100.png"), f"{R}kitap/son-{e}.webp", 80, e) for e in (2000, 1200)], kay(Image.open(C+"kitapson/d100.png"), R+"kitap/son-d.webp", 80))
+if "hizmet" in sys.argv:
+    for a in ("acik", "paket", "defter", "onay"): im = Image.open(f"{C}hz/{a}.png"); print(a, [kay(im, f"{R}hizmet/{a}{s_}.webp", 80, e) for e, s_ in ((1280, ""), (720, "-k"))])
+    im = Image.open(C+"hz/not.png"); print("not", [kay(im, f"{R}hizmet/not-{e}.webp", 80, e) for e in (2000, 1200)], kay(Image.open(C+"hz/not-d.png"), R+"hizmet/not-d.webp", 80))
+    for a in ("luevra", "cizhocam", "roveta", "karolivia", "kats", "ofice"): im = Image.open(f"{C}hz/p-{a}.png"); print(a, [kay(im, f"{R}proje/{a}{s_}.webp", 80, e) for e, s_ in ((1120, ""), (640, "-k"))])

@@ -68,6 +68,8 @@ def tablo(p, bicim, tembel=True):
     if bicim == "enli":  # ayrıntı sayfasında ekranlar dokununca büyür
         ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel, boy="(max-width:560px) 62vw, (max-width:820px) 72vw, 882px" if c == "pc" else "(max-width:820px) 24vw, 290px")}</button>' for c in ("pc", "tel"))
         return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
+    sahne = f"/img/proje/{p['slug']}.webp"  # Blender'da çekilen tezgâh sahnesi (kaynak/satis3b/tezgah.py); ekrandaki site gerçek görüntüdür
+    if var(sahne): return f'<div class="ev-tablo sahne3b">{resim(sahne, 1120, 1320, "", tembel, "", "(max-width:899px) 100vw, 57vw")}</div>'
     ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"', "(max-width:560px) 62vw, (max-width:820px) 96vw, min(56vw, 705px)")
     ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"', "(max-width:560px) 33vw, (max-width:820px) 36vw, 280px")
     return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
@@ -80,7 +82,6 @@ def projeler():
     <a class="ev-blok-gorsel" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true">{tablo(p, "kucuk")}</a>
     <h2><a href="/projects/{p["slug"]}">{k(p["ad"])}</a></h2>
     <p class="ev-tur">{k(p["tur"])}</p>
-    <p class="ev-ozet">{k(p["ozet"])}</p>
     <p class="ev-durum">Durum: <b>{k(p["durum"])}</b></p>
     <a class="pill acik" href="/projects/{p["slug"]}" aria-label="Projeyi aç: {k(p["ad"])}">Projeyi aç</a>
    </article>''' for i, p in enumerate(P))
@@ -90,7 +91,7 @@ def projeler():
   <div class="ev-sol">
    <header class="ev-blok ev-acilis">
     <h1>Proje Evreni</h1>
-    <p>Kendi geliştirdiğimiz projeler ve markalar. Her birinin durumu olduğu gibi yazıyor.</p>
+    <p>Kendi projelerimiz ve markalarımız.</p>
     <ol class="ev-dizin">{dizin}</ol>
     <a class="ev-kaydir" href="#{P[0]["slug"]}">Projeleri tek tek görün<i aria-hidden="true"></i></a>
    </header>{bloklar}
@@ -104,7 +105,7 @@ def projeler():
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Proje Evreni: projelerimiz ve markalarımız | VİTRUDİO",
         f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
-        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v))
+        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=1">'))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
 def proje(p, sonra):
@@ -140,7 +141,7 @@ def proje(p, sonra):
         {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"), (p["ad"], y))]}
     bos = not p.get("tablo")
-    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos))
+    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=1">'))
 
 # ---------------------------------------------------------------- İletişim
 def iletisim():
