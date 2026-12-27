@@ -1,11 +1,11 @@
-"""Çekilen kareleri sitenin klasörlerine koyar: python paketle.py acilis|sokak|kitap|hizmet"""
+"""Çekilen kareleri sitenin klasörlerine koyar: python paketle.py acilis|vitrin|sokak|kitap|hizmet"""
 import sys, json, os, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageFilter, ImageEnhance
 from bindir import bindir
 from renk import bordo
 from ekranlar import keskin
-C = "/home/claude/is/cikti/"; R = "/home/claude/web-vitrudio-site/img/"; D = "/home/claude/is/doku/"
+C = "/home/claude/is/cikti/"; R = os.environ.get("SITE", "/home/claude/web-vitrudio-site")+"/img/"; D = "/home/claude/is/doku/"
 def kay(im, yol, q=80, en=None):
     if en and en != im.width: im = im.resize((en, round(im.height*en/im.width)), Image.LANCZOS)
     os.makedirs(os.path.dirname(yol), exist_ok=True); im.convert("RGB").save(yol, quality=q, method=6); return os.path.getsize(yol)//1024
@@ -19,6 +19,18 @@ if "acilis" in sys.argv:
         im = bordo(Image.open(f"{C}kare/{i:03d}.png")); top += kay(im, f"{R}sahne/a-{i:02d}.webp", 80); topk += kay(im, f"{R}sahne/ak-{i:02d}.webp", 76, 800)
     bordo(Image.open(C+"plaka.png")).save(C+"plaka2.png"); pl = bindir(C+"plaka2.png", [(D+"luevra-pc.png", k[3]["pc"]), (D+"luevra-tel.png", k[3]["tel"])], 2000, 1125, 0, 0)
     print("kareler", top, "KB, telefon", topk, "KB, ilk", [kay(pl, f"{R}sahne/ilk-{e}.webp", 80, e) for e in (2000, 1400, 1000)]); pl.save(C+"ilk.png")
+def tane(im, y, g=2.6):
+    """Fotoğraf tanesi: gürültü gidermenin pürüzsüzlüğünü kırar. Ekranın içine dokunmaz."""
+    import numpy as np
+    m = Image.open(y[:-4]+"-maske.png").convert("RGB"); m = 1-np.asarray(m, float).max(2)/255; r = np.random.default_rng(7).normal(0, 1, (im.height, im.width))
+    n = np.asarray(Image.fromarray((r*32+128).clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(.7)), float)-128; n = n/n.std()*g; a = np.asarray(im, float); isik = a.mean(2)/255
+    return Image.fromarray((a+(n*m*(.45+1.1*np.sqrt(isik)*(1-isik)))[..., None]+.5).clip(0, 255).astype("uint8"))
+if "vitrin" in sys.argv:
+    V = os.environ.get("VITRIN", C+"vitrin")
+    for a in ("luevra", "karolivia", "kats", "roveta", "cizhocam"):
+        for ek, enler in (("", ((1600, ""), (1000, "-o"))), ("-d", ((900, "-d"),))):
+            y = f"{V}/{a}{ek}.png"
+            if os.path.exists(y): im = tane(keskin(y), y); print(a, [f"{e}: {kay(im, f'{R}vitrin2/{a}{s_}.webp', 80, e)} KB" for e, s_ in enler])
 if "sokak" in sys.argv:
     for a in ("luevra", "karolivia", "kats", "roveta", "cizhocam"):
         for kl, ad, enler in (("pasajson", "", ((1760, ""), (1200, "-o"))), ("dikeyson", "-d", ((880, ""),))):

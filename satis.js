@@ -1,4 +1,4 @@
-// Satış sitesinin 3B sahneleri: açılıştaki döner tabla ve proje sokağı. Kütüphane yok.
+// Satış sitesinin 3B sahneleri: açılıştaki döner tabla ve proje vitrinleri. Kütüphane yok.
 // Kareler Blender'da (Cycles) çekildi, kaynağı kaynak/satis3b. Ekranlardaki siteler karede değil: gerçek ekran görüntüsü, o karedeki
 // ekran köşelerine perspektifle oturtulur. Böylece yazılar keskin kalır, yeni iş eklemek için yeniden çekim gerekmez.
 (function () {
@@ -119,48 +119,29 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) baslat(); });
   }
 
-  // Proje sokağı: beş dükkân. Geniş ekranda düğmeye basınca kamera sokakta yürür (ara kareler), telefonda parmakla yana kaydırılır.
+  // Vitrinler: beş dükkân. Geniş ekranda soldaki listeden seçilir, telefonda parmakla ya da düğmeyle yana geçilir. Tek hareket kısa bir belirme.
   function sokak(kok) {
     var sekme = q(kok, '[role="tab"]'), panel = sekme.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
-    var perde = kok.querySelector(".so-perde"), cx = perde.getContext("2d"), serit = kok.querySelector(".so-serit");
-    var N = parseInt(kok.getAttribute("data-ara"), 10), v = kok.getAttribute("data-surum"), ara = {}, simdiki = 0, yuruyor = 0, yakin = false;
-    function orta(i) { return panel[i].offsetLeft - (serit.clientWidth - panel[i].offsetWidth) / 2; }
+    var serit = kok.querySelector(".so-serit"), sayac = kok.querySelector(".so-sayac"), telefon = window.matchMedia("(max-width: 899.98px)"), simdiki = 0, bek = 0;
+    if (!sekme.length) return;
+    function yer(i) { return panel[i].offsetLeft - panel[0].offsetLeft; }
     function goster(i) {
-      sekme.forEach(function (t, n) { t.setAttribute("aria-selected", n === i ? "true" : "false"); t.tabIndex = n === i ? 0 : -1; panel[n].classList.toggle("acik", n === i); if (!dar.matches) panel[n].setAttribute("aria-hidden", n === i ? "false" : "true"); else panel[n].removeAttribute("aria-hidden"); });
-    }
-    function indir(a) { // a ile a+1 arasındaki kareler
-      if (a < 0 || a >= sekme.length - 1 || ara[a]) return ara[a];
-      ara[a] = Promise.all(Array.apply(null, Array(N)).map(function (_, k) {
-        return fetch("/img/sokak/y" + a + "-" + (k + 1) + ".webp?v=" + v).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); });
-      })).catch(function () { return null; });
-      return ara[a];
+      simdiki = i;
+      sekme.forEach(function (t, n) {
+        t.setAttribute("aria-selected", n === i ? "true" : "false"); t.tabIndex = n === i ? 0 : -1;
+        panel[n].classList.toggle("acik", n === i);
+        if (telefon.matches) panel[n].removeAttribute("aria-hidden"); else panel[n].setAttribute("aria-hidden", n === i ? "false" : "true");
+      });
+      sayac.textContent = (i + 1) + " / " + sekme.length;
     }
     function sec(i, odak) {
       i = (i + sekme.length) % sekme.length;
       if (odak) sekme[i].focus();
       if (i === simdiki) return;
-      if (dar.matches) { serit.scrollTo({ left: orta(i), behavior: az ? "auto" : "smooth" }); return; }
-      var bas = simdiki, y = i > bas ? 1 : -1, no = ++yuruyor, adim = [];
-      simdiki = i;
-      if (az || tasarruf) { goster(i); return; }
-      for (var a = bas; a !== i; a += y) adim.push(indir(y > 0 ? a : a - 1));
-      Promise.race([Promise.all(adim), new Promise(function (r) { setTimeout(r, 900); })]).then(function (g) {
-        if (no !== yuruyor) return;
-        if (!g || g.some(function (x) { return !x; })) { goster(i); return; }
-        var film = []; g.forEach(function (x) { film = film.concat(y > 0 ? x : x.slice().reverse()); });
-        perde.width = film[0].width; perde.height = film[0].height;
-        var sure = 520 + 230 * g.length, t0 = performance.now(), degisti = false;
-        kok.classList.add("yuruyor");
-        (function kare(an) {
-          if (no !== yuruyor) return;
-          var t = Math.max(0, Math.min(1, (an - t0) / sure)), f = t * (film.length - 1), k = Math.floor(f);
-          cx.globalAlpha = 1; cx.drawImage(film[k], 0, 0);
-          if (film[k + 1]) { cx.globalAlpha = f - k; cx.drawImage(film[k + 1], 0, 0); }
-          if (t > .3 && !degisti) { degisti = true; goster(i); }
-          if (t < 1) requestAnimationFrame(kare); else kok.classList.remove("yuruyor");
-        })(t0);
-        indir(i); indir(i - 1);
-      });
+      goster(i);
+      if (!telefon.matches) return;
+      serit.scrollLeft = yer(i);
+      if (!az && panel[i].animate) panel[i].animate([{ opacity: 0 }, { opacity: 1 }], 220);
     }
     sekme.forEach(function (t, i) {
       t.addEventListener("click", function () { sec(i); });
@@ -170,16 +151,18 @@
       });
     });
     q(kok, ".ok-dugme").forEach(function (b) { b.addEventListener("click", function () { sec(simdiki + (b.classList.contains("ileri") ? 1 : -1)); }); });
-    // Geniş ekranda sahneyi yana sürüklemek de komşu dükkâna götürür.
-    var bx = null;
-    serit.addEventListener("pointerdown", function (e) { if (!dar.matches && e.isPrimary) bx = e.clientX; });
-    window.addEventListener("pointerup", function (e) { if (bx === null) return; var d = e.clientX - bx; bx = null; if (Math.abs(d) > 70) { var h = simdiki + (d < 0 ? 1 : -1); if (h >= 0 && h < sekme.length) sec(h); } });
-    serit.addEventListener("dragstart", function (e) { e.preventDefault(); });
-    var bek = 0;
-    serit.addEventListener("scroll", function () { if (!dar.matches || bek) return; bek = requestAnimationFrame(function () { bek = 0; var i = Math.round(serit.scrollLeft / panel[0].offsetWidth); if (i !== simdiki && sekme[i]) { simdiki = i; goster(i); } }); }, { passive: true });
-    dar.addEventListener("change", function () { serit.scrollLeft = dar.matches ? orta(simdiki) : 0; goster(simdiki); });
+    serit.addEventListener("scroll", function () {
+      if (!telefon.matches || bek) return;
+      bek = requestAnimationFrame(function () {
+        bek = 0;
+        var adim = sekme.length > 1 ? yer(1) : 1, i = Math.max(0, Math.min(sekme.length - 1, Math.round(serit.scrollLeft / adim)));
+        if (i !== simdiki) goster(i);
+      });
+    }, { passive: true });
+    telefon.addEventListener("change", function () { var i = simdiki; goster(i); if (telefon.matches) serit.scrollLeft = yer(i); });
     kok.classList.add("hazir"); goster(0);
-    if ("IntersectionObserver" in window) { var g = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !yakin) { yakin = true; g.disconnect(); if (!dar.matches && !az && !tasarruf) indir(0); q(kok, "img").forEach(function (m) { m.loading = "eager"; }); } }, { rootMargin: "500px" }); g.observe(kok); }
+    // Bölüm yaklaşınca öbür vitrinler de iner; seçince boş kare görünmez.
+    if (!tasarruf && "IntersectionObserver" in window) { var g = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; g.disconnect(); q(kok, "img").forEach(function (m) { m.loading = "eager"; }); }, { rootMargin: "500px" }); g.observe(kok); }
   }
 
   // Eğitim kartı: ekrana girince kampüs kitabın sayfasından bir kez yükselir; sonda keskin durgun görsel kalır.
