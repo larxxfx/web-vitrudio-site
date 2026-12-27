@@ -6,7 +6,7 @@ from html import escape as k
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
 EVREN = "48"  # yalnızca evren.css ya da evren.js değişince artırın
-SURUM = "48"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
+SURUM = "49"  # stil.css, evren.css, evren.js, site.js ya da ayarlar.js değişince artırın
 _b = json.load(open(os.path.join(BURASI, "bolumler.json"), encoding="utf-8"))
 SITE, AKADEMI = _b["satis"]["adres"], _b["akademi"]["adres"]
 AKOK = os.path.join(KOK, _b["akademi"]["klasor"])
@@ -107,7 +107,7 @@ def alt(gece=True, site="satis"):
    <a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dolu" cx="17.2" cy="6.8" r="1"/></svg>
    </a>
-   <a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube">
+   <a data-yt href="https://www.youtube.com/@vitrudio.studio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg>
    </a>
   </div>
