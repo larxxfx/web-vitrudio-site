@@ -21,7 +21,7 @@ class Parcali:                                                               # p
 
 def usturlap():
     o = Parcali("ana_govde"); A, B, C = m("ana"), m("ikinci"), m("cizgi"); R = .1
-    levha(o, R, R * .4, -.004, -.0025, A); levha(o, R * .4, .0, -.004, -.0025, A); levha(o, R, R * .885, -.0028, .0042, A); 
+    o.donel([(R * q / 10, -.0025) for q in range(11)] + [(R, -.004)] + [(R * q / 10, -.004) for q in range(9, -1, -1)], A, 120); levha(o, R, R * .885, -.0028, .0042, A); 
     for i in range(72):                                                       # dış halkada derece çizgileri
         a = 2 * PI * i / 72; k = R * (.905 if i % 6 == 0 else .945); c, s = math.cos(a), math.sin(a); t = .0004 if i % 6 else .0007; o.yuz([(c * k - s * t, s * k + c * t, .00425), (c * k + s * t, s * k - c * t, .00425), (c * R * .985 + s * t, s * R * .985 - c * t, .00425), (c * R * .985 - s * t, s * R * .985 + c * t, .00425)], C)
     for r, t in ((.978, .0004), (.90, .0004)): o.donel([(R * r - t, .00425), (R * r + t, .00425)], C, 120)

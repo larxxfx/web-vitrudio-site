@@ -2,6 +2,7 @@
 .vt{position:relative;border-top:1px solid var(--hat);background:#16060A;color:var(--krem);isolation:isolate}
 .vt-sahne{position:relative;height:min(calc(100svh - 60px),900px);min-height:620px;overflow:hidden;background:radial-gradient(60% 62% at 60% 46%,#5b1a26 0,#351018 38%,#1d080d 72%,#16060A 100%)}
 .vt-sahne::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(#16060A00,#16060Ae6);pointer-events:none}
+.vt-sahne::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:46%;background:linear-gradient(90deg,#16060Ae0,#16060A8c 52%,#16060A00);pointer-events:none}
 .vt-kap{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .vt-kap canvas{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none;outline:0}
 .vt-sahne.uc .vt-kap{opacity:1}
@@ -48,7 +49,7 @@
 .vt :is(h1,h2,h3){margin-inline:0;max-width:none;color:var(--krem);text-shadow:none;text-align:left}
 .vt-tam .vt-sahne{height:calc(100svh - var(--ust));max-height:none;min-height:520px}
 .vt-tam .vt-yazi{top:clamp(24px,5vh,56px)}.vt-tam .vt-yazi h1{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1}
-.vt-arac{position:absolute;z-index:3;right:var(--kenar);top:20px;display:flex;gap:2px}
+.vt-arac{position:absolute;z-index:3;right:calc(var(--kenar) + clamp(110px,10vw,150px));top:20px;display:flex;gap:2px}
 .vt-arac button{width:48px;height:48px;padding:12px;border:0;background:none;color:var(--krem);cursor:pointer}.vt-arac svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .vt-not{position:absolute;z-index:2;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
 .vt-not::before{content:"";position:absolute;inset:15px;border-radius:50%;background:#F4E3BF;box-shadow:0 0 0 5px rgba(244,227,191,.22),0 1px 6px rgba(0,0,0,.6)}
@@ -59,6 +60,7 @@
 .vt-sahne:fullscreen{height:100vh;max-height:none}
 
 @media(max-width:760px){
+ .vt-sahne::before{display:none}
  .vt-sahne{height:auto;min-height:0;display:flex;flex-direction:column;background:radial-gradient(90% 40% at 50% 36%,#5b1a26 0,#351018 40%,#1d080d 78%,#16060A 100%)}
  .vt-kap{position:relative;inset:auto;order:2;width:100%;height:112vw;margin-top:-34px;flex:none}
  .vt-afis{left:50%;top:calc(56vw + 104px);height:92vw}
