@@ -1,0 +1,177 @@
+<!-- 27 Aralık 2026'da ana sayfadan kaldırılan bölümler, olduğu gibi. Geri almak için ilgili bölümü index.html'deki yerine koyun;
+     stilleri stil.css'te, davranışları site.js ve vitrin3b.js'te, görselleri img/vitrin ile img/v3 içinde duruyor. -->
+
+<!-- 1. Açılışın sağındaki kemerli sahne ve altındaki dönen vitrin -->
+ <figure class="acilis-gorsel">
+  <img src="img/vitrin/blender-vitrin-960.webp" srcset="img/vitrin/blender-vitrin-640.webp 640w, img/vitrin/blender-vitrin-960.webp 960w, img/vitrin/blender-vitrin-1440.webp 1440w" sizes="(min-width:1000px) 50vw, 100vw" width="1440" height="1800" alt="Bordo perde önünde, altın kemerin altında mermer bir kaide. Kaidenin üstünde açık bir dizüstü bilgisayarda VİTRUDİO Academy'nin kampüslü ana sayfası, yanında duran telefonda VİTRUDİO'nun ana sayfası." fetchpriority="high" decoding="async">
+ </figure>
+</section>
+
+<section class="hero hero-vitrin" aria-label="Örnek işlerimiz">
+ <svg class="cizgiler hareketli" viewBox="0 0 1200 760" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <circle class="cember dis" cx="600" cy="380" r="470"/>
+  <circle class="cember ic" cx="600" cy="380" r="300"/>
+  <path d="M120 0V760M1080 0V760"/>
+  <path class="isik" d="M120 0V760M1080 760V0"/>
+  <g class="yorunge"><path class="yildiz" d="M1070 380l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/></g>
+  <g class="yorunge ters"><path class="yildiz kucuk" d="M300 380l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+ </svg>
+ <!-- Açılıştaki üç boyutlu vitrin: vitrin3b.js çizer (kaynağı kaynak/vitrin3b.js). Çizemeyen tarayıcıda aynı sahnenin durgun resmi görünür.
+      Yeni iş için aşağıya bir düğme ekleyin; data-gorsel "ad" ise img/v3 içinde ad-pc.webp (1536x1024), ad-tel.webp (640x1310) ve yedek-ad.webp gerekir. -->
+ <div class="vitrin">
+  <div class="vitrin3b" tabindex="0" role="group" aria-roledescription="döndürülebilir vitrin" aria-label="İşlerimiz bir bilgisayar ve telefonda; yana kaydırın ya da sağ ve sol ok tuşlarını kullanın">
+   <noscript><img src="img/v3/yedek-luevra.webp" width="1600" height="800" alt="Bordo bir dizüstü bilgisayar ve şampanya rengi telefonda CASE DE LUEVRA sitesi"></noscript>
+  </div>
+  <p class="slayt-ad" aria-live="polite"></p>
+  <div class="in vitrin-kontrol">
+   <button class="ok-dugme geri" type="button" aria-label="Önceki iş"></button>
+   <div class="noktalar" role="group" aria-label="İş seçin">
+    <button type="button" data-ad="CASE DE LUEVRA" data-tur="E-ticaret vitrini" data-gorsel="luevra" data-tarif="bordo kadife zeminde mermer kaide üzerinde kılıflar" data-luevra>CASE DE LUEVRA</button>
+    <button type="button" data-ad="KAROLIVIA" data-tur="Zeytinyağı markası" data-gorsel="karolivia" data-tarif="zeytin dalları önünde cam şişe ve sipariş düğmesi">KAROLIVIA</button>
+    <button type="button" data-ad="KATS" data-tur="Çalışma takip uygulaması" data-gorsel="kats" data-tarif="açılış, giriş ve hedef belirleme ekranları">KATS</button>
+    <button type="button" data-ad="ROVETA" data-tur="Berber randevusu" data-gorsel="roveta" data-tarif="koyu ahşap zeminde berber koltuğu ve arama çubuğu">ROVETA</button>
+    <button type="button" data-ad="ÇİZ HOCAM" data-tur="Soru çözüm uygulaması" data-gorsel="cizhocam" data-tarif="sorunun fotoğrafını çekme ekranı">ÇİZ HOCAM</button>
+   </div>
+   <button class="ok-dugme ileri" type="button" aria-label="Sonraki iş"></button>
+  </div>
+ </div>
+</section>
+
+
+<!-- 2. Örnek işler (perdeli ekranlar) -->
+<section class="sec koyu" id="isler">
+ <div class="kadife" aria-hidden="true"><i></i><i></i></div>
+ <div class="in">
+  <div class="bolum-bas isler-bas" data-r>
+   <div><p class="kicker">Örnek işler</p>
+   <h2>Kişiye ve isteğe göre siteler.</h2></div>
+   <p class="sub sol">Her site, işin kendisine göre sıfırdan tasarlanır. Aşağıdakiler gerçek işlerimiz.</p>
+  </div>
+
+  <!-- İş sahnesi: iş değişince ekranın önündeki kadife perde kapanıp yenisiyle açılır.
+       Yeni iş için listeye bir düğme, altına aynı sırada bir .is-panel ekleyin; .is-ad sınıfı stil.css'te o işin ışık rengini verir. -->
+  <div class="is-sahne">
+   <div class="is-liste" role="tablist" aria-label="Örnek işler">
+    <button type="button" role="tab" id="is-t1" aria-controls="is-p1" data-luevra><span class="ad">CASE DE LUEVRA</span><span class="tur">E-ticaret vitrini</span></button>
+    <button type="button" role="tab" id="is-t2" aria-controls="is-p2"><span class="ad">KAROLIVIA</span><span class="tur">Tanıtım ve sipariş</span></button>
+    <button type="button" role="tab" id="is-t3" aria-controls="is-p3"><span class="ad">KATS</span><span class="tur">Web uygulaması</span></button>
+    <button type="button" role="tab" id="is-t4" aria-controls="is-p4"><span class="ad">ROVETA</span><span class="tur">Berber randevusu</span></button>
+    <button type="button" role="tab" id="is-t5" aria-controls="is-p5"><span class="ad">ÇİZ HOCAM</span><span class="tur">Eğitim uygulaması</span></button>
+   </div>
+   <div class="is-paneller">
+    <article class="is-panel is-luevra" role="tabpanel" id="is-p1" aria-labelledby="is-t1" data-luevra>
+     <div class="is-gorsel">
+      <figure class="genis"><img src="img/v3/luevra-pc.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="CASE DE LUEVRA ana sayfası, bilgisayar görünümü"></figure>
+      <figure class="dar"><img src="img/v3/luevra-tel.webp" width="640" height="1310" loading="lazy" decoding="async" alt="CASE DE LUEVRA, telefon görünümü"></figure>
+     </div>
+     <div class="is-metin">
+      <h3>CASE DE LUEVRA</h3>
+      <p class="tur">E-ticaret vitrini</p>
+      <p class="ozet">Shopier'den satış yapan premium kılıf markası. Katalog dergi gibi parmakla çevriliyor, her ürün kendi satış sayfasına açılıyor.</p>
+      <a class="pill acik" href="https://www.casedelouvre.com/magaza/" target="_blank" rel="noopener" aria-label="CASE DE LUEVRA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a>
+     </div>
+    </article>
+    <article class="is-panel is-karolivia" role="tabpanel" id="is-p2" aria-labelledby="is-t2">
+     <div class="is-gorsel">
+      <figure class="genis"><img src="img/v3/karolivia-pc.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="KAROLIVIA ana sayfası, bilgisayar görünümü"></figure>
+      <figure class="dar"><img src="img/v3/karolivia-tel.webp" width="640" height="1310" loading="lazy" decoding="async" alt="KAROLIVIA, telefon görünümü"></figure>
+     </div>
+     <div class="is-metin">
+      <h3>KAROLIVIA</h3>
+      <p class="tur">Kendi projemiz, tanıtım ve sipariş</p>
+      <p class="ozet">Mut'taki aile bahçemizin zeytinyağı markası. Ürün seçimi, üretim hikâyesi ve WhatsApp'tan sipariş tek sayfada.</p>
+      <a class="pill acik" href="https://karolivia.c9jdd5nmsm.workers.dev/" target="_blank" rel="noopener" aria-label="KAROLIVIA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a>
+     </div>
+    </article>
+    <article class="is-panel is-kats" role="tabpanel" id="is-p3" aria-labelledby="is-t3">
+     <div class="is-gorsel">
+      <figure class="genis"><img src="img/v3/kats-pc.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="KATS açılış, giriş ve hedef ekranları, bilgisayar görünümü"></figure>
+      <figure class="dar"><img src="img/v3/kats-tel.webp" width="640" height="1310" loading="lazy" decoding="async" alt="KATS, telefon görünümü"></figure>
+     </div>
+     <div class="is-metin">
+      <h3>KATS</h3>
+      <p class="tur">Kendi projemiz, web uygulaması</p>
+      <p class="ozet">Sınava hazırlananlar için çalışma takip uygulaması. Hedef, günlük çalışma süresi ve gelişim tek yerde.</p>
+      <a class="pill acik" href="https://kats-yks-all.c9jdd5nmsm.workers.dev/" target="_blank" rel="noopener" aria-label="KATS: Uygulamayı aç (yeni sekmede açılır)">Uygulamayı aç</a>
+     </div>
+    </article>
+    <article class="is-panel is-roveta" role="tabpanel" id="is-p4" aria-labelledby="is-t4">
+     <div class="is-gorsel">
+      <figure class="genis"><img src="img/v3/roveta-pc.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="ROVETA ana sayfası, bilgisayar görünümü"></figure>
+      <figure class="dar"><img src="img/v3/roveta-tel.webp" width="640" height="1310" loading="lazy" decoding="async" alt="ROVETA, telefon görünümü"></figure>
+     </div>
+     <div class="is-metin">
+      <h3>ROVETA</h3>
+      <p class="tur">Kendi projemiz, berber randevusu</p>
+      <p class="ozet">Berber randevu platformu. Müşteri hizmeti, berberi ve boş saati seçip randevusunu kendisi alıyor. Yayında, işletme başvuruları açık.</p>
+      <a class="pill acik" href="https://app.roveta.workers.dev/" target="_blank" rel="noopener" aria-label="ROVETA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a>
+     </div>
+    </article>
+    <article class="is-panel is-cizhocam" role="tabpanel" id="is-p5" aria-labelledby="is-t5">
+     <div class="is-gorsel">
+      <figure class="genis"><img src="img/v3/cizhocam-pc.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="ÇİZ HOCAM ana sayfası, bilgisayar görünümü"></figure>
+      <figure class="dar"><img src="img/v3/cizhocam-tel.webp" width="640" height="1310" loading="lazy" decoding="async" alt="ÇİZ HOCAM, telefon görünümü"></figure>
+     </div>
+     <div class="is-metin">
+      <h3>ÇİZ HOCAM</h3>
+      <p class="tur">Kendi projemiz, eğitim uygulaması</p>
+      <p class="ozet">YKS'ye hazırlananlar için soru çözüm uygulaması. Öğrenci sorunun fotoğrafını çekiyor, çözüm sorunun üstüne çizilerek sesli anlatılıyor. Şimdilik deneme sürümünde.</p>
+      <a class="pill acik" href="https://cizhocam.roveta.workers.dev/" target="_blank" rel="noopener" aria-label="ÇİZ HOCAM: Uygulamayı aç (yeni sekmede açılır)">Uygulamayı aç</a>
+     </div>
+    </article>
+   </div>
+  </div>
+  <p class="isler-son" data-r>Aklınızdaki site bunlara benzemek zorunda değil. <a class="link acik-link" data-wa href="#iletisim">Fikrinizi anlatın</a></p>
+ </div>
+</section>
+
+
+<!-- 3. "Eğitim alın" kartı (dört kapaklı) -->
+
+<section class="sec egitim" id="egitim">
+ <a class="in eg-kart" href="https://academy.vitrudio.com/" data-r>
+  <span class="eg-yazi"><b>Eğitim <em>alın.</em></b>
+   <span>12 rehber, 6 yazı ve 17 araç notu. Hepsi ücretsiz, üyelik istemez.</span>
+   <em class="eg-git">Academy'yi açın</em></span>
+  <span class="eg-kapaklar" aria-hidden="true"><span class="eg-kapak k0"><img src="/img/egitim/rehber.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>Rehberler</b><i>12 rehber</i></span><span class="eg-kapak k1"><img src="/img/egitim/dergi.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>Dergi</b><i>6 yazı</i></span><span class="eg-kapak k2"><img src="/img/egitim/arac.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>Araç Kutusu</b><i>17 araç</i></span><span class="eg-kapak k9"><img src="/img/egitim/muze.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>3B Galeri</b><i>7 salon</i></span></span>
+ </a>
+</section>
+
+<!-- 4. Hizmetler sayfasının gövdesi -->
+<main id="ana" class="ev">
+ <div class="in ev-giris ev-iki"><h1>Hizmetler</h1><p>Dört iş yapıyoruz. Her birinin yanında kendi geliştirdiğimiz gerçek bir proje duruyor.</p></div>
+ <nav class="in hz-dizin" aria-label="Hizmetler"><ul class="ev-satirlar"><li><a href="#web-tasarim"><b>Web tasarım</b><span>İşletmenizi tek adreste anlatan, telefonda hızlı açılan site.</span></a></li><li><a href="#e-ticaret"><b>E-ticaret çözümleri</b><span>Shopier ve Instagram satıcıları için markanıza yakışan bir vitrin.</span></a></li><li><a href="#ozel-yazilim"><b>Özel yazılım geliştirme</b><span>Hazır programın yetmediği yerde, sizin işinize göre yazılan uygulama.</span></a></li><li><a href="#yapay-zeka"><b>Yapay zekâ ve otomasyon</b><span>Tekrarlayan işi yazılım yapar, son karar sizde kalır.</span></a></li></ul></nav>
+ <section class="hz" id="web-tasarim"><div class="in">
+  <div class="hz-yazi"><h2>Web tasarım</h2><p class="hz-on">Müşteri menünüzü ya da hizmet listenizi, çalışma saatlerinizi ve yerinizi ilk bakışta bulur, tek dokunuşla size yazar. Her site işletmenize göre sıfırdan tasarlanır.</p>
+   <ul class="ev-liste"><li>Hizmet ya da menü listesi, fiyatlarla</li><li>Çalışma saatleri, harita konumu ve fotoğraf galerisi</li><li>WhatsApp, arama ve Instagram düğmeleri</li><li>Alan adını bağlama ve yayına alma</li></ul>
+   <dl class="hz-fiyat"><div><dt>Vitrin paketi</dt><dd>4.900 TL<span>7 gün</span></dd></div><div><dt>Marka paketi</dt><dd>18.900 TL<span>3–4 hafta</span></dd></div></dl>
+   <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: Web tasarım">Projenizi Başlatın</a><a class="link" href="/#paketler">Paketin içindekiler</a></div></div>
+  <figure class="hz-ornek"><a href="/projects/karolivia"><img src="/img/v3/karolivia-pc.webp" width="1536" height="1024" alt="KAROLIVIA ekranı" loading="lazy" decoding="async" srcset="/img/v3/karolivia-pc-k.webp 800w, /img/v3/karolivia-pc.webp 1536w" sizes="(max-width:900px) 92vw, 640px"></a><figcaption><b>KAROLIVIA:</b> Zeytinyağı markamızın tanıtım ve sipariş sayfası. <a class="hz-alt" href="/projects/karolivia">Projeyi inceleyin</a></figcaption></figure>
+ </div></section>
+ <section class="hz" id="e-ticaret"><div class="in">
+  <div class="hz-yazi"><h2>E-ticaret çözümleri</h2><p class="hz-on">Ürünleriniz koleksiyon sayfalarında düzenli durur, müşteri beğendiği ürünün satış sayfasına geçer. Ödeme ve kargo kullandığınız satış sitesinde kalır; ayrı bir ödeme sistemi kurmanız gerekmez.</p>
+   <ul class="ev-liste"><li>100 ürüne kadar koleksiyon sayfaları</li><li>Her ürün Shopier ya da Instagram sayfasına bağlanır</li><li>Kargo duyurusu ve sipariş adımları</li><li>Ödeme, teslimat, iade ve KVKK sayfaları (metinler işletmeden)</li></ul>
+   <dl class="hz-fiyat"><div><dt>Katalog paketi</dt><dd>9.900 TL<span>14 gün</span></dd></div><div><dt>Marka paketi</dt><dd>18.900 TL<span>3–4 hafta</span></dd></div></dl>
+   <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: E-ticaret çözümleri">Projenizi Başlatın</a><a class="link" href="/#paketler">Paketin içindekiler</a></div></div>
+  <figure class="hz-ornek"><a href="/projects/luevra"><img src="/img/v3/luevra-pc.webp" width="1536" height="1024" alt="CASE DE LUEVRA ekranı" loading="lazy" decoding="async" srcset="/img/v3/luevra-pc-k.webp 800w, /img/v3/luevra-pc.webp 1536w" sizes="(max-width:900px) 92vw, 640px"></a><figcaption><b>CASE DE LUEVRA:</b> Shopier&#x27;den satış yapan kılıf markası. <a class="hz-alt" href="/projects/luevra">Projeyi inceleyin</a></figcaption></figure>
+ </div></section>
+ <section class="hz" id="ozel-yazilim"><div class="in">
+  <div class="hz-yazi"><h2>Özel yazılım geliştirme</h2><p class="hz-on">Randevu, takip ya da yönetim ekranı: önce işinizin nasıl yürüdüğünü konuşur, sonra yalnızca ihtiyaç duyduğunuz ekranları kurarız. Telefonda ve bilgisayarda tarayıcıdan açılır, mağazadan indirmek gerekmez.</p>
+   <ul class="ev-liste"><li>Randevu ve rezervasyon ekranları</li><li>Müşteri, sipariş ya da çalışma takibi</li><li>Yetkiye göre açılan yönetim paneli</li><li>Kapsam, tarih ve fiyat işe başlamadan yazılı</li></ul>
+   <dl class="hz-fiyat"><div><dt>Fiyat</dt><dd>İşin kapsamına göre yazılı teklif</dd></div><div><dt>İlk görüşme</dt><dd>15 dakika, ücretsiz</dd></div></dl>
+   <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: Özel yazılım geliştirme">Projenizi Başlatın</a></div></div>
+  <figure class="hz-ornek"><a href="/projects/roveta"><img src="/img/v3/roveta-pc.webp" width="1536" height="1024" alt="ROVETA ekranı" loading="lazy" decoding="async" srcset="/img/v3/roveta-pc-k.webp 800w, /img/v3/roveta-pc.webp 1536w" sizes="(max-width:900px) 92vw, 640px"></a><figcaption><b>ROVETA:</b> Müşterinin randevusunu kendisi aldığı berber platformumuz. <a class="hz-alt" href="/projects/roveta">Projeyi inceleyin</a></figcaption></figure>
+ </div></section>
+ <section class="hz" id="yapay-zeka"><div class="in">
+  <div class="hz-yazi"><h2>Yapay zekâ ve otomasyon</h2><p class="hz-on">Yapay zekâyı bir gösteri olarak değil, belli bir işi hafifletmek için bağlarız. Modelin cevabını kod denetler, önemli adımlar sizin onayınızı bekler.</p>
+   <ul class="ev-liste"><li>Uygulamanıza bağlanan yapay zekâ özellikleri</li><li>Tekrarlayan işler için otomatik adımlar</li><li>Onay bekleyen işleri toplayan tek ekran</li><li>Neyi yapabildiği ve nerede yanıldığı ölçülmüş olarak</li></ul>
+   <dl class="hz-fiyat"><div><dt>Fiyat</dt><dd>İşin kapsamına göre yazılı teklif</dd></div><div><dt>İlk görüşme</dt><dd>15 dakika, ücretsiz</dd></div></dl>
+   <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: Yapay zekâ ve otomasyon">Projenizi Başlatın</a></div></div>
+  <figure class="hz-ornek"><a href="/projects/cizhocam"><img src="/img/v3/cizhocam-pc.webp" width="1536" height="1024" alt="ÇİZ HOCAM ekranı" loading="lazy" decoding="async" srcset="/img/v3/cizhocam-pc-k.webp 800w, /img/v3/cizhocam-pc.webp 1536w" sizes="(max-width:900px) 92vw, 640px"></a><figcaption><b>ÇİZ HOCAM:</b> Sorunun üstüne çizerek anlatan eğitim uygulamamız. <a class="hz-alt" href="/projects/cizhocam">Projeyi inceleyin</a></figcaption></figure>
+ </div></section>
+ <section class="in hz-kucuk"><h2>Daha küçük işler de var.</h2>
+  <p>Marka kimliği, kısa video, düğün ve davet sitesi, sürpriz sayfa ve kişisel panel için küçük paketlere bakın.</p>
+  <a class="link" href="/#kucuk-paketler">Küçük paketleri görün</a></section>
+ <section class="hz-son"><div class="in center"><h2>Aklınızdakini birkaç cümleyle yazın.</h2><p>Kapsamı, fiyatı ve tarihi 15 dakikalık ücretsiz görüşmede netleştirelim.</p>
+  <div class="cta"><a class="pill acik" href="/contact">Projenizi Başlatın</a><a class="link acik-link" data-wa href="/#iletisim">WhatsApp'tan yazın</a></div></div></section>
+</main>

@@ -5,58 +5,65 @@ from html import escape as k
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
+SATIS_CSS = '\n<link rel="stylesheet" href="/satis.css?v=1">'  # 3B sahnelerin görünümü; değişince sayıyı uret.py ve index.html ile birlikte artırın
+
 def paketler():
     ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
     return {a: (f, t) for a, f, t in re.findall(r'class="pack[^>]*data-ad="([^"]+)" data-fiyat="([^"]+)".*?<dt>Teslim</dt><dd>([^<]+)</dd>', ana, re.S)}
 
 HIZMETLER = [
-    {"id": "web-tasarim", "ad": "Web tasarım", "ozet": "İşletmenizi tek adreste anlatan, telefonda hızlı açılan site.",
+    {"id": "web-tasarim", "soz": "Dükkânınız internette de açık.", "kisa": "Menü, saatler, konum ve WhatsApp düğmesi tek sayfada.", "gorsel": ("acik", "Tezgâhta AÇIK yazan bordo bir tabela, arkasında KAROLIVIA sitesi açık bir dizüstü bilgisayar"),
+     "ad": "Web tasarım", "ozet": "İşletmenizi tek adreste anlatan, telefonda hızlı açılan site.",
      "yazi": "Müşteri menünüzü ya da hizmet listenizi, çalışma saatlerinizi ve yerinizi ilk bakışta bulur, tek dokunuşla size yazar. Her site işletmenize göre sıfırdan tasarlanır.",
      "liste": ["Hizmet ya da menü listesi, fiyatlarla", "Çalışma saatleri, harita konumu ve fotoğraf galerisi", "WhatsApp, arama ve Instagram düğmeleri", "Alan adını bağlama ve yayına alma"],
      "paket": ["Vitrin", "Marka"], "ornek": ("karolivia", "KAROLIVIA", "Zeytinyağı markamızın tanıtım ve sipariş sayfası")},
-    {"id": "e-ticaret", "ad": "E-ticaret çözümleri", "ozet": "Shopier ve Instagram satıcıları için markanıza yakışan bir vitrin.",
+    {"id": "e-ticaret", "soz": "Ürünleriniz tek vitrinde.", "kisa": "Müşteri beğenir, Shopier ya da Instagram sayfanızdan alır.", "gorsel": ("paket", "Tezgâhta üst üste kargo kutuları, yanında CASE DE LUEVRA sitesi açık bir telefon"),
+     "ad": "E-ticaret çözümleri", "ozet": "Shopier ve Instagram satıcıları için markanıza yakışan bir vitrin.",
      "yazi": "Ürünleriniz koleksiyon sayfalarında düzenli durur, müşteri beğendiği ürünün satış sayfasına geçer. Ödeme ve kargo kullandığınız satış sitesinde kalır; ayrı bir ödeme sistemi kurmanız gerekmez.",
      "liste": ["100 ürüne kadar koleksiyon sayfaları", "Her ürün Shopier ya da Instagram sayfasına bağlanır", "Kargo duyurusu ve sipariş adımları", "Ödeme, teslimat, iade ve KVKK sayfaları (metinler işletmeden)"],
      "paket": ["Katalog", "Marka"], "ornek": ("luevra", "CASE DE LUEVRA", "Shopier'den satış yapan kılıf markası")},
-    {"id": "ozel-yazilim", "ad": "Özel yazılım geliştirme", "ozet": "Hazır programın yetmediği yerde, sizin işinize göre yazılan uygulama.",
+    {"id": "ozel-yazilim", "soz": "Randevu defteriniz telefonda.", "kisa": "Randevu, sipariş ya da takip: sizin işinize göre yazılır.", "gorsel": ("defter", "Açık bir randevu defteri ve kalem, yanında ROVETA randevu uygulaması açık bir telefon"),
+     "ad": "Özel yazılım geliştirme", "ozet": "Hazır programın yetmediği yerde, sizin işinize göre yazılan uygulama.",
      "yazi": "Randevu, takip ya da yönetim ekranı: önce işinizin nasıl yürüdüğünü konuşur, sonra yalnızca ihtiyaç duyduğunuz ekranları kurarız. Telefonda ve bilgisayarda tarayıcıdan açılır, mağazadan indirmek gerekmez.",
      "liste": ["Randevu ve rezervasyon ekranları", "Müşteri, sipariş ya da çalışma takibi", "Yetkiye göre açılan yönetim paneli", "Kapsam, tarih ve fiyat işe başlamadan yazılı"],
      "ornek": ("roveta", "ROVETA", "Müşterinin randevusunu kendisi aldığı berber platformumuz")},
-    {"id": "yapay-zeka", "ad": "Yapay zekâ ve otomasyon", "ozet": "Tekrarlayan işi yazılım yapar, son karar sizde kalır.",
+    {"id": "yapay-zeka", "soz": "Tekrarlayan işi o yapsın, siz onaylayın.", "kisa": "Son karar her zaman sizde.", "gorsel": ("onay", "Klipsli bir altlıkta tamamlanmış iş listesi, üstünde ONAYLANDI damgası, yanında tahta kaşe"),
+     "ad": "Yapay zekâ ve otomasyon", "ozet": "Tekrarlayan işi yazılım yapar, son karar sizde kalır.",
      "yazi": "Yapay zekâyı bir gösteri olarak değil, belli bir işi hafifletmek için bağlarız. Modelin cevabını kod denetler, önemli adımlar sizin onayınızı bekler.",
      "liste": ["Uygulamanıza bağlanan yapay zekâ özellikleri", "Tekrarlayan işler için otomatik adımlar", "Onay bekleyen işleri toplayan tek ekran", "Neyi yapabildiği ve nerede yanıldığı ölçülmüş olarak"],
      "ornek": ("cizhocam", "ÇİZ HOCAM", "Sorunun üstüne çizerek anlatan eğitim uygulamamız"), "ek": ("/experiments/291-soru", "291 soruluk denememizin sonuçları")},
 ]
 
 def fiyat(h, P):
-    if not h.get("paket"):
-        return '<dl class="hz-fiyat"><div><dt>Fiyat</dt><dd>İşin kapsamına göre yazılı teklif</dd></div><div><dt>İlk görüşme</dt><dd>15 dakika, ücretsiz</dd></div></dl>'
-    return '<dl class="hz-fiyat">' + "".join(f"<div><dt>{k(a)} paketi</dt><dd>{k(P[a][0])}<span>{k(P[a][1])}</span></dd></div>" for a in h["paket"]) + "</dl>"
+    """Görünen satır: ilk paketin fiyatı ve süresi. Öteki paket ve kapsam açılır bölümde."""
+    if not h.get("paket"): return '<p class="hz3-fiyat">Fiyat işin kapsamına göre<span>Yazılı teklif, ilk görüşme ücretsiz</span></p>'
+    a = h["paket"][0]; return f'<p class="hz3-fiyat">{k(P[a][0])}<span>{k(a)} paketi, {k(P[a][1])}</span></p>'
+
+def ayrinti(h, P):
+    ek = "".join(f"<li>{k(a)} paketi: {k(P[a][0])}, {k(P[a][1])}</li>" for a in h.get("paket", [])[1:])
+    s, ad, tarif = h["ornek"]
+    return f'''<details class="hz3-ic"><summary>Neler var?</summary><ul>{"".join(f"<li>{k(x)}</li>" for x in h["liste"])}{ek}</ul>
+    <p>Gerçek örnek: <a class="hz-alt" href="/projects/{s}">{k(ad)}</a></p></details>'''
 
 def uret():
     P = paketler()
-    dizin = "".join(f'<li><a href="#{h["id"]}"><b>{k(h["ad"])}</b><span>{k(h["ozet"])}</span></a></li>' for h in HIZMETLER)
     blok = ""
-    for h in HIZMETLER:
-        s, ad, tarif = h["ornek"]
-        g = U.resim(f"/img/v3/{s}-pc.webp", 1536, 1024, f"{ad} ekranı", boy="(max-width:900px) 92vw, 640px")
-        ek = f'<p class="ev-not"><a class="hz-alt" href="{h["ek"][0]}">{k(h["ek"][1])}</a></p>' if h.get("ek") and U.var(h["ek"][0]) else ""
-        paket = '<a class="link" href="/#paketler">Paketin içindekiler</a>' if h.get("paket") else ""
+    for i, h in enumerate(HIZMETLER):
+        g, alt = h["gorsel"]
         blok += f'''
- <section class="hz" id="{h["id"]}"><div class="in">
-  <div class="hz-yazi"><h2>{k(h["ad"])}</h2><p class="hz-on">{k(h["yazi"])}</p>
-   <ul class="ev-liste">{"".join(f"<li>{k(x)}</li>" for x in h["liste"])}</ul>
+ <section class="hz3" id="{h["id"]}">
+  <figure><img src="/img/hizmet/{g}.webp" srcset="/img/hizmet/{g}-k.webp 720w, /img/hizmet/{g}.webp 1280w" sizes="(max-width:899px) 100vw, 60vw" width="1280" height="960" alt="{k(alt)}" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} decoding="async"></figure>
+  <div class="hz3-yazi"><h2><span>{k(h["ad"])}</span>{k(h["soz"])}</h2><p>{k(h["kisa"])}</p>
    {fiyat(h, P)}
-   <div class="hz-dugme"><a class="pill" href="/contact" aria-label="Projenizi Başlatın: {k(h["ad"])}">Projenizi Başlatın</a>{paket}</div>{ek}</div>
-  <figure class="hz-ornek"><a href="/projects/{s}">{g}</a><figcaption><b>{k(ad)}:</b> {k(tarif)}. <a class="hz-alt" href="/projects/{s}">Projeyi inceleyin</a></figcaption></figure>
- </div></section>'''
+   <a class="pill" href="/contact" aria-label="Projenizi Başlatın: {k(h["ad"])}">Projenizi Başlatın</a>
+   {ayrinti(h, P)}</div>
+ </section>'''
     govde = f'''<main id="ana" class="ev">
- <div class="in ev-giris ev-iki"><h1>Hizmetler</h1><p>Dört iş yapıyoruz. Her birinin yanında kendi geliştirdiğimiz gerçek bir proje duruyor.</p></div>
- <nav class="in hz-dizin" aria-label="Hizmetler"><ul class="ev-satirlar">{dizin}</ul></nav>{blok}
+ <div class="in hz3-giris"><h1>Hizmetler</h1><p>İşletmenizin internette ihtiyacı olan dört iş.</p></div>{blok}
  <section class="in hz-kucuk"><h2>Daha küçük işler de var.</h2>
-  <p>Marka kimliği, kısa video, düğün ve davet sitesi, sürpriz sayfa ve kişisel panel için küçük paketlere bakın.</p>
   <a class="link" href="/#kucuk-paketler">Küçük paketleri görün</a></section>
- <section class="hz-son"><div class="in center"><h2>Aklınızdakini birkaç cümleyle yazın.</h2><p>Kapsamı, fiyatı ve tarihi 15 dakikalık ücretsiz görüşmede netleştirelim.</p>
+ <section class="nt"><picture><source media="(max-width:899.98px)" srcset="/img/hizmet/not-d.webp" width="900" height="900"><img src="/img/hizmet/not-1200.webp" srcset="/img/hizmet/not-1200.webp 1200w, /img/hizmet/not-2000.webp 2000w" sizes="100vw" width="2000" height="900" loading="lazy" decoding="async" alt="Tezgâhta bir not defteri. El yazısıyla: Merhaba, küçük bir kafem var. Menü, fotoğraflar ve yol tarifi olan bir site istiyorum."></picture>
+  <div class="nt-yazi"><h2>Aklınızdakini birkaç cümleyle yazın.</h2><p>15 dakika konuşalım, ücretsiz.</p>
   <div class="cta"><a class="pill acik" href="/contact">Projenizi Başlatın</a><a class="link acik-link" data-wa href="/#iletisim">WhatsApp'tan yazın</a></div></div></section>
 </main>'''
     y = "/hizmetler"
@@ -66,4 +73,4 @@ def uret():
         U.kirinti(("Ana sayfa", "/"), ("Hizmetler", y))]}
     U.yaz(y, sayfa(y, "Web tasarım, e-ticaret, özel yazılım ve yapay zekâ hizmetleri | VİTRUDİO",
         f"İşletmeler için web sitesi, e-ticaret vitrini, özel yazılım ve yapay zekâ otomasyonu. Web siteleri {P['Vitrin'][0]}'den başlar, her hizmetin gerçek bir örneği var.",
-        govde, "hizmetler", "/img/paylasim.jpg", "VİTRUDİO logosu", sinif="kagit", veri=v, gece=False))
+        govde, "hizmetler", "/img/paylasim.jpg", "VİTRUDİO logosu", sinif="kagit", veri=v, gece=False, ek_bas=SATIS_CSS))
