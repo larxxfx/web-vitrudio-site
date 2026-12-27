@@ -274,7 +274,7 @@ def raf(BL, L, H):
     y, r = [i for i in D if i["bolge"] == "yazi"], [i for i in D if i["bolge"] == "rehber"]
     cilt = "".join(f'<a class="rf-k {s}" href="{i["yol"]}" data-kapak="{c}" data-tur="{TEKIL[i["bolge"]]}" data-oz="{k(tek(i["ozet"]))}"><span>{k(i["ad"].split(": ")[0])}</span></a>' for (s, c), i in [*zip([(d, "bordo") for d in ODA_DERGI], y), *zip(ODA_REHBER, r)])
     A = V.oku("araclar"); tur = [(i, ad) for i, ad in A["kategoriler"].items() if any(a["kategori"] == i for a in A["araclar"])][:8]
-    cek = "".join(f'<a class="rf-c c{n}" href="/toolbox?kategori={i}" data-araclar="{k(__import__("json").dumps([[a["id"], a["ad"]] for a in A["araclar"] if a["kategori"] == i][:4], ensure_ascii=False))}" aria-label="AI araçları: {k(ad)}"><span>{k(ad)}</span></a>' for n, (i, ad) in enumerate(tur))
+    cek = "".join(f'<a class="rf-c c{n}" href="/toolbox?kategori={i}" data-araclar="{k(__import__("json").dumps([[a["slug"], a["ad"]] for a in A["araclar"] if a["kategori"] == i][:4], ensure_ascii=False))}" aria-label="AI araçları: {k(ad)}"><span>{k(ad)}</span></a>' for n, (i, ad) in enumerate(tur))
     eski = arsiv(BL, L, H); ic = eski[eski.index('   <div class="ar-suz">'):eski.index("</header>")]; liste = eski[eski.index("  <ul class=\"ar-liste\">"):eski.index(" </section>")]
     import re
     liste = re.sub(r"<figure>.*?</figure>", "", liste, flags=re.S); liste = re.sub(r'<p class="ar-ozet">.*?</p><p class="ar-meta">.*?</p>', "", liste, flags=re.S)
