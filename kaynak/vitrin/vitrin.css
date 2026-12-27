@@ -88,7 +88,7 @@
  .vt-tam .vt-sahne{height:calc(100svh - var(--ust));min-height:560px}.vt-tam .vt-kap{height:auto;flex:1 1 0;min-height:0;margin-top:-20px}
  .vt-tam .vt-yazi h1{order:0;padding:18px 110px 0 var(--kenar);font-size:1.7rem}.vt-tam .vt-bilgi{padding-bottom:12px}.vt-tam .vt-bilgi h3{font-size:1.4rem}.vt-tam .vt-bilgi p{font-size:1.04rem;margin-top:4px}.vt-tam .vt-dug{margin-top:4px}.vt-tam .vt-dene{margin-top:4px}.vt-arac{top:6px;right:8px}.vt-arac button{min-width:44px;font-size:0;gap:0}
  .vt-et{max-width:6.6rem;font-size:1rem}.vt-et b{white-space:normal}.vt-et small{font-size:.92rem}.vt-dug .vt-b{flex:1 1 auto;justify-content:center}
- .vt-tam .vt-raf img{width:52px}.vt-tam .vt-raf button{width:78px;font-size:.92rem}
+ .vt-tam .vt-raf img{width:52px}.vt-tam .vt-raf button{width:20%;min-width:0;font-size:.88rem}.vt-tam .vt-raf li{flex:1 1 0}.vt-tam .vt-raf button{width:100%}
  .vt-muze{height:86vw}.vt-muze::after{background:linear-gradient(#16060A,#16060A00 30%,#16060A00 45%,#16060Ae6)}
 }
 @media(prefers-reduced-motion:reduce){.vt *,.vt-tam *{transition:none!important}}
