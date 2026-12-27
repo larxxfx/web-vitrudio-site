@@ -73,7 +73,7 @@
     return {
       koy: function (p) {
         var x = 0, z = 0, L = .62, uc = 0, A = function (v) { var u = kis(p * (1 + L) - L * (1 - v), 0, 1); return PI * u * u * (3 - 2 * u); }, on = function (a) { return .52 * Math.pow(Math.max(0, Math.sin(a)), .8); }, ar = function (a) { return .30 * Math.max(0, Math.sin(a)); };
-        for (var j = 0; j < N; j++) { var a = A((j + .5) / N), b0 = A(j / N), b1 = A((j + 1) / N), q = Q[j], sn = Math.sin(a); q[0].style.transform = "translate3d(" + x.toFixed(2) + "px,0," + (z + .4).toFixed(2) + "px) rotateY(" + (-a).toFixed(4) + "rad)"; q[1].style.opacity = on(b0).toFixed(3); q[2].style.opacity = on(b1).toFixed(3); q[3].style.opacity = ar(b0).toFixed(3); q[4].style.opacity = ar(b1).toFixed(3); x += Math.cos(a) * sw; z += sn * sw; uc = Math.max(uc, z); }
+        for (var j = 0; j < N; j++) { var a = A((j + .5) / N); a = a < .02 ? 0 : a > PI - .02 ? PI : a; var b0 = A(j / N), b1 = A((j + 1) / N), q = Q[j], sn = Math.sin(a); q[0].style.transform = "translate3d(" + x.toFixed(2) + "px,0," + (z + .4).toFixed(2) + "px) rotateY(" + (-a).toFixed(4) + "rad)"; q[1].style.opacity = on(b0).toFixed(3); q[2].style.opacity = on(b1).toFixed(3); q[3].style.opacity = ar(b0).toFixed(3); q[4].style.opacity = ar(b1).toFixed(3); x += Math.cos(a) * sw; z += sn * sw; uc = Math.max(uc, z); }
         var yuk = kis(uc / B.pw, 0, 1); gs.style.opacity = yuk * .9; gs.style.setProperty("--k", kis(x / B.pw, 0, 1).toFixed(3)); gl.style.opacity = x < 0 ? yuk * .9 : 0; gl.style.setProperty("--k", kis(-x / B.pw, 0, 1).toFixed(3));
       }, sil: function () { k.remove(); gs.remove(); gl.remove(); }
     };
