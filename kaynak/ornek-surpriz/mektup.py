@@ -4,7 +4,7 @@ W, H, KB = 2.60, 1.78, 1.12   # zarf eni, boyu, kapak boyu
 DON, AC = 72, 44
 def kur(boy, spp):
     s, G = sahne(boy, boy, spp, 1.0, 230); kok = G['kok']
-    zk = kagit_malzeme('zarf', (.86, .745, .585), .46); mk = kagit_malzeme('mektup', (.91, .82, .67), .36); mu = mum_malzeme(); pr = pirinc()
+    zk = kagit_malzeme('zarf', (.70, .575, .415), .46); mk = kagit_malzeme('mektup', (.91, .82, .67), .36); mu = mum_malzeme(renk=(.066, .0033, .0105)); pr = pirinc()
     ast = mat('astar', (.085, .0045, .014), .55, Specular_IOR_Level=.35); desen(ast)
     murek = mat('murek', (.060, .004, .012), .42)
     # ayak

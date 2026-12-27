@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sürpriz sayfa · Örnek | VİTRUDİO</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: dört farklı hediyeden birini seçip açtığınız kişiye özel sürpriz sayfa.">
-<meta name="theme-color" content="#14050a">
+<meta name="description" content="VİTRUDİO küçük paketleri için örnek sayfa: üç hediyeden birini seçip parmakla çevirdiğiniz ve açtığınız kişiye özel sürpriz sayfa. İsimler ve metinler uydurmadır.">
+<meta name="theme-color" content="#110306">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ornek.css?v=31">
-<link rel="stylesheet" href="surpriz.css?v=32">
-<script src="surpriz.js?v=30" defer></script>
+<link rel="stylesheet" href="surpriz.css?v=42">
+<link rel="preload" href="../img/ornek/surpriz/kutu-kapali.webp" as="image" type="image/webp" fetchpriority="high">
+<script src="kare.js?v=1" defer></script>
+<script src="surpriz.js?v=43" defer></script>
 </head>
 <body class="s-sayfa">
 <div class="serit"><p><a class="serit-marka" href="../index.html"><img src="../img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a><b>Örnek sayfa</b></p><nav><a href="../index.html#kucuk-paketler">Siteye dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20S%C3%BCrpriz%20sayfa%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
@@ -21,78 +23,31 @@
  <canvas class="s-konfeti" id="konfeti" aria-hidden="true"></canvas>
  <header class="s-bas">
   <p class="ust">Bugün senin günün</p>
-  <h1>Ece, iyi ki doğdun!</h1>
+  <h1>Ece, <span>iyi ki doğdun!</span></h1>
   <p class="s-alt" id="s-alt">Kutuyu parmağınla çevir, açmak için dokun.</p>
  </header>
 
- <div class="hediye-sec" role="tablist" aria-label="Hediyeyi seçin">
-  <button type="button" role="tab" aria-selected="true" data-sec="kutu"><i class="hs hs-kutu" aria-hidden="true"></i><span>Kadife kutu</span></button>
-  <button type="button" role="tab" aria-selected="false" data-sec="mektup"><i class="hs hs-mektup" aria-hidden="true"></i><span>Mühürlü mektup</span></button>
-  <button type="button" role="tab" aria-selected="false" data-sec="cicek"><i class="hs hs-cicek" aria-hidden="true"></i><span>Çiçek buketi</span></button>
-  <button type="button" role="tab" aria-selected="false" data-sec="ani"><i class="hs hs-ani" aria-hidden="true"></i><span>Anı kutusu</span></button>
+ <div class="s-kare" id="kare">
+  <img class="s-durgun" id="durgun" src="../img/ornek/surpriz/kutu-kapali.webp" width="1440" height="1440" alt="Şampanya rengi saten kurdeleyle bağlanmış, şarap rengi kadife hediye kutusu" draggable="false">
+  <canvas class="s-tuval" id="tuval" aria-hidden="true"></canvas>
+  <button class="s-tut" id="tut" type="button" aria-expanded="false" aria-controls="s-kart"><span class="gizli" id="tut-ad">Kadife kutuyu aç. Ok tuşlarıyla çevrilir.</span></button>
+  <div class="s-anilar" id="anilar" hidden>
+   <button class="ani a3" type="button" aria-label="Eski sokaklar fotoğrafına yakından bak" aria-expanded="false"><span class="polaroid"><img src="img/ani-3.webp" width="440" height="440" loading="lazy" alt="Begonvilli taş bir sokak"><span>Eski sokaklar</span></span></button>
+   <button class="ani a1" type="button" aria-label="Dağ evi, kış fotoğrafına yakından bak" aria-expanded="false"><span class="polaroid"><img src="img/ani-1.webp" width="440" height="440" loading="lazy" alt="Bulutların üstünde pembe ışıkta karlı dağlar"><span>Dağ evi, kış</span></span></button>
+   <button class="ani a4" type="button" aria-label="Deniz kenarı fotoğrafına yakından bak" aria-expanded="false"><span class="polaroid"><img src="img/ani-4.webp" width="440" height="440" loading="lazy" alt="Gün batımında denizde bir yelkenli"><span>Deniz kenarı</span></span></button>
+   <button class="ani a2" type="button" aria-label="İlk yolculuk fotoğrafına yakından bak" aria-expanded="false"><span class="polaroid"><img src="img/ani-2.webp" width="440" height="440" loading="lazy" alt="Gün batımında servili bir tepe yolu"><span>İlk yolculuk</span></span></button>
+  </div>
+  <p class="s-yuk" id="yuk" role="status"></p>
  </div>
 
- <div class="hediye-alan">
-  <div class="s-isik" aria-hidden="true"></div>
-
-  <section class="hediye h-kutu aktif" data-ad="kutu" aria-label="Kadife kutu">
-   <div class="kutu-alan">
-    <button class="kutu ac-hedef" id="kutu" type="button" aria-expanded="false" aria-controls="s-kart">
-     <span class="gizli">Kadife kutuyu aç</span>
-     <span class="kutu-3b" aria-hidden="true">
-      <span class="yuz on"></span>
-      <span class="yuz arka"></span>
-      <span class="yuz sol"></span>
-      <span class="yuz sag"></span>
-      <span class="yuz alt"></span>
-      <span class="kapak">
-       <span class="kp ust-yuz"></span>
-       <span class="kp k-on"></span>
-       <span class="kp k-arka"></span>
-       <span class="kp k-sol"></span>
-       <span class="kp k-sag"></span>
-       <span class="fiyonk"><i></i><i></i><em></em><em></em><b></b></span>
-      </span>
-     </span>
-    </button>
-    <div class="golge" aria-hidden="true"></div>
-   </div>
-  </section>
-
-  <section class="hediye h-mektup" data-ad="mektup" aria-label="Mühürlü mektup">
-   <button class="m-zarf ac-hedef" type="button" aria-expanded="false" aria-controls="s-kart">
-    <span class="gizli">Mühürlü mektubu aç</span>
-    <span class="m-arka" aria-hidden="true"></span>
-    <span class="m-kagit" aria-hidden="true"><em>Sevgili Ece,</em><i></i><i></i><i></i><i></i></span>
-    <span class="m-on" aria-hidden="true"></span>
-    <span class="m-kapak" aria-hidden="true"></span>
-    <span class="m-muhur" aria-hidden="true"><span class="yarim sol">V</span><span class="yarim sag">V</span></span>
-   </button>
-  </section>
-
-  <section class="hediye h-cicek" data-ad="cicek" aria-label="Çiçek buketi">
-   <button class="cicek ac-hedef" type="button" aria-expanded="false" aria-controls="s-kart">
-    <span class="gizli">Çiçek buketini aç</span>
-    <img class="c-foto" src="../img/v5/mini-buket.webp" width="533" height="459" alt="Bordo kâğıda sarılı gül ve zambak buketi">
-    <span class="c-sargi sol" aria-hidden="true"></span>
-    <span class="c-sargi sag" aria-hidden="true"></span>
-    <span class="c-kurdele" aria-hidden="true"><i></i><i></i><b></b></span>
-    <span class="c-etiket" aria-hidden="true">Ece için</span>
-   </button>
-  </section>
-
-  <section class="hediye h-ani" data-ad="ani" aria-label="Anı kutusu">
-   <div class="ani">
-    <figure class="polaroid"><img src="img/ani-1.webp" width="440" height="440" alt="Bulutların üstünde pembe ışıkta karlı dağlar"><figcaption>Dağ evi, kış</figcaption></figure>
-    <figure class="polaroid"><img src="img/ani-2.webp" width="440" height="440" alt="Gün batımında servili bir tepe yolu"><figcaption>İlk yolculuk</figcaption></figure>
-    <figure class="polaroid"><img src="img/ani-3.webp" width="440" height="440" alt="Begonvilli taş bir sokak"><figcaption>Eski sokaklar</figcaption></figure>
-    <figure class="polaroid"><img src="img/ani-4.webp" width="440" height="440" alt="Gün batımında denizde bir yelkenli"><figcaption>Deniz kenarı</figcaption></figure>
-    <button class="a-tepsi ac-hedef" type="button" aria-expanded="false" aria-controls="s-kart"><span class="gizli">Anı kutusunu aç</span><span class="a-yazi" aria-hidden="true">Anılarımız</span></button>
-   </div>
-  </section>
+ <div class="s-secim">
+  <div class="hediye-sec" role="tablist" aria-label="Hediyeyi seçin">
+   <button type="button" role="tab" aria-selected="true" aria-controls="kare" data-sec="kutu"><img src="../img/ornek/surpriz/kutu-kucuk.webp?v=2" width="120" height="120" alt=""><span>Kadife kutu</span></button>
+   <button type="button" role="tab" aria-selected="false" aria-controls="kare" data-sec="mektup"><img src="../img/ornek/surpriz/mektup-kucuk.webp?v=2" width="120" height="120" alt=""><span>Mühürlü mektup</span></button>
+   <button type="button" role="tab" aria-selected="false" aria-controls="kare" data-sec="ani"><img src="../img/ornek/surpriz/ani-kucuk.webp?v=2" width="120" height="120" alt=""><span>Anı kutusu</span></button>
+  </div>
+  <button class="dugme" type="button" id="ac">Hediyeyi aç</button>
  </div>
-
- <button class="dugme" type="button" id="ac">Hediyeyi aç</button>
 
  <article class="s-kart" id="s-kart" tabindex="-1" hidden>
   <p class="ust" data-k="ust">25 yaşın kutlu olsun</p>
@@ -105,5 +60,6 @@
   </div>
  </article>
 </main>
+<noscript><p class="s-nojs">Hediyelerin açılması için tarayıcıda JavaScript açık olmalı.</p></noscript>
 </body>
 </html>
