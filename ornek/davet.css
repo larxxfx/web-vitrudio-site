@@ -55,7 +55,7 @@
 .akis-cizgi span{color:var(--gri)}
 .sofra{position:relative;margin:0;overflow:hidden}
 .sofra img{display:block;width:100%;height:auto}
-.sofra-ad{position:absolute;left:0;top:0;width:800px;height:230px;margin:0;display:grid;place-items:center;transform-origin:0 0;font:400 124px/1 var(--el);color:var(--murekkep);opacity:0;white-space:nowrap;pointer-events:none}
+.sofra-ad{position:absolute;left:0;top:0;width:800px;height:230px;margin:0;display:grid;place-items:center;transform-origin:0 0;font:400 146px/1 var(--el);color:var(--murekkep);opacity:0;white-space:nowrap;pointer-events:none}
 .sofra-ad.hazir{opacity:1}
 
 .d-alt-iki{align-items:start;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}

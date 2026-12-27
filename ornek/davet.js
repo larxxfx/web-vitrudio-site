@@ -103,10 +103,10 @@
     form.querySelectorAll('input[name="gel"]').forEach(function (r) { r.addEventListener("change", guncelle); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ad = ($("lcv-ad").value || "").trim() || "Ben";
+      var ad = ($("lcv-ad").value || "").trim();
       mesaj.textContent = gelir()
-        ? "Merhaba Deniz ve Arda,\n" + ad + " olarak düğününüze " + n + " kişi geliyoruz. Şimdiden tebrikler!"
-        : "Merhaba Deniz ve Arda,\n" + ad + " olarak düğününüze maalesef gelemiyorum. Mutluluklar dilerim!";
+        ? "Merhaba Deniz ve Arda,\n" + (ad ? "Ben " + ad + ". " : "") + "Düğününüze " + (n > 1 ? n + " kişi geliyoruz." : "geliyorum.") + " Şimdiden tebrikler!"
+        : "Merhaba Deniz ve Arda,\n" + (ad ? "Ben " + ad + ". " : "") + "Düğününüze maalesef gelemiyorum. Mutluluklar dilerim!";
       on.hidden = false;
       requestAnimationFrame(function () { requestAnimationFrame(function () { on.classList.add("goster"); }); });
       on.scrollIntoView({ behavior: az ? "auto" : "smooth", block: "nearest" });
