@@ -1,16 +1,17 @@
 /* Sürpriz sayfa: üç hediye Blender'da çizildi; sayfada kareler tuvale basılır (kare.js, surpriz.js). */
-.s-sayfa{background:#110306;color:#F1E7DA}
+.s-sayfa{background:#110306 radial-gradient(ellipse 62% 74% at 68% 50%,#2C0913 0%,#1C050C 52%,#110306 100%) no-repeat;color:#F1E7DA}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .s-sahne{position:relative;flex:1;display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(8px,2vw,32px);width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(24px,5vw,80px) 24px;overflow:hidden}
 .s-bas{grid-column:1;grid-row:2;position:relative;z-index:3}
 .s-bas .ust{color:#D8B77C}
-.s-bas h1{margin:12px 0 14px;font-size:clamp(3.2rem,6.6vw,6.2rem);line-height:.98;letter-spacing:-.015em;color:var(--fildisi);text-wrap:balance}
-.s-alt{font-size:1.12rem;color:#CDBBAE;max-width:30ch}
+.s-bas h1{margin:12px 0 14px;font-size:clamp(3rem,5.9vw,6rem);line-height:.98;letter-spacing:-.015em;color:var(--fildisi)}
+.s-bas h1 span{white-space:nowrap}
+.s-alt{font-size:1.12rem;color:#CDBBAE;max-width:26ch;text-wrap:balance}
 .s-secim{grid-column:1;grid-row:3;position:relative;z-index:3;display:grid;gap:26px;justify-items:start;margin-top:30px}
 
 /* 3B kare */
-.s-kare{grid-column:2;grid-row:1/5;align-self:center;justify-self:center;position:relative;z-index:1;width:min(100%,calc(100svh - 76px),860px);aspect-ratio:1;margin:-10px 0}
-.s-durgun,.s-tuval{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 88%,transparent);mask-composite:intersect;-webkit-user-select:none;user-select:none;pointer-events:none}
+.s-kare{grid-column:2;grid-row:1/5;align-self:center;justify-self:center;position:relative;z-index:1;width:min(100% + 8vw,100svh - 56px,940px);aspect-ratio:1;margin:-10px 0 -10px -8vw}
+.s-durgun,.s-tuval{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 66%,transparent 100%);mix-blend-mode:lighten;-webkit-user-select:none;user-select:none;pointer-events:none}
 .s-tuval{opacity:0}
 .s-tuval.var{opacity:1}
 .s-durgun{transition:opacity .35s}
@@ -63,10 +64,11 @@
 
 /* Telefon ve dik tablet: üstte ad, ortada hediye, altta seçim */
 @media(max-width:860px){
+ .s-sayfa{background-image:radial-gradient(ellipse 110% 46% at 50% 400px,#2C0913 0%,#1C050C 55%,#110306 100%)}
  .s-sahne{display:flex;flex-direction:column;align-items:center;padding:18px 16px 40px}
  .s-bas{text-align:center}
  .s-bas h1,.s-acik .s-bas h1{font-size:clamp(2.7rem,12.4vw,4.6rem);margin:6px 0 6px}
- .s-alt{font-size:1rem;margin:0 auto}
+ .s-alt{font-size:1rem;margin:0 auto;max-width:34ch}
  .s-kare{width:min(112vw,62svh,680px);margin:-26px -8vw -10px;flex:none}
  .s-secim{margin-top:0;gap:20px;justify-items:center}
  .hediye-sec button{width:clamp(96px,28vw,132px);font-size:.88rem}
