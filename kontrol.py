@@ -57,7 +57,7 @@ if sayfa != arama:
 # Her pakette kartın üstündeki fiyat, WhatsApp mesajına giden fiyatla aynı olmalı; sayfa açıklaması en düşük fiyatı söylemeli.
 for ad, fiyat, kampanyali, govde in re.findall(r'data-ad="([^"]+)" data-fiyat="([^"]+)"(?: data-kampanyali="([^"]+)")?>(.*?)</article>', ana, re.S):
     yazan = re.sub(r"<[^>]+>", "", re.search(r'<p class="(?:mini-fiyat|price)">(.*?)</p>', govde, re.S)[1])
-    beklenen = f"Önceki fiyat: {fiyat} Kampanya fiyatı: {kampanyali}" if kampanyali else fiyat
+    beklenen = f"Önceki fiyat: {fiyat} Kampanya fiyatı: {re.sub("'den$", "'den başlar", kampanyali)}" if kampanyali else fiyat
     if yazan != beklenen:
         hata.append(f"index.html: '{ad}' kartında '{yazan}' yazıyor, olması gereken '{beklenen}'")
     sayi = lambda f: int(re.match(r"[\d.]+", f)[0].replace(".", ""))
