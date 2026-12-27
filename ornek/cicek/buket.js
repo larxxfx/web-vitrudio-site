@@ -140,7 +140,8 @@
   var bastan = $("#bastan");
   if (bastan) bastan.addEventListener("click", function () {
     if (tr || az) return;
-    vs = now(); voff = 0; yazim = true; user.yaw = 0; user.pitch = 0; vel = 0; touched = false;
+    vs = now(); voff = 0; yazim = true;
+    if (cv.getBoundingClientRect().top < 40) (document.querySelector(".cicek-bas") || cv).scrollIntoView({ behavior: "smooth", block: "center" }); user.yaw = 0; user.pitch = 0; vel = 0; touched = false;
     uyan();
   });
 

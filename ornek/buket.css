@@ -7,6 +7,8 @@
 .kod-bas h2{font-size:1.7rem;color:var(--fildisi)}
 .kod-bas a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;color:#D8B77C;text-underline-offset:4px}
 .kod-kagit{margin:0;padding:18px 0;overflow-x:auto;counter-reset:s;font:500 .86rem/1.75 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#EADFD2;border-block:1px solid rgba(241,231,218,.14);-webkit-text-size-adjust:100%;tab-size:2}
+.kod-kagit{scrollbar-width:none}
+.kod-kagit::-webkit-scrollbar{display:none}
 .kod-kagit code{font:inherit;display:block;width:max-content;min-width:100%}
 .kod-satir{display:inline-block;transition:opacity .35s}
 .kod-satir::before{counter-increment:s;content:counter(s);display:inline-block;width:1.7em;margin-right:1.1em;text-align:right;color:#8F7469;-webkit-user-select:none;user-select:none}
@@ -35,7 +37,7 @@
  .cip{flex:none;min-height:44px;scroll-snap-align:center}
  .cicek-alt .ipucu{display:none}
  .kod-bas{padding:8px 0 4px}
- .kod-kagit{padding:12px 0;font-size:clamp(.7rem,3.35vw,.86rem);line-height:1.62}
+ .kod-kagit{padding:12px 0;font-size:clamp(.62rem,3.02vw,.86rem);line-height:1.62}
  .kod-satir::before{width:1.4em;margin-right:.8em}
  .koyu-mektup{width:calc(100% - 32px);margin-top:18px}
 }
