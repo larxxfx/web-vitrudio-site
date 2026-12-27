@@ -168,7 +168,7 @@ def build(w=1200,h=900,spp=32):
         for o in olive((ox,oy,0),an,le,lm,sm,om,5+sd,0,13,gob): o.visible_camera=False; o.scale=(1.5,1.5,1.5) if o.name.startswith('leaf') else (1,1,1); o.visible_glossy=False
     gob.location=o0
     area((-3,4,5),(0,0,0),4,60,(.80,.90,1))
-    cc=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cc); s.collection.objects.link(co); s.camera=co; cc.lens=70; co.location=(0,-.03,9.8) if not tall else (0,.05,9.8); cc.sensor_fit='HORIZONTAL'; cc.lens=59 if not tall else 98; G['cam']=co
+    cc=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cc); s.collection.objects.link(co); s.camera=co; cc.lens=70; co.location=(0,-.03,9.8) if not tall else (0,.05,9.8); cc.sensor_fit='HORIZONTAL'; cc.lens=59 if not tall else 85; G['cam']=co
     return s,G
 def setflap(G,a):
     """a: 0 kapalı, 1 tam açık (180°)"""
