@@ -14,6 +14,11 @@
 .kp-3b .kp-t,.kp-3b .kp-t.alt{background:none;left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:calc(26px + var(--k,0px));transition:opacity .3s}
 .kp-3b .kp-t::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:calc(26px + var(--k,0px));background:var(--altin);opacity:.8}
 .kp-3b .kp-t.on a{border-color:var(--parlak);background:rgba(43,10,16,.97)}
+/* Tabelalar Arif'in notuyla küçüldü (27 Aralık: "yazılar çok büyük"); dokunma alanı ::before ile en az 44 piksel kalır */
+.kp-3b .kp-t a{position:relative;min-width:12cqw;padding:.62cqw 1.1cqw}
+.kp-3b .kp-t b{font-size:1.36cqw}
+.kp-3b .kp-t span{margin-top:.2cqw;font-size:max(.86cqw,.72rem)}
+.kp-3b .kp-t a::before{content:"";position:absolute;inset:-9px -4px}
 .kp-kap{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .9s}
 .kp-kap canvas{display:block}
 .uc .kp-kap{opacity:1}.uc .kp-bina{display:none}.hazir .kp-gorsel{visibility:hidden}
@@ -31,11 +36,15 @@
 @media(max-width:1023.98px){
  .kp-3b .kp-t,.kp-3b .kp-t.alt{padding-bottom:var(--k,0px)}
  .kp-3b .kp-t::after{display:none}
+ .kp-3b .kp-t a{min-width:0;min-height:32px;padding:0 11px}
+ .kp-3b .kp-t b{font-size:.94rem}
  .kp-3b .kp-t.arac{--x:77%;--y:41%}
  .kp-3b .kp-t.yazi{--x:86%;--y:58%}
 }
 @media(max-width:640px){
  .kp-3b .kp-sahne{width:100%;margin-left:0;aspect-ratio:13/10}
+ .kp-3b .kp-t a{min-height:26px;padding:0 8px;background:rgba(26,5,9,.86)}
+ .kp-3b .kp-t b{font-size:.78rem}
  .kp-3b .kp-t.rehber{--y:21%}.kp-3b .kp-t.arac{--x:78%;--y:40%}.kp-3b .kp-t.yazi{--x:87%;--y:59%}.kp-3b .kp-t.lab{--x:15%;--y:50%}
  .kp-kart{left:12px;right:12px;bottom:8px;width:auto;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:2px 14px 4px}.kp-kart[hidden]{display:none}.kp-kart button{grid-column:1/-1;justify-self:start}.kp-kart h2{margin:0;font-size:1.4rem}.kp-kart p{display:none}.kp-kart a{margin-top:0}
  .kp-ipucu{font-size:.95rem;bottom:1%}
