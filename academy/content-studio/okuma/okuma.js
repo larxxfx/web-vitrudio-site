@@ -26,6 +26,7 @@
     resim.style.backgroundImage = "url(" + yer + (tek ? "tek-" : "genis-") + renk + ".webp?" + surum + ")"; masa.style.backgroundImage = tek ? "none" : "url(" + yer + "masa.webp?" + surum + ")";
     css(pen, { left: B.tx - 10, top: B.ty - 6, width: (tek ? w : 2 * w + g) + 20, height: h + 12 }); akis.classList.toggle("ok-dar", w < 430);
     css(akis, { width: tek ? w : 2 * w + g, height: h, columnWidth: w, columnGap: g }); akis.style.transform = "none";
+    if (tek) { var gy = akis.querySelector(".cs-giris-yazi"); for (var im = .34; im > .12; im -= .03) { akis.style.setProperty("--im", im.toFixed(2)); if (gy.scrollHeight <= gy.clientHeight + 1) break; } }   // uzun adda resim küçülür
     n = Math.max(1, Math.round((akis.scrollWidth + g) / (w + g))); S = tek ? n : Math.ceil(n / 2);
   }
   function kaydir(a, i) { a.style.transform = "translateX(" + -i * (B.w + B.g) + "px)"; }
