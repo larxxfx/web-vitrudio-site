@@ -32,6 +32,7 @@ Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML de
 - Projeler `veri/projeler.json` içinde. Düzenledikten sonra `python3 kaynak/evren/uret.py`. `projects.html`, `projects/` ve `contact.html` elle düzenlenmez. `"gizli": true` yazılan proje sitede görünmez, bilgisi kayıtta kalır (NØVEX ve Z-Form şimdi böyle; eski adresleri `_redirects` ile /projects sayfasına gider).
 - Deneyler `veri/deneyler.json`, araçlar `veri/araclar.json`, dergi yazıları `veri/dergi.json` içinde; sayfaları `bolumler_ek.py` kurar. Dosyaların başındaki açıklama alanları anlatır. Deney yalnızca kaydı duran gerçek ölçümse yazılır, araç ve yazıda kaynak ile okunduğu gün belirtilir.
 - Hizmetler sayfası `hizmetler.py` içinde; fiyat ve teslim süresini ana sayfadaki paketlerden okur.
+- Konu sayfaları (`/web-sitesi-fiyatlari`, `/kafe-web-sitesi`, `/berber-web-sitesi`, `/shopier-web-sitesi`, `/dijital-buket`, `/davet-sitesi`, `/surpriz-sayfa`) `konular.py` içinde, görünümü `konu.css`. Fiyatları ana sayfadaki kartlardan okur: **fiyat değişince ya da kampanya açılıp kapanınca `uret.py` çalıştırın**; unutulursa `kontrol.py` söyler.
 - Görsel kuralı ve kaynak listesi `gorsel-kaynaklari.md`.
 
 ## Yayın (Cloudflare Pages, ücretsiz)

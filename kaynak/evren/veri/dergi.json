@@ -144,6 +144,38 @@
    ],
    "kaynaklar": [{"ad": "MDN, Content Security Policy rehberi", "adres": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP", "bakildi": "2026-12-24"}, {"ad": "Bu sitenin kendi güvenlik başlıkları (_headers)"}],
    "ilgili": ["/toolbox/claude-code", "/journal/dort-saniyeden-bire", "/content-studio/yapay-zekayla-kod-yazarken"]
+  },
+  {
+   "slug": "web-sitesi-yaptirmadan-once",
+   "kategori": "rehber",
+   "tarih": "2026-12-28",
+   "gorsel": "dergi-sorular",
+   "gorselAlt": "Bordo deri bir altlığın üstünde boş bir kâğıt ve dolma kalem",
+   "ad": "Web sitesi yaptırmadan önce sorulacak on soru",
+   "ozet": "Site yaptıran herkes fiyatı soruyor. Asıl pişmanlık, sorulmayan dokuz sorudan çıkıyor.",
+   "govde": [
+    ["p", "Teklif almadan önce bu on soruyu bir kâğıda yazın ve görüştüğünüz herkese aynısını sorun. Cevapları yan yana koyunca hangi teklifin ucuz, hangisinin eksik olduğu ortaya çıkar. Bize gelirseniz bize de sorun."],
+    ["h", "Sahiplik"],
+    ["l", ["Alan adı kimin adına kayıtlı olacak?", "Bir yıl sonra ayrılırsam site, yazılar ve fotoğraflar bende kalacak mı?", "Yönetim şifreleri bana verilecek mi?"]],
+    ["p", "En pahalı hata burada yapılır. Alan adı tasarımcının adına alınırsa tabelanıza yazdığınız adres hukuken size ait olmaz. Türkiye'deki .tr uzantılı adresler başvuran kişi ya da şirkete en az bir, en çok beş yıl için ayrılıyor. Yenilenmezse adres iki ay durduruluyor, sonra başkasına açılıyor. Yani yenileme e-postasının kime gittiği de önemli."],
+    ["h", "Kapsam"],
+    ["l", ["Kaç sayfa, kaç ürün, kaç fotoğraf dahil?", "Kaç tur düzeltme hakkım var, sonrası ne tutuyor?", "Metinleri kim yazacak, fotoğrafları kim çekecek?"]],
+    ["p", "\"Sınırsız düzeltme\" sözü kulağa hoş gelir ama teslim gününü belirsiz bırakır. İki ya da üç tur, yazılı ve tarihli olursa iki taraf da rahat eder."],
+    ["h", "Yayından sonrası"],
+    ["l", ["Fiyat ya da saat değişince kim, kaç günde değiştirecek?", "Her yıl hangi zorunlu ödemeler var?", "Site telefonda kaç saniyede açılacak, nasıl ölçeceğiz?"]],
+    ["p", "Son soruya \"çok hızlı\" cevabı yetmez. Google'ın ücretsiz ölçüm aracı PageSpeed Insights adresi yazınca sonucu gösterir; daha önce yaptıkları bir siteyi görüşme sırasında birlikte ölçün. [Dört saniye ile bir saniye arasındaki farkı](/journal/dort-saniyeden-bire) ayrıca yazdık."],
+    ["h", "Onuncu soru bir tuzak"],
+    ["p", "Beni Google'da birinci sıraya çıkarabilir misiniz? \"Evet, garanti\" diyen kişiyle görüşmeyi bitirebilirsiniz. Google'ın bu konudaki cümlesi açık: Kimse birinci sırayı garanti edemez; garanti veren biriyle karşılaşırsanız başkasını bulun."],
+    ["p", "Doğru cevap şuna benzer: Hangi aramalarda şansınız olduğunu, neyi yapacaklarını ve sonucu nasıl ölçeceklerini anlatırlar. [Kendi başınıza yapabilecekleriniz](/journal/isletmeyi-aramada-gostermek) de az değil."],
+    ["a", "Ucuz teklif, eksik sorulan sorunun cevabıdır."],
+    ["h", "Cevapları nasıl okumalı?"],
+    ["l", ["Yazılı vermiyorsa saymayın.", "Alan adını kendi adına almak isteyen teklifi listeden çıkarın.", "İki teklif arasındaki fark büyükse önce sayfa sayısına ve bakıma bakın.", "Hiçbir soruya \"bunu yapmıyoruz\" denmediyse bir daha sorun."]]
+   ],
+   "kaynaklar": [
+    {"ad": "Google Search Central, SEO uzmanına ihtiyacınız var mı?", "adres": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo", "bakildi": "2026-12-28"},
+    {"ad": "İnternet Alan Adları Yönetmeliği (Alomaliye metni)", "adres": "https://alomaliye.com/2010/11/07/internet-alan-adlari-yonetmeligi/", "bakildi": "2026-12-28"}
+   ],
+   "ilgili": ["/web-sitesi-fiyatlari", "/journal/isletmeyi-aramada-gostermek", "/journal/dort-saniyeden-bire"]
   }
  ]
 }
