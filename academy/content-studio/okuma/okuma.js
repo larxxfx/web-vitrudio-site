@@ -52,15 +52,15 @@
   function yaprak(on, arka) {
     var N = matchMedia("(pointer: coarse)").matches ? 10 : 14, sw = B.pw / N, k = el("ok-yaprak"), Q = []; css(k, { left: B.x0, top: B.py, width: B.pw, height: B.ph });
     for (var j = 0; j < N; j++) {
-      var q = el("ok-serit"), f = el("ok-on"), b = el("ok-ar"), g1 = el("ok-g"), g2 = el("ok-g"), y1 = on.cloneNode(true), y2 = arka.cloneNode(true); css(q, { width: sw + .7, height: B.ph });
-      y1.style.left = -j * sw + "px"; y2.style.left = -(B.pw - (j + 1) * sw) + .7 + "px"; f.append(y1, g1); b.append(y2, g2); q.append(f, b); k.append(q); Q.push([q, g1, g2]);
+      var q = el("ok-serit"), f = el("ok-on"), b = el("ok-ar"), g1 = el("ok-g a"), g2 = el("ok-g b"), h1 = el("ok-g b"), h2 = el("ok-g a"), y1 = on.cloneNode(true), y2 = arka.cloneNode(true); css(q, { width: sw + .7, height: B.ph });
+      y1.style.left = -j * sw + "px"; y2.style.left = -(B.pw - (j + 1) * sw) + .7 + "px"; f.append(y1, g1, g2); b.append(y2, h1, h2); q.append(f, b); k.append(q); Q.push([q, g1, g2, h1, h2]);
     }
     var gs = el("ok-golge sag"), gl = el("ok-golge sol"); css(gs, { left: B.x0, top: B.py, width: B.pw, height: B.ph }); css(gl, { left: B.x0 - B.pw, top: B.py, width: B.pw, height: B.ph });
     yaprakY.append(gs, gl, k);
     return {
       koy: function (p) {
-        var x = 0, z = 0, L = .62, uc = 0;
-        for (var j = 0; j < N; j++) { var u = kis(p * (1 + L) - L * (1 - (j + .5) / N), 0, 1), a = PI * u * u * (3 - 2 * u); Q[j][0].style.transform = "translate3d(" + x.toFixed(2) + "px,0," + (z + .4).toFixed(2) + "px) rotateY(" + (-a).toFixed(4) + "rad)"; var sn = Math.sin(a); Q[j][1].style.opacity = (.50 * Math.pow(sn, .8)).toFixed(3); Q[j][2].style.opacity = (.30 * sn * (a > PI / 2 ? .7 : 1)).toFixed(3); x += Math.cos(a) * sw; z += sn * sw; uc = Math.max(uc, z); }
+        var x = 0, z = 0, L = .62, uc = 0, A = function (v) { var u = kis(p * (1 + L) - L * (1 - v), 0, 1); return PI * u * u * (3 - 2 * u); }, on = function (a) { return .52 * Math.pow(Math.max(0, Math.sin(a)), .8); }, ar = function (a) { return .30 * Math.max(0, Math.sin(a)); };
+        for (var j = 0; j < N; j++) { var a = A((j + .5) / N), b0 = A(j / N), b1 = A((j + 1) / N), q = Q[j], sn = Math.sin(a); q[0].style.transform = "translate3d(" + x.toFixed(2) + "px,0," + (z + .4).toFixed(2) + "px) rotateY(" + (-a).toFixed(4) + "rad)"; q[1].style.opacity = on(b0).toFixed(3); q[2].style.opacity = on(b1).toFixed(3); q[3].style.opacity = ar(b0).toFixed(3); q[4].style.opacity = ar(b1).toFixed(3); x += Math.cos(a) * sw; z += sn * sw; uc = Math.max(uc, z); }
         var yuk = kis(uc / B.pw, 0, 1); gs.style.opacity = yuk * .9; gs.style.setProperty("--k", kis(x / B.pw, 0, 1).toFixed(3)); gl.style.opacity = x < 0 ? yuk * .9 : 0; gl.style.setProperty("--k", kis(-x / B.pw, 0, 1).toFixed(3));
       }, sil: function () { k.remove(); gs.remove(); gl.remove(); }
     };
@@ -81,15 +81,15 @@
 
   /* Açılış: kapalı cilt açılır, ilk yaprak peşinden döner */
   function kapakAc() {
-    var K = B.kitap, kw = B.tek ? B.pw * 1.03 : K.x + K.w - B.x0, d = el("ok-kapak"), on = el("ok-kon"), ar = el("ok-kar"), yan = el("ok-kyan"); on.style.backgroundImage = "url(" + yer + "../../oda/kapak-" + renk + ".webp)"; on.append(el("")); on.firstChild.textContent = baslik; d.append(on, ar, yan);
-    css(d, { left: B.x0, top: K.y, width: kw, height: K.h }); yaprakY.append(d); var L = B.tek ? null : yaprak(yuz(-1), yuz(ilk(s), true)), t0 = 0, bitti = false; if (L) L.koy(0); ok.classList.add("donuyor");
+    var K = B.kitap, kw = B.tek ? B.pw * 1.03 : K.x + K.w - B.x0, d = el("ok-kapak"), on = el("ok-kon"), ar = el("ok-kar"); on.style.backgroundImage = "url(" + yer + "../../oda/kapak-" + renk + ".webp)"; on.append(el("")); on.firstChild.textContent = baslik; d.append(on, ar);
+    css(d, { left: B.x0, top: K.y, width: kw, height: K.h }); yaprakY.append(d); var L = B.tek ? null : yaprak(yuz(-1), yuz(ilk(s), true)), t0 = 0, bitti = false; if (L) L.koy(0); ok.classList.add("donuyor", "aciliyor");
     var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
     function koy(t) {
       var u = ease(kis((t - 260) / 900, 0, 1)), v = kis((t - 640) / 900, 0, 1), a = PI * u; d.style.transform = "translateZ(" + (B.tek ? 3 : u > .5 ? .2 : 3) + "px) rotateY(" + (-a * (B.tek ? 1 : .9995)) + "rad)"; ar.style.setProperty("--g", (.55 * Math.sin(a)).toFixed(3)); on.style.setProperty("--g", (.5 * Math.sin(a)).toFixed(3));
       if (!B.tek) { sahne.style.transform = "translateX(" + (-(1 - u) * B.pw / 2) + "px)"; var acik = u > .5 ? -Math.cos(a) : 0; resim.style.clipPath = "inset(0 0 0 " + (B.x0 - acik * (B.x0 + 2)) + "px)"; if (L) L.koy(v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2); }
       else d.style.opacity = u > .92 ? (1 - u) / .08 : 1;
     }
-    function son() { if (bitti) return; bitti = true; d.remove(); if (L) L.sil(); sahne.style.transform = resim.style.clipPath = ""; mesgul = null; ok.classList.remove("donuyor"); ["pointerdown", "keydown", "wheel"].forEach(function (o) { removeEventListener(o, son, true); }); yaz(); }
+    function son() { if (bitti) return; bitti = true; d.remove(); if (L) L.sil(); sahne.style.transform = resim.style.clipPath = ""; mesgul = null; ok.classList.remove("donuyor", "aciliyor"); ["pointerdown", "keydown", "wheel"].forEach(function (o) { removeEventListener(o, son, true); }); yaz(); }
     mesgul = { atla: son }; koy(0); requestAnimationFrame(function kare(t) { if (bitti) return; if (!t0) t0 = t; koy(t - t0); if (t - t0 < (B.tek ? 1200 : 1560)) requestAnimationFrame(kare); else son(); }); setTimeout(son, 4000);
     ["pointerdown", "keydown", "wheel"].forEach(function (o) { addEventListener(o, son, true); });
   }
