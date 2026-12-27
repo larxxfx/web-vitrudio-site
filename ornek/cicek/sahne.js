@@ -33,7 +33,7 @@ const Sahne = (() => {
     }
 
     function camera(t, W, H, user) {
-      const base = Math.min(W / 2.75, H / 3.45) * (scene.fit || 1);
+      const base = Math.min(W / 2.75, H / 3.45) * (scene.fit || 1) * (user.fit || 1);
       let zoom = 1, cx = 0, cy = 0.3;
       const m = !opt.macro || t < T.macroIn ? 0 : t < T.macroHold ? ez((t - T.macroIn) / 2.0) : 1 - ez((t - T.macroHold) / (T.macroOut - T.macroHold));
       zoom = mix(1, 2.35, m);
@@ -142,7 +142,7 @@ const Sahne = (() => {
       }
       return { cols, rows, glyph, col };
     }
-    return { frame, T, target };
+    return { frame, T, target, n };
   }
   return { create };
 })();
