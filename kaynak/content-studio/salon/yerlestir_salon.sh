@@ -1,6 +1,6 @@
 #!/bin/sh
 # yerlestir_salon.sh DEPO KATMAN_KLASORU : salon_web.sh çıktısını siteye koyar. Önce vitrin/yerlestir_vitrin.sh (salon3b.js oradan derlenir).
-set -e; K=$(cd "$(dirname "$0")" && pwd); D=$1; C=$2; H=$D/academy/content-studio/arsiv; mkdir -p $H/salon3b
+set -e; K=$(cd "$(dirname "$0")" && pwd); D=$1; C=$2; H=$D/academy/content-studio/arsiv; mkdir -p $H/salon3b; cp $K/pus.webp $H/salon3b/
 cp $K/salon.css $H/; cp $K/salon.js $K/salon.css $K/yerlestir_salon.sh $K/../salon3b.js $K/../../salon.py $K/../../salon_web.py $K/../../salon_web.sh $D/kaynak/content-studio/salon/
 ~/bpy/ortam/bin/python - "$C" <<'P'
 import sys, numpy as np, glob

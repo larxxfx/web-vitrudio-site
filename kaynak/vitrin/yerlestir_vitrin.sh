@@ -13,7 +13,7 @@ open(h + "/vitrin.js", "w", encoding="utf-8").write(open(k + "/vitrin.js", encod
 for a in A: i = Image.open(f"{e}/afis/{a}.png"); i = i.resize((220, 220), Image.LANCZOS); i.save(f"{h}/eser-{a}.webp", quality=82, method=6)
 i = Image.open(f"{e}/afis/afis.png"); i.save(f"{h}/vitrin-afis.webp", quality=80, method=6); print("afis", os.path.getsize(f"{h}/vitrin-afis.webp") // 1024, "KB")
 # kampüs sahnesinin sürümü de değişir
-dos = [f for f in sorted(os.listdir(h)) if f in ("agac-k.webp", "agac.webp", "desen.webp", "ince.bin", "isik-k.webp", "isik.webp", "kampus.bin", "logo.webp", "zemin-k.webp", "zemin.webp")]; v = hashlib.sha1(b"".join(open(f"{h}/{f}", "rb").read() for f in dos + ["kampus3b.js", "yerler.json"])).hexdigest()[:8]
+dos = [f for f in sorted(os.listdir(h)) if f in ("agac-k.webp", "agac.webp", "desen.webp", "ince.bin", "isik-k.webp", "isik.webp", "kampus.bin", "kampus-k.bin", "logo.webp", "zemin-k.webp", "zemin.webp")]; v = hashlib.sha1(b"".join(open(f"{h}/{f}", "rb").read() for f in dos + ["kampus3b.js", "yerler.json"])).hexdigest()[:8]
 open(h + "/acilis.js", "w", encoding="utf-8").write(open(q + "/acilis.js", encoding="utf-8").read().replace("/*BOYUT*/{}", json.dumps({f: os.path.getsize(f"{h}/{f}") for f in dos}, separators=(",", ":"))).replace("/*SURUM*/", v)); print("kampus surum", v)
 P
 cp $K/vitrin3b.js $K/vitrin.js $K/vitrin.css $K/eserler.json $K/dunya_web.py $K/yerlestir_vitrin.sh $K/sayfa.py $K/../../eser.py $K/../../afis.py $D/kaynak/vitrin/; ls -la $H/*.js $H/*.bin | awk '{print int($5/1024)" KB",$9}' | sed "s#$H/##"
