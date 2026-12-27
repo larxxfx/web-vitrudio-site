@@ -23,6 +23,7 @@ Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve J
 - Ad, WhatsApp, Instagram, e-posta, il, vergi bilgisi ve alan adı yalnızca `ayarlar.js` dosyasında. Boş alanlar sayfada kesikli kutu görünür; canlıya almadan önce hepsini doldur.
 - CASE DE LUEVRA örneğini gizlemek için `ayarlar.js` içinde `luevraGoster: false`.
 - Fiyatlar ve paket içerikleri `index.html` içindeki `#paketler` bölümünde. Fiyat değişince karttaki yazı, `data-fiyat`, sayfa açıklaması, açılış cümlesi ve dosyanın başındaki arama verisi birlikte değişir; `kontrol.py` farkı söyler.
+- **Küçük paket kampanyası** tek yerden açılıp kapanır: `index.html` içinde `id="kucuk-paketler"` satırındaki `data-kampanya="acik"` yazısını `"kapali"` yapın. Kartlar ve WhatsApp mesajı normal fiyata döner. Kampanya fiyatı kartın `data-kampanyali` alanında ve kartın yazısında durur.
 
 ## 2.0 sayfaları, menü ve alt bilgi
 Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML depoya eklenir; sitede derleme adımı yok.
