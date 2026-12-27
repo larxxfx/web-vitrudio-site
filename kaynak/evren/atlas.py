@@ -298,6 +298,25 @@ def lab(L):
   </div>
  </section>'''
 
+# ---------------------------------------------------------------- 5b. 3B Galeri vitrini (27 Aralık 2026, Arif'in notu: "çok basit, şaşırt beni"). lab() kullanılmıyor ama silinmedi.
+ESER = (("usturlap", "Usturlap"), ("cepsaati", "Cep saati"), ("yerkure", "Yerküre"), ("baslik", "İyon başlığı"), ("kubbe", "Academy maketi"))
+def eser_raf(): return "".join(f'<li><button type="button" data-eser="{a}" aria-pressed="{"true" if not n else "false"}"><img src="/kampus3b/eser-{a}.webp" width="220" height="220" alt="" loading="lazy" decoding="async">{ad}</button></li>' for n, (a, ad) in enumerate(ESER))
+
+def vitrin(L):
+    from akademi import B_boy
+    S = [i for i in L if i["bolge"] == "lab"]; n = sum(i["eser"] for i in S); e = __import__("json").load(open(V.KOK + "/kaynak/vitrin/eserler.json", encoding="utf-8"))["usturlap"]
+    return f'''<section class="vt" id="creative-lab" data-vitrin="ev" aria-labelledby="lb-bas">
+  <div class="vt-sahne">
+   <img class="vt-afis" src="/kampus3b/vitrin-afis.webp" width="900" height="1100" alt="Pirinç bir usturlap: dereceli halka, delikli gökyüzü levhası ve askı halkası" loading="lazy" decoding="async">
+   <div class="vt-kap"></div>
+   <div class="vt-yazi"><h2 id="lb-bas">3B Galeri</h2><p>Çevirin, yaklaşın, parçalarına ayırın.</p>
+    <div class="vt-bilgi" aria-live="polite"><h3>{e["ad"]}</h3><p>{k(e["oz"])}</p>
+     <div class="vt-dug"><div class="vt-gor" role="group" aria-label="Malzeme"></div><button class="vt-d vt-ayir" type="button">Parçalarına ayırın</button><a class="vt-d" data-tam href="/gallery/modeller">Tam ekran inceleyin</a></div></div></div>
+   <ul class="vt-raf" aria-label="Eserler">{eser_raf()}</ul>
+  </div>
+  <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>{len(S)} salon, {n} eser</small></span></a>
+ </section>'''
+
 def govde():
     BL, L, H = V.bolgeler(), V.icerikler(), V.oku("atlas-harita")
     g = f'''<main id="ana" class="at dz-sayfa">
@@ -309,7 +328,7 @@ def govde():
 
  {rota()}
 
- {lab(L)}
+ {vitrin(L)}
 
  <section class="in at-studyo">
   <h2>Bunları işinizde de kurabiliriz.</h2>
