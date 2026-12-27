@@ -1,6 +1,6 @@
 # VİTRUDİO: satış sitesi ve Academy
 
-Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve JavaScript. Yalnızca açılıştaki üç boyutlu vitrin (`vitrin3b.js`) önceden derlenir; kaynağı ve komutu `kaynak/` klasöründe.
+Küçük işletmelere web sitesi hizmetinin tanıtım sitesi. Saf HTML, CSS ve JavaScript. Ana sayfa, Hizmetler ve Projeler'deki sahneler Blender'da önceden çekilmiş karelerdir (`satis.js`, `satis.css`, kaynağı `kaynak/satis3b`). Eski açılıştaki üç boyutlu vitrin (`vitrin3b.js`) önceden derlenir; kaynağı ve komutu `kaynak/` klasöründe.
 
 ## İki site, tek depo
 | Site | Klasör | Cloudflare projesi | Adres |

@@ -45,7 +45,7 @@ function doku(yol, ilerle, tekrar) {
   }));
 }
 
-export async function kur(kap, { kok = "", hafif = false, sakin = false, boyutlar = {}, ilerleme = () => {}, tabela = () => {}, ustunde = () => {}, basildi = () => {}, oynadi = () => {}, gomulu = false, surum = "", bolumler = Object.keys(BOLUM) } = {}) {
+export async function kur(kap, { kok = "", hafif = false, sakin = false, boyutlar = {}, ilerleme = () => {}, tabela = () => {}, ustunde = () => {}, basildi = () => {}, oynadi = () => {}, gomulu = false, ucus = false, surum = "", bolumler = Object.keys(BOLUM) } = {}) {
   const ek = hafif ? "-k" : "", dosya = ["kampus.bin", `isik${ek}.webp`, `zemin${ek}.webp`, `agac${ek}.webp`, "desen.webp", "logo.webp"]; if (!hafif) dosya.push("ince.bin");
   const toplam = dosya.reduce((s, d) => s + (boyutlar[d] || 0), 0); let inen = 0; const il = (n) => { inen += n; ilerleme(toplam ? Math.min(1, inen / toplam) : 0, inen); };
   const cizer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
@@ -103,7 +103,8 @@ export async function kur(kap, { kok = "", hafif = false, sakin = false, boyutla
   /* --- kamera */
   const ANA = { x: 1.5, y: 6, z: 11, az: .0963, el: .3132, uz: 311, }, c = { ...ANA }, hiz = { az: 0, el: 0 }; let secili = null, kirli = 3, oyna = 0, surukle = 0;
   const son = new Vector3(), hed = new Vector3(), v = new Vector3();
-  function kameraKoy() { const k = Math.cos(c.el) * c.uz; hed.set(c.x, c.y, c.z); K.position.set(c.x + Math.sin(c.az) * k, c.y + Math.sin(c.el) * c.uz, c.z + Math.cos(c.az) * k); K.lookAt(hed); K.updateMatrixWorld(); sis.value.set(Math.max(20, c.uz - 110), c.uz + 150); }
+  const uc = { az: 0, el: 0, uz: 1, p: 0, h: 0 };                                // açılıştaki kuş bakışı ve kaydırmaya bağlı kamera: asıl açının üstüne eklenir
+  function kameraKoy() { const p = uc.p * uc.p * (3 - 2 * uc.p), az = c.az + uc.az + .42 * p, el = Math.min(1.2, c.el + uc.el + .20 * p), uz = c.uz * uc.uz * (1 - .26 * p), k = Math.cos(el) * uz; hed.set(c.x, c.y, c.z); K.position.set(c.x + Math.sin(az) * k, c.y + Math.sin(el) * uz, c.z + Math.cos(az) * k); K.lookAt(hed); K.updateMatrixWorld(); sis.value.set(Math.max(20, c.uz - 110), c.uz + 150); }
   const NET = Math.min(devicePixelRatio || 1, hafif ? 1.75 : 2); let en = 1, boy = 1, akis = Math.min(NET, hafif ? 1.5 : 1.4), kalite = NET, yavas = 0, agir = 0, dur0 = 0;            // akis: hareket ederkenki çözünürlük, NET: durunca
   let once = null, tavan = false, kps = 0;                                      // yavaşsa çözünürlük iner; inince hızlanmıyorsa sınır ekrandadır, eski netliğe dönülür
   function uyarla() { if (tavan) return; if (once && kps < once.kps * 1.12) { akis = once.akis; tavan = true; return; } if (akis <= 1.01) { tavan = true; return; } once = { akis, kps }; akis = Math.max(1, akis * .8); }
@@ -139,12 +140,13 @@ export async function kur(kap, { kok = "", hafif = false, sakin = false, boyutla
   function dongu(t) {
     if (bitti) return; requestAnimationFrame(dongu); const dt = Math.min(.05, (t - sonT) / 1000 || 0); sonT = t; if (!gor || document.hidden) return;
     if (!par.size && (Math.abs(hiz.az) + Math.abs(hiz.el) > 1e-5)) { c.az += hiz.az; c.el += hiz.el; hiz.az *= Math.exp(-4.2 * dt); hiz.el *= Math.exp(-6 * dt); sinir(); kirli = 2; }
+    if (gomulu && !sakin) { const r = kap.getBoundingClientRect(); uc.h = secili ? 0 : kis((innerHeight * .12 - r.top) / (r.height * .95), 0, 1); const d = uc.h - uc.p; if (Math.abs(d) > .0006) { uc.p += d * (1 - Math.exp(-7 * dt)); kirli = 2; } }
     if (oyna > 0) { salin += dt; if (gomulu) { c.az = ANA.az + .16 * Math.sin(salin * .21); if (salin > 59.8) oyna = -1; } else c.az += dt * .022; kirli = 2; }
     if (!kirli) { kareT = 0; if (kalite !== NET && agir < 3 && t - dur0 > 260) { kalite = NET; boyutla(); cizer.render(S, K); } return; } dur0 = t; if (kalite !== akis) { kalite = akis; boyutla(); } kirli--; kameraKoy(); cizer.render(S, K);
     if (kareT) { kare++; if (t - kareT > 700) { kps = Math.round(kare * 1000 / (t - kareT)); kare = 0; kareT = t; if (kps < 20) agir++; if (kps < 48) { if (++yavas > 1) { yavas = 0; uyarla(); if (agir > 6) oyna = -1; } } else yavas = 0; } } else { kareT = t; kare = 0; }
     for (const [b, q] of nok) { v.fromArray(q.tabela).project(K); if (bolumler.includes(b)) tabela(b, (v.x + 1) / 2 * en, (1 - v.y) / 2 * boy, v.z < 1, secili, en, boy); }
   }
-  function basla() { kap.appendChild(tuval); if (gomulu) oyna = sakin ? 0 : 1; else if (!sakin) { Object.assign(c, { ...ANA, az: ANA.az - .34, el: .5, uz: 346 }); gsap.to(c, { ...ANA, duration: 3.2, ease: "power2.inOut", onUpdate: () => { kirli = 3; }, onComplete: () => { if (oyna === 0) oyna = 1; } }); } kameraKoy(); requestAnimationFrame(dongu); }
+  function basla() { kap.appendChild(tuval); if (gomulu) { oyna = sakin ? 0 : 1; if (ucus && !sakin) { Object.assign(uc, { az: -.62, el: .52, uz: 1.16 }); gsap.to(uc, { az: 0, el: 0, uz: 1, duration: 3.6, ease: "power3.inOut", onUpdate: () => { kirli = 3; } }); } } else if (!sakin) { Object.assign(c, { ...ANA, az: ANA.az - .34, el: .5, uz: 346 }); gsap.to(c, { ...ANA, duration: 3.2, ease: "power2.inOut", onUpdate: () => { kirli = 3; }, onComplete: () => { if (oyna === 0) oyna = 1; } }); } kameraKoy(); requestAnimationFrame(dongu); }
   cizer.compile(S, K);
   return { basla, git, ustGoster, tuval, olc: () => ({ kps, ucgen: Math.round(ucgen), cagri: cizer.info.render.calls, inen, kalite: +kalite.toFixed(2), akis: +akis.toFixed(2) }), kamera: c, yenile: () => { kirli = 3; }, dur() { bitti = true; goz.disconnect(); go.disconnect(); cizer.dispose(); tuval.remove(); } };
 }
