@@ -23,3 +23,6 @@ Gerçek görseli olmayan projede yalnızca adı yazar; sahte ekran üretilmez.
 | img/evren/paylas-experiments.jpg ve sayfalardaki grafikler | /experiments | Kendi ölçümlerimizden çizildi | veri/deneyler.json, bolumler_ek.py | Bizim |
 | img/evren/paylas-*.jpg | paylaşım görselleri | Yukarıdaki ekranlar, düz renk zemin (paylas.js üretir) | Kendi projelerimiz | Bizim |
 | academy/img/atlas/*.webp | Academy ana sayfasındaki harita ve araç kapakları | kaynak/atlas/kabartma.py ile hesaplandı; yapay zekâ ya da stok görsel değildir | Kendi hesabımız, 26 Aralık 2026 | Bizim |
+| img/dergi/onay-*, etiket-*, hiz-*, arama-*, renk-*, guvenlik-* | /journal ve yazıları | Yukarıdaki dergi-* fotoğraflarının büyük asıllarından kırpma; arama-acilis'in sağ kenarı koyu zeminle uzatıldı | https://github.com/cslr/cc0pictures | CC0 |
+| img/dergi/kapak*, masa | /journal | VİTRUDİO'nun 3B kampüs sahnesi ve deri masa, Blender | Kendi üretimimiz | |
+| img/dergi/kagit | /journal | Kâğıt dokusu, kodla üretildi | Kendi üretimimiz | |

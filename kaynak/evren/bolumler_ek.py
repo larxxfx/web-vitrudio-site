@@ -400,4 +400,5 @@ def uret():
         for f in [os.path.join(AKOK, "experiments.html")] + glob.glob(os.path.join(AKOK, "experiments", "*.html")):
             if os.path.exists(f): os.remove(f)
     else: deneyler()
-    araclar(); dergi()
+    import dergi as D  # kâğıt dergi; eski liste düzeni yukarıdaki dergi() ve yazi() içinde durur
+    araclar(); D.dergi()
