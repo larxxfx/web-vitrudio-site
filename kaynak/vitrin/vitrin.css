@@ -1,7 +1,7 @@
 /* 3B Galeri vitrini: ana sayfadaki bölüm ve /gallery/modeller (27 Aralık 2026). Eserler Blender'da kuruldu, tarayıcıda gerçek zamanlı döner. */
-.vt{position:relative;border-top:1px solid var(--hat);background:#16060A;color:var(--krem);isolation:isolate}
+.vt{position:relative;background:#16060A;color:var(--krem);isolation:isolate}
 .vt-sahne{position:relative;height:min(calc(100svh - 60px),900px);min-height:620px;overflow:hidden;background:radial-gradient(60% 62% at 60% 46%,#5b1a26 0,#351018 38%,#1d080d 72%,#16060A 100%)}
-.vt-sahne::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(#16060A00,#16060Ae6);pointer-events:none}
+.vt-sahne::after{content:"";position:absolute;z-index:1;inset:-1px 0 0;background:linear-gradient(var(--g0,#21080D),#21080D00 20%,#16060A00 70%,#16060Ae6);pointer-events:none}
 .vt-sahne::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:46%;background:linear-gradient(90deg,#16060Ae0,#16060A8c 52%,#16060A00);pointer-events:none}
 .vt-kap{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .vt-kap canvas{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none;outline:0}
@@ -60,7 +60,7 @@
 /* Müzeye açılan kapı */
 .vt-muze{position:relative;display:block;height:clamp(240px,34vw,460px);overflow:hidden;color:var(--krem);text-decoration:none}
 .vt-muze img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.vt-muze::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16060Ad9,#16060A66 46%,#16060A00 74%),linear-gradient(#16060A,#16060A00 22%)}
+.vt-muze::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,#16060Ad9,#16060A66 46%,#16060A00 74%),linear-gradient(#16060A 3%,#16060A00 30%,#21080D00 66%,#21080D 97%)}
 .vt-muze span{position:absolute;z-index:1;left:var(--kenar);bottom:clamp(26px,4vw,56px);font:400 clamp(1.7rem,3.4vw,3rem)/1.05 var(--serif);max-width:12em;text-wrap:balance}
 .vt-muze small{display:block;margin-top:10px;font:italic 400 1.12rem/1.3 var(--serif);color:var(--metin);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 @media(hover:hover){.vt-muze:hover img{transform:scale(1.045)}}
@@ -77,6 +77,7 @@
 
 @media(max-width:760px){
  .vt-sahne::before{display:none}
+ .vt-sahne::after{inset:-1px 0 auto;height:130px;z-index:0;background:linear-gradient(var(--g0,#21080D),#21080D00)}.vt-yazi h2{position:relative;z-index:1}
  .vt-sahne{height:auto;min-height:0;display:flex;flex-direction:column;background:radial-gradient(90% 40% at 50% 36%,#5b1a26 0,#351018 40%,#1d080d 78%,#16060A 100%)}
  .vt-kap{position:relative;inset:auto;order:2;width:100%;height:112vw;margin-top:-34px;flex:none}
  .vt-kap canvas{-webkit-mask-image:linear-gradient(#000 80%,transparent 98%);mask-image:linear-gradient(#000 80%,transparent 98%)}
@@ -89,6 +90,7 @@
  .vt-tam .vt-yazi h1{order:0;padding:18px 110px 0 var(--kenar);font-size:1.7rem}.vt-tam .vt-bilgi{padding-bottom:12px}.vt-tam .vt-bilgi h3{font-size:1.4rem}.vt-tam .vt-bilgi p{font-size:1.04rem;margin-top:4px}.vt-tam .vt-dug{margin-top:4px}.vt-tam .vt-dene{margin-top:4px}.vt-arac{top:6px;right:8px}.vt-arac button{min-width:44px;font-size:0;gap:0}
  .vt-et{max-width:6.6rem;font-size:1rem}.vt-et b{white-space:normal}.vt-et small{font-size:.92rem}.vt-dug .vt-b{flex:1 1 auto;justify-content:center}
  .vt-tam .vt-raf img{width:52px}.vt-tam .vt-raf button{width:20%;min-width:0;font-size:.88rem}.vt-tam .vt-raf li{flex:1 1 0}.vt-tam .vt-raf button{width:100%}
- .vt-muze{height:86vw}.vt-muze::after{background:linear-gradient(#16060A,#16060A00 30%,#16060A00 45%,#16060Ae6)}
+ .vt-muze{height:86vw}.vt-muze::after{background:linear-gradient(#16060A,#16060A00 30%,#21080D00 45%,#21080D 99%)}
 }
 @media(prefers-reduced-motion:reduce){.vt *,.vt-tam *{transition:none!important}}
+.vt-tam{--g0:#1C060C}

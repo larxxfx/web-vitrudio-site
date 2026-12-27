@@ -2,10 +2,10 @@
    Görseller Blender'da kuruldu: masa.webp, raf.webp, kapak-*.webp. Yazılar görselde değil, sayfadadır; yeni yazı eklenince ciltler kendiliğinden değişir.
    Ciltlerin ve çekmecelerin yeri oda-yer.css içindedir (raf.py'nin ölçülerinden üretilir). */
 .od{position:relative}
-.od-masa::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--g0,#21080D) .4%,#21080D00 13%,#21080D00 84%,var(--g0,#21080D) 99.6%)}
+.od-masa::after{content:"";position:absolute;inset:-1px 0;z-index:1;pointer-events:none;background:linear-gradient(var(--g0,#21080D) .4%,#21080D00 13%,#21080D00 84%,var(--g0,#21080D) 99.6%)}
 .od-masa{position:relative;container-type:inline-size;overflow:hidden}
 .od-masa img{display:block;width:100%;height:auto}
-.od-sayfa{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.1cqw;color:#3A1512;text-decoration:none}
+.od-sayfa{position:absolute;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.1cqw;color:#3A1512;text-decoration:none}
 .od-et{font:italic 400 1.15cqw/1.2 var(--serif);color:#7A2A20}
 .od-sayfa h2{font-size:3.35cqw;line-height:1.02;letter-spacing:-.015em;color:#3D0B15;text-wrap:balance}
 .od-sayfa p{margin:0;font:400 1.32cqw/1.42 var(--serif);color:#46201A;text-wrap:pretty}
