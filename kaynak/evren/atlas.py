@@ -251,6 +251,36 @@ def arsiv(BL, L, H):
   <button class="ar-dahasi" type="button" data-dahasi hidden>Bütün yayınları göster ({len(D)})</button>
  </section>'''
 
+# ---------------------------------------------------------------- 3b. Çalışma masası ve kitaplık (27 Aralık 2026, Arif'in notu: "bunlar kötü, kalabalığı azalt"). one() ve arsiv() kullanılmıyor ama silinmedi.
+# Görseller Blender'dan: academy/oda/. Yazılar görselin üstünde duran gerçek bağlantılardır; yeni içerik eklenince ciltler kendiliğinden değişir.
+ODA_DERGI, ODA_REHBER = ("d1", "d2", "d3", "d4", "d5"), (("r1", "taba"), ("r2", "krem"), ("r3", "yesil"), ("r4", "taba"), ("r5", "koyu"), ("r6", "krem"))
+def tek(s): return s if len(s) <= 118 else s.split(". ")[0].rstrip(".") + ("" if s.split(". ")[0][-1] in "?!" else ".")   # kısa özet olduğu gibi, uzunsa ilk cümlesi
+
+def masa(L):
+    o, i = one_sec(L)
+    return f'''<section class="od" aria-labelledby="on-bas">
+  <div class="od-masa">
+   <picture><source media="(max-width:760px)" srcset="/oda/masa-dar.webp" width="900" height="1440"><img src="/oda/masa.webp" srcset="/oda/masa-k.webp 1280w, /oda/masa.webp 2200w" sizes="100vw" width="2200" height="1177" alt="" loading="lazy" decoding="async"></picture>
+   <a class="od-sayfa" href="{i["yol"]}"><span class="od-et">Öne çıkan yazı</span><h2 id="on-bas"{' class="uz"' if len(i["ad"]) > 30 else ""}>{k(i["ad"])}</h2><p>{k(tek(i["ozet"]))}</p><span class="od-git">Okuyun</span></a>
+  </div>
+ </section>'''
+
+def raf(BL, L, H):
+    onde = one_sec(L)[1]["yol"]; sira = {}
+    D = [i for i in L if i["bolge"] in ("yazi", "rehber") and i["yol"] != onde]; D.sort(key=lambda i: i["tarih"], reverse=True)
+    y, r = [i for i in D if i["bolge"] == "yazi"], [i for i in D if i["bolge"] == "rehber"]
+    cilt = "".join(f'<a class="rf-k {s}" href="{i["yol"]}" data-kapak="{c}" data-tur="{TEKIL[i["bolge"]]}" data-oz="{k(tek(i["ozet"]))}"><span>{k(i["ad"].split(": ")[0])}</span></a>' for (s, c), i in [*zip([(d, "bordo") for d in ODA_DERGI], y), *zip(ODA_REHBER, r)])
+    A = V.oku("araclar"); tur = [(i, ad) for i, ad in A["kategoriler"].items() if any(a["kategori"] == i for a in A["araclar"])][:8]
+    cek = "".join(f'<a class="rf-c c{n}" href="/toolbox?kategori={i}" aria-label="AI araçları: {k(ad)}"><span>{k(ad)}</span></a>' for n, (i, ad) in enumerate(tur))
+    eski = arsiv(BL, L, H); ic = eski[eski.index('   <div class="ar-suz">'):eski.index("</header>")]; liste = eski[eski.index("  <ul class=\"ar-liste\">"):eski.index(" </section>")]
+    import re
+    liste = re.sub(r"<figure>.*?</figure>", "", liste, flags=re.S); liste = re.sub(r'<p class="ar-ozet">.*?</p><p class="ar-meta">.*?</p>', "", liste, flags=re.S)
+    liste = re.sub(r'(data-kategori="(\w+)">.*?</h3>)', lambda m: m[1] + f"<i>{TEKIL[m[2]]}</i>", liste, flags=re.S).replace("Bütün yayınları göster (", "Bütün yayınlar (")
+    return f'''<section class="rf" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
+  <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2><p class="rf-ipucu">Bir cildi raftan çekin</p></header>
+  <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp" srcset="/oda/raf-k.webp 1700w, /oda/raf.webp 2400w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
+{ic}{liste} </section>'''
+
 # ---------------------------------------------------------------- 5. Creative Lab
 def lab(L):
     S = [i for i in L if i["bolge"] == "lab"]; n = sum(i["eser"] for i in S)
@@ -273,9 +303,9 @@ def govde():
     g = f'''<main id="ana" class="at dz-sayfa">
  {kampus(BL, L)}
 
- {one(L)}
+ {masa(L)}
 
- {arsiv(BL, L, {"tepeler": {}})}
+ {raf(BL, L, {"tepeler": {}})}
 
  {rota()}
 
