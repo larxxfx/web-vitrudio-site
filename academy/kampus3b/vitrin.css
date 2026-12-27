@@ -6,7 +6,7 @@
 .vt-kap{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .vt-kap canvas{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none;outline:0}
 .vt-sahne.uc .vt-kap{opacity:1}
-.vt-afis{position:absolute;left:60%;top:50%;height:88%;width:auto;transform:translate(-50%,-50%);transition:opacity .9s}
+.vt-afis{position:absolute;left:56%;top:50%;height:88%;width:auto;transform:translate(-50%,-50%);transition:opacity .9s}
 .vt-sahne.uc .vt-afis{opacity:0}
 .vt-yazi{position:absolute;z-index:2;left:var(--kenar);top:clamp(26px,5.4vh,80px);width:min(25rem,34vw);pointer-events:none}
 .vt-yazi > *{pointer-events:auto}
@@ -84,7 +84,7 @@
  .vt-yazi{position:relative;left:auto;top:auto;width:auto;padding:44px var(--kenar) 0;display:contents}
  .vt-yazi h2{order:0;padding:48px var(--kenar) 0;font-size:3.1rem}.vt-yazi > p{order:1;margin:8px 0 0;padding:0 var(--kenar);font-size:1.12rem;position:relative;z-index:1}
  .vt-bilgi{order:4;position:relative;z-index:1;margin:6px 0 0;padding:0 var(--kenar) 40px}
- .vt-raf{order:3;position:relative;inset:auto;z-index:1;margin-top:10px;justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--kenar) - 8px) 4px}.vt-raf::-webkit-scrollbar{display:none}.vt-raf li{flex:none}.vt-raf{gap:0;justify-content:space-between}.vt-raf button{width:17.6vw;max-width:88px;font-size:.92rem}
+ .vt-raf{order:3;position:relative;inset:auto;z-index:1;margin-top:10px;justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--kenar) - 8px) 4px}.vt-raf::-webkit-scrollbar{display:none}.vt-raf li{flex:none}.vt-raf{gap:0;justify-content:space-between}.vt-raf button{width:16.6vw;max-width:88px;font-size:.92rem}
  .vt-tam .vt-sahne{height:calc(100svh - var(--ust));min-height:560px}.vt-tam .vt-kap{height:auto;flex:1 1 0;min-height:0;margin-top:-20px}
  .vt-tam .vt-yazi h1{order:0;padding:18px 110px 0 var(--kenar);font-size:1.7rem}.vt-tam .vt-bilgi{padding-bottom:12px}.vt-tam .vt-bilgi h3{font-size:1.4rem}.vt-tam .vt-bilgi p{font-size:1.04rem;margin-top:4px}.vt-tam .vt-dug{margin-top:4px}.vt-tam .vt-dene{margin-top:4px}.vt-arac{top:6px;right:8px}.vt-arac button{min-width:44px;font-size:0;gap:0}
  .vt-et{max-width:6.6rem;font-size:1rem}.vt-et b{white-space:normal}.vt-et small{font-size:.92rem}.vt-dug .vt-b{flex:1 1 auto;justify-content:center}

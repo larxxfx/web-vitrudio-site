@@ -34,8 +34,8 @@ def rakamlar(o, h0, h1, z, C, n=12, k=1.0):                                  # r
 def arka_yuz(o, R, A, B, C):
     """Usturlabın arkası: derece çemberi, ay halkası, eşit olmayan saat yayları, gölge karesi ve nişangâhlı cetvel. Çizimler klasik kuruluşa göre."""
     o.L.append(o.L[0]); zb, z = -.004, -.00425; levha(o, R, R * .90, -.0052, zb, A); ze = -.00545                                   # kabarık dış çember
-    def cz(r0, r1, a, t, zz): c, s = math.cos(a), math.sin(a); o.yuz([(c * r0 - s * t, s * r0 + c * t, zz), (c * r1 - s * t, s * r1 + c * t, zz), (c * r1 + s * t, s * r1 - c * t, zz), (c * r0 + s * t, s * r0 - c * t, zz)], C)
-    def yay(yol, en, zz=z): [o.yuz([(*(V(p) + n), zz), (*(V(q) + n), zz), (*(V(q) - n), zz), (*(V(p) - n), zz)], C) for p, q in zip(yol, yol[1:]) for n in [V((-(q[1] - p[1]), q[0] - p[0])).normalized() * en / 2]]
+    def cz(r0, r1, a, t, zz): t *= 1.5; c, s = math.cos(a), math.sin(a); o.yuz([(c * r0 - s * t, s * r0 + c * t, zz), (c * r1 - s * t, s * r1 + c * t, zz), (c * r1 + s * t, s * r1 - c * t, zz), (c * r0 + s * t, s * r0 - c * t, zz)], C)
+    def yay(yol, en, zz=z): en *= 1.6; [o.yuz([(*(V(p) + n), zz), (*(V(q) + n), zz), (*(V(q) - n), zz), (*(V(p) - n), zz)], C) for p, q in zip(yol, yol[1:]) for n in [V((-(q[1] - p[1]), q[0] - p[0])).normalized() * en / 2]]
     for i in range(180): cz(R * (.915 if i % 15 == 0 else .932 if i % 5 == 0 else .950), R * .972, 2 * PI * i / 180, .0004 if i % 15 == 0 else .00026 if i % 5 == 0 else .00015, ze)
     for r, t in ((.978, .0003), (.909, .0003)): o.donel([(R * r - t, ze), (R * r + t, ze)], C, 120)
     for r, t in ((.885, .0003), (.80, .0003), (.785, .00016)): o.donel([(R * r - t, z), (R * r + t, z)], C, 120)                          # ay halkası: on iki bölme, bölmede altı adım
