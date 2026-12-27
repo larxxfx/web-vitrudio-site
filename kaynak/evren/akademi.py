@@ -56,17 +56,12 @@ def yok():
 
 def kart():
     """Satış sitesinin ana sayfasındaki "Eğitim alın" kartı: <!--egitim--> işaretinin arası. Sayılar gerçek içeriklerden gelir."""
-    R = raflar()
-    ozet = ", ".join(f"{len(L)} {birim}" for _, _, _, birim, L in R[:-1]) + f" ve {len(R[-1][4])} {R[-1][3]} notu"
-    gorsel = {"rehber": ("rehber", "Rehberler"), "deney": ("rehber", "Deneyler"), "yazi": ("dergi", "Dergi"), "arac": ("arac", "Araç Kutusu")}
-    kapak = "".join(f'<span class="eg-kapak k{i}"><img src="/img/egitim/{gorsel[id_][0]}.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>{gorsel[id_][1]}</b><i>{len(L)} {birim}</i></span>' for i, (id_, _, _, birim, L) in enumerate(R))
-    kapak += '<span class="eg-kapak k9"><img src="/img/egitim/muze.webp" width="520" height="650" loading="lazy" decoding="async" alt=""><b>3B Galeri</b><i>7 salon</i></span>'
-    h = f'''<section class="sec egitim" id="egitim">
- <a class="in eg-kart" href="{AKADEMI}/" data-r>
-  <span class="eg-yazi"><b>Eğitim <em>alın.</em></b>
-   <span>{ozet}. Hepsi ücretsiz, üyelik istemez.</span>
-   <em class="eg-git">Academy'yi açın</em></span>
-  <span class="eg-kapaklar" aria-hidden="true">{kapak}</span>
+    # 27 Aralık 2026: kapakların yerinde açık kitaptan yükselen kampüs var (satis.js, kaynak/satis3b/kitap.py). Eski kart: kaynak/satis3b/eski-bolumler.html
+    h = f'''<section class="kt" id="egitim" data-sahne="kitap" data-kare="22" data-surum="1">
+ <a class="kt-kart" href="{AKADEMI}/">
+  <picture><source media="(max-width:999.98px)" srcset="/img/kitap/son-d.webp" width="1000" height="860"><img src="/img/kitap/son-1200.webp" srcset="/img/kitap/son-1200.webp 1200w, /img/kitap/son-2000.webp 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" decoding="async" alt="Açık bir kitabın sayfalarından yükselen VİTRUDİO Academy kampüsü: ortada kubbeli bina, çevresinde bordo ağaçlar"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <span class="kt-yazi"><b>Eğitim <em>alın.</em></b><span>Hepsi ücretsiz, üyelik istemez.</span><em class="kt-git">Academy'yi açın</em></span>
  </a>
 </section>
 '''
