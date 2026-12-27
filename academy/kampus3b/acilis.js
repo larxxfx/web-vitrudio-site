@@ -1,7 +1,7 @@
 /* Academy ana sayfasındaki 3B kampüs. Sayfa önce sabit görselle açılır; cihaz uygunsa sahne sonra, sayfa boştayken yüklenir.
    Tabelalar sayfanın kendi bağlantılarıdır; sahne açılınca binaların üstünde gezinirler. Bir şey ters giderse sabit görsel kalır. */
 const sahne = document.querySelector(".kp-3b .kp-sahne"), li = {}, GIT = { rehber: "Rehberlere girin", arac: "Araçlara girin", yazi: "Dergiye girin", lab: "Galeriye girin" };
-const BOYUT = {"agac-k.webp":266970,"agac.webp":743032,"desen.webp":21206,"ince.bin":120894,"isik-k.webp":102982,"isik.webp":360320,"kampus.bin":566348,"logo.webp":7898,"zemin-k.webp":49538,"zemin.webp":178242}, SURUM = "1b6e3ce5", mm = (q) => matchMedia(q).matches, kok = new URL("./", import.meta.url).href;
+const BOYUT = {"agac-k.webp":266970,"agac.webp":743032,"desen.webp":21206,"ince.bin":120894,"isik-k.webp":102982,"isik.webp":360320,"kampus.bin":566348,"logo.webp":7898,"zemin-k.webp":49538,"zemin.webp":178242}, SURUM = "ddd0ab0e", mm = (q) => matchMedia(q).matches, kok = new URL("./", import.meta.url).href;
 if (sahne) for (const l of sahne.querySelectorAll(".kp-t")) for (const b in GIT) if (l.classList.contains(b)) li[b] = l;
 
 function uygun() {
@@ -9,6 +9,9 @@ function uygun() {
   const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false;
   const e = g.getExtension("WEBGL_debug_renderer_info"), ad = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ""; g.getExtension("WEBGL_lose_context")?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(ad);
 }
+
+/* Kuş bakışı açılış: oturumda bir kez, ziyaretçi henüz kaydırmadıysa */
+function ilkMi() { try { if (scrollY > 200 || sessionStorage.getItem("kampus-ucus")) return false; sessionStorage.setItem("kampus-ucus", "1"); return true; } catch { return false; } }
 
 async function baslat() {
   const kap = document.createElement("div"); kap.className = "kp-kap"; kap.setAttribute("aria-hidden", "true");
@@ -22,7 +25,7 @@ async function baslat() {
   const ac = (b) => { const a = li[b].querySelector("a"); K.git(b); sahne.classList.add("secili"); bas.textContent = a.querySelector("b").textContent; alt.textContent = a.querySelector("span").textContent; git.href = a.getAttribute("href"); git.textContent = GIT[b]; kart.hidden = false; ipucu.classList.add("bitti"); geri.focus({ preventScroll: true, focusVisible: false }); sonra = b; };
   const don = () => { K.git(null); sahne.classList.remove("secili"); kart.hidden = true; if (sonra) li[sonra].querySelector("a").focus({ preventScroll: true, focusVisible: false }); K.ustGoster(null); sonra = null; };
   const { kur } = await import(kok + "kampus3b.js?v=" + SURUM); olc();
-  K = await kur(kap, { kok, surum: SURUM, gomulu: true, bolumler: Object.keys(li), boyutlar: BOYUT, hafif: mm("(max-width: 900px), (pointer: coarse) and (max-width: 1100px)"),
+  K = await kur(kap, { kok, surum: SURUM, gomulu: true, ucus: ilkMi(), bolumler: Object.keys(li), boyutlar: BOYUT, hafif: mm("(max-width: 900px), (pointer: coarse) and (max-width: 1100px)"),
     tabela: (b, x, y, on, sec, en, boy) => { const l = li[b], k = Math.min(Math.max(x, l.g), en - l.g); yer[b] = [k, y, l.g, l.b]; l.style.transform = `translate(${k.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; if (++sayac % Object.keys(li).length === 0) diz(); },
     ustunde: (b) => { for (const k in li) li[k].classList.toggle("on", k === b); }, basildi: (b) => { if (kart.hidden) ac(b); }, oynadi: () => ipucu.classList.add("bitti") });
   geri.onclick = don; addEventListener("keydown", (e) => { if (e.key === "Escape" && !kart.hidden) don(); }); addEventListener("resize", olc); document.fonts?.ready.then(olc);
