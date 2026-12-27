@@ -28,9 +28,9 @@
     var c = tuval.getContext("2d"), k = kutu, i = -1, t0 = 0, son = performance.now(), HIZ = 20;
     k.bekle(8).then(function () {
       requestAnimationFrame(function tik(t) {
-        if (!aciliyor) return;
+        if (!G.classList.contains("z-acik")) return;
         if (!t0) t0 = son = t;
-        if (k.hata || t - son > 5000) { goster(); return; }   // kareler gelmezse davetiye yine açılsın
+        if (k.hata || t - son > 5000) { if (aciliyor) goster(); return; }   // kareler gelmezse davetiye yine açılsın
         var h = i + 1; for (var n = 0; n < 7 && h + n <= SON; n++) k.al(h + n);
         if (t - t0 >= h * 1000 / HIZ) {
           var r = k.al(h);
@@ -40,7 +40,8 @@
             var gec = t - t0 - h * 1000 / HIZ; if (gec > 100) t0 += gec;
           }
         }
-        if (i < SON) requestAnimationFrame(tik); else goster();
+        if (i >= SON - 5 && !G.classList.contains("z-gitti")) goster();   // son kareler sürerken davetiye altından belirir
+        if (i < SON && !alan.hidden) requestAnimationFrame(tik);
       });
     }).catch(function () { goster(); });
   }

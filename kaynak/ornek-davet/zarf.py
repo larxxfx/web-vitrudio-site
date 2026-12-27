@@ -194,7 +194,7 @@ def setflap(G,a):
     g=th-b*y/1.32; nx=Vector((0,math.sin(g),math.cos(g)))
     s=G['seal']; s.location=Vector((0,yy,zz+.044*(1-a)+.004))+nx*.006; s.rotation_euler=(-g,0,math.radians(8))
 def setcard(G,x):
-    c=G['card']; a=ease(x/.5); b=ease((x-.40)/.60); up=1.5 if G['tall'] else 1.95; zt=7.25 if G['tall'] else 5.75
+    c=G['card']; a=ease(x/.5); b=ease((x-.40)/.60); up=1.5 if G['tall'] else 1.95; zt=7.65 if G['tall'] else 5.75
     c.location=(0,-.02+up*a*(1-ease((x-.42)/.45)),.040+.012*min(1,a*4)+.055*a+ zt*b**1.35); c.rotation_euler=(.062*min(1,a*2)*(1-b)+.12*math.sin(min(1,b*1.6)*math.pi),0,math.radians(4)*b)
 A_FLAP=22; A_KART=30; SON=A_FLAP+A_KART-6
 def frame(G,f):
