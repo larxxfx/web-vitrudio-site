@@ -6,7 +6,7 @@
   var az = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sahne = $("sahne"), kare = $("kare"), durgun = $("durgun"), tuval = $("tuval"), tut = $("tut"), alt = $("s-alt"), kart = $("s-kart"), yuk = $("yuk"), anilar = $("anilar"), cv = $("konfeti"), acBtn = $("ac");
   if (!sahne || !tuval || !window.Kareler) return;
-  var c = tuval.getContext("2d"), KLASOR = "../img/ornek/surpriz/", SURUM = "?v=1", TUR = 72, AC = 44, SON = TUR + AC - 1;
+  var c = tuval.getContext("2d"), KLASOR = "../img/ornek/surpriz/", SURUM = "?v=2", TUR = 72, AC = 44, SON = TUR + AC - 1;
   var kucuk = Math.min(screen.width, screen.height) < 600 || (navigator.connection && navigator.connection.saveData);
 
   var H = {
