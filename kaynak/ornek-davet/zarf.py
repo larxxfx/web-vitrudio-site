@@ -138,7 +138,7 @@ def build(w=1200,h=900,spp=32):
     # astar deseni: altın zeytin dalları (kabartma çizgiler) hem arka astarda hem kapakta
     G['orn']=[]
     # mühür
-    seal=muhur(mum_malzeme('wax',(.135,.0045,.015)),hinge,.345,muhur_harita('D&A','imperial-script-400.ttf',.375),5); G['seal']=seal
+    seal=muhur(mum_malzeme('wax',(.135,.0045,.015)),hinge,.345,muhur_harita('D&A','imperial-script-400.ttf',.275),5); G['seal']=seal
     # kart
     cw,ch=2.72,1.86
     c=box('card',cw,ch,.014,card,(0,0,0),.006); c.parent=root; G['card']=c; G['cs']=(cw,ch)
