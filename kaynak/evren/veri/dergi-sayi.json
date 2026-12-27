@@ -1,0 +1,16 @@
+{
+ "aciklama": "Kâğıt derginin dizgisi: hangi yazı nasıl açılır, hangi sayfa görsel ya da büyük rakam olur. Yazıların kendisi dergi.json içindedir. gorsel: academy/img/dergi içindeki dosya adının başı (…-acilis, …-dik, …-detay). acilis: dergi.css içindeki açılış düzeni. ozel: yazının içine giren tam sayfalar (alinti: yazıdan aynen bir cümle; rakam: yazıdaki iki sayı). Burada olmayan yeni bir yazı düz açılışla kendiliğinden dizilir.",
+ "sayi": "Aralık 2026",
+ "kapak": ["onay-insanda", "dort-saniyeden-bire", "isletmeyi-aramada-gostermek"],
+ "yazilar": {
+  "onay-insanda": {"gorsel": "onay", "acilis": "kagit", "detayAlt": "Yeşil kahve çekirdeklerinin yakından görünüşü",
+   "ozel": [{"tur": "rakam", "once": "40", "sonra": "15", "yazi": "Yalnızca belirsiz yeri sorduğumuzda gereksiz yeniden çekim 40'tan 15'e indi, yanlış okuma sıfırda kaldı."}]},
+  "yapay-zeka-icerigini-etiketlemek": {"gorsel": "etiket", "acilis": "etiket", "detayAlt": "Kutularda dizili eski fotoğraf kartları", "ozel": []},
+  "dort-saniyeden-bire": {"gorsel": "hiz", "acilis": "hiz", "detayAlt": "Rakamların yerinde matematik ifadeleri olan duvar saati", "ozel": []},
+  "isletmeyi-aramada-gostermek": {"gorsel": "arama", "acilis": "gece", "detayAlt": "Gece ışıkları altında yemek arabasının tezgâhı",
+   "ozel": [{"tur": "gorsel-alinti", "yazi": "Önce profil, sonra site, sonra sabır."}]},
+  "bordo-ustunde-okunur-yazi": {"gorsel": "renk", "acilis": "renk", "detayAlt": "İpte asılı üç kızıl yaprak", "ozel": []},
+  "tanitim-sitesinde-guvenlik": {"gorsel": "guvenlik", "acilis": "salon", "detayAlt": "Taş sütunlar ve vitraylı pencere",
+   "ozel": [{"tur": "gorsel-alinti", "yazi": "Olmayan parça bozulmaz."}]}
+ }
+}
