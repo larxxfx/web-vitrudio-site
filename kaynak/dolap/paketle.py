@@ -9,7 +9,7 @@ isik=lambda i:ImageEnhance.Brightness(i).enhance(1.06)
 def web(i,q):
     if i.mode=="RGBA": al=i.getchannel("A"); i=isik(i.convert("RGB")); i.putalpha(al)
     else: i=isik(i)
-    f=io.BytesIO(); i.save(f,"WEBP",quality=q,alpha_quality=60,method=6); return f.getvalue()
+    f=io.BytesIO(); i.save(f,"WEBP",quality=q,alpha_quality=92,method=6); return f.getvalue()
 for d in sys.argv[1:] or ("yatay","tablet","dikey"):
     sa,al=(.20,.12) if d=="yatay" else (.05,.05); P=[]
     for n in list(range(59))+["58b"]:

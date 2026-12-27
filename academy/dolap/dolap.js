@@ -93,7 +93,7 @@ function konum(t) { // çekmecenin yolu: önce takılır, kayar, durdurucuya vur
 const yakin = yap("div", "dl-yakin"), tuval = yap("canvas"), yazi = yap("span", "dl-yazi"), cz = tuval.getContext("2d"); yakin.setAttribute("aria-hidden", "true"); yakin.append(tuval, yazi); ana.insertBefore(yakin, perde);
 const PK = {}, FN = {}, bmp = new Map(); let pk = null, cizili = -1;
 function paket() { // bütün kareler tek dosyada: kare sayısı, boyları, sonra resimler
-  const d = duzen(); return PK[d] = PK[d] || fetch(KLS + d + ".bin" + SUR).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => { const v = new DataView(b), n = v.getUint32(0, true), K = []; let y = 4 + n * 4; for (let i = 0; i < n; i++) { const u = v.getUint32(4 + i * 4, true); K.push(new Blob([new Uint8Array(b, y, u)], { type: "image/webp" })); y += u; } return { d, K }; }).then(async p => { pk = p; for (let i = 0; i < 8; i++) coz(i); await bmp.get(0)?.s; return p; }).catch(() => { delete PK[d]; return null; });
+  const d = duzen(); return PK[d] = PK[d] || fetch(KLS + d + ".bin" + SUR).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => { const v = new DataView(b), n = v.getUint32(0, true), K = []; let y = 4 + n * 4; for (let i = 0; i < n; i++) { const u = v.getUint32(4 + i * 4, true); K.push(new Blob([new Uint8Array(b, y, u)], { type: "image/webp" })); y += u; } return { d, K }; }).then(async p => { if (d === duzen()) { sec(p); for (let i = 0; i < 8; i++) coz(i); await bmp.get(0)?.s; } return p; }).catch(() => { delete PK[d]; return null; });
 }
 const coz = n => { if (!pk || n < 0 || n > SON + 1 || bmp.has(n)) return bmp.get(n)?.s; const e = { b: null }, p = pk; bmp.set(n, e); return e.s = createImageBitmap(p.K[n]).then(b => { if (bmp.get(n) === e) e.b = b; else b.close(); }, () => { e.f = 1; }); };
 const sec = p => { if (pk !== p) { pk = p; cizili = -1; bosalt(1, 0); } };
@@ -107,15 +107,20 @@ function kurYakin(h, i, g) {
   Object.assign(yazi.style, { width: h.o.ln * h.birim + "px", height: h.o.lh * h.birim + "px", fontSize: h.o.yz * h.birim + "px" }); yazi.textContent = adi(i);
 }
 function oynatKare(no, h, bas, bit, hiz, an, is) { // bas..bit saniye; hiz eksi ise geri. an saniyesinde is() çağrılır
-  return new Promise(ok => { let t0 = 0, oldu = false; const y = bit > bas ? 1 : -1;
-    const adim = s => { if (no !== sira) return ok(false); t0 = t0 || s; const t = y > 0 ? Math.min(bit, bas + (s - t0) / 1000 * hiz) : Math.max(bit, bas - (s - t0) / 1000 * hiz), n = kareNo(t);
-      for (let i = 0; i < 9; i++) coz(n + i * y); y > 0 ? bosalt(n - 2, n + 12) : bosalt(n - 12, n + 2);
-      for (let m = n; m !== cizili && Math.abs(m - n) < 6; m -= y) if (ciz(m)) break;
+  return new Promise(ok => { let t0 = 0, oldu = false; const y = bit > bas ? 1 : -1, a = y < 0 ? 3 : 1; // geri oynarken üç karede bir
+    const adim = s => { if (no !== sira) return ok(false); t0 = t0 || s; const t = y > 0 ? Math.min(bit, bas + (s - t0) / 1000 * hiz) : Math.max(bit, bas - (s - t0) / 1000 * hiz), n = Math.floor(kareNo(t) / a) * a;
+      for (let i = 0; i < 9; i++) coz(n + i * y * a); y > 0 ? bosalt(n - 2, n + 12) : bosalt(n - 9 * a, n + 2 * a);
+      for (let m = n; m !== cizili && Math.abs(m - n) < 6 * a; m -= y * a) if (ciz(m)) break;
       etiket(h, zaman(Math.max(0, cizili))); if (!oldu && is && t >= an) { oldu = true; is(); }
       t === bit && (cizili === n || bmp.get(n)?.f) ? ok(true) : requestAnimationFrame(adim); };
     requestAnimationFrame(adim); });
 }
-const keskin = async (no, h) => { await coz(SON + 1); if (no === sira && ciz(SON + 1)) etiket(h, 9); bosalt(SON + 1, SON + 1); }; // duran çekmecenin büyük çizimi
+const keskin = async (no, h) => { // duran çekmecenin büyük çizimi, küçük karenin üstüne yumuşakça gelir
+  await coz(SON + 1); if (no !== sira) return; const a = cizili === SON && bmp.get(SON)?.b, b = bmp.get(SON + 1)?.b;
+  if (a && b) { tuval.width = b.width; tuval.height = b.height; const t0 = performance.now(); let k = 0;
+    while (k < 1) { k = Math.min(1, (performance.now() - t0) / 160); cz.globalCompositeOperation = "source-over"; cz.clearRect(0, 0, b.width, b.height); cz.globalAlpha = 1 - k; cz.drawImage(a, 0, 0, b.width, b.height); cz.globalCompositeOperation = "lighter"; cz.globalAlpha = k; cz.drawImage(b, 0, 0); cz.globalAlpha = 1; cz.globalCompositeOperation = "source-over"; if (k < 1) await new Promise(r => requestAnimationFrame(r)); if (no !== sira) return; } }
+  if (ciz(SON + 1)) etiket(h, 9); bosalt(SON + 1, SON + 1);
+};
 
 /* ---------- Hareket ---------- */
 const kam = (x, y, a, s, cx, cy) => `translate3d(${x}px,${y}px,0) rotateX(${a}deg) scale3d(${s},${s},${s}) translate3d(${-cx}px,${-cy}px,0)`;
@@ -146,17 +151,19 @@ function kartGel(h, fisli, ms) {
   icleri().forEach(e => e.animate([{ opacity: 0 }, { opacity: 0, offset: .38 }, { opacity: 1, offset: .8 }, { opacity: 1 }], { duration: ms }));
 }
 function kartGit(h, fisli, ms) {
+  const t = getComputedStyle(yer).transform;
   yer.getAnimations({ subtree: true }).forEach(a => a.cancel()); if (yer.hidden || yer.style.opacity === "0") return Promise.resolve();
   if (fisli) icleri().forEach(e => e.animate([{ opacity: 1 }, { opacity: 0, offset: .45 }, { opacity: 0 }], { duration: ms, fill: "forwards" }));
-  const a = yer.animate(fisli ? [{ transform: yerde(h) }, { transform: fisten(h) }] : [{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: fisli ? "cubic-bezier(.5,0,.6,1)" : "ease-in", fill: "forwards" });
+  const a = yer.animate(fisli ? [{ transform: t === "none" ? yerde(h) : t }, { transform: fisten(h) }] : [{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: fisli ? "cubic-bezier(.5,0,.6,1)" : "ease-in", fill: "forwards" });
   return bekle(a);
 }
-const kapaliKare = async (no, h, hiz) => { if (cizili > 0 && yakin.style.opacity === "1") await oynatKare(no, h, cizili > SON ? FIS : Math.min(FIS, zaman(cizili)), 0, hiz); }; // kareler geriye: fiş iner, çekmece kapanır
+const geriHazir = () => { const n = Math.floor(kareNo(FIS) / 3) * 3; for (let i = 0; i < 5; i++) coz(n - i * 3); return bmp.get(n)?.s; };
+const kapaliKare = async (no, h, hiz) => { if (!(cizili > 0 && yakin.style.opacity === "1")) return; if (cizili > SON) await geriHazir(); if (no === sira) await oynatKare(no, h, cizili > SON ? FIS : Math.min(FIS, zaman(cizili)), 0, hiz); }; // kareler geriye: fiş iner, çekmece kapanır
 async function ac(i, hemen, yaz) { // yaz: adres çubuğuna nasıl işlenecek
   const no = ++sira, tez = hemen || sakin.matches, eski = acik, once = durum; let ic, b;
   const P = i === N ? null : paket(), F = i === N ? null : fon(i);
   try { if (i === N) { ic = await karsi(); b = "Araçları karşılaştırın | VİTRUDİO Academy"; } else { const r = await getir(SL[i]); ic = kur(r.k); b = r.b; } }
-  catch { location.href = i === N ? LISTE : adres(SL[i]); return; }
+  catch { if (no !== sira) return; location.href = i === N ? LISTE : adres(SL[i]); return; }
   if (no !== sira) return; D.title = b; acik = i; if (yaz) tarihe(yaz, i); oynat(); const h = hedef(i), acikti = sahne.classList.contains("dl-acik");
   H.classList.add("dl-kilit"); sahne.classList.add("dl-acik"); ana.classList.add("dl-acik"); ana.classList.toggle("dl-karsda", i === N); perde.style.setProperty("--px", h.px + "%"); perde.style.setProperty("--py", h.py + "%");
   for (const e of [sahne, $(".dl-not"), $("footer.foot")]) if (e) e.inert = true;
@@ -172,8 +179,8 @@ async function ac(i, hemen, yaz) { // yaz: adres çubuğuna nasıl işlenecek
   const seri = eski >= 0, ms = seri ? 440 : 720, k = kamera(h, ms, acikti ? "" : h.ilk);
   if (i === N) { await sure(ms * .45); if (no === sira) kartGel(h, false, 320); return; }
   const [p, g] = await Promise.race([Promise.all([P, F, sure(ms - 230)]), sure(ms + 1100).then(() => [])]); if (no !== sira) return;
-  if (!p) { kartGel(h, false, 260); P.then(async p => { if (!p || no !== sira) return; sec(p); kurYakin(h, i, await F); await keskin(no, h); if (no === sira) sol(1, 240); }); return; } // yavaş bağlantı: kart beklemez
-  sec(p); await coz(0); if (no !== sira) return; kurYakin(h, i, g); cizili = -1; ciz(0); etiket(h, 0); sol(1, 170); await sure(130); if (no !== sira) return;
+  if (!p) { kartGel(h, false, 260); P.then(async p => { const g = await F; if (!p || no !== sira) return; sec(p); kurYakin(h, i, g); await keskin(no, h); if (no === sira) sol(1, 240); }); return; } // yavaş bağlantı: kart beklemez
+  sec(p); await coz(0); if (no !== sira) return; kurYakin(h, i, g); cizili = -1; if (!ciz(0)) cz.clearRect(0, 0, tuval.width, tuval.height); etiket(h, 0); sol(1, 170); await sure(130); if (no !== sira) return;
   const hiz = seri ? 1.7 : 1.12;
   if (await oynatKare(no, h, 0, zaman(SON), hiz, FIS - .02, () => kartGel(h, true, seri ? 420 : 600))) keskin(no, h);
 }
@@ -183,7 +190,7 @@ async function kapa() {
   ana.classList.remove("dl-acik"); for (const e of [sahne, $(".dl-not"), $("footer.foot")]) if (e) e.inert = false; li.querySelector("a,button").focus({ preventScroll: true });
   const cizimli = i < N && yakin.style.opacity === "1", son = () => { dolap.getAnimations().forEach(a => a.cancel()); dolap.style.transform = ""; yakin.getAnimations().forEach(a => a.cancel()); yakin.style.opacity = 0; LI[i].classList.remove("dl-secili"); sahne.classList.remove("dl-acik"); H.classList.remove("dl-kilit"); bosalt(0, 8); for (let n = 0; n < 8; n++) coz(n); };
   if (sakin.matches) { bitir(); son(); return; }
-  if (cizimli) { for (let n = kareNo(FIS); n > kareNo(FIS) - 8; n--) coz(n); await kartGit(h, true, 300); if (no !== sira) return; bitir(); await kapaliKare(no, h, 2.6); if (no !== sira) return; sol(0, 120); }
+  if (cizimli) { geriHazir(); await kartGit(h, true, 300); if (no !== sira) return; bitir(); await kapaliKare(no, h, 2.6); if (no !== sira) return; sol(0, 120); }
   else { await kartGit(h, false, 180); if (no !== sira) return; bitir(); }
   const t = getComputedStyle(dolap).transform; dolap.getAnimations().forEach(a => a.cancel()); dolap.style.transform = "";
   await bekle(dolap.animate([{ transform: t }, { transform: h.ilk }], { duration: 560, easing: "cubic-bezier(.4,0,.15,1)" })); if (no === sira) son();
@@ -231,6 +238,6 @@ function basla() {
   oynat(); const s = getComputedStyle($(".dl-gozler")).gridTemplateColumns.split(" ").length, u = parseFloat(getComputedStyle(LI[0]).height);
   LI.forEach((li, n) => $(".dl-cek", li).animate([{ transform: "translateZ(1.2px)" }, { transform: `translateZ(${u * .42}px)`, offset: .42 }, { transform: "translateZ(1.2px)" }], { duration: 900, delay: 250 + (n % s + Math.floor(n / s)) * 85, easing: "ease-in-out" }));
 }
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { dose(); if (acik >= 0) { const h = durum = hedef(acik); Object.assign(yer.style, { left: h.k.l + "px", top: h.k.t + "px", width: h.k.w + "px", height: h.k.h + "px", opacity: "" }); yer.getAnimations({ subtree: true }).forEach(a => a.cancel()); sahne.style.perspective = h.per + "px"; sahne.style.perspectiveOrigin = h.og; dolap.getAnimations().forEach(a => a.cancel()); dolap.style.transform = h.son; const no = ++sira, i = acik; if (i < N) Promise.all([paket(), fon(i)]).then(async ([p, g]) => { if (!p || no !== sira) return; sec(p); kurYakin(h, i, g); await keskin(no, h); if (no === sira) { yakin.getAnimations().forEach(a => a.cancel()); yakin.style.opacity = 1; } }); } }, 140); });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { dose(); if (acik >= 0) { const once = durum, h = durum = hedef(acik); if (once && once.o !== h.o) { yakin.getAnimations().forEach(a => a.cancel()); yakin.style.opacity = 0; } Object.assign(yer.style, { left: h.k.l + "px", top: h.k.t + "px", width: h.k.w + "px", height: h.k.h + "px", opacity: "" }); yer.getAnimations({ subtree: true }).forEach(a => a.cancel()); sahne.style.perspective = h.per + "px"; sahne.style.perspectiveOrigin = h.og; dolap.getAnimations().forEach(a => a.cancel()); dolap.style.transform = h.son; const no = ++sira, i = acik; if (i < N) Promise.all([paket(), fon(i)]).then(async ([p, g]) => { if (!p || no !== sira) return; sec(p); kurYakin(h, i, g); await keskin(no, h); if (no === sira) { yakin.getAnimations().forEach(a => a.cancel()); yakin.style.opacity = 1; } }); } }, 140); });
 img.complete && img.naturalWidth ? basla() : img.addEventListener("load", basla, { once: true }); img.addEventListener("load", dose);
 })();

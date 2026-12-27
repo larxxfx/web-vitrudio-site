@@ -1,7 +1,7 @@
 /* Araçlar: ahşap kart kataloğu dolabı. Yalnız /toolbox ve araç sayfalarında yüklenir.
    Ölçü birimi --u: yatay dolapta görüntü yüksekliği, dik dolaplarda görüntü eni (kaynak/dolap/dolap.py ile aynı birim). */
 .dl-govde{background:#1B070B}
-.dl{--kagit:#F1E8D6;--murekkep:#241C1A;--soluk:#62554D;--duvar:#24090F;display:block;background:var(--duvar);color:#F1E3CC}
+.dl{--kagit:#F1E8D6;--murekkep:#241C1A;--soluk:#62554D;--duvar:#150409;display:block;background:var(--duvar);color:#F1E3CC}
 .dl h1,.dl h2,.dl h3{margin:0;max-width:none}
 .dl ul{margin:0;padding:0;list-style:none}
 .dl button,.dl input,.dl select{font:inherit;color:inherit}
@@ -11,6 +11,9 @@
 @media(min-width:560px){.dl{--u:min(100vw,820px);--yuk:1.42;--sut:3;--sat:6;--gx:.048;--gy:.285;--cw:.30133;--ch:.17667;--b:.0115;--ln:.2;--lh:.055;--ly:-.027;--yz:.0245}}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){.dl{--u:max(min(100svh - 61px,100vw/1.7),min(520px,100vw/1.7));--gen:2.4;--yuk:1;--sut:6;--sat:3;--gx:.41;--gy:.235;--cw:.26333;--ch:.20833;--ln:.16;--ly:-.030;--yz:.0255}}
 .dl-sahne{position:relative;overflow:hidden;height:calc(var(--u)*var(--yuk));background:linear-gradient(90deg,#3A111A,#1C070B)}
+/* dolap, not ve alt bilgi tek zemine yumuşak geçer */
+.dl-sahne::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(70px,13svh,140px);pointer-events:none;background:linear-gradient(rgba(21,4,9,0),rgba(21,4,9,.13) 22%,rgba(21,4,9,.42) 48%,rgba(21,4,9,.78) 74%,#150409)}
+.dl-govde .foot{border-top-color:transparent}
 .dl-dolap{position:absolute;left:50%;top:0;width:calc(var(--u)*var(--gen));height:calc(var(--u)*var(--yuk));margin-left:calc(var(--u)*var(--gen)/-2);transform-style:preserve-3d;transform-origin:0 0}
 .dl-dolap>picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 @media(min-width:560px){.dl-dolap>picture img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}}

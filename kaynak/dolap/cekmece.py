@@ -46,8 +46,8 @@ def acilar(t):
         for _ in range(2):
             for i in range(1,NK):   # i arttıkça öne
                 ust0,ust1=-Yk[i-1]+HK*math.sin(th[i-1]),-Yk[i]+HK*math.sin(th[i])
-                if ust1<ust0+.0009:
-                    e=(ust0+.0009-ust1)/2/HK; th[i]+=e; th[i-1]-=e
+                if ust1<ust0+.0014:
+                    e=(ust0+.0014-ust1)/2/HK; th[i]+=e; th[i-1]-=e
     return th
 def yuksel(t): u=yum(.86,1.32,t); return u
 # ---------------------------------------------------------------- çekmece
@@ -101,7 +101,8 @@ def cekmece(t):
     # raydaki boşluk: açıldıkça burun azıcık düşer, sürüklenirken yalpalar
     y_=.0; o_=d/Dm; kok.rotation_euler=(math.radians(.75)*o_**2,0,math.radians(.35)*math.sin(t*19)*math.exp(-3.2*t)*(1 if t>0 else 0)); kok.location=(CX,FY-d*Q,CZ)
     return kok
-RB=[(RK.uniform(-.0052,.0022),RK.uniform(0,.0022),RK.uniform(-.0022,.0030),RK.randrange(5),RK.uniform(-.0009,.0009),math.radians(RK.uniform(-.5,.5))) for _ in range(NK)]
+# bükülme komşudan komşuya yavaş değişir: fişler ayraçların içinden geçmesin
+RB=[(RK.uniform(-.0052,.0022),RK.uniform(0,.0022),.0013*math.sin(i_*.33)+.0004+RK.uniform(-.00035,.00035),RK.randrange(5),RK.uniform(-.0009,.0009),math.radians(RK.uniform(-.25,.25))) for i_ in range(NK)]
 AYRAC={5:0,19:2,30:1,46:3,61:0,71:2}; BIT=1.315; FISO=[]
 def kagit(ad,c): return duz(ad,c,.86,.07,130)
 KAGITLAR=[kagit("k%d"%q,c) for q,c in enumerate(((.80,.73,.58),(.76,.67,.50),(.84,.78,.65),(.71,.62,.46),(.79,.70,.55)))]; SEFIS=kagit("sefis",(.90,.85,.74)); BORDO=duz("bordo",(.085,.0085,.019),.62,.05)
