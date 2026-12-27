@@ -259,3 +259,6 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 }
 @media(max-width:640px){[data-kampanya=acik] .mini .mini-fiyat{flex-direction:column;align-items:flex-start;white-space:normal}}
 @media(max-width:360px){[data-kampanya=acik] .mini .mini-fiyat{font-size:.98rem}.mini-fiyat b{font-size:1.7rem}}
+
+/* Ana sayfadaki logo bandı: üst ve alt kenarı zemine karışır */
+.iletisim .bant{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
