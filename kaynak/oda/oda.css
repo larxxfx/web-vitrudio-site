@@ -1,7 +1,8 @@
 /* Academy ana sayfası: çalışma masası (öne çıkan yazı) ve kitaplık (son yayınlar), 27 Aralık 2026.
    Görseller Blender'da kuruldu: masa.webp, raf.webp, kapak-*.webp. Yazılar görselde değil, sayfadadır; yeni yazı eklenince ciltler kendiliğinden değişir.
    Ciltlerin ve çekmecelerin yeri oda-yer.css içindedir (raf.py'nin ölçülerinden üretilir). */
-.od{position:relative;border-top:1px solid var(--hat)}
+.od{position:relative}
+.od-masa::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--g0,#21080D) .4%,#21080D00 13%,#21080D00 84%,var(--g0,#21080D) 99.6%)}
 .od-masa{position:relative;container-type:inline-size;overflow:hidden}
 .od-masa img{display:block;width:100%;height:auto}
 .od-sayfa{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.1cqw;color:#3A1512;text-decoration:none}
