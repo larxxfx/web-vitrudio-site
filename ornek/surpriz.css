@@ -70,7 +70,7 @@
 .s-acik .s-alt:empty{display:none}
 .s-nojs{padding:20px;text-align:center}
 
-@media(min-width:861px){.s-acik [data-hediye=mektup] .s-kart [data-k=metin]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.s-acik [data-hediye=mektup] .s-kart{min-width:min(100%,400px)}}
+@media(min-width:861px){.s-acik [data-hediye=mektup] .s-kart [data-k=metin],.s-acik [data-hediye=mektup] .s-kart .imza{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.s-acik [data-hediye=mektup] .s-kart{min-width:min(100%,400px)}}
 
 /* Telefon ve dik tablet: üstte ad, ortada hediye, altta seçim */
 @media(max-width:860px){
