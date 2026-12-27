@@ -72,4 +72,4 @@ if tip == "dar":
 dx, dy = (-.093, -.040) if tip == "dar" else (0, 0)
 c = kamera((0, 0, 3.2), (0, 0, 0), 36 * 3.17 / max(GEN, BOY), EN); c.rotation_euler = (0, 0, 0)
 isik("lamba", (-.56, .42, .34), (.05, 0, 0), .13, 11, "#FFE2BC"); isik("pencere", (.8, .6, .8), (.05, 0, 0), .5, 5.5, "#FFD2B0"); isik("dolgu", (0, -.6, 1.6), (0, 0, 0), 1.5, 4.0, "#EFC4B4")
-bpy.context.view_layer.update(); a = izdus((dx + .024, (gy + dy - .006) if DAR else dy + h / 2 - .03, .032)); b = izdus((dx + w - .018, dy - h / 2 + (.012 if DAR else .028), .032)); json.dump({"oran": GEN / BOY, "sayfa": [a[0], a[1], round(b[0] - a[0], 3), round(b[1] - a[1], 3)]}, open(ck.replace(".png", ".json"), "w")); ciz(ck)
+bpy.context.view_layer.update(); a = izdus((dx + .024, (gy + dy - .006) if DAR else dy + h / 2 - .03, .032)); b = izdus((dx + w - .018, dy - h / 2 + (.006 if DAR else .028), .032)); json.dump({"oran": GEN / BOY, "sayfa": [a[0], a[1], round(b[0] - a[0], 3), round(b[1] - a[1], 3)]}, open(ck.replace(".png", ".json"), "w")); ciz(ck)
