@@ -101,6 +101,6 @@ void main(){ vec3 n=normalize(cross(dFdx(vP),dFdy(vP))); vec3 E=normalize(camera
       fx = x; fy = y; v.set(x, -y, .5).unproject(K).sub(K.position).normalize(); for (let i = 0; i < 5; i++) { const o = u.copy(K.position).applyMatrix4(TT[i]), d = new Vector3().copy(v).transformDirection(TT[i]), q = (.17 - o.y) / d.y, X = o.x + d.x * q, Z = o.z + d.z * q; if (q > 0 && Math.abs(X) < 1.14 && Z > .3 && Z < 3.3) { O.fare.value.set(i, X, Z - .12, O.fare.value.x === i ? O.fare.value.w : 0); fareT = t; return i; } } return -1;
     },
     kureCevir(x, y) { if (!on.visible) return false; v.set(x, -y, .5).unproject(K).sub(K.position).normalize(); u.copy(kure.position).sub(K.position); const q = u.dot(v); if (u.lengthSq() - q * q > .3) return false; hizK += 5; return true; },
-    kaydir(p) { ky = kis(p); }, yer(i) { v.set(0, -.05, 1.80).applyMatrix4(T[i]).project(K); return [(v.x + 1) * 50, (1 - v.y) * 50]; }, her(f) { cizdi = f; }, tuval: cizer.domElement
+    kaydir(p) { ky = kis(p); }, yer(i) { v.set(0, -.05, 1.80).applyMatrix4(T[i]).project(K); return [(v.x + 1) * 50, (1 - v.y) * 50]; }, her(f) { cizdi = f; }, durum() { return [K.position.toArray(), K.fov, K.aspect, m, bak.toArray(), hk]; }, tuval: cizer.domElement
   };
 }

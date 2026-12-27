@@ -1,7 +1,7 @@
 // Kubbeli kütüphanenin canlı hali (27 Aralık 2026). Sahne hazır olunca aynı görüntünün yerine geçer: ışıklar sırayla yanar, yerküre döner, raftaki ciltler imlecin altında öne çıkar.
 // Bir konuya basınca o kemerin önüne yürünür, konunun rehberleri raftan çıkar. Aygıt uygun değilse Blender görseli kalır ve tabelalar listeyi süzer (arsiv.js). Kütüphane: three (kampüsle ortak parça).
 (function () {
-  var salon = document.querySelector(".ra-salon"), resim = salon && salon.querySelector("picture"), yer = document.currentScript.src.replace(/[^\/]*$/, ""), SURUM = "6f670091", mm = function (q) { return matchMedia(q).matches; }; if (!salon || !window.IntersectionObserver) return;
+  var salon = document.querySelector(".ra-salon"), resim = salon && salon.querySelector("picture"), yer = document.currentScript.src.replace(/[^\/]*$/, ""), SURUM = "ee4abaa4", mm = function (q) { return matchMedia(q).matches; }; if (!salon || !window.IntersectionObserver) return;
   var sakin = mm("(prefers-reduced-motion: reduce)"), dar = mm("(max-width:760px)"), tab = [].slice.call(salon.querySelectorAll(".ra-tab a")), S = null, acik = -1, mesgul = false;
   function uygun() { if ((navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3 || typeof DecompressionStream === "undefined") return false; var g = document.createElement("canvas").getContext("webgl2"); if (!g) return false; var u = g.getExtension("WEBGL_debug_renderer_info"), r = u ? String(g.getParameter(u.UNMASKED_RENDERER_WEBGL)) : "", x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(r); }
   var kap = document.createElement("div"); kap.className = "ra-canli"; kap.setAttribute("aria-hidden", "true"); resim.after(kap);
@@ -23,7 +23,7 @@
 
   function kur() {
     return import(yer + "../../kampus3b/salon3b.js?v=" + SURUM).then(function (m) { return m.kur(kap, { kok: yer + "salon3b/", surum: SURUM, dar: dar, sakin: sakin, hafif: mm("(pointer: coarse)") }); }).then(function (s) {
-      S = s; s.basla(); requestAnimationFrame(function () { requestAnimationFrame(function () { salon.classList.add("canli"); if (!sakin) setTimeout(s.yak, 500); }); }); setTimeout(s.onYukle, 1500);
+      S = s; salon._s = s; s.basla(); requestAnimationFrame(function () { requestAnimationFrame(function () { salon.classList.add("canli"); if (!sakin) setTimeout(s.yak, 500); }); }); setTimeout(s.onYukle, 1500);
       new IntersectionObserver(function (g) { g[0].isIntersecting && !document.hidden ? s.basla() : s.dur(); }).observe(kap); document.addEventListener("visibilitychange", function () { document.hidden ? s.dur() : s.basla(); }); addEventListener("resize", s.olc);
       addEventListener("scroll", function () { s.kaydir(scrollY / kap.clientHeight); }, { passive: true });
       if (!sakin) salon.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = kap.getBoundingClientRect(); s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });

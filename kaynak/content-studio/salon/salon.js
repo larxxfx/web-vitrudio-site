@@ -23,7 +23,7 @@
 
   function kur() {
     return import(yer + "../../kampus3b/salon3b.js?v=" + SURUM).then(function (m) { return m.kur(kap, { kok: yer + "salon3b/", surum: SURUM, dar: dar, sakin: sakin, hafif: mm("(pointer: coarse)") }); }).then(function (s) {
-      S = s; s.basla(); requestAnimationFrame(function () { requestAnimationFrame(function () { salon.classList.add("canli"); if (!sakin) setTimeout(s.yak, 500); }); }); setTimeout(s.onYukle, 1500);
+      S = s; salon._s = s; s.basla(); requestAnimationFrame(function () { requestAnimationFrame(function () { salon.classList.add("canli"); if (!sakin) setTimeout(s.yak, 500); }); }); setTimeout(s.onYukle, 1500);
       new IntersectionObserver(function (g) { g[0].isIntersecting && !document.hidden ? s.basla() : s.dur(); }).observe(kap); document.addEventListener("visibilitychange", function () { document.hidden ? s.dur() : s.basla(); }); addEventListener("resize", s.olc);
       addEventListener("scroll", function () { s.kaydir(scrollY / kap.clientHeight); }, { passive: true });
       if (!sakin) salon.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = kap.getBoundingClientRect(); s.fare((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
