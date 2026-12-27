@@ -148,6 +148,13 @@
         });
       } else { var bs = baslikTasi(); ac(); if (bs) kutu.appendChild(bs); kutu.appendChild(b); }
     });
+    // Son sayfada yalnız künye notu kaldıysa bir öncekine sıkıştırılır
+    var sl = sonuc[sonuc.length - 1], se = sl.el.querySelector(".dg-kutu");
+    if (sonuc.length > 1 && se.children.length === 1 && se.firstElementChild.classList.contains("dg-dip")) {
+      var n0 = se.firstElementChild; kutu = sonuc[sonuc.length - 2].el.querySelector(".dg-kutu"); kutu.appendChild(n0);
+      [1, .97, .94, .91].some(function (o) { kutu.style.fontSize = o < 1 ? "calc(var(--y)*" + o + ")" : ""; return !tasti(); });
+      if (tasti()) { kutu.style.fontSize = ""; se.appendChild(n0); } else { sl.el.remove(); sonuc.pop(); }
+    }
     // Sayfanın sonunda tek kalan ara başlık sonrakine geçer
     sonuc.forEach(function (p, i) { var k = p.el.querySelector(".dg-kutu"), b = k.lastElementChild; if (b && b.tagName === "H2" && sonuc[i + 1]) { k.removeChild(b); sonuc[i + 1].el.querySelector(".dg-kutu").prepend(b); } });
     return sonuc;

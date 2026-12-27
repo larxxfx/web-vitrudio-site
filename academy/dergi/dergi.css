@@ -327,3 +327,11 @@ html:not(.dg-acik) .dg-metin .dg-detay{display:none}
 .dg-ara .yok{padding:18px 24px 24px;margin:0;font-size:1.15rem}
 
 @media print{.dg-sahne,.bar,.foot{display:none!important}.dg-acik .dg>:not(.dg-sahne){display:revert}}
+/* evren.css dar ekranda tabloyu alt alta açar; dergi sayfasında tablo tablo kalır */
+.dg-kutu .ev-cetvel{display:table;width:100%}
+.dg-kutu .ev-cetvel thead{display:table-header-group;position:static;width:auto;height:auto;clip:auto}
+.dg-kutu .ev-cetvel tbody{display:table-row-group}
+.dg-kutu .ev-cetvel tr{display:table-row;padding:0;border:0}
+.dg-kutu .ev-cetvel th,.dg-kutu .ev-cetvel td{display:table-cell;padding:.5em .6em .5em 0}
+.dg-kutu .ev-cetvel td::before{content:none}
+.basik .dg-kapak .ad{padding-top:.36em}
