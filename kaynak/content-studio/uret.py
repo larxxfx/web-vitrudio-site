@@ -169,8 +169,8 @@ def sayfa(yol, baslik, aciklama, govde, sinif="", og="paylasim", ogalt="", veri=
 {govde}
 </main>
 
-<!--alt-->
-{kabuk.alt(False, "akademi")}
+<!--alt:gece-->
+{kabuk.alt(True, "akademi")}
 <!--/alt-->
 
 <script src="/ayarlar.js?v={SURUM}"></script>
@@ -339,7 +339,7 @@ def ana_sayfa():
 
 
 # ---------------------------------------------------------------- Arşiv (27 Aralık 2026): kubbeli salon ve deri ciltler. Eski ana_sayfa() ve takvim() duruyor, kullanılmıyor.
-AS = "1"  # arsiv.css ve arsiv.js sürümü
+AS = "2"  # arsiv.css ve arsiv.js sürümü
 KAPAK = {"ai-knowledge": "bordo", "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}
 KEMER = json.load(open(os.path.join(BURASI, "salon", "salon.json"), encoding="utf-8"))["kemer"]
 AYRAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'

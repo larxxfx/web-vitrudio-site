@@ -168,13 +168,16 @@ def kampus(BL, L):
   </div>
  </section>'''
 
+V_BORDO = "bordo"; ROTA_KAPAK = {"ai-knowledge": V_BORDO, "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}  # Rehberler arşiviyle aynı renkler
+
 def rota():
-    r = ""
+    J = __import__("json").load(open(V.KOK + "/kaynak/content-studio/icerik.json", encoding="utf-8")); r = ""
+    renk = {"/content-studio/" + i["slug"]: ROTA_KAPAK[i["kategori"]] for i in J["icerikler"]}  # dergi yazıları bordo
     for y in U.veri("yollar")["yollar"]:
         adim = [(a, *U.baslik_bul(a)) for a in y["adimlar"] if U.var(a)]
         if len(adim) < 2: continue
-        r += f'<li><h3>{k(y["soru"])}</h3><ol>{"".join(f"<li><a href=\"{a}\"><b>{k(t.rstrip(chr(46)))}</b><span>{k(s)}</span></a></li>" for a, t, s in adim)}</ol></li>'
-    return f'''<section class="dz-rota in" aria-labelledby="dz-rota-bas"><h2 id="dz-rota-bas">Bir soruyla <em>başlayın.</em></h2><ul>{r}</ul></section>'''
+        r += f'<li><h3>{k(y["soru"])}</h3><ol>{"".join(f"<li><a href=\"{a}\"><span class=\"rt-on {renk.get(a, V_BORDO)}\"><b>{k(t.rstrip(chr(46)))}</b></span></a></li>" for a, t, s in adim)}</ol></li>'
+    return f'''<section class="dz-rota in" aria-labelledby="dz-rota-bas"><h2 id="dz-rota-bas">Bir soruyla <em>başlayın.</em></h2><ul class="rt">{r}</ul></section>'''
 
 # ---------------------------------------------------------------- 2. Dizin
 def dizin(BL, L, H):

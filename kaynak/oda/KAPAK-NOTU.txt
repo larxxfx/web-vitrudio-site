@@ -1,0 +1,1 @@
+kapak-taba.webp: kapak.py çıktısı, krem başlık okunsun diye parlaklığı 0,72 ile çarpıldı (27 Aralık 2026). Yeniden üretilirse aynı işlem yapılır.
