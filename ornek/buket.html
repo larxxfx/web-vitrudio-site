@@ -12,10 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ornek.css?v=31">
+<link rel="stylesheet" href="buket.css?v=1">
 <script src="cicek/motor-gul.js?v=20" defer></script>
 <script src="cicek/motor-lale.js?v=20" defer></script>
-<script src="cicek/sahne.js?v=20" defer></script>
-<script src="cicek/buket.js?v=20" defer></script>
+<script src="cicek/sahne.js?v=21" defer></script>
+<script src="cicek/buket.js?v=21" defer></script>
 </head>
 <body class="koyu-sayfa">
 <div class="serit"><p><a class="serit-marka" href="../index.html"><img src="../img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a><b>Örnek sayfa</b></p><nav><a href="../index.html#kucuk-paketler">Siteye dön</a><a href="https://wa.me/905010683308?text=Merhaba%2C%20Dijital%20buket%20ve%20mektup%20paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bunu sipariş et</a></nav></div>
@@ -24,7 +25,26 @@
   <p class="ust">Sana bir buket var</p>
   <h1 id="bad">Pembe karma</h1>
  </header>
+ <div class="cicek-iki">
  <canvas id="cv" class="cicek-tuval" tabindex="0" role="img" aria-label="Binlerce noktadan çizilmiş bir çiçek buketi. Parmakla ya da fareyle çevrilebilir, ok tuşları buketi değiştirir."></canvas>
+ <section class="kod" aria-labelledby="kod-b">
+  <div class="kod-bas"><h2 id="kod-b">Bu buketin kodu</h2><a href="cicek/sahne.js?v=21" target="_blank" rel="noopener">Tamamını aç</a></div>
+  <pre class="kod-kagit"><code><span class="kod-satir"><i>// <b data-kod="nokta">104.772</b> nokta, tek bir fotoğraf yok</i></span>
+<span class="kod-satir"><u>const</u> buket = <b data-kod="motor">Buket</b>.build(7, <b data-kod="tur">"mix"</b>);</span>
+<span class="kod-satir"><u>const</u> harf = <em>".-=+*#%@"</em>;</span>
+<span class="kod-satir"> </span>
+<span class="kod-satir"><u>function</u> ciz(aci) {</span>
+<span class="kod-satir">  <u>for</u> (<u>const</u> nokta <u>of</u> buket) {</span>
+<span class="kod-satir">    <u>const</u> p = dondur(nokta, aci);</span>
+<span class="kod-satir">    <u>const</u> h = izgara(p.x, p.y);</span>
+<span class="kod-satir">    <u>if</u> (p.z &gt; h.z)</span>
+<span class="kod-satir">      h.yaz(harf[p.isik], nokta.renk);</span>
+<span class="kod-satir">  }</span>
+<span class="kod-satir">}</span>
+<span class="kod-satir"> </span>
+<span class="kod-satir">ciz(<b data-kod="aci">0°</b>); <i>// <b data-kod="harf">0</b> harf ekranda</i></span></code></pre>
+  <p class="kod-not">Kodun kısa hali. Buketi çevirin, açı ve harf sayısı değişsin.</p>
+ </section>
  <div class="cicek-alt">
   <div class="cicek-sec" role="group" aria-label="Buket seç">
    <button class="ok" type="button" id="pv" aria-label="Önceki buket">‹</button>
@@ -40,6 +60,7 @@
    <button class="dugme" type="button" data-mektup-ac aria-controls="mektup" aria-expanded="false">Mektubu aç</button>
    <button class="dugme hafif" type="button" id="bastan">Baştan izle</button>
   </div>
+ </div>
  </div>
  <article class="mektup koyu-mektup" id="mektup" tabindex="-1" hidden>
   <p>Canım arkadaşım,</p>

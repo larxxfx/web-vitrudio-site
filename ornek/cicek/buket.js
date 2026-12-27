@@ -14,11 +14,11 @@
     return o;
   }
   var BQ = [
-    { ad: "Pembe karma", yap: function () { return Sahne.create(Buket.build(7, "mix"), bes(Buket.butterfly(5)), { macro: false }); } },
-    { ad: "Laleler", yap: function () { return Sahne.create(BuketLale.build(7, "lale"), BuketLale.ladybug(3), { macro: false }); } },
-    { ad: "Beyaz güller", yap: function () { return Sahne.create(Buket.build(7, "rose"), bes(Buket.butterfly(3)), { macro: false }); } },
-    { ad: "Beyaz zambaklar", yap: function () { return Sahne.create(Buket.build(7, "lily"), bes(Buket.butterfly(4)), { macro: false }); } },
-    { ad: "Papatyalar", yap: function () { return Sahne.create(BuketLale.build(7, "papatya"), BuketLale.ladybug(4), { macro: false }); } }
+    { ad: "Pembe karma", kod: "Buket", tur: "mix", yap: function () { return Sahne.create(Buket.build(7, "mix"), bes(Buket.butterfly(5)), { macro: false }); } },
+    { ad: "Laleler", kod: "BuketLale", tur: "lale", yap: function () { return Sahne.create(BuketLale.build(7, "lale"), BuketLale.ladybug(3), { macro: false }); } },
+    { ad: "Beyaz güller", kod: "Buket", tur: "rose", yap: function () { return Sahne.create(Buket.build(7, "rose"), bes(Buket.butterfly(3)), { macro: false }); } },
+    { ad: "Beyaz zambaklar", kod: "Buket", tur: "lily", yap: function () { return Sahne.create(Buket.build(7, "lily"), bes(Buket.butterfly(4)), { macro: false }); } },
+    { ad: "Papatyalar", kod: "BuketLale", tur: "papatya", yap: function () { return Sahne.create(BuketLale.build(7, "papatya"), BuketLale.ladybug(4), { macro: false }); } }
   ];
   var views = [];
   function gor(i) { return views[i] || (views[i] = BQ[i].yap()); }
@@ -31,6 +31,8 @@
   var t0 = performance.now(), tr = null;
   var W = 0, H = 0, fs = 8, cw = 5, chh = 8;
 
+  var user = { yaw: 0, pitch: 0, dx: 0, fit: 1 };
+
   function now() { return (performance.now() - t0) / 1000; }
   function size() {
     var r = cv.getBoundingClientRect();
@@ -39,15 +41,17 @@
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = (W * dpr) | 0; cv.height = (H * dpr) | 0;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // Hücre ne kadar küçükse buket o kadar ince işlenir; telefonda da en az 120 sütun
-    var cols = Math.max(120, Math.min(240, W / 3.6));
+    // Telefonda harfler okunacak kadar büyük, geniş ekranda buket ince işlenecek kadar küçük
+    var cols = Math.max(74, Math.min(240, W / (W < 520 ? 4.7 : 4.05)));
+    // Dar ekranda buketin iki yanı kesilmesin
+    user.fit = W / H < 0.98 ? 0.82 : 0.94;
     cw = W / cols; fs = cw / 0.6; chh = fs;
     ctx.font = "700 " + fs.toFixed(2) + 'px Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace';
     ctx.textAlign = "left"; ctx.textBaseline = "top";
   }
 
   /* --- Parmakla ya da fareyle çevirme; hızlı yana kaydırma buketi değiştirir --- */
-  var user = { yaw: 0, pitch: 0, dx: 0 };
+  
   var vel = 0, dragging = false, lastX = 0, lastY = 0, lastMove = 0, prevT = 0, touched = false, g0 = null;
   cv.addEventListener("pointerdown", function (e) {
     dragging = true; touched = true; lastX = e.clientX; lastY = e.clientY; vel = 0;
@@ -89,6 +93,24 @@
     var k = tr ? tr.to : bi;
     if (adEl) adEl.textContent = BQ[k].ad;
     cipler.forEach(function (c, i) { c.setAttribute("aria-pressed", i === k ? "true" : "false"); });
+    kodYaz(k);
+  }
+
+  /* --- Kod paneli: satırlardaki değerler çizimle birlikte değişir --- */
+  var kp = {}, satirlar = Array.prototype.slice.call(document.querySelectorAll(".kod-satir")), bin = new Intl.NumberFormat("tr-TR"), sonKod = 0, yazim = false;
+  document.querySelectorAll("[data-kod]").forEach(function (e) { kp[e.getAttribute("data-kod")] = e; });
+  function koy(ad, v) { if (kp[ad] && kp[ad].textContent !== v) kp[ad].textContent = v; }
+  function kodYaz(k) {
+    koy("motor", BQ[k].kod); koy("tur", '"' + BQ[k].tur + '"');
+    if (views[k]) koy("nokta", bin.format(views[k].n));
+  }
+  function kodCanli(t, harf) {
+    if (t - sonKod < 0.1 && t > sonKod) return; sonKod = t;
+    var d = Math.round(user.yaw * 180 / Math.PI) % 360; koy("aci", (d < 0 ? d + 360 : d) + "°"); koy("harf", bin.format(harf));
+    // "Baştan izle": satırlar, noktalar yerine otururken sırayla yazılır
+    var oran = yazim ? Math.min(1, (t - vs) / 9) : 1; if (oran === 1) yazim = false;
+    var n = Math.ceil(oran * satirlar.length);
+    satirlar.forEach(function (e, i) { e.classList.toggle("bekliyor", i >= n); e.classList.toggle("yaziliyor", oran < 1 && i === n - 1); });
   }
   function git(dir, to) {
     if (tr) return;
@@ -106,7 +128,7 @@
     if (p < OUT) { user.dx = -tr.dir * W * 0.85 * ease(p / OUT); return; }
     if (!tr.swapped) {
       tr.swapped = true; bi = tr.to; view = gor(bi);
-      vs = t; voff = ENTER; user.yaw = 0; user.pitch = 0; vel = 0;
+      vs = t; voff = ENTER; yazim = false; user.yaw = 0; user.pitch = 0; vel = 0;
     }
     var q = Math.min(1, (p - OUT) / IN);
     user.dx = tr.dir * W * 0.85 * (1 - ease(q));
@@ -118,7 +140,7 @@
   var bastan = $("#bastan");
   if (bastan) bastan.addEventListener("click", function () {
     if (tr || az) return;
-    vs = now(); voff = 0; user.yaw = 0; user.pitch = 0; vel = 0; touched = false;
+    vs = now(); voff = 0; yazim = true; user.yaw = 0; user.pitch = 0; vel = 0; touched = false;
     uyan();
   });
 
@@ -160,6 +182,7 @@
       ctx.fillStyle = "rgb(" + ((((key >> 10) & 31) * 8 + 4) * 0.46 | 0) + "," + ((((key >> 5) & 31) * 8 + 4) * 0.46 | 0) + "," + (((key & 31) * 8 + 4) * 0.46 | 0) + ")";
       for (var q = 0; q < a.length; q += 3) ctx.fillRect(a[q], a[q + 1], bw, bh);
     });
+    kodCanli(t, m);
     kovalar.forEach(function (a, key) {
       ctx.fillStyle = "rgb(" + (((key >> 10) & 31) * 8 + 4) + "," + (((key >> 5) & 31) * 8 + 4) + "," + ((key & 31) * 8 + 4) + ")";
       for (var q = 0; q < a.length; q += 3) ctx.fillText(a[q + 2], a[q], a[q + 1]);
