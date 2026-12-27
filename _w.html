@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><body style="margin:0;background:#777;font:13px/1.4 monospace"><iframe id=f style="border:0;display:block;margin:0 auto;background:#fff"></iframe><pre id=r style="position:fixed;left:4px;top:4px;margin:0;color:#fff;max-width:300px;white-space:pre-wrap"></pre><script>
+var q=new URLSearchParams(location.search),f=document.getElementById("f"),r=document.getElementById("r"),h=[];
+f.width=q.get("w")||1425;f.height=q.get("h")||900;
+fetch((q.get("p")||"index")+".html").then(function(x){return x.text()}).then(function(t){
+ var w=f.contentWindow,d=f.contentDocument;
+ var on="<script>window.__h=[];addEventListener('error',function(e){__h.push(e.message||('yuklenmedi '+(e.target.src||e.target.href)))},true);addEventListener('unhandledrejection',function(e){__h.push('soz: '+e.reason)});"+(q.get("az")?"var mm=matchMedia.bind(window);window.matchMedia=function(s){var m=mm(s);if(/reduced-motion/.test(s))return{matches:true,addEventListener:function(){},addListener:function(){}};return m};":"")+(q.get("kapali")?"":"")+"</"+"script>";
+ d.open();d.write(t.replace("<head>","<head><style>html{scrollbar-width:none}</style>"+on));d.close();
+ setTimeout(function(){
+  var g=q.get("g");if(g){var e=d.querySelector(g);if(e){w.scrollTo({top:e.getBoundingClientRect().top+w.scrollY-(+q.get("y")||60),behavior:"instant"})}}
+  if(q.get("t"))q.get("t").split("|").forEach(function(s,i){setTimeout(function(){var e=d.querySelector(s);e?e.click():h.push("yok "+s)},400+i*2600)});
+  if(q.get("k"))q.get("k").split("|").forEach(function(s,i){setTimeout(function(){var a=s.split("@"),e=d.querySelector(a[0]);e.focus();e.dispatchEvent(new w.KeyboardEvent("keydown",{key:a[1],bubbles:true}));h.push("tus "+a[1]+" -> "+d.activeElement.textContent.trim().slice(0,20))},400+i*2600)});
+ },1500);
+ setInterval(function(){var W=d.documentElement.clientWidth,ta=[];d.querySelectorAll("main *").forEach(function(e){var b=e.getBoundingClientRect();if(b.width&&b.right>W+2&&!e.closest(".so-serit,.sh-gorsel,.serit,.hizmetler,.kucuk,[class*=serit],[class*=kaydir]"))ta.push((e.className||e.tagName)+" "+Math.round(b.right))});
+  var im=[].filter.call(d.images,function(i){return i.complete&&!i.naturalWidth}).map(function(i){return i.getAttribute("src")});
+  r.textContent="gen "+W+"/"+d.documentElement.scrollWidth+" boy "+d.documentElement.scrollHeight+"\nhata "+JSON.stringify(w.__h)+"\nbozuk "+JSON.stringify(im)+"\ntasan "+ta.slice(0,6).join(", ")+"\n"+h.join("\n")},700);
+});</script>
