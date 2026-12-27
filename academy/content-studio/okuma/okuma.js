@@ -87,7 +87,7 @@
   }
   function gotur(I, hedef, sure, hiz) {
     var b = I.p, t0 = performance.now(), d = Math.max(180, sure * Math.abs(hedef - b)); I.iptal = false;
-    (function kare(t) { if (I.iptal) return; var u = kis((t - t0) / d, 0, 1), e = hiz ? 1 - Math.pow(1 - u, 3) : u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; I.p = b + (hedef - b) * e; I.L.koy(I.p); if (u < 1) requestAnimationFrame(kare); else I.bitir(I.yon > 0 ? hedef === 1 : hedef === 0); })(t0);
+    var ge = 0; (function kare(t) { if (I.iptal) return; ge += Math.min(40, Math.max(0, t - t0)); t0 = t; var u = kis(ge / d, 0, 1), e = hiz ? 1 - Math.pow(1 - u, 3) : u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; I.p = b + (hedef - b) * e; I.L.koy(I.p); if (u < 1) requestAnimationFrame(kare); else I.bitir(I.yon > 0 ? hedef === 1 : hedef === 0); })(t0);
   }
   function cevir(yon) { if (mesgul) { if (mesgul.atla) return mesgul.atla(); mesgul.iptal = true; mesgul.bitir(true); } if (az) { var y = s + yon; if (y < 0 || y >= S) return; s = y; yaz(); return; } var I = hazirla(yon); if (I) requestAnimationFrame(function () { gotur(I, yon > 0 ? 1 : 0, B.tek ? 760 : 980); }); }
   function git(k) { k = kis(k, 0, S - 1); if (k !== s && !mesgul) { s = k; yaz(); } }
@@ -103,7 +103,8 @@
       else d.style.opacity = u > .92 ? (1 - u) / .08 : 1;
     }
     function son() { if (bitti) return; bitti = true; d.remove(); if (L) L.sil(); sahne.style.transform = resim.style.clipPath = ""; mesgul = null; ok.classList.remove("donuyor", "aciliyor"); ["pointerdown", "keydown", "wheel"].forEach(function (o) { removeEventListener(o, son, true); }); yaz(); }
-    mesgul = { atla: son }; koy(0); requestAnimationFrame(function kare(t) { if (bitti) return; if (!t0) t0 = t; koy(t - t0); if (t - t0 < (B.tek ? 1200 : 1560)) requestAnimationFrame(kare); else son(); }); setTimeout(son, 4000);
+    mesgul = { atla: son }; koy(0); var ge = 0; requestAnimationFrame(function kare(t) { if (bitti) return; ge += t0 ? Math.min(40, t - t0) : 0; t0 = t; koy(ge); if (ge < (B.tek ? 1200 : 1560)) requestAnimationFrame(kare); else son(); });   // takılan kare atlatmaz, yalnız bekletir
+     setTimeout(son, 4000);
     ["pointerdown", "keydown", "wheel"].forEach(function (o) { addEventListener(o, son, true); });
   }
 
@@ -137,7 +138,7 @@
   var yaziT = document.fonts ? Promise.all(["400 18px 'EB Garamond'", "italic 400 18px 'EB Garamond'", "500 18px 'EB Garamond'"].map(function (f) { return document.fonts.load(f, "Aığşİ"); })).catch(function () {}) : Promise.resolve();
   Promise.race([yaziT, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
     kur(); eg = ok.clientWidth; eh = ok.clientHeight; var kay = null; try { kay = (JSON.parse(localStorage.getItem("vitrudio-arsiv")) || {}).okuma[slug]; } catch (e) {} s = kay && kay.o > .04 && kay.o < .93 ? Math.round(kay.o * (S - 1)) : 0; yaz(true);
-    var im = new Image(), basla = function () { if (acildi) return; acildi = true; var raftan = depo("sessionStorage", "vitrudio-kitap-acik") === slug, gordu = depo("sessionStorage", "ok-" + slug); depo("sessionStorage", "ok-" + slug, "1"); if (raftan) depo("sessionStorage", "vitrudio-kitap-acik", ""); if (!az && !raftan && !gordu && scrollY < 40) kapakAc(); hazir(); }; im.onload = im.onerror = basla; im.src = resim.style.backgroundImage.slice(5, -2); setTimeout(basla, 2500);
+    var basla = function () { if (acildi) return; acildi = true; var raftan = depo("sessionStorage", "vitrudio-kitap-acik") === slug, gordu = depo("sessionStorage", "ok-" + slug); depo("sessionStorage", "ok-" + slug, "1"); if (raftan) depo("sessionStorage", "vitrudio-kitap-acik", ""); if (!az && !raftan && !gordu && scrollY < 40) kapakAc(); hazir(); }; var coz = function (u) { var g = new Image(); g.src = u; return g.decode ? g.decode().catch(function () {}) : new Promise(function (r) { g.onload = g.onerror = r; }); }; Promise.all([resim.style.backgroundImage, masa.style.backgroundImage].filter(function (u) { return u !== "none"; }).map(function (u) { return u.slice(5, -2); }).concat(yer + "../../oda/kapak-" + renk + ".webp").map(coz)).then(basla); setTimeout(basla, 3000);
   });
   window.__kitap = { cevir: cevir, git: git, durum: function () { return [s, S, n, B && B.w, B && B.h]; } };
 })();
