@@ -27,7 +27,20 @@
     css(pen, { left: B.tx - 10, top: B.ty - 6, width: (tek ? w : 2 * w + g) + 20, height: h + 12 }); akis.classList.toggle("ok-dar", w < 430);
     css(akis, { width: tek ? w : 2 * w + g, height: h, columnWidth: w, columnGap: g }); akis.style.transform = "none";
     if (tek) { var gy = akis.querySelector(".cs-giris-yazi"); for (var im = .34; im > .12; im -= .03) { akis.style.setProperty("--im", im.toFixed(2)); if (gy.scrollHeight <= gy.clientHeight + 1) break; } }   // uzun adda resim küçülür
-    n = Math.max(1, Math.round((akis.scrollWidth + g) / (w + g))); S = tek ? n : Math.ceil(n / 2);
+    n = Math.max(1, Math.round((akis.scrollWidth + g) / (w + g))); S = tek ? n : Math.ceil(n / 2); parcala();
+  }
+  /* Her sayfada hangi parçalar var: çevrilen yaprağa bütün yazı değil, yalnız o sayfa kopyalanır */
+  var ATOM = ".cs-yazi-giris figure,.cs-giris-yazi,.cs-govde>*,.cs-yan,.cs-medya h2,.cs-medya figure", P = [], KAL = {};
+  function parcala() {
+    KAL = {}; var a = akis.getBoundingClientRect(), k = B.w + B.g; P = [].map.call(akis.querySelectorAll(ATOM), function (e) { var R = e.getClientRects(), f = R[0], l = R[R.length - 1]; if (!f) return { a: -1, z: -2, y: 0 }; return { a: Math.floor((f.left - a.left + 2) / k), z: Math.floor((l.left - a.left + 2) / k), y: f.top - a.top }; });
+  }
+  function kopya(i) {
+    if (!KAL[i]) {
+      var c = akis.cloneNode(true), A = c.querySelectorAll(ATOM), bas = -1, f = i; P.forEach(function (q, j) { if (q.a <= i && q.z >= i) { if (bas < 0) { bas = j; f = q.a; } } else A[j].remove(); });
+      if (bas >= 0) { var e = A[bas]; e.style.setProperty("margin-top", "0", "important"); e.style.setProperty("break-before", "auto", "important"); if (bas > 2 || P[bas].y > 1) { var b = el("ok-bosluk"); b.style.height = P[bas].y + "px"; e.before(b); } }
+      [].forEach.call(c.querySelectorAll("section,div,header,aside"), function (x) { if (!x.childElementCount && !x.textContent.trim() && !x.classList.contains("ok-bosluk")) x.remove(); }); [].forEach.call(c.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); }); css(c, { width: B.w }); kaydir(c, i - f); KAL[i] = c;
+    }
+    return KAL[i].cloneNode(true);
   }
   function kaydir(a, i) { a.style.transform = "translateX(" + -i * (B.w + B.g) + "px)"; }
   function ilk(k) { return B.tek ? k : 2 * k; }
@@ -45,12 +58,12 @@
   /* Bir sayfanın yüzü: kâğıt, metnin o sayfaya kaydırılmış kopyası, üst yazı. i < 0 ise boş kâğıt */
   function yuz(i, solMu) {
     var d = el("ok-yuz"), r = solMu && !B.tek ? B.sol : B.sag, z = el("ok-kagit"); css(d, { width: B.pw, height: B.ph }); css(z, { backgroundImage: resim.style.backgroundImage, backgroundSize: B.W + "px " + B.H + "px", backgroundPosition: -r.x + "px " + -r.y + "px" }); if (solMu && B.tek) z.style.transform = "scaleX(-1)"; d.append(z);
-    if (i >= 0) { if (i < n) { var p = el("ok-pen"), a = akis.cloneNode(true); css(p, { left: (solMu ? B.dis : B.ic) - 10, top: B.us - 6, width: B.w + 20, height: B.h + 12 }); kaydir(a, i); p.append(a); d.append(p); } d.append(ustyazi(i, true)); }
+    if (i >= 0) { if (i < n) { var p = el("ok-pen"), a = kopya(i); css(p, { left: (solMu ? B.dis : B.ic) - 10, top: B.us - 6, width: B.w + 20, height: B.h + 12 }); p.append(a); d.append(p); } d.append(ustyazi(i, true)); }
     return d;
   }
   /* Kıvrılan yaprak: dikey şeritler, her biri bir öncekinin ucundan biraz daha dönmüş */
   function yaprak(on, arka) {
-    var N = matchMedia("(pointer: coarse)").matches ? 10 : 14, sw = B.pw / N, k = el("ok-yaprak"), Q = []; css(k, { left: B.x0, top: B.py, width: B.pw, height: B.ph });
+    var N = matchMedia("(pointer: coarse)").matches ? 10 : 12, sw = B.pw / N, k = el("ok-yaprak"), Q = []; css(k, { left: B.x0, top: B.py, width: B.pw, height: B.ph });
     for (var j = 0; j < N; j++) {
       var q = el("ok-serit"), f = el("ok-on"), b = el("ok-ar"), g1 = el("ok-g a"), g2 = el("ok-g b"), h1 = el("ok-g b"), h2 = el("ok-g a"), y1 = on.cloneNode(true), y2 = arka.cloneNode(true); css(q, { width: sw + .7, height: B.ph });
       y1.style.left = -j * sw + "px"; y2.style.left = -(B.pw - (j + 1) * sw) + .7 + "px"; f.append(y1, g1, g2); b.append(y2, h1, h2); q.append(f, b); k.append(q); Q.push([q, g1, g2, h1, h2]);
