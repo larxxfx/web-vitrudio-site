@@ -5,7 +5,7 @@ from html import escape as k
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-SATIS_CSS = '\n<link rel="stylesheet" href="/satis.css?v=6">'  # 3B sahnelerin görünümü; değişince sayıyı uret.py ve index.html ile birlikte artırın
+SATIS_CSS = '\n<link rel="stylesheet" href="/satis.css?v=7">'  # 3B sahnelerin görünümü; değişince sayıyı uret.py ve index.html ile birlikte artırın
 
 def paketler():
     ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
