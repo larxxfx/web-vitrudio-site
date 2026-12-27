@@ -84,7 +84,7 @@
 .dz-rota .rt ol li{border:0;container-type:inline-size}
 .dz-rota .rt ol a{position:relative;display:block;aspect-ratio:560/787;padding:0;perspective:900px;text-decoration:none}
 .dz-rota .rt ol a::before{content:"";position:absolute;inset:3% -1.6% 1.4% 4%;background:repeating-linear-gradient(90deg,#d9c8a6 0 1px,#b9a57f 1px 2px);box-shadow:14px 20px 34px rgba(8,1,2,.62),4px 6px 10px rgba(8,1,2,.5)}
-.rt-on{position:absolute;inset:0;display:flex;justify-content:center;padding:15% 10% 0 14%;background-size:100% 100%;transform-origin:3% 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.rt-on{position:absolute;inset:0;display:flex;justify-content:center;padding:15% 13% 0 17%;background-size:100% 100%;transform-origin:3% 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .dz-rota .rt ol b{font:400 clamp(1rem,10.6cqw,1.42rem)/1.1 var(--serif);color:#EFD39C;text-align:center;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.55)}
 .dz-rota .rt ol .krem b{color:#3D0610;text-shadow:0 1px 0 rgba(255,240,210,.4)}
 .dz-rota .rt ol a:hover b{text-decoration:none}
