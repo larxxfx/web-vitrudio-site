@@ -84,23 +84,35 @@
   <div class="cta" data-r><a class="pill" href="/larxxfx/web-vitrudio-site/claude/satis-deneme/contact.html">Projenizi Başlatın</a><a class="link" href="#isler">İşlerimize bakın</a></div>
   <p class="eg-tel"><a href="https://academy.vitrudio.com/"><b>Eğitim alın</b> Ücretsiz rehberler ve araç notları</a></p>
  </div>
- <!-- Açılış sahnesi: satis.js. Kareler img/sahne, kaynağı kaynak/satis3b. Yeni iş için aşağıya bir düğme ekleyin;
-      data-gorsel "ad" ise img/v3 içinde ad-pc.webp (1536x1024) ve ad-tel.webp (640x1310) yeter, yeniden çekim gerekmez. -->
- <div class="sh" data-sahne="acilis" data-surum="1">
-  <div class="sh-gorsel"><div class="sh-alan">
-   <img class="sh-ilk" src="/larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/ilk-1400.webp" srcset="/larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/ilk-1000.webp 1000w, /larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/ilk-1400.webp 1400w, /larxxfx/web-vitrudio-site/claude/satis-deneme/img/sahne/ilk-2000.webp 2000w" sizes="(min-width:1000px) max(100vw,1400px), 162vw" width="2000" height="1125" alt="Akşam ışığında bir dükkân tezgâhı. Mermer tablanın üstünde bordo bir dizüstü bilgisayarda ve telefonda CASE DE LUEVRA sitesi, yanlarında pirinç bir tezgâh zili." fetchpriority="high" decoding="async">
-   <canvas aria-hidden="true"></canvas>
-   <div class="sh-ekran pc" aria-hidden="true"></div><div class="sh-ekran tel" aria-hidden="true"></div>
-  </div><div class="sh-tut" aria-hidden="true"></div></div>
-  <div class="sh-kontrol">
-   <p class="slayt-ad gizli" aria-live="off"></p>
+ <figure class="acilis-gorsel">
+  <img src="img/vitrin/blender-vitrin-960.webp" srcset="img/vitrin/blender-vitrin-640.webp 640w, img/vitrin/blender-vitrin-960.webp 960w, img/vitrin/blender-vitrin-1440.webp 1440w" sizes="(min-width:1000px) 50vw, 100vw" width="1440" height="1800" alt="Bordo perde önünde, altın kemerin altında mermer bir kaide. Kaidenin üstünde açık bir dizüstü bilgisayarda VİTRUDİO Academy'nin kampüslü ana sayfası, yanında duran telefonda VİTRUDİO'nun ana sayfası." fetchpriority="high" decoding="async">
+ </figure>
+</section>
+
+<section class="hero hero-vitrin" aria-label="Örnek işlerimiz">
+ <svg class="cizgiler hareketli" viewBox="0 0 1200 760" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <circle class="cember dis" cx="600" cy="380" r="470"/>
+  <circle class="cember ic" cx="600" cy="380" r="300"/>
+  <path d="M120 0V760M1080 0V760"/>
+  <path class="isik" d="M120 0V760M1080 760V0"/>
+  <g class="yorunge"><path class="yildiz" d="M1070 380l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/></g>
+  <g class="yorunge ters"><path class="yildiz kucuk" d="M300 380l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+ </svg>
+ <!-- Açılıştaki üç boyutlu vitrin: vitrin3b.js çizer (kaynağı kaynak/vitrin3b.js). Çizemeyen tarayıcıda aynı sahnenin durgun resmi görünür.
+      Yeni iş için aşağıya bir düğme ekleyin; data-gorsel "ad" ise img/v3 içinde ad-pc.webp (1536x1024), ad-tel.webp (640x1310) ve yedek-ad.webp gerekir. -->
+ <div class="vitrin">
+  <div class="vitrin3b" tabindex="0" role="group" aria-roledescription="döndürülebilir vitrin" aria-label="İşlerimiz bir bilgisayar ve telefonda; yana kaydırın ya da sağ ve sol ok tuşlarını kullanın">
+   <noscript><img src="img/v3/yedek-luevra.webp" width="1600" height="800" alt="Bordo bir dizüstü bilgisayar ve şampanya rengi telefonda CASE DE LUEVRA sitesi"></noscript>
+  </div>
+  <p class="slayt-ad" aria-live="polite"></p>
+  <div class="in vitrin-kontrol">
    <button class="ok-dugme geri" type="button" aria-label="Önceki iş"></button>
-   <div class="noktalar" role="group" aria-label="Ekrandaki işi seçin">
-    <button type="button" data-tur="E-ticaret vitrini" data-gorsel="luevra" data-luevra>CASE DE LUEVRA</button>
-    <button type="button" data-tur="Zeytinyağı markası" data-gorsel="karolivia">KAROLIVIA</button>
-    <button type="button" data-tur="Çalışma takip uygulaması" data-gorsel="kats">KATS</button>
-    <button type="button" data-tur="Berber randevusu" data-gorsel="roveta">ROVETA</button>
-    <button type="button" data-tur="Soru çözüm uygulaması" data-gorsel="cizhocam">ÇİZ HOCAM</button>
+   <div class="noktalar" role="group" aria-label="İş seçin">
+    <button type="button" data-ad="CASE DE LUEVRA" data-tur="E-ticaret vitrini" data-gorsel="luevra" data-tarif="bordo kadife zeminde mermer kaide üzerinde kılıflar" data-luevra>CASE DE LUEVRA</button>
+    <button type="button" data-ad="KAROLIVIA" data-tur="Zeytinyağı markası" data-gorsel="karolivia" data-tarif="zeytin dalları önünde cam şişe ve sipariş düğmesi">KAROLIVIA</button>
+    <button type="button" data-ad="KATS" data-tur="Çalışma takip uygulaması" data-gorsel="kats" data-tarif="açılış, giriş ve hedef belirleme ekranları">KATS</button>
+    <button type="button" data-ad="ROVETA" data-tur="Berber randevusu" data-gorsel="roveta" data-tarif="koyu ahşap zeminde berber koltuğu ve arama çubuğu">ROVETA</button>
+    <button type="button" data-ad="ÇİZ HOCAM" data-tur="Soru çözüm uygulaması" data-gorsel="cizhocam" data-tarif="sorunun fotoğrafını çekme ekranı">ÇİZ HOCAM</button>
    </div>
    <button class="ok-dugme ileri" type="button" aria-label="Sonraki iş"></button>
   </div>
