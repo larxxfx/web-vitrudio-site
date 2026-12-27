@@ -63,7 +63,7 @@
 
   raf.addEventListener("click", function (e) {
     var k = e.target.closest(".rf-k,.rf-c"); if (!k || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); var git = function () { location.href = k.href; };
-    k.classList.add("on"); var bitti = function () { k.classList.remove("on"); }; if (k.classList.contains("rf-c")) kareler().then(function (Y) { bitti(); cekAc(k, Y); }, git); else hazirla().then(function () { bitti(); ac(k); }).catch(git);
+    k.classList.add("on"); var bitti = function () { k.classList.remove("on"); }; if (k.classList.contains("rf-c")) kareler().then(function (Y) { bitti(); cekAc(k, Y); }, git); else hazirla().then(function () { bitti(); ac(k); }).catch(function (h) { console.warn("kitap", h && h.stack || h); if (!D.open) git(); else { D.close(); git(); } });
   });
   addEventListener("pageshow", function (e) { if (!e.persisted) return; if (D.open) { motor.dur(); D.classList.remove("acik", "okunur"); D.close(); son.classList.remove("cekildi"); } if (C.open) { C.classList.remove("acik"); C.close(); } });
   new IntersectionObserver(function (g, o) { if (g[0].isIntersecting) { o.disconnect(); if (navigator.connection && navigator.connection.saveData) return; hazirla().catch(function () {}); kareler().catch(function () {}); new Image().src = yer + "raf-bos.webp"; } }, { rootMargin: "300px 0px" }).observe(raf);
