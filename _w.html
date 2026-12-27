@@ -4,7 +4,7 @@ f.width=q.get("w")||1425;f.height=q.get("h")||900;
 fetch((q.get("p")||"index")+".html").then(function(x){return x.text()}).then(function(t){
  var w=f.contentWindow,d=f.contentDocument;
  var on="<script>window.__h=[];addEventListener('error',function(e){__h.push(e.message||('yuklenmedi '+(e.target.src||e.target.href)))},true);addEventListener('unhandledrejection',function(e){__h.push('soz: '+e.reason)});"+(q.get("az")?"var mm=matchMedia.bind(window);window.matchMedia=function(s){var m=mm(s);if(/reduced-motion/.test(s))return{matches:true,addEventListener:function(){},addListener:function(){}};return m};":"")+(q.get("kapali")?"":"")+"</"+"script>";
- d.open();d.write(t.replace("<head>","<head><style>html{scrollbar-width:none}</style>"+on));d.close();
+ d.open();d.write(t.replace("<head>","<head><style>html{scrollbar-width:none}</style>"+on));d.close();setInterval(function(){d.documentElement.setAttribute("aria-hidden","true")},50);
  setTimeout(function(){
   var g=q.get("g");if(g){var e=d.querySelector(g);if(e){w.scrollTo({top:e.getBoundingClientRect().top+w.scrollY-(+q.get("y")||60),behavior:"instant"})}}
   if(q.get("t"))q.get("t").split("|").forEach(function(s,i){setTimeout(function(){var e=d.querySelector(s);e?e.click():h.push("yok "+s)},400+i*2600)});
