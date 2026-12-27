@@ -69,7 +69,7 @@ def tablo(p, bicim, tembel=True):
         ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel, boy="(max-width:560px) 62vw, (max-width:820px) 72vw, 882px" if c == "pc" else "(max-width:820px) 24vw, 290px")}</button>' for c in ("pc", "tel"))
         return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
     sahne = f"/img/proje/{p['slug']}.webp"  # Blender'da çekilen tezgâh sahnesi (kaynak/satis3b/tezgah.py); ekrandaki site gerçek görüntüdür
-    if var(sahne): return f'<div class="ev-tablo sahne3b">{resim(sahne, 1120, 1320, "", tembel, "", "(max-width:899px) 100vw, 57vw")}</div>'
+    if os.path.exists(kaynak_dosya(sahne, "satis")): return f'<div class="ev-tablo sahne3b">{resim(sahne, 1120, 1320, "", tembel, "", "(max-width:899px) 100vw, 57vw")}</div>'
     ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"', "(max-width:560px) 62vw, (max-width:820px) 96vw, min(56vw, 705px)")
     ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"', "(max-width:560px) 33vw, (max-width:820px) 36vw, 280px")
     return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
