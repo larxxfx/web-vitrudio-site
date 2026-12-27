@@ -44,7 +44,8 @@
 .vt-muze:focus-visible{outline:2px solid var(--parlak);outline-offset:-4px}
 
 /* /gallery/modeller: tam pencere */
-.vt-tam{--ust:60px;position:relative}
+.vt-tam{--ust:60px;--kenar:max(22px,env(safe-area-inset-left),calc(3.4vw + 10px));--hat:rgba(216,183,124,.22);--krem:#F8F4EC;--metin:#E4D6C6;--parlak:#D9B77E;--sonuk:#C7B1A3;position:relative}
+.vt :is(h1,h2,h3){margin-inline:0;max-width:none;color:var(--krem);text-shadow:none;text-align:left}
 .vt-tam .vt-sahne{height:calc(100svh - var(--ust));max-height:none;min-height:520px}
 .vt-tam .vt-yazi{top:clamp(24px,5vh,56px)}.vt-tam .vt-yazi h1{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1}
 .vt-arac{position:absolute;z-index:3;right:var(--kenar);top:20px;display:flex;gap:2px}

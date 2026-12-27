@@ -115,7 +115,7 @@ export async function kur(kap, { kok = "", surum = "", eserler, tam = false, sak
     if (Math.abs(acH - ac) > .0004) { ac += Math.sign(acH - ac) * Math.min(Math.abs(acH - ac), dt / 1.5); ayarla(); f = 1; }
     if (f < .00006 && !dirty) return; dirty = false; taban = sigdir(); const u = uzak() * (1 + .32 * yum(ac) * (eserler[ad].acUz ?? 1));
     v.set(Math.sin(c.az) * Math.cos(c.el), Math.sin(c.el), Math.cos(c.az) * Math.cos(c.el)); sag.crossVectors(yuk, v).normalize(); v2.set(0, mer() + c.z, 0).addScaledVector(sag, c.x); v2.y += c.y + (eserler[ad].acY || 0) * yum(ac); K.position.copy(v2).addScaledVector(v, u); K.lookAt(v2); if (kaydir) K.setViewOffset(en, boy, en * kaydir[0], boy * kaydir[1], en, boy); K.near = u * .1; K.far = u * 6; K.updateProjectionMatrix(); cizer.render(S, K);
-    const N = eserler[ad].notlar; if (tam && N) N.forEach((n, i) => { const q = E.userData.par[n.p]; v2.set(...n.y).applyMatrix4(q ? q.matrixWorld : E.matrixWorld); sag.set(...n.n); const on = sag.dot(v) > .12; v2.project(K); isaret(i, (v2.x + 1) / 2 * en, (1 - v2.y) / 2 * boy, on && ac < .02); });
+    const N = eserler[ad].notlar; if (tam && N) N.forEach((n, i) => { const q = E.userData.par[n.p]; v2.set(...n.y).applyMatrix4(q ? q.matrixWorld : E.matrixWorld); sag.set(...n.n); const on = sag.dot(v) > .12; v2.project(K); isaret(i, (v2.x + 1) / 2 * en, (1 - v2.y) / 2 * boy, on && ac < .02 && Math.abs(v2.y) < .96 && Math.abs(v2.x) < .97); });
   }
   let kaydir = null; const basla = () => { if (!calis) { calis = true; son = performance.now(); dirty = true; requestAnimationFrame(kare); } };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) basla(); });
