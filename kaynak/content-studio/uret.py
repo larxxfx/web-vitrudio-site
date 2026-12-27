@@ -344,7 +344,7 @@ def ana_sayfa():
 
 # ---------------------------------------------------------------- Arşiv (27 Aralık 2026): kubbeli salon ve deri ciltler. Eski ana_sayfa() ve takvim() duruyor, kullanılmıyor.
 OK = "1"  # content-studio/okuma sürümü (açık kitap)
-AS = "3"  # arsiv.css ve arsiv.js sürümü
+AS = "4"  # arsiv.css ve arsiv.js sürümü
 KAPAK = {"ai-knowledge": "bordo", "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}
 KEMER = json.load(open(os.path.join(BURASI, "salon", "salon.json"), encoding="utf-8"))["kemer"]
 AYRAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'
