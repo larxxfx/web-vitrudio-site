@@ -13,7 +13,7 @@
   function yukle() {
     var h = dik.matches ? "dik" : "yan";
     if (aciliyor || (h === hangi && kutu && !kutu.hata)) return;
-    hangi = h; kutu = new Kareler("../img/ornek/davet/zarf-" + h + ".bin?v=1", 14); kutu.coz(0).catch(function () {});
+    hangi = h; kutu = new Kareler("../img/ornek/davet/zarf-" + h + ".bin?v=2", 14); kutu.coz(0).catch(function () {});
   }
   function goster(hizli) {
     aciliyor = false; dv.hidden = false; scrollTo({ top: 0, behavior: "instant" });
