@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="tr"><meta charset="utf-8"><title>Önizleme</title>
+<!-- Yayına çıkmaz. Bir sayfayı telefon ve tablet genişliğinde yan yana gösterir: onizle.html?s=../ornek/buket.html&g=390x844,390x844@700 (@ sonrası: kaç piksel aşağı kaydırılmış) -->
+<body style="margin:0;background:#888;display:flex;gap:12px;align-items:flex-start"><script>
+var q=new URLSearchParams(location.search);(q.get("g")||"390x844").split(",").forEach(function(g){var k=g.split("@"),b=k[0].split("x"),f=document.createElement("iframe");f.src=q.get("s");f.width=b[0];f.height=b[1];f.style.cssText="border:0;flex:none;background:#fff";f.onload=function(){setTimeout(function(){f.contentWindow.scrollTo(0,+k[1]||0)},600)};document.body.append(f)});
+</script></body></html>
