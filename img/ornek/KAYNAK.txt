@@ -1,3 +1,7 @@
 Örnek sayfaların görselleri
 
 panel/ev-acik, ev-kapali: VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi, betikleri kaynak/ornek-panel içinde. Hazır model, doku ya da yapay zekâ görseli yok.
+
+surpriz/ (kadife kutu, mühürlü mektup, anı kutusu): VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi, betikleri kaynak/ornek-surpriz içinde.
+davet/ (zarf, mühür, kart, sofra, yaprak gölgeleri): VİTRUDİO için Blender 5.3 (Cycles) ile kurulup çizildi, betikleri kaynak/ornek-davet içinde.
+Hazır model yok. Anı kutusundaki fotoğraflar ornek/img/ani-1..4.webp (sayfanın önceki sürümünden).
