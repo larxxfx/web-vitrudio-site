@@ -83,7 +83,7 @@ const OL = {
   tablet: { k: [-.72, .72, -.56, 1.16], f: [-.98, .98, -2, 1.24], cw: .30133, q: 1, yz: .0245, ln: .2, lh: .055, ly: -.027, fw: .2436, fh: .1104, fy: .107 },
   dikey: { k: [-.72, .72, -.56, 1.16], f: [-.70, .70, -2, 1.24], cw: .462, q: 1.5332, yz: .054, ln: .33, lh: .104, ly: -.040, fw: .24, fh: .1079, fy: .1044 }
 };
-const KLS = KOK + "/img/dolap/cekmece/", SUR = "?v=1", FIS = 1.315, SON = 58, PAY = .292; // FIS: fişin elden çıktığı an (sn)
+const KLS = KOK + "/img/dolap/cekmece/", SUR = "?v=2", FIS = 1.315, SON = 58, PAY = .292; // FIS: fişin elden çıktığı an (sn)
 const zaman = n => n < 34 ? n / 45 : 34 / 45 + (n - 34) / 30, kareNo = t => Math.max(0, Math.min(SON, Math.round(t < 34 / 45 ? t * 45 : 34 + (t - 34 / 45) * 30)));
 function konum(t) { // çekmecenin yolu: önce takılır, kayar, durdurucuya vurup azıcık teper
   if (t <= 0) return 0; if (t < .07) return .0035 * (t / .07) ** 2;
