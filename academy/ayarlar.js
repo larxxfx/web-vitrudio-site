@@ -5,7 +5,7 @@ window.SITE = {
   sahip: "",         // ad soyad (künye için yasal zorunluluk)
   whatsapp: "905010683308", // ülke koduyla, boşluksuz: 905xxxxxxxxx
   instagram: "vitrudio", // kullanıcı adı, @ olmadan
-  youtube: "vitrudio",   // YouTube kanal adı, @ olmadan
+  youtube: "vitrudio.studio",   // YouTube kanal adı, @ olmadan
   eposta: "vitrudio@gmail.com", // iş e-postası
   il: "",            // hizmet verdiğin il, ör. "İstanbul"
   vergi: "",         // vergi dairesi ve numarası (mükellefiyet açılınca)
@@ -52,7 +52,7 @@ window.SITE = {
     if (S.instagram) a.href = "https://www.instagram.com/" + S.instagram + "/";
   });
   document.querySelectorAll("[data-yt]").forEach(function (a) {
-    if (S.youtube) a.href = "https://youtube.com/@" + S.youtube;
+    if (S.youtube) a.href = "https://www.youtube.com/@" + S.youtube;
   });
   document.querySelectorAll("[data-ep]").forEach(function (a) {
     if (S.eposta) a.href = "mailto:" + S.eposta;

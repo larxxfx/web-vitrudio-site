@@ -169,7 +169,7 @@ def iletisim():
    <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/905010683308" data-k="whatsapp"></a></dd></div>
    <div><dt>E-posta</dt><dd><a data-ep href="mailto:vitrudio@gmail.com" data-k="eposta"></a></dd></div>
    <div><dt>Instagram</dt><dd><a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" data-k="instagram"></a></dd></div>
-   <div><dt>YouTube</dt><dd><a data-yt href="https://youtube.com/@vitrudio" target="_blank" rel="noopener me" data-k="youtube"></a></dd></div>
+   <div><dt>YouTube</dt><dd><a data-yt href="https://www.youtube.com/@vitrudio.studio" target="_blank" rel="noopener me" data-k="youtube"></a></dd></div>
   </dl>
   <p>Fiyatları mı merak ediyorsunuz? <a class="link" href="/#paketler">Paketlere bakın</a></p></section>
 </main>'''
