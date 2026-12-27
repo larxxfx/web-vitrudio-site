@@ -1,4 +1,4 @@
-"""Son yayınlar kitaplığı. raf.py CIKTI.png EN ORNEK [--blend YOL]   -> CIKTI.png ve CIKTI.json (kitap ve çekmece yerleri, görselin yüzdesi)"""
+"""Son yayınlar kitaplığı. raf.py CIKTI.png EN ORNEK [--blend YOL] [--bos: iki grup kitap olmadan, çekilen cildin yeri için]   -> CIKTI.png ve CIKTI.json (kitap ve çekmece yerleri, görselin yüzdesi)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(__file__))
 from oda import *
 ck, EN, ORN = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); GEN, BOY = 1.42, .71; S = basla(EN, round(EN * BOY / GEN), ORN, ("#3A1A20", .22), .35); R = random.Random(7)
@@ -55,4 +55,6 @@ for ad, (x, y, w, h) in yer["kitap"].items(): a = izdus((x - w / 2, y + w * .10,
 for i, (mx, y, e, z) in yer["cekmece"].items(): a = izdus((mx - e, y, z + .038)); b = izdus((mx + e, y, z)); J["cekmece"].append([a[0], a[1], round(b[0] - a[0], 3), round(b[1] - a[1], 3)])
 json.dump(J, open(ck.replace(".png", ".json"), "w"), indent=1)
 if "--blend" in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=sys.argv[sys.argv.index("--blend") + 1])
+if "--bos" in sys.argv:
+    for ad in yer["kitap"]: bpy.data.objects[ad].hide_render = True
 ciz(ck)
