@@ -57,7 +57,7 @@
   <section data-yuz="Ne yapar"><p class="dl-ozet">Üç boyutlu sahne, ışık ve animasyon programı. Yapay zekâ aracı değil, ama kodla yönetilebiliyor.</p><ul class="dl-is" data-b="is"><li>Ürün ve mekân sahnesi hazırlamak</li><li>Web&#x27;de dönen üç boyutlu nesnenin ışığını hesaplamak</li><li>Kısa animasyon</li></ul>
    <dl class="dl-para"><div><dt>Ücretsiz</dt><dd data-b="ucretsiz">Tamamen ücretsiz ve açık kaynak</dd></div><div><dt>Ücretli</dt><dd data-b="ucretli">Yok</dd></div></dl></section>
   <section data-yuz="Artı, eksi"><div class="dl-iki"><div><h2>Güçlü yanı</h2><ul data-b="guclu"><li>Ticari işlerde de ücretsiz, ürettiğiniz her şey sizin</li><li>Cycles ile gerçekçi ışık hesabı</li><li>Geniş Python desteği sayesinde sahne kodla kurulabiliyor</li></ul></div><div><h2>Sınırı</h2><ul data-b="sinir"><li>Öğrenmesi zaman istiyor</li><li>Gerçekçi görüntü üretimi güçlü bir bilgisayarda bile sürebiliyor</li><li>Python eklentisi paylaşırsanız GPL uyumlu lisans gerekiyor</li></ul></div></div></section>
-  <section data-yuz="Örnek"><h2>Sahneyi kodla kurmak</h2><blockquote class="dl-ornek" data-kopya>import bpy
+  <section data-yuz="Örnek"><h2>Sahneyi kodla kurmak</h2><blockquote class="dl-ornek dl-kod" data-kopya>import bpy
 bpy.ops.object.light_add(type=&quot;AREA&quot;, location=(2, -2, 3))
 bpy.context.object.data.energy = 400
 bpy.context.scene.render.engine = &quot;CYCLES&quot;</blockquote></section>

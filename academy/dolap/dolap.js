@@ -79,15 +79,16 @@ async function karsi() {
 const yay = "cubic-bezier(.22,.8,.2,1)", kam = (x, y, a, s, cx, cy) => `translate3d(${x}px,${y}px,0) rotateX(${a}deg) scale3d(${s},${s},${s}) translate3d(${-cx}px,${-cy}px,0)`;
 let durum = null; // {cx,cy,son,d}
 function hedef(i) {
-  const li = LI[i], u = $(".dl-gozler"), cx = u.offsetLeft + li.offsetLeft + li.offsetWidth / 2, cy = u.offsetTop + li.offsetTop + li.offsetHeight / 2, V = innerWidth, W = H.clientHeight, bar = $(".bar"), ub = Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0);
+  const li = LI[i], u = $(".dl-gozler"), cx = u.offsetLeft + li.offsetLeft + li.offsetWidth / 2, cy = u.offsetTop + li.offsetTop + li.offsetHeight / 2, V = H.clientWidth, W = H.clientHeight, bar = $(".bar"), ub = Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0);
   const s0 = sahne.getBoundingClientRect(), x0 = s0.left + dolap.offsetLeft, y0 = s0.top, genis = V >= 900 && V / W > 1.15, ge = li.offsetWidth;
   let k; // kartın yeri
   if (i === N) k = genis ? { l: V * .08, t: ub + 26, w: V * .84, h: W - ub - 56 } : { l: 10, t: ub + 12, w: V - 20, h: W - ub - 26 };
-  else if (genis) { const w = Math.min(820, V * .56), h = Math.min(650, W - ub - 50); k = { l: Math.min(V * .40, V - w - 24), t: ub + (W - ub - h) / 2 - 4, w, h }; }
-  else { const w = Math.min(720, V - 20), h = Math.min(W - ub - (W > 620 ? 124 : 24), 760); k = { l: (V - w) / 2, t: ub + 10, w, h }; }
-  const s = genis ? V * .235 / ge : Math.min(V * .74, 430) / ge, tx = i === N ? V / 2 : genis ? V * .215 : V / 2, a = genis ? -34 : -30, boy = $(".dl-cek", li).lastElementChild.offsetWidth * 1.45 * (genis ? .82 : .42);
-  const ty = i === N ? W * .5 : genis ? ub + (W - ub) * .40 : W - 100 - boy * s * .42;
-  return { cx, cy, k, d: i === N ? 0 : boy, son: kam(tx - x0, ty - y0, i === N ? -14 : a, i === N ? s * .7 : s, cx, cy), ilk: kam(cx, cy, 0, 1, cx, cy), px: tx / V * 100, py: genis ? 60 : 92, og: `${V / 2 - s0.left}px ${(W + ub) / 2 - s0.top}px`, per: Math.max(900, V * 1.15) };
+  else if (genis) { const w = Math.min(820, V * .56), h = Math.min(650, W - ub - 50); k = { l: Math.min(V * .41, V - w - 24), t: ub + (W - ub - h) / 2 - 4, w, h }; }
+  else { const w = Math.min(720, V - 20), h = Math.min(W - ub - (W > 620 ? V < 560 ? 124 : 330 : 24), 660); k = { l: (V - w) / 2, t: ub + 10, w, h }; }
+  const s = genis ? V * .235 / ge : Math.min(V * .74, 430) / ge, tx = i === N ? V / 2 : genis ? V * .236 : V / 2, a = genis ? -34 : -30, boy = $(".dl-cek", li).lastElementChild.offsetWidth * 1.45 * (genis ? .82 : .42);
+  const D3 = boy * s, per = Math.max(900, V * 1.15), oy = (W + ub) / 2, f = per / (per - D3 * Math.cos(a * Math.PI / 180)); // dik ekranda çekmecenin önü alt kenara oturur
+  const ty = i === N ? W * .5 : genis ? ub + (W - ub) * .40 : oy + (W - (V < 560 ? 46 : 84) - oy) / f + D3 * Math.sin(a * Math.PI / 180);
+  return { cx, cy, k, d: i === N ? 0 : boy, son: kam(tx - x0, ty - y0, i === N ? -14 : a, i === N ? s * .7 : s, cx, cy), ilk: kam(cx, cy, 0, 1, cx, cy), px: tx / V * 100, py: genis ? 60 : 92, og: `${V / 2 - s0.left}px ${oy - s0.top}px`, per };
 }
 const bekle = a => a.finished.catch(() => {});
 const sabitle = (e, a, v) => { e.style.transform = v; a.finished.then(() => a.cancel(), () => {}); return a; }; // bitince değer stilde kalır: tarayıcı yazıyı yeni ölçüde keskin çizer
@@ -108,14 +109,14 @@ async function ac(i, hemen) {
   if (h.d) fis.animate([{ translate: "0 0" }, { translate: "0 -88%" }], { duration: tez ? 0 : 520, delay: tez ? 0 : 640, easing: "ease-out", fill: "both" });
   Object.assign(yer.style, { left: h.k.l + "px", top: h.k.t + "px", width: h.k.w + "px", height: h.k.h + "px" }); yer.setAttribute("aria-labelledby", "dl-baslik");
   yer.replaceChildren(...ic); yer.hidden = false; for (const e of [sahne, $(".dl-not"), $("footer.foot")]) if (e) e.inert = true;
-  const kx = h.px / 100 * innerWidth - (h.k.l + h.k.w / 2), ky = h.py / 100 * H.clientHeight - (h.k.t + h.k.h / 2);
+  const kx = h.px / 100 * H.clientWidth - (h.k.l + h.k.w / 2), ky = h.py / 100 * H.clientHeight - (h.k.t + h.k.h / 2);
   yer.getAnimations().forEach(a => a.cancel());
   yer.animate(tez ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `perspective(1400px) translate3d(${kx}px,${ky}px,0) rotateX(-38deg) scale(.3)`, offset: 0 }, { opacity: 1, offset: .18 }, { opacity: 1, transform: "perspective(1400px) translate3d(0,0,0) rotateX(0deg) scale(1)", offset: 1 }], { duration: tez ? 160 : 760, delay: tez ? 0 : eski >= 0 ? 620 : 820, easing: yay, fill: "backwards" });
   $("#dl-baslik").focus({ preventScroll: true });
 }
 async function kapa() {
   if (acik < 0) return; const no = ++sira, i = acik, li = LI[i], tez = sakin.matches, h = durum; acik = -1; durum = null; D.title = LBAS;
-  const a = yer.animate(tez ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate3d(${(h.px / 100 * innerWidth - h.k.l - h.k.w / 2) * .5}px,120px,0) scale(.6)` }], { duration: tez ? 120 : 300, easing: "ease-in", fill: "forwards" });
+  const a = yer.animate(tez ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate3d(${(h.px / 100 * H.clientWidth - h.k.l - h.k.w / 2) * .5}px,120px,0) scale(.6)` }], { duration: tez ? 120 : 300, easing: "ease-in", fill: "forwards" });
   bekle(a).then(() => { if (no === sira) { yer.hidden = true; yer.replaceChildren(); } a.cancel(); });
   ana.classList.remove("dl-acik"); for (const e of [sahne, $(".dl-not"), $("footer.foot")]) if (e) e.inert = false; li.querySelector("a,button").focus({ preventScroll: true });
   const c = $(".dl-cek", li), t = { duration: tez ? 0 : 620, easing: "cubic-bezier(.5,0,.3,1)" }, cs = getComputedStyle(c).transform;

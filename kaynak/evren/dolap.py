@@ -11,6 +11,7 @@ S = "1"  # dolap.css ya da dolap.js değişince artırın
 EK = f'\n<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/dolap/dolap.css?v={S}">\n<script src="/dolap/dolap.js?v={S}" defer></script>'
 G = "/img/dolap/"
 KISA = {"asistan": "Asistan", "gorsel": "Görsel", "video": "Video", "kod": "Kod", "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"}
+KOD = ("github-copilot", "workers-ai", "whisper", "blender")  # örneği kod olan araçlar
 YENI = '<span class="gizli"> (yeni sekmede açılır)</span>'
 
 def dolap(V, h1=True):
@@ -32,15 +33,16 @@ def dolap(V, h1=True):
 
 def kart(a, V):
     K = V["kategoriler"]; li = lambda l: "".join(f"<li>{k(x)}</li>" for x in l); f = a.get("fiyat")
+    yapan = f'<p class="dl-yapan" lang="en">{k(a["uretici"])}</p>' if a["uretici"] != a["ad"] else ""
     ucretli = f'<a href="{k(f["kaynak"])}" target="_blank" rel="noopener">{k(f["metin"])}{YENI}</a><small>{B.zaman(f["bakildi"])} tarihinde okundu. Ülkeye göre değişebilir.</small>' if f else ("Yok" if a["slug"] in ("blender", "whisper") else "Güncel fiyat kendi sayfasında")
     bizde = f'<h3>Bizde</h3><p>{k(a["bizde"])}' + (f' <a href="{a["bizdeYol"]}">{k(U.baslik_bul(a["bizdeYol"])[0])}</a>' if U.var(a["bizdeYol"]) else "") + "</p>" if a.get("bizde") else ""
     ilgili = "".join(f'<li><a href="{y}">{k(U.baslik_bul(y)[0])}</a></li>' for y in a["ilgili"] if U.var(y))
     return f'''<article class="dl-kart" data-slug="{a["slug"]}">
-  <header><p class="dl-kat">{k(K[a["kategori"]])}</p><h1 lang="en" translate="no">{k(a["ad"])}</h1><p class="dl-yapan" lang="en">{k(a["uretici"])}</p></header>
+  <header><p class="dl-kat">{k(K[a["kategori"]])}</p><h1 lang="en" translate="no">{k(a["ad"])}</h1>{yapan}</header>
   <section data-yuz="Ne yapar"><p class="dl-ozet">{k(a["ozet"])}</p><ul class="dl-is" data-b="is">{li(a["kullanim"])}</ul>
    <dl class="dl-para"><div><dt>Ücretsiz</dt><dd data-b="ucretsiz">{k(a["ucretsiz"])}</dd></div><div><dt>Ücretli</dt><dd data-b="ucretli">{ucretli}</dd></div></dl></section>
   <section data-yuz="Artı, eksi"><div class="dl-iki"><div><h2>Güçlü yanı</h2><ul data-b="guclu">{li(a["guclu"])}</ul></div><div><h2>Sınırı</h2><ul data-b="sinir">{li(a["sinirlar"])}</ul></div></div></section>
-  <section data-yuz="Örnek"><h2>{k(a["ornek"]["baslik"])}</h2><blockquote class="dl-ornek" data-kopya>{k(a["ornek"]["metin"])}</blockquote></section>
+  <section data-yuz="Örnek"><h2>{k(a["ornek"]["baslik"])}</h2><blockquote class="dl-ornek{" dl-kod" if a["slug"] in KOD else ""}" data-kopya>{k(a["ornek"]["metin"])}</blockquote></section>
   <section data-yuz="Kaynak"><p>{k(a["aciklama"])}</p>{bizde}<h3>Kaynaklar</h3><ul>{"".join(f'<li><a href="{k(u)}" target="_blank" rel="noopener">{k(x)}{YENI}</a></li>' for x, u in a["kaynaklar"])}</ul>{f"<h3>İlgili</h3><ul>{ilgili}</ul>" if ilgili else ""}<p class="dl-tarih">Kaynaklar {B.zaman(a["tarih"])} tarihinde okundu.</p></section>
   <footer><a class="dl-site" href="{k(a["adres"])}" target="_blank" rel="noopener">Resmî siteyi aç{YENI}</a></footer>
  </article>'''

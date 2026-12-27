@@ -166,7 +166,7 @@
   },
   {
    "slug": "figma", "ad": "Figma", "uretici": "Figma", "kategori": "tasarim", "tarih": "2026-12-24", "ucretsiz": "Starter planı ücretsiz, yapay zekâ özellikleri sınırlı",
-   "fiyat": {"metin": "Professional tam koltuk ayda 16 $, yıllık ödemeyle", "kaynak": "https://www.figma.com/pricing/", "bakildi": "2026-12-27"},
+   "fiyat": {"metin": "Professional kişi başı ayda 16 $, yıllık ödemeyle", "kaynak": "https://www.figma.com/pricing/", "bakildi": "2026-12-27"},
    "ozet": "Ekran tasarımı aracı. Yazıyla çalışan taslak üreten Figma Make de içinde.",
    "aciklama": "Figma'da ekip aynı dosyada birlikte çiziyor. Figma Make yazılı tariften ya da var olan tasarımdan çalışan bir taslak çıkarıyor. Tasarım dosyasının içinde konuşarak çalışan bir yardımcı da var.",
    "kullanim": ["Bir fikri tıklanabilir taslağa çevirmek", "Tasarım sistemini tek yerde tutmak", "Müşteriyle ekran üstünde yorumlaşmak"],
