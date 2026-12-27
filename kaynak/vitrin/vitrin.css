@@ -31,7 +31,7 @@
 @media(hover:hover){.vt-raf button:hover{color:var(--krem)}.vt-raf button:hover img{filter:none;transform:translateY(-4px)}}
 @media(min-width:761px){
  .vt-raf{left:auto;top:0;bottom:0;flex-direction:column;justify-content:center;gap:clamp(2px,1.2vh,14px)}
- .vt-raf button{width:clamp(92px,8vw,124px);padding-bottom:6px}.vt-raf img{width:auto;height:clamp(58px,10.5vh,92px)}
+ .vt-raf button{width:clamp(92px,8vw,124px);padding-bottom:4px;font-size:clamp(.9rem,1.9vh,1rem)}.vt-raf img{width:auto;height:clamp(46px,10vh,92px)}
 }
 .vt:not(.canli) :is(.vt-gor,.vt-raf,.vt-ayir){visibility:hidden}
 

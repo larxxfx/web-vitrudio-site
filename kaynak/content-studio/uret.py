@@ -467,7 +467,7 @@ def yazi_sayfa(i):
    {kirinti(("İçerik Stüdyosu", "/content-studio", ''), (k["ad"], "/content-studio/" + k["kod"], ''))}
    <h1>{e(i['baslik'])}</h1>
    <p class="cs-giris-metin">{e(i['ozet'])}</p>
-   <p class="cs-giris-gun">{tarih(i)}<span>{dk} dakikalık okuma</span></p>
+   <p class="cs-giris-gun">{tarih(i) if i["tarih"] else ""}<span>{dk} dakikalık okuma</span></p>
    <button class="ra-sakla" type="button" aria-pressed="false" hidden>{AYRAC}<span>Kaydedin</span></button>
   </div>
   <figure>{gorsel(i['gorsel'], i['alt'], '', '(max-width:820px) 92vw, 560px', True)}</figure>
