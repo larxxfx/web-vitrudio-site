@@ -55,9 +55,16 @@ arama = {t["itemOffered"]["name"]: t["price"] for t in veri["@graph"][0]["hasOff
 if sayfa != arama:
     hata.append(f"index.html: arama verisindeki fiyatlar sayfadakiyle aynı değil: {arama} / {sayfa}")
 # Her pakette kartın üstündeki fiyat, WhatsApp mesajına giden fiyatla aynı olmalı; sayfa açıklaması en düşük fiyatı söylemeli.
-for ad, fiyat, govde in re.findall(r'data-ad="([^"]+)" data-fiyat="([^"]+)">(.*?)</article>', ana, re.S):
-    if f">{fiyat}</p>" not in govde:
-        hata.append(f"index.html: '{ad}' kartındaki fiyat data-fiyat ile aynı değil")
+for ad, fiyat, kampanyali, govde in re.findall(r'data-ad="([^"]+)" data-fiyat="([^"]+)"(?: data-kampanyali="([^"]+)")?>(.*?)</article>', ana, re.S):
+    yazan = re.sub(r"<[^>]+>", "", re.search(r'<p class="(?:mini-fiyat|price)">(.*?)</p>', govde, re.S)[1])
+    beklenen = f"Önceki fiyat: {fiyat} Kampanya fiyatı: {kampanyali}" if kampanyali else fiyat
+    if yazan != beklenen:
+        hata.append(f"index.html: '{ad}' kartında '{yazan}' yazıyor, olması gereken '{beklenen}'")
+    sayi = lambda f: int(re.match(r"[\d.]+", f)[0].replace(".", ""))
+    if kampanyali and sayi(kampanyali) >= sayi(fiyat):
+        hata.append(f"index.html: '{ad}' kampanya fiyatı normal fiyattan düşük değil")
+if not re.search(r'id="kucuk-paketler" data-kampanya="(?:acik|kapali)"', ana):
+    hata.append('index.html: data-kampanya yalnız "acik" ya da "kapali" olabilir')
 if "Vitrin" in sayfa:
     yazi = f"{int(sayfa['Vitrin']):,}".replace(",", ".") + " TL"
     for yer in re.findall(r'<meta (?:name|property)="(?:og:)?description" content="([^"]+)"', ana) + re.findall(r'class="hero-fiyat"[^>]*>(.*?)</p>', ana):

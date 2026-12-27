@@ -176,3 +176,14 @@
 /* Projeler: her proje tezgâhta, arkasında kendi dükkânı */
 .ev-tablo.sahne3b{background:#160A08}
 .ev-tablo.sahne3b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:0}
+
+/* Küçük paket kampanyası. Anahtar index.html içinde: #kucuk-paketler data-kampanya="acik" ya da "kapali" */
+.mini-fiyat s{text-decoration:none}
+.mini-fiyat s i{font-style:normal}
+.mini-fiyat strong,.mini-fiyat s .gizli,.kampanya-isaret{display:none}
+[data-kampanya=acik] .kampanya-isaret{display:block;margin:0 0 10px;font-family:var(--serif);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.1;color:var(--bordo-koyu)}
+[data-kampanya=acik] .mini-fiyat{display:flex;flex-direction:column;align-items:flex-end}
+[data-kampanya=acik] .mini-fiyat strong{display:block;font-weight:400}
+[data-kampanya=acik] .mini-fiyat s{order:2;font-family:var(--sans);font-size:.9rem;color:var(--soft);text-decoration:line-through;text-decoration-color:var(--bordo);text-decoration-thickness:1.5px}
+[data-kampanya=acik] .mini-fiyat s i{display:none}
+[data-kampanya=acik] .mini-fiyat s .gizli{display:block}
