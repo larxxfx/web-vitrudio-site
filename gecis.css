@@ -1,0 +1,12 @@
+/* Bölümler arası yumuşak renk geçişi. Kullanım: iki bölümün arasına
+   <div class="gecis" aria-hidden="true"></div>          koyudan açığa
+   <div class="gecis ters" aria-hidden="true"></div>     açıktan koyuya
+   Üstteki ve alttaki zemin rengi farklıysa --koyu / --acik ile verilir. Ara renkler bordo, bakır, kum: gri ya da pembe ton oluşmaz.
+   Duraklar kaynak/satis3b/gecis.py ile üretildi; aralar çok sık olduğu için basamak görünmez. Üstüne yazı konmaz. */
+.gecis{--koyu:#130806;--acik:#F8F4EC;--yon:to bottom;height:clamp(132px,16vw,230px);pointer-events:none;
+ background:linear-gradient(var(--yon),var(--koyu) 0,var(--koyu) 4%,#160907 11%,#1A0A0A 16%,#210B0D 21%,#290E11 26%,#321016 31%,#3E151A 36%,#4B1C1E 41%,#5B2723 46%,#6E362A 51%,#824A36 56%,#986146 61%,#AD7B5A 66%,#C09571 71%,#D0AE8B 76%,#DEC4A6 81%,#E8D6BE 86%,#F0E4D2 91%,#F5EEE2 96%,var(--acik) 100%)}
+.gecis.ters{--yon:to top}
+/* Geçişin yanındaki bölüm kendi üst ya da alt boşluğunu kısar: renk, boş alanın yerini alır */
+.gecis:not(.ters) + *{padding-top:clamp(20px,3vw,44px)}
+:has(+ .gecis.ters){padding-bottom:clamp(20px,3vw,44px)}
+@media print{.gecis{display:none}}

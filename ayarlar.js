@@ -40,6 +40,8 @@ window.SITE = {
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     var p = a.getAttribute("data-paket");
     var kart = a.closest("[data-fiyat]"), fiyat = kart ? kart.getAttribute("data-fiyat") : "";
+    var kampanya = kart && kart.closest('[data-kampanya="acik"]') && kart.getAttribute("data-kampanyali"); // anahtar index.html, #kucuk-paketler
+    if (kampanya) fiyat = "kampanyada " + kampanya;
     var mesaj = encodeURIComponent(p
       ? "Merhaba, " + p + " paketi" + (fiyat ? " (" + fiyat.replace(/'den$/, "'den başlayan") + ")" : "") + " hakkında bilgi almak istiyorum."
       : "Merhaba, işletmem için web sitesi hakkında bilgi almak istiyorum.");
