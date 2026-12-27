@@ -228,7 +228,8 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
  .il-secim{grid-template-columns:repeat(2,minmax(0,1fr))}
  .il-secim span{font-size:1.08rem;padding:8px 30px 8px 12px}
  .il-kutu{font-size:1.0625rem}
- .il-mektup{margin-top:26px}
+ .il-gonder{order:2}
+ .il-mektup{order:3;margin-top:30px}
  .il-kagit{--boy:6.5cqw;left:17%;top:17.5cqw;width:61%;height:62cqw}
  .il-gonder .pill{flex:1 1 200px}
  .il-kanallar dl{grid-template-columns:minmax(0,1fr)}
