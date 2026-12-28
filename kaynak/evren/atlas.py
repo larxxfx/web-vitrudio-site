@@ -319,7 +319,7 @@ def vitrin(L):
      <div class="vt-dug"><button class="vt-b vt-ayir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.5 12 11.5 4 7.5z M4 12l8 4 8-4 M4 16.5l8 4 8-4"/></svg><span>Parçalarına ayırın</span></button><a class="vt-b" data-tam href="/gallery/modeller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tam ekran inceleyin</span></a></div></div></div>
    <ul class="vt-raf" aria-label="Eserler">{eser_raf()}</ul>
   </div>
-  <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>{len(S)} salon, {n} eser</small></span></a>
+  <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp?v=2" srcset="/galeri3b/muze-poster.webp?v=2 1600w, /galeri3b/muze-poster-b.webp?v=2 2400w, /galeri3b/muze-poster-g.webp?v=2 3840w" sizes="100vw" {B_boy("galeri3b/muze-poster.webp")} alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>{len(S)} salon, {n} eser</small></span></a>
  </section>'''
 
 def govde():
