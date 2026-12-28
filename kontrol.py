@@ -63,6 +63,12 @@ for ad, fiyat, kampanyali, govde in re.findall(r'data-ad="([^"]+)" data-fiyat="(
     sayi = lambda f: int(re.match(r"[\d.]+", f)[0].replace(".", ""))
     if kampanyali and sayi(kampanyali) >= sayi(fiyat):
         hata.append(f"index.html: '{ad}' kampanya fiyatı normal fiyattan düşük değil")
+# Konu sayfaları (kaynak/evren/konular.py) fiyatı ana sayfadan alır; kampanya açılıp kapanınca ya da fiyat değişince yeniden üretilmeli.
+import konular
+for sayfa_adi, ad in (("dijital-buket", "Dijital buket ve mektup"), ("surpriz-sayfa", "Sürpriz sayfa"), ("davet-sitesi", "Düğün ve davet sitesi")):
+    if konular.fiyat_kucuk(ad) not in open(os.path.join(kok, sayfa_adi + ".html"), encoding="utf-8").read(): hata.append(f"{sayfa_adi}.html: fiyatı eski. python3 kaynak/evren/uret.py çalıştırın")
+for a, q in konular.paketler().items():
+    if q["fiyat"] not in open(os.path.join(kok, "web-sitesi-fiyatlari.html"), encoding="utf-8").read(): hata.append(f"web-sitesi-fiyatlari.html: {a} fiyatı eski. python3 kaynak/evren/uret.py çalıştırın")
 if not re.search(r'id="kucuk-paketler" data-kampanya="(?:acik|kapali)"', ana):
     hata.append('index.html: data-kampanya yalnız "acik" ya da "kapali" olabilir')
 if "Vitrin" in sayfa:

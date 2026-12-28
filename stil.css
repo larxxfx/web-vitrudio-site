@@ -589,3 +589,7 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
   -webkit-mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 }
+/* Ana sayfadan konu sayfalarına bağlantılar (kaynak/evren/konular.py): yazının rengini bozmaz, üstüne gelince çizgisi çıkar */
+.pack .for a,.mini h4 a,.note a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.pack .for a,.note a{text-decoration-color:var(--altin)}
+.mini h4 a:hover,.pack .for a:hover,.note a:hover{text-decoration-color:currentColor}
