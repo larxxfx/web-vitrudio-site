@@ -1,0 +1,36 @@
+# VİTRUDİO: Claude çalışma notu
+
+VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; YouTube ve Instagram hesabı vitrudio.studio. Depoda Emir ve Arif aynı anda, ayrı Claude oturumlarıyla çalışır. Site kuralları ve üretim komutları `README.md` içinde.
+
+## Çalışma düzeni
+- Her işe başlamadan önce `main` dalının son hâline ve açık PR'lara bak; öbür ortağın üzerinde çalıştığı dosyayı ezmemek için ayrı dalda çalış.
+- `main` dalına birleşen her şey vitrudio.com ve academy.vitrudio.com adreslerini yeniden yayınlar. Birleştirme, para harcama, dışarıya mesaj ya da paylaşım ve veri silme onayla olur.
+- Bitmiş işi tek gerçek kontrolle denetle: `python3 kontrol.py`. `ayarlar.js` içindeki boş `sahip`, `il` ve `vergi` satırları bilinen eksiklerdir.
+- `.claude/` klasörü yayınlanmaz (`.assetsignore`). Kök dizine yeni bir araç ya da not dosyası koyarsan onu da `.assetsignore` listesine ekle, yoksa sitede açılır.
+
+## Beceriler
+İş bir beceriye uyuyorsa sormadan kullan. Kaynak, sürüm, lisans ve yapılan değişiklikler `.claude/skills/KAYNAKLAR.md` içinde. Becerilerin çoğu İngilizce yazılmış; çıktıyı Türkçe ver.
+
+| İş | Beceri |
+|---|---|
+| Şablonla anlatım videosu (Shorts, Reels, YouTube) | `explainer-video` |
+| Çekilmiş konuşma videosunu kesmek, altyazı ve dikey sürüm | `video-editing-skill`; kesme planını okumak için `yt-edit` |
+| YouTube fikri, senaryo, başlık, izlenme eğrisi | `yt-viral`, `yt-script`, `yt-shorts`, `yt-package`, `yt-retention` |
+| Instagram Reels metni, kaydırmalı gönderi, profil | `ig-reel`, `ig-carousel`, `ig-profile` |
+| Paylaşım takvimi ve hesap sonuçları | `social`, `social-media-manager`, `social-media-analyzer` |
+| Dükkânın içinde yürüten müşteri sitesi | `walk-in` |
+| Sayfa tasarımı ve hareket | `frontend-design`; `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger` |
+| Blender sahnesi ve ürün görseli | `blender-studyo` |
+| Site metni, teklif, itiraz karşılama | `copywriting`, `offers`, `product-marketing`, `sales-enablement` |
+| Google'da görünme, Google İşletme Profili, sayfanın müşteri getirmesi | `seo-audit`, `cro` |
+| Siteyi tarayıcıda denemek | `webapp-testing`, `playwright-cli` |
+| Bu notu güncel tutmak | `claude-md-improver`, `/revise-claude-md` |
+| Güvenlik ayarı içeren iş (paralel tarama yapar, kullanım sınırını hızlı bitirir) | `/insecure-defaults:audit` |
+
+Bilinmesi gerekenler:
+- vitrudio.com saf HTML, CSS ve JavaScript ile yazılır. GSAP becerileri müşteri siteleri içindir; bu siteye yalnız istenirse kütüphane eklenir.
+- `walk-in` örneklerindeki film ve görseller başka işletmelere aittir. Müşteriye giden sitede müşterinin kendi görüntüsü kullanılır; taslakta kalan örnek görüntü ekranda belirtilir.
+- `ig-reel`, `yt-script` ve `yt-package` içindeki puanlayıcılar ile `humanizer` İngilizce kelimelere bakar. Türkçe metinde puanı ölçü alma, formülleri ve kuralları kullan.
+- Beceriler kurulu olmayan başka becerilere değinebilir (`/ig-human`, `ab-testing`, `schema` gibi). O adımı atla ya da işi kendin yap; paralı araç önerilerini kullanıcıya sormadan açma.
+- `ig-*` becerileri ses profilini `~/.claude/instagram/` altında arar; bulut oturumunda bu klasör kalıcı değildir.
+- `explainer-video` için Chrome ya da Chromium gerekir. Yoksa senaryo ve sahneyi hazırla, videonun çıkmadığını söyle.
