@@ -33,3 +33,7 @@ Sayfadaki davranış `satis.js`, görünüm `satis.css`. Kare değişince ilgili
 ## Dükkân vitrinleri, üçüncü tur (28 Aralık)
 `vitrin3.py` → `img/vitrin2/<ad>-3*.webp`. Önceki kareler (`<ad>.webp`, `-o`, `-d`) klasörde duruyor.
 Geri dönmek için index.html'deki `<ad>-3` adlarını `<ad>` yapın.
+
+## Eğitim alın kitabı, üçüncü tur (28 Aralık)
+`kitap3.py` çeker, `kpaket.py` küçültüp `img/kitap3` içine koyar (kapağın kırmızısını bordoya, ahşabı doğal cevize çeker). Eski kareler `img/kitap` içinde duruyor.
+Geri dönmek için index.html ve satis.js'deki `kitap3` yolunu `kitap` yapın, satis.js sürüm numarasını artırın.
