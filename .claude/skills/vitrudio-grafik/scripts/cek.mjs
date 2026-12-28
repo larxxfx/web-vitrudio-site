@@ -1,0 +1,10 @@
+import chromium from '@sparticuz/chromium'; import {chromium as pw} from 'playwright-core'; import {pathToFileURL} from 'url';
+const [,,html,out,w,h,scale='1',mode='png']=process.argv;
+const b=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args,'--allow-file-access-from-files','--font-render-hinting=none'],headless:true});
+const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:+scale});
+const err=[];p.on('console',m=>m.type()=='error'&&err.push(m.text()));p.on('requestfailed',r=>err.push('dosya yok '+r.url()));
+await p.goto(pathToFileURL(html).href);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1500);
+if(mode=='pdf')await p.pdf({path:out,preferCSSPageSize:true,printBackground:true});
+else await p.screenshot({path:out,fullPage:mode=='tam'});
+console.log(JSON.stringify(await p.evaluate(()=>({fontlar:[...new Set([...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family+' '+f.weight+' '+f.style))],tasma:document.documentElement.scrollWidth-innerWidth}))),err);
+await b.close();
