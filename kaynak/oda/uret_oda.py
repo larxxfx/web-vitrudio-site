@@ -11,8 +11,11 @@ def bordo(im, k=.13, i=.80):                                                    
     h = np.stack([r * i, g * .74, g * .74 + r * k], 2); o = a * (1 - w[..., None]) + h * w[..., None]; o = I.fromarray((np.clip(o, 0, 1) * 255).astype("u1"))
     if im.mode == "RGBA": o.putalpha(im.getchannel("A"))
     return o
-r = bordo(Image.open(raf).convert("RGB")); yaz(r, "raf", 2400, 80); yaz(r, "raf-k", 1700, 76); m = Image.open(masa).convert("RGB"); yaz(m, "masa", 2200, 78); yaz(m, "masa-k", 1280, 76); yaz(Image.open(dar).convert("RGB"), "masa-dar", 900, 76)
-for f in ("bordo", "taba", "krem", "yesil", "koyu"): yaz(bordo(Image.open(f"{kp}/kapak-{f}.png").convert("RGBA"), .05, .86) if f == "bordo" else Image.open(f"{kp}/kapak-{f}.png"), "kapak-" + f, 560, 78)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/../gercek"); from paket import isle
+r = bordo(Image.open(raf).convert("RGB")); r.save("/tmp/_raf.png"); isle("/tmp/_raf.png", f"{H}/raf", ["3840:-g", "2400:", "1700:-k"], 80)
+isle(masa, f"{H}/masa", ["3840:-g", "2880:-b", "2000:", "1280:-k"], 82); isle(dar, f"{H}/masa-dar", ["1800:-b", "1100:"], 80)
+if kp != "-":
+  for f in ("bordo", "taba", "krem", "yesil", "koyu"): yaz(bordo(Image.open(f"{kp}/kapak-{f}.png").convert("RGBA"), .05, .86) if f == "bordo" else Image.open(f"{kp}/kapak-{f}.png"), "kapak-" + f, 560, 78)
 J = json.load(open(raf.replace(".png", ".json"))); css = "/* raf.py ve masa.py ölçülerinden üretildi (uret_oda.py). Elle değiştirmeyin. */\n"
 for ad, (x, y, w, h) in J["kitap"].items(): css += f".rf-k.{ad}{{left:{x}%;top:{y}%;width:{w}%;height:{h}%;transform-origin:{(50 - x) / w * 100:.0f}% {(49 - y) / h * 100:.0f}%}}.rf-k.{ad}::before{{background-size:{1e4 / w:.2f}% {1e4 / h:.2f}%;background-position:{x / (100 - w) * 100:.3f}% {y / (100 - h) * 100:.3f}%}}\n"
 for i, (x, y, w, h) in enumerate(J["cekmece"]): css += f".rf-c.c{i}{{left:{x}%;top:{y}%;width:{w}%;height:{h}%}}\n"

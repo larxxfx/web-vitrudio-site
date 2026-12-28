@@ -8,6 +8,7 @@
   function resim(y) { return new Promise(function (t, r) { var g = new Image(); g.crossOrigin = "anonymous"; g.onload = function () { t(g); }; g.onerror = r; g.src = y; }); }
   function yazi(b) { return Promise.all(["aeR", "ğşıİ"].map(function (s) { return document.fonts.load(b + ' 40px "EB Garamond"', s).catch(function () {}); })); }
   function tuval(w, h) { var c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h); return c; }
+  var RI = raf.querySelector("img"); function rafYaz() { if (RI.currentSrc) raf.style.setProperty("--raf", "url(" + JSON.stringify(RI.currentSrc) + ")"); } RI.addEventListener("load", rafYaz); if (RI.complete) rafYaz();   // öne gelen cilt, ekrandaki görselin aynısını kullanır
   if (kay.scrollWidth > kay.clientWidth + 40) kay.scrollLeft = raf.clientWidth * .1;   // telefonda ciltler görünür başlasın
 
   /* ---------- Kitap ---------- */

@@ -263,7 +263,7 @@ def masa(L):
     o, i = one_sec(L)
     return f'''<section class="od" aria-labelledby="on-bas">
   <div class="od-masa">
-   <picture><source media="(max-width:760px)" srcset="/oda/masa-dar.webp" width="900" height="1440"><img src="/oda/masa.webp" srcset="/oda/masa-k.webp 1280w, /oda/masa.webp 2200w" sizes="100vw" width="2200" height="1177" alt="" loading="lazy" decoding="async"></picture>
+   <picture><source media="(max-width:760px)" srcset="/oda/masa-dar.webp?v=2 1100w, /oda/masa-dar-b.webp?v=2 1800w" sizes="100vw" width="1100" height="1760"><img src="/oda/masa.webp?v=2" srcset="/oda/masa-k.webp?v=2 1280w, /oda/masa.webp?v=2 2000w, /oda/masa-b.webp?v=2 2880w, /oda/masa-g.webp?v=2 3840w" sizes="100vw" width="2000" height="1070" alt="" loading="lazy" decoding="async"></picture>
    <a class="od-sayfa" href="{i["yol"]}"><span class="od-et">Öne çıkan yazı</span><h2 id="on-bas"{' class="uz"' if len(i["ad"]) > 30 else ""}>{k(i["ad"])}</h2><p>{k(tek(i["ozet"]))}</p><span class="od-git">Okuyun</span></a>
   </div>
  </section>'''
@@ -281,7 +281,7 @@ def raf(BL, L, H):
     liste = re.sub(r'(data-kategori="(\w+)">.*?</h3>)', lambda m: m[1] + f"<i>{TEKIL[m[2]]}</i>", liste, flags=re.S).replace("Bütün yayınları göster (", "Bütün yayınlar (")
     return f'''<section class="rf" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
   <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2><p class="rf-ipucu">Bir cildi ya da çekmeceyi çekin</p></header>
-  <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp" srcset="/oda/raf-k.webp 1700w, /oda/raf.webp 2400w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
+  <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp?v=2" srcset="/oda/raf-k.webp?v=2 1700w, /oda/raf.webp?v=2 2400w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
 {ic}{liste} </section>'''
 
 # ---------------------------------------------------------------- 5. Creative Lab
