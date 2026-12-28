@@ -68,8 +68,8 @@ def yaprak_ag():
     return me
 def zeytin_mat():
     m = s.malzeme("Zeytin", "#7E8A32", 0, .24, **{"Subsurface Weight": .25, "Subsurface Scale": .004, "Coat Weight": .35, "Coat Roughness": .12}); N, L, B = dn(m); ko = _ko(N); oi = N.new("ShaderNodeObjectInfo")
-    r = z._ramp(N, L, oi.outputs["Random"], [(0, "#66752A"), (.6, "#8B9438"), (1, "#5B3B3A")]).outputs[0]; v = N.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 480; L.new(ko, v.inputs["Vector"])
-    r = z._mix(N, L, z._ramp(N, L, v.outputs[0], [(.10, "#FFFFFF"), (.2, "#000000")]).outputs[0], r, s.renk("#C6C886")); L.new(r, B.inputs["Base Color"]); return m
+    r = z._ramp(N, L, oi.outputs["Random"], [(0, "#66752A"), (.6, "#8B9438"), (1, "#5B3B3A")]).outputs[0]; v = N.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 610; L.new(ko, v.inputs["Vector"])
+    r = z._mix(N, L, z._ramp(N, L, v.outputs[0], [(.05, "#8A8A8A"), (.17, "#000000")]).outputs[0], r, s.renk("#C6C886")); L.new(r, B.inputs["Base Color"]); return m
 def dal(yol, n=22, meyve=5, kal=.0022, tohum=1, olcek=1.0, me=None, ym=None):
     """Zeytin dalı: verilen noktalardan geçen gövde, karşılıklı yaprak, birkaç tane."""
     R = random.Random(tohum); col = bpy.context.scene.collection; P = [Vector(p) for p in yol]; me = me or yaprak_ag(); ym = ym or yaprak_mat(); me.materials.clear(); me.materials.append(ym); O = []

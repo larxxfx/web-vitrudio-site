@@ -41,7 +41,7 @@ def etiket_karolivia():
     cerceve(4, None, (240, 229, 198, 255)); cerceve(46, (120, 98, 44, 255), None, 14); cerceve(76, (150, 128, 70, 255), None, 5)
     ye = (46, 52, 26, 255); ort = W
     def yz(t, y, f, b): q.text((ort, y), t, font=f_(f, b), fill=ye, anchor="mm")
-    yz("KAROLIVIA", 820, EBG, 300); yz("BY KARAKUŞ FAMILY", 1010, EBG, 112); q.line((ort-150, 1130, ort+150, 1130), fill=(120, 98, 44, 255), width=7)
+    yz("KAROLIVIA", 820, EBG, 258); yz("BY KARAKUŞ FAMILY", 1010, EBG, 112); q.line((ort-150, 1130, ort+150, 1130), fill=(120, 98, 44, 255), width=7)
     q.line([(1190, 1300), (1040, 1395), (880, 1450), (640, 1475)], fill=(96, 78, 44, 255), width=16, joint="curve")
     def yap(x, y, a, L, w, r):
         t = Image.new("RGBA", (L+20, w+20), (0, 0, 0, 0)); e = ImageDraw.Draw(t); p = [(10+L*i/30, 10+w/2-w/2*math.sin(math.pi*(i/30)**.85)) for i in range(31)]+[(10+L*i/30, 10+w/2+w/2*math.sin(math.pi*(i/30)**.85)) for i in range(30, -1, -1)]; e.polygon(p, fill=r); e.line((10, 10+w/2, 10+L, 10+w/2), fill=(190, 196, 130, 255), width=4); t = t.rotate(a, expand=True, resample=Image.BICUBIC); im.alpha_composite(t, (int(x-t.width/2), int(y-t.height/2)))

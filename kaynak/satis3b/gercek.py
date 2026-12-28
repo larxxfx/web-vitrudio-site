@@ -32,9 +32,9 @@ def keten_mat(boya=None, olcek=1.0, kab=.9, uv=True, tuy=.25):
     m = s.malzeme("Keten", "#EDE3D2", 0, .92, **{"Specular IOR Level": .18, "Sheen Weight": tuy, "Sheen Roughness": .5}); N, L, B = d.dn(m); u = uvd(N) if uv else d._ko(N)
     if olcek != 1: u = esle(N, L, u, (olcek,)*3)
     r = gor(N, L, "keten-r.png", u); L.new(carp(N, L, r, boya) if boya else r, B.inputs["Base Color"]); L.new(d._bump(N, L, gor(N, L, "keten-h.png", u, False), kab, .00034), B.inputs["Normal"]); return m
-def ortu(engeller=(), mt=None, tavan=.016, kay=(0, 0), don=0, ek=0):
+def ortu(engeller=(), mt=None, tavan=.016, kay=(0, 0), don=0, ek=0, k_olcek=1):
     """Kırışık kumaş. engeller: (x, y, yarı en, yarı boy, dönüş°, geçiş) dikdörtgen ya da (x, y, r, geçiş) daire: altında kumaş düz kalır"""
-    D = np.load(N2+"ortu.npz"); q = D["q"].copy(); nx, ny = int(D["nx"]), int(D["ny"])
+    D = np.load(N2+"ortu.npz"); q = D["q"].copy(); q[:, :2] = (q[:, :2]-(q[:, :2].max(0)+q[:, :2].min(0))/2)*k_olcek if k_olcek != 1 else q[:, :2]; nx, ny = int(D["nx"]), int(D["ny"])
     if len(q) != nx*ny: nx += 1; ny += 1
     zt = np.minimum(q[:, 2]-q[:, 2].min(), tavan); a = math.radians(don); X = q[:, 0]*math.cos(a)-q[:, 1]*math.sin(a)+kay[0]; Y = q[:, 0]*math.sin(a)+q[:, 1]*math.cos(a)+kay[1]; k = np.ones(len(q))
     for e in engeller:
