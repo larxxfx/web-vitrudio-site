@@ -5,9 +5,17 @@
         "source": "github",
         "repo": "trailofbits/skills"
       }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "larxxfx/andrej-karpathy-skills",
+        "ref": "2c606141936f1eeef17fa3043a72095b4765b9c2"
+      }
     }
   },
   "enabledPlugins": {
-    "insecure-defaults@trailofbits": true
+    "insecure-defaults@trailofbits": true,
+    "andrej-karpathy-skills@karpathy-skills": true
   }
 }

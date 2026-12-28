@@ -49,3 +49,32 @@
 - `ghost-editor`: Apple işlemcili Mac istiyor, Linux ve bulutta denenmemiş.
 - `video-shotcraft`, `video-talkcraft`, `claude-remotion-skill`: Remotion üzerine kurulu ve `explainer-video` ile aynı işi görüyor.
 - `claude-seo`: 30 beceri ve 20 alt ajanla kullanım sınırını hızlı bitirir; `seo-audit` yeterli.
+
+## Ortak ajan ve beceri seti (29 Aralık 2026)
+Dosyalar Emir'in diğer projelerindeki (`web-vitrudio-site`, `Case-De-Louvre`, `KATS`) kopyalardan alındı; üst kaynak sürümleri oradaki kayıtlarda. Lisans metni her becerinin kendi klasöründe.
+
+| Beceri | Üst kaynak | Lisans |
+|---|---|---|
+| `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `using-git-worktrees`, `finishing-a-development-branch`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| `design-dna` | [zanwei/design-dna](https://github.com/zanwei/design-dna) | MIT |
+| `design-intelligence` | [larxxfx/design-case-de-luevra-creative-system-](https://github.com/larxxfx/design-case-de-luevra-creative-system-) | Emir'in kendi becerisi |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| `scroll-craft` | [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) | MIT |
+| `apple-design` | Emil Kowalski | MIT |
+| `gsap-frameworks`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
+| `supabase`, `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) | MIT |
+| `workers-best-practices`, `wrangler` | [cloudflare/skills](https://github.com/cloudflare/skills) | Apache-2.0 |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT |
+| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Apache-2.0 |
+| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
+| `ponytail`, `ponytail-review` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
+| `cook` | [Leonxlnx/cook](https://github.com/Leonxlnx/cook) | MIT |
+| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+
+Ajanlar (`.claude/agents/`): `qa-reviewer`, `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`. `impeccable-*` ajanları pbakaus/impeccable (Apache-2.0), kalanlar kendi dosyalarımız.
+
+Bilerek alınmayanlar:
+- Ruflo becerileri, ajanları ve komutları: çoğu kurulu olmayan `claude-flow` sunucusunu, sürümü sabitlenmemiş `npx` paketlerini ya da ücretli Flow Nexus hizmetini ister.
+- Ruflo'nun ödeme yapan ajanı, her adımda kod çalıştıran kancaları ve claude-mem.
+- Bilgisayarda açık Blender isteyen 94 beceri ve aynı işi anlatan öbür Blender setleri; `blender-studyo` bulutta tek başına yeterli.
+- Başka projeye özel beceri ve ajanlar.

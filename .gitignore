@@ -6,3 +6,6 @@ __pycache__/
 /kaynak/dolap/*.png
 /kaynak/dolap/c
 /kaynak/dolap/cikti
+
+# impeccable motoru (indirilen ikili dosya)
+.claude/skills/impeccable/scripts/bin/

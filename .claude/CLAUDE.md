@@ -46,3 +46,22 @@ Bilinmesi gerekenler:
 - Beceriler kurulu olmayan başka becerilere değinebilir (`/ig-human`, `ab-testing`, `schema` gibi). O adımı atla ya da işi kendin yap; paralı araç önerilerini kullanıcıya sormadan açma.
 - `ig-*` becerileri ses profilini `~/.claude/instagram/` altında arar; bulut oturumunda bu klasör kalıcı değildir.
 - `explainer-video` için Chrome ya da Chromium gerekir. Yoksa senaryo ve sahneyi hazırla, videonun çıkmadığını söyle.
+
+## Ortak ajan ve beceri seti (29 Aralık 2026)
+Emir'in isteğiyle bütün projelerdeki ortak set buraya da kuruldu. İş uyuyorsa sormadan kullanılır; kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` içinde.
+
+| İş | Beceri ya da ajan |
+|---|---|
+| Tasarımın yönü ve ince ayarı | `design-dna`, `design-intelligence`, `apple-design`, `impeccable` |
+| Biten işe ikinci göz (ajanlar) | `qa-reviewer` |
+| Hareket ve kaydırma sahnesi | `scroll-craft`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` |
+| Altyapı | `supabase`, `supabase-postgres-best-practices`, `workers-best-practices`, `wrangler` |
+| Güvenlik incelemesi | `security-audit`, rehber modunda; tam denetim yalnızca kullanıcı isterse |
+| Geliştirme akışı | `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `using-git-worktrees`, `finishing-a-development-branch`, `writing-skills` |
+| Kod düzeni | `ponytail`, `ponytail-review` |
+| Yeni beceri yazmak | `skill-creator` |
+| Yalnızca kullanıcı `/ad` yazınca | `cook`, `graphify`, `caveman` |
+
+- Bu projenin kendi marka kimliği, renkleri ve kuralları becerilerdeki genel önerilerden önce gelir.
+- `impeccable` betikleri ilk çalıştırmada derlenmiş bir motor indirir. İndirmeden önce kullanıcıya sorulur; yönergeleri motor olmadan da okunabilir.
+- Onay kuralları (birleştirme, canlıya alma, yayın, ödeme, silme) değişmez.
