@@ -29,3 +29,7 @@ Betiklerin başındaki `KL` yolu çalışma klasörüdür; `studyo.py` depodaki 
 Sayfadaki davranış `satis.js`, görünüm `satis.css`. Kare değişince ilgili bölümdeki `data-surum` artırılır.
 
 **Geri almak:** kaldırılan bölümlerin HTML'i `eski-bolumler.html` içinde; stilleri, betikleri ve görselleri silinmedi.
+
+## Dükkân vitrinleri, üçüncü tur (28 Aralık)
+`vitrin3.py` → `img/vitrin2/<ad>-3*.webp`. Önceki kareler (`<ad>.webp`, `-o`, `-d`) klasörde duruyor.
+Geri dönmek için index.html'deki `<ad>-3` adlarını `<ad>` yapın.
