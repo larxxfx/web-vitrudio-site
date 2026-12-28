@@ -7,10 +7,19 @@ MOD = os.environ.get("MOD", ""); ONDE = []; CILT = []
 R0, NB = 7.0, 12; W = 2 * R0 * math.tan(PI / NB); Z1, Z2, Z3 = 3.75, 4.35, 7.05
 def m(ad, c, p, me=0.0): x = bpy.data.materials.get(ad) or bpy.data.materials.new(ad); n = N(x); q = n.n("TexNoise", {"Vector": n.n("TexCoord").outputs["Object"], "Scale": 1.6, "Detail": 8}); a = hx(c); mx = n.n("Mix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = [v * .72 for v in a[:3]] + [1]; mx.inputs[7].default_value = [min(1, v * 1.12) for v in a[:3]] + [1]; n.nt.links.new(q.outputs[0], mx.inputs[0]) if hasattr(n, "nt") else x.node_tree.links.new(q.outputs[0], mx.inputs[0]); n.renk(mx.outputs[2]); n.koy(Roughness=p, Metallic=me); return x
 TAS, KOYU, CEV, CEVK, PIR, MER = m("tas", "#C9B391", .62), m("tas2", "#A88F6E", .7), ceviz(.5, "z"), ceviz(.35, "x"), pirinc(), mermer()
-BOR = m("bordo_mermer", "#4A101A", .12); KRE = m("krem_mermer", "#C9B594", .13); ACK = m("acik_mermer", "#DCCDB2", .11); KIT = [duz(c, .5) for c in ("#5A0F1E", "#6A1626", "#7A4A28", "#C2A878", "#3A2117", "#3C3A22", "#8A5A33", "#43101A")]; YAL = yaldiz()
+BOR = mermer("#4A101A", "#8A4A4A"); KRE = mermer("#C4AE8C", "#8E7758"); ACK = mermer("#DCCDB2", "#A08C70"); KIT = [deri(c, a_) for c, a_ in (("#4E1420", .35), ("#5E1A28", .5), ("#6B4630", .6), ("#B9A27C", .55), ("#35231B", .4), ("#38392A", .5), ("#7C5638", .65), ("#3A1219", .4))]; ETK = [deri("#241512", .3), deri("#5A1622", .3), deri("#2E3326", .3)]; SAY = duz("#C9B48E", .9); YAL = yaldiz()
 def isl(c, g):
     x = bpy.data.materials.new("isik"); x.use_nodes = True; b = x.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value = hx(c); b.inputs["Emission Strength"].default_value = g; return x
 DUV = m("duvar", "#4C101B", .75); LMB = isl("#FFC98A", 7)
+def cilt(o, x, w, y, ya, z, h, m):
+    """raftaki cilt: yuvarlak sırt, kapak taşması, sırtta bantlar ve yaldız"""
+    n = 7; bel = min(.014, w * .30); fk = lambda t, dz: [(x + w / 2 - (w / 2 + t) * math.cos(PI * i / n), y + bel - (bel + t) * math.sin(PI * i / n), z + dz) for i in range(n + 1)]
+    o.izgara([fk(-.0015, 0), fk(0, .003), fk(0, h - .003), fk(-.0015, h)], m); o.kutu(x, x + .0025, y + bel, ya, z, z + h, m); o.kutu(x + w - .0025, x + w, y + bel, ya, z, z + h, m); o.kutu(x + .002, x + w - .002, y + bel * .6, ya - .004, z + .003, z + h - .005, SAY)
+    r_ = random.Random(round(x * 9973 + z * 7919 + w * 1e5)); b = r_.random(); bn = (.14, .32, .50, .68, .86) if b < .55 else (.16, .82)
+    if w > .03: [o.izgara([fk(0, h * q - .003), fk(.0022, h * q - .0018), fk(.0022, h * q + .0018), fk(0, h * q + .003)], m) for q in bn]
+    for q in (bn if b < .3 else (bn[0], bn[-1])):
+        for u in (-.0065, .0065): o.izgara([fk(.0006, h * q + u - .0009), fk(.0006, h * q + u + .0009)], YAL)
+    if w > .036 and b > .4: e = r_.choice(ETK); q = .74 if b < .55 else .66; o.izgara([fk(.0007, h * (q - .055)), fk(.0007, h * (q + .055))], e); [o.izgara([fk(.0010, h * (q + u) - .0008), fk(.0010, h * (q + u) + .0008)], YAL) for u in (-.045, .045)]
 def goz(k):
     """bir göz: altta kemerli kitaplık, üstte galeri katı"""
     a = PI / 2 - 2 * PI * k / NB; T = Matrix.Rotation(a - PI / 2, 4, "Z") @ Matrix.Translation((0, R0 * math.cos(0), 0)); o = Orgu(f"goz{k}"); o.M = T; su = Orgu(f"sutun{k}"); su.M = T; kk = Orgu(f"korkuluk{k}"); kk.M = T; hw = W / 2; r, zs, d = 1.16, 2.18, .46   # yerel: x yana, y dışarı (duvarın arkası +), z yukarı
@@ -31,8 +40,7 @@ def goz(k):
                 if R.random() < .035: xs += R.uniform(.06, .18); continue
                 CILT.append((k, 0 if z0 < 1 else 1, xs, dy + ge, zz, w - .002, hh))
                 if MOD == "orgu": xs += w; continue
-                o.kutu(xs, xs + w - .002, dy + ge, dy + .26, zz, zz + hh, mt)
-                if w > .036: [o.yuz([(xs + .003, dy + ge - .0015, zz + hh * q), (xs + w - .005, dy + ge - .0015, zz + hh * q), (xs + w - .005, dy + ge - .0015, zz + hh * q + .007), (xs + .003, dy + ge - .0015, zz + hh * q + .007)], YAL) for q in (.16, .80)]
+                cilt(o, xs, w - .002, dy + ge, dy + .26, zz, hh, mt)
                 xs += w
     raf(r - .02, lambda z: r - .02 if z < zs else math.sqrt(max(0, r * r - (z - zs) ** 2)) - .02, .36, zs + r, .12, 8)
     o.kutu(-hw, hw, -.10, .5, Z1, Z1 + .16, TAS, .01); o.kutu(-hw - .02, hw + .02, -.24, .5, Z1 + .16, Z1 + .30, TAS, .02); o.kutu(-hw - .04, hw + .04, -.36, .5, Z1 + .30, Z1 + .40, TAS, .015); [o.kutu(-hw + (i + .3) * W / 15, -hw + (i + .75) * W / 15, -.30, -.2, Z1 + .19, Z1 + .29, TAS) for i in range(15)]
@@ -46,7 +54,7 @@ def goz(k):
         su.donel([(rr * 1.35, .12), (rr * 1.42, .16), (rr * 1.3, .21), (rr * 1.12, .24), (rr * 1.2, .29), (rr, .33), (rr * .985, H * .4), (rr * .87, H - .30), (rr * .95, H - .28), (rr * .88, H - .25), (rr * 1.05, H - .20), (rr * 1.3, H - .12)], mt, 40, c)
         for u in (-1, 1): su.donel([(0, -rr * 1.25), (rr * .42, -rr * 1.2), (rr * .30, 0), (rr * .42, rr * 1.2), (0, rr * 1.25)], TAS, 20, (c[0] + u * rr * 1.05, c[1], zb + H - .15), "y")
         su.kutu(c[0] - rr * 1.5, c[0] + rr * 1.5, c[1] - rr * 1.5, c[1] + rr * 1.5, zb + H - .08, zb + H, TAS, .01)
-    if abs(k) < 4: su.boru([(-hw, -.42, 2.35), (-hw, -.58, 2.30), (-hw, -.62, 2.42)], .014, PIR, 10); su.donel([(0, 0), (.075, .02), (.095, .09), (.07, .17), (0, .2)], LMB, 20, (-hw, -.62, 2.43))
+    if abs(k) < 4: su.boru([(-hw, -.42, 2.35), (-hw, -.58, 2.30), (-hw, -.62, 2.42)], .014, PIR, 10); su.donel([(.035, 0)] + [(.094 * math.sin(t), .098 - .098 * math.cos(t)) for t in [.38 + (PI - .38) * i / 12 for i in range(13)]], LMB, 56, (-hw, -.62, 2.43))
     o.nesne(False); ONDE.extend([su.nesne(False), kk.nesne(False)]); return T
 Ts = {k: goz(k) for k in range(-4, 5)}
 # kubbe: kasetli, ortası açık
@@ -87,7 +95,7 @@ for s in (-.24, .24): G.boru([(.45 + s, -.95, 0), (.45 + s, .02, 3.05)], .026, C
 for i in range(11): t = (i + 1) / 12; G.kutu(.45 - .24, .45 + .24, -.95 + .97 * t - .05, -.95 + .97 * t + .05, 3.05 * t - .012, 3.05 * t + .012, CEV)
 G.boru([(-1.1, -.06, 3.02), (1.1, -.06, 3.02)], .016, PIR, 10); ONDE.append(G.nesne(False))
 # havadaki toz: tepeden inen ışık görünür
-bpy.ops.mesh.primitive_cylinder_add(radius=3.4, depth=16, location=(0, .4, 8.0)); hv = bpy.context.object; vm = bpy.data.materials.new("hava"); vm.use_nodes = True; vt = vm.node_tree; vt.nodes.clear(); vo = vt.nodes.new("ShaderNodeOutputMaterial"); vs_ = vt.nodes.new("ShaderNodeVolumeScatter"); vs_.inputs["Density"].default_value = .016; vs_.inputs["Color"].default_value = hx("#FFE8CC"); vs_.inputs["Anisotropy"].default_value = .35; vt.links.new(vs_.outputs[0], vo.inputs["Volume"]); hv.data.materials.append(vm)
+bpy.ops.mesh.primitive_cylinder_add(radius=3.4, depth=16, location=(0, .4, 8.03)); hv = bpy.context.object; vm = bpy.data.materials.new("hava"); vm.use_nodes = True; vt = vm.node_tree; vt.nodes.clear(); vo = vt.nodes.new("ShaderNodeOutputMaterial"); vs_ = vt.nodes.new("ShaderNodeVolumeScatter"); vs_.inputs["Density"].default_value = .016; vs_.inputs["Color"].default_value = hx("#FFE8CC"); vs_.inputs["Anisotropy"].default_value = .35; vt.links.new(vs_.outputs[0], vo.inputs["Volume"]); hv.data.materials.append(vm)
 # ışık: tepeden gün, raflarda sıcak
 isik("tepe", (0, 0, zk + R0 * .92 + 1.2), (0, .6, 0), 2.6, 1150, "#FFE9CC"); isik("on", (0, -5.5, 5.2), (0, 3, 2.0), 3.5, 95, "#FFD6A8")
 for k in range(-3, 4): p = Ts[k] @ V((0, -1.1, 3.3)); h = Ts[k] @ V((0, .3, 1.5)); isik(f"r{k}", p, h, .8, 30, "#FFC27E"); p = Ts[k] @ V((0, -.9, Z3 - .1)); h = Ts[k] @ V((0, .4, Z2 + .8)); isik(f"u{k}", p, h, .9, 30, "#FFC98C")
