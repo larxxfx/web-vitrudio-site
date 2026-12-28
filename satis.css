@@ -54,7 +54,9 @@
 .sokak h2{color:#FFFDF8}
 .so{max-width:1240px}
 .so-bas p{margin-top:12px;font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
-.so-dukkan img{display:block;width:100%;height:auto}
+.so-dukkan img{display:block;width:100%;height:auto;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 91%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 91%,transparent);mask-composite:intersect}
 .so-metin h3{color:#FFFDF8}
 .so-metin p{font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
 .so-metin .pill{border-radius:2px}
