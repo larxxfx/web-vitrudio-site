@@ -36,4 +36,4 @@ Geri dönmek için index.html'deki `<ad>-3` adlarını `<ad>` yapın.
 
 ## Eğitim alın kitabı, üçüncü tur (28 Aralık)
 `kitap3.py` çeker, `kpaket.py` küçültüp `img/kitap3` içine koyar (kapağın kırmızısını bordoya, ahşabı doğal cevize çeker). Eski kareler `img/kitap` içinde duruyor.
-Geri dönmek için index.html ve satis.js'deki `kitap3` yolunu `kitap` yapın, satis.js sürüm numarasını artırın.
+Geri dönmek için kaynak/evren/akademi.py ve satis.js'deki `kitap3` yolunu `kitap` yapın, satis.js sürüm numarasını artırın, sonra `python3 kaynak/evren/uret.py` çalıştırın.
