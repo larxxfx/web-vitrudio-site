@@ -51,7 +51,8 @@ def resim(src, g, y, alt="", tembel=True, ek="", boy="(max-width:560px) 70vw, 10
     y_k = next((y for y in (kaynak_dosya(kucuk, "satis"), kaynak_dosya(kucuk, "akademi")) if os.path.exists(y)), None)
     if y_k:
         from PIL import Image
-        ek += f' srcset="{kucuk} {Image.open(y_k).width}w, {src} {g}w" sizes="{boy}"'
+        buyuk = src[:-5] + "-b.webp"; y_b = next((y for y in (kaynak_dosya(buyuk, "satis"), kaynak_dosya(buyuk, "akademi")) if os.path.exists(y)), None)  # geniş ve keskin ekranlar için
+        ek += f' srcset="{kucuk} {Image.open(y_k).width}w, {src} {g}w{f", {buyuk} {Image.open(y_b).width}w" if y_b else ""}" sizes="{boy}"'
     return f'<img src="{src}" width="{g}" height="{y}" alt="{k(alt)}"{" loading=\"lazy\"" if tembel else " fetchpriority=\"high\""} decoding="async"{ek}>'
 
 def kirinti(*adim):
@@ -68,7 +69,7 @@ def tablo(p, bicim, tembel=True):
     if bicim == "enli":  # ayrıntı sayfasında ekranlar dokununca büyür
         ic = "".join(f'<button type="button" data-buyuk="{e[c]["dosya"]}" aria-label="Büyüt: {k(e[c]["alt"])}">{resim(e[c]["dosya"], e[c]["g"], e[c]["y"], e[c]["alt"], tembel, boy="(max-width:560px) 62vw, (max-width:820px) 72vw, 882px" if c == "pc" else "(max-width:820px) 24vw, 290px")}</button>' for c in ("pc", "tel"))
         return f'<div class="ev-tablo {bicim} pr-{p["slug"]}">{ic}</div>'
-    sahne = f"/img/proje/{p['slug']}.webp"  # Blender'da çekilen tezgâh sahnesi (kaynak/satis3b/tezgah.py); ekrandaki site gerçek görüntüdür
+    sahne = f"/img/proje/{p['slug']}2.webp"  # Blender'da çekilen masa sahnesi (kaynak/satis3b/hizmet3.py p-<ad>); ekrandaki site gerçek görüntüdür
     if os.path.exists(kaynak_dosya(sahne, "satis")): return f'<div class="ev-tablo sahne3b">{resim(sahne, 1120, 1320, "", tembel, "", "(max-width:899px) 100vw, 57vw")}</div>'
     ic = resim(e["pc"]["dosya"], e["pc"]["g"], e["pc"]["y"], "", tembel, ' class="pc"', "(max-width:560px) 62vw, (max-width:820px) 96vw, min(56vw, 705px)")
     ic += resim(e["tel"]["dosya"], e["tel"]["g"], e["tel"]["y"], "", tembel, ' class="tel"', "(max-width:560px) 33vw, (max-width:820px) 36vw, 280px")
@@ -105,7 +106,7 @@ def projeler():
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Proje Evreni: projelerimiz ve markalarımız | VİTRUDİO",
         f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
-        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">'))
+        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=10">'))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
 def proje(p, sonra):
@@ -141,7 +142,7 @@ def proje(p, sonra):
         {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"), (p["ad"], y))]}
     bos = not p.get("tablo")
-    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">'))
+    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=10">'))
 
 # ---------------------------------------------------------------- İletişim
 def iletisim():
@@ -178,7 +179,7 @@ def iletisim():
         kirinti(("Ana sayfa", "/"), ("İletişim", "/contact"))]}
     yaz("/contact", sayfa("/contact", "İletişim: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
         govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", sinif="kagit", veri=v, gece=False,
-        ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">\n<script src="/iletisim.js?v=1" defer></script>'))
+        ek_bas='\n<link rel="stylesheet" href="/satis.css?v=10">\n<script src="/iletisim.js?v=1" defer></script>'))
 
 if __name__ == "__main__":
     for p in acik_projeler(): ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])
