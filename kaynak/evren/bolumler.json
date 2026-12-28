@@ -15,9 +15,18 @@
    {"ad": "Stüdyo", "liste": [
     {"yol": "/hizmetler", "ad": "Hizmetler"},
     {"yol": "/projects", "ad": "Proje Evreni"},
-    {"yol": "/#paketler", "ad": "Paketler ve fiyatlar"},
+    {"yol": "/#paketler", "ad": "Paketler"},
+    {"yol": "/web-sitesi-fiyatlari", "ad": "Web sitesi fiyatları"},
     {"yol": "/contact", "ad": "Projenizi Başlatın"},
     {"yol": "akademi:/", "ad": "VİTRUDİO Academy"}
+   ]},
+   {"ad": "Kimler için", "ince": true, "liste": [
+    {"yol": "/kafe-web-sitesi", "ad": "Kafe ve restoran"},
+    {"yol": "/berber-web-sitesi", "ad": "Berber ve kuaför"},
+    {"yol": "/shopier-web-sitesi", "ad": "Shopier satıcısı"},
+    {"yol": "/davet-sitesi", "ad": "Düğün ve davet"},
+    {"yol": "/dijital-buket", "ad": "Dijital buket"},
+    {"yol": "/surpriz-sayfa", "ad": "Sürpriz sayfa"}
    ]},
    {"ad": "Bilgi", "ince": true, "liste": [
     {"yol": "/#isler", "ad": "İşler"},
@@ -52,7 +61,7 @@
     {"yol": "satis:/", "ad": "VİTRUDİO stüdyosu"},
     {"yol": "satis:/hizmetler", "ad": "Hizmetlerimizi inceleyin"},
     {"yol": "satis:/projects", "ad": "Projelerimiz"},
-    {"yol": "satis:/#paketler", "ad": "Paketler ve fiyatlar"},
+    {"yol": "satis:/web-sitesi-fiyatlari", "ad": "Web sitesi fiyatları"},
     {"yol": "satis:/contact", "ad": "Projenizi Başlatın"}
    ]}
   ],
