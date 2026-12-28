@@ -24,6 +24,7 @@ VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; Instagram hesabı
 | Biten tasarıma ikinci göz | `tasarim-denetci` ajanı |
 | Hareketin hızı ve sırası | `emil-design-eng`, `choreograph` |
 | Sayfa tasarımı ve hareket | `frontend-design`; `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger` |
+| 3B galeri, kampüs, dönen vitrin (Three.js) | konuya göre `threejs-*`: sahne `threejs-fundamentals`, GLB yükleme `threejs-loaders`, dosya küçültme `threejs-asset-pipeline`, dokunma `threejs-interaction`, hız `threejs-performance`. `threejs-react-three-fiber` yalnız React kullanan projede |
 | Blender sahnesi ve ürün görseli | `blender-studyo` |
 | Site metni, teklif, itiraz karşılama | `copywriting`, `offers`, `product-marketing`, `sales-enablement` |
 | Google'da görünme, Google İşletme Profili, sayfanın müşteri getirmesi | `seo-audit`, `cro` |

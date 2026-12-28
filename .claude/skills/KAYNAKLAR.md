@@ -37,6 +37,13 @@
 | `logo-design` | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) `9e92d67` | MIT | Betikler ve logo arşivi alınmadı. |
 | `printdesign` | [gh-samk/printdesign](https://github.com/gh-samk/printdesign) `69e1a2f` | MIT | Metni Almanca. |
 
+## Three.js seti
+28 Aralık 2026'da eklendi: 13 beceri. Yalnız `SKILL.md` ve lisans dosyaları var, betik yok.
+
+| Beceri | Kaynak | Lisans | Değişiklik |
+|---|---|---|---|
+| `threejs-*` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills), `ajan-beceri-paketi.zip` içindeki kopya | MIT | Yok |
+
 ## İncelenip eklenmeyenler
 - `ffmpeg-skill` (kajisho5): kurgu için güçlü, ama hazır derlenmiş bir program indiriyor; içi okunamadığı için eklenmedi.
 - `ghost-editor`: Apple işlemcili Mac istiyor, Linux ve bulutta denenmemiş.
