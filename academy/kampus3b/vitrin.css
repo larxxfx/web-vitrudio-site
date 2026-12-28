@@ -58,7 +58,7 @@
 .vt:not(.canli) :is(.vt-mal,.vt-raf,.vt-ayir,.vt-dene){visibility:hidden}
 
 /* Müzeye açılan kapı */
-.vt-muze{position:relative;display:block;height:clamp(240px,34vw,460px);overflow:hidden;color:var(--krem);text-decoration:none}
+.vt-muze{position:relative;display:block;height:clamp(240px,34vw,max(460px,24vw));overflow:hidden;color:var(--krem);text-decoration:none}
 .vt-muze img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .vt-muze::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,#16060Ad9,#16060A66 46%,#16060A00 74%),linear-gradient(#16060A 3%,#16060A00 30%,#21080D00 66%,#21080D 97%)}
 .vt-muze span{position:absolute;z-index:1;left:var(--kenar);bottom:clamp(26px,4vw,56px);font:400 clamp(1.7rem,3.4vw,3rem)/1.05 var(--serif);max-width:12em;text-wrap:balance}

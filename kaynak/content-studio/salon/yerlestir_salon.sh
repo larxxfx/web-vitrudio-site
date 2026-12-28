@@ -1,7 +1,7 @@
 #!/bin/sh
 # yerlestir_salon.sh DEPO KATMAN_KLASORU : salon_web.sh çıktısını siteye koyar. Önce vitrin/yerlestir_vitrin.sh (salon3b.js oradan derlenir).
 set -e; K=$(cd "$(dirname "$0")" && pwd); D=$1; C=$2; H=$D/academy/content-studio/arsiv; mkdir -p $H/salon3b; cp $K/pus.webp $H/salon3b/
-cp $K/salon.css $H/; cp $K/salon.js $K/salon.css $K/yerlestir_salon.sh $K/../salon3b.js $K/../../salon.py $K/../../salon_web.py $K/../../salon_web.sh $D/kaynak/content-studio/salon/
+cp $K/salon.css $H/; cp $K/salon.js $K/salon.css $K/yerlestir_salon.sh $K/bordo_duvar.py $K/../salon3b.js $K/../../salon.py $K/../../salon_web.py $K/../../salon_web.sh $D/kaynak/content-studio/salon/
 ~/bpy/ortam/bin/python - "$C" <<'P'
 import sys, numpy as np, glob
 c = sys.argv[1]
@@ -15,11 +15,14 @@ python3 - "$C" "$H" "$K" "$D" <<'P'
 import sys, os, gzip, glob, hashlib, ast, struct
 from PIL import Image
 c, h, k, d = sys.argv[1:]; w = h + "/salon3b"
-def im(a, ad, q): g = Image.open(f"{c}/{a}.png").convert("RGB"); g.save(f"{w}/{ad}.webp", quality=q, method=6)
-im("arka", "arka", 76); im("arka-dar", "arka-dar", 74); [im(f"yakin{i}", f"yakin{i}", 76) for i in range(5)]
+sys.path.insert(0, k + "/../../gercek"); from paket import isle; sys.path.insert(0, k); from bordo_duvar import bordo_duvar
+T = {}
+def hz(a): bordo_duvar(Image.open(f"{c}/{a}.png")).save(f"/tmp/_{a}.png"); return f"/tmp/_{a}.png"
+isle(hz("salon"), h + "/salon", ["3000:-b", "2080:", "1280:-k"], 80); isle(hz("salon-dar"), h + "/salon-dar", ["1300:"], 78)
+isle(hz("arka"), w + "/arka", ["3000:-b", "2080:"], 78); isle(hz("arka-dar"), w + "/arka-dar", ["1300:"], 76); [isle(hz(f"yakin{i}"), f"{w}/yakin{i}", ["2200:-b", "1500:"], 78) for i in range(5)]
 for y in glob.glob(c + "/x_pay*.npy"):
     b = open(y, "rb").read(); n = struct.unpack("<H", b[8:10])[0]; s = ast.literal_eval(b[10:10 + n].decode())["shape"]; Image.frombytes("RGBA", (s[1], s[0]), b[10 + n:]).save(f"{w}/{os.path.basename(y)[2:-4]}.webp", quality=88, alpha_quality=88, method=6, exact=True)
-open(f"{w}/orgu.bin", "wb").write(gzip.compress(open(f"{c}/orgu.bin", "rb").read(), 9, mtime=0))
+[open(f"{w}/{a}.bin", "wb").write(gzip.compress(open(f"{c}/{a}.bin", "rb").read(), 9, mtime=0)) for a in ("orgu", "orgu-dar")]   # telefonda yerküre ve masa başka yerde: kendi ağı
 for a in ("orgu", "orgu-dar"): open(f"{w}/{a}.json", "w").write(open(f"{c}/{a}.json").read().replace(" ", ""))
 for i in range(5): open(f"{w}/yakin{i}.json", "w").write(open(f"{c}/yakin{i}.json").read().replace(" ", ""))
 s = hashlib.sha1(b"".join(open(y, "rb").read() for y in sorted(glob.glob(w + "/*")) + [d + "/academy/kampus3b/salon3b.js"])).hexdigest()[:8]

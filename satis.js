@@ -175,7 +175,7 @@
     }
     var on = new IntersectionObserver(function (g) {
       if (!g[0].isIntersecting) return; on.disconnect();
-      Promise.all(Array.apply(null, Array(n)).map(function (_, i) { return fetch("/img/kitap/k-" + (i < 10 ? "0" : "") + i + ".webp?v=" + v).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }); }))
+      Promise.all(Array.apply(null, Array(n)).map(function (_, i) { return fetch("/img/kitap3/k-" + (i < 10 ? "0" : "") + i + ".webp?v=" + v).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }); }))
         .then(function (f) {
           if (kok.getBoundingClientRect().top < window.innerHeight * .35) return; // ziyaretçi geçti; geri sarma
           film = f; tuval.width = f[0].width; tuval.height = f[0].height; ciz(0); kok.classList.add("oynuyor"); gor.observe(kok);
