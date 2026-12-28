@@ -264,7 +264,7 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 /* Ana sayfadaki logo bandı: üst ve alt kenarı zemine karışır */
 .iletisim .bant{-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 7%,#000 17%,#000 83%,rgba(0,0,0,.5) 93%,transparent);mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 7%,#000 17%,#000 83%,rgba(0,0,0,.5) 93%,transparent)}
 /* Projeler: yazı sütunundan fotoğrafa yumuşak geçiş */
-.ev-sahne::after{content:"";position:absolute;inset:0 auto 0 0;z-index:3;width:min(24%,220px);pointer-events:none;background:linear-gradient(90deg,#1C060C,rgba(28,6,12,.82) 22%,rgba(28,6,12,.45) 52%,rgba(28,6,12,.14) 80%,rgba(28,6,12,0))}
+.ev-sahne::after{content:"";position:absolute;inset:0 auto 0 0;z-index:3;width:min(34%,330px);pointer-events:none;background:linear-gradient(90deg,#1C060C,rgba(30,7,13,.93) 12%,rgba(36,10,14,.72) 30%,rgba(44,15,15,.44) 50%,rgba(52,20,16,.2) 70%,rgba(58,24,18,.06) 87%,rgba(58,24,18,0))}
 /* Ana sayfa: Paketler'den Süreç'e zemin çizgisiz geçer */
 #surec{background:linear-gradient(#F8F4EC,#FFFDF8 clamp(120px,14vw,200px))}
 @media(min-width:900px) and (max-width:1099.98px){.nt .cta{flex-direction:column;align-items:flex-start;gap:14px}}
