@@ -3,7 +3,7 @@ import sys, json, os
 from PIL import Image
 raf, masa, dar, kp, H = sys.argv[1:]; os.makedirs(H, exist_ok=True)
 def yaz(im, ad, en, q): im = im.resize((en, round(im.height * en / im.width)), Image.LANCZOS); im.save(f"{H}/{ad}.webp", quality=q, method=6); print(ad, im.size, os.path.getsize(f"{H}/{ad}.webp") // 1024, "KB")
-def bordo(im, k=.13, i=.80):                                                                # tuğla kırmızısını bordoya çeker (ton 0-14° arası, ahşaba dokunmaz)
+def bordo(im, k=.035, i=.76):                                                                # tuğla kırmızısını bordoya çeker (ton 0-14° arası, ahşaba dokunmaz)
     import numpy as np
     from PIL import Image as I
     a = np.asarray(im.convert("RGB")).astype("f4") / 255; mx, mn = a.max(2), a.min(2); d = mx - mn + 1e-5; r, g, b = a[..., 0], a[..., 1], a[..., 2]

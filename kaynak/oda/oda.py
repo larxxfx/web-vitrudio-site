@@ -143,6 +143,10 @@ def kitap(ad, w, h, d, renk, etiket=None, asinma=.5, susu=True):
     for a in (jj[0], jj[-1]): da = .0012 / w * 2; o.izgara([yay(z, .0011, [a - da, a + da]) for z in (e0, (e0 + e1) / 2, e1)], Y)
     return o.nesne(False)
 
+def cerceve(o, x0, x1, z0, z1, w, yo, ya, m):
+    """köşeleri gönyeli ince pirinç çerçeve (önü yo, arkası ya)"""
+    P = [(0, ya), (0, yo + .0009), (.0003, yo + .0003), (.0009, yo), (w * .5, yo - .0004), (w - .0009, yo), (w - .0003, yo + .0003), (w, yo + .0009), (w, ya)]
+    o.izgara([[V((x0 + i, y, z0 + i)), V((x1 - i, y, z0 + i)), V((x1 - i, y, z1 - i)), V((x0 + i, y, z1 - i)), V((x0 + i, y, z0 + i))] for i, y in P], m, False)
 def topuz(o, m, mx, y0, z):
     """Çekmece topuzu: yumuşak dönel kesit"""
     P = [V((a, b, 0)) for a, b in ((0, -.0246), (.0034, -.0243), (.0066, -.0230), (.0086, -.0205), (.0088, -.0180), (.0074, -.0152), (.0046, -.0126), (.0034, -.0100), (.0034, -.0070), (.0042, -.0046), (.0070, -.0034), (.0088, -.0022), (.0092, -.0008), (.0092, 0))]; q = []
@@ -159,4 +163,7 @@ def kamera(yer, hedef, mm, en, ust="Y"):
     c = bpy.data.cameras.new("k"); c.lens = mm; c.sensor_width = 36; o = bpy.data.objects.new("k", c); bpy.context.scene.collection.objects.link(o); o.location = yer; o.rotation_euler = (V(hedef) - V(yer)).to_track_quat("-Z", ust).to_euler(); bpy.context.scene.camera = o; return o
 def izdus(p):
     from bpy_extras.object_utils import world_to_camera_view as w; q = w(bpy.context.scene, bpy.context.scene.camera, V(p)); return round(q.x * 100, 3), round((1 - q.y) * 100, 3)
-def ciz(yol): bpy.context.scene.render.filepath = yol; bpy.ops.render.render(write_still=True)
+def ciz(yol):
+    b = os.environ.get("BANT")                                                  # x0,x1,ust,alt (yüzde): yalnız o bölgeyi çizer
+    if b: r = bpy.context.scene.render; x0, x1, u, a = [float(q) / 100 for q in b.split(",")]; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - a, 1 - u
+    bpy.context.scene.render.filepath = yol; bpy.ops.render.render(write_still=True)
