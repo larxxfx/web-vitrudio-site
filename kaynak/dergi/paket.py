@@ -15,4 +15,4 @@ if a:=ac("dik"): # telefonda başlık resmin alt yarısında durur: orası hafif
     x=np.asarray(a,np.float32); t=np.clip((np.arange(len(x))/len(x)-.34)/.20,0,1); t=t*t*(3-2*t); yaz(Image.fromarray((x*(1-.45*t)[:,None,None]).astype(np.uint8)),"dergi/sorular-dik.webp",1000)
 if a:=ac("genis"):
     w,h=a.size; yaz(a,"evren/dergi-sorular.webp",1500); yaz(a,"evren/dergi-sorular-k.webp",750); k=round(w*630/1200); yaz(a.crop((0,(h-k)//2-round(h*.02),w,(h-k)//2-round(h*.02)+k)),"evren/dergi-sorular-paylas.jpg",1200,86)
-if os.path.exists(C+"masa.png"): m=Image.open(C+"masa.png").convert("RGB"); yaz(m,"dergi/masa-b.webp",3840,70,.8); yaz(m,"dergi/masa.webp",2000,74,.8)
+if os.path.exists(C+"masa.png"): m=ac("masa"); yaz(m,"dergi/masa-b.webp",3840,56,.6); yaz(m,"dergi/masa.webp",2000,66,.6)
