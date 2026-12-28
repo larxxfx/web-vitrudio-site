@@ -136,7 +136,8 @@ html:not(.dg-acik) .dg-metin .dg-detay{display:none}
 .dg-acik body{background:var(--masa)}
 /* koyu masadan kâğıt rengine yumuşak geçiş; duraklar ortak çözümden (gecis.css) */
 .dg-acik .foot{--gecis:clamp(132px,16vw,230px);position:relative;z-index:1;border-top:0;padding-top:var(--gecis);background:linear-gradient(var(--masa) 4%,#1E0A0D 11%,#210B0E 16%,#260D10 21%,#2C1013 26%,#341218 31%,#3E151A 36%,#4B1C1E 41%,#5B2723 46%,#6E362A 51%,#824A36 56%,#986146 61%,#AD7B5A 66%,#C09571 71%,#D0AE8B 76%,#DEC4A6 81%,#E8D6BE 86%,#F2E8D7 91%,#FAF5EC 96%,var(--fildisi)) top/100% var(--gecis) no-repeat var(--fildisi)}
-.dg-sahne{position:relative;height:100svh;overflow:hidden;background:var(--masa) url("/img/dergi/masa.webp") center/cover;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
+.dg-sahne{position:relative;height:100svh;overflow:hidden;background:var(--masa) url("/img/dergi/masa.webp?v=2") center/cover;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
+@media(min-width:2200px),(min-width:1200px) and (min-resolution:1.5dppx){.dg-sahne{background-image:url("/img/dergi/masa-b.webp?v=2")}}
 .dg-sahne.tek{background-image:none}
 .dg-alan{position:absolute;inset:0 0 var(--cubuk);display:grid;place-items:center;perspective:2400px;perspective-origin:50% 42%}
 .dg-kitap{position:relative;width:calc(var(--sw)*2);height:var(--sh);transform-style:preserve-3d;will-change:transform}

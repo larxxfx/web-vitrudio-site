@@ -11,6 +11,7 @@
    "ozel": [{"tur": "gorsel-alinti", "yazi": "Önce profil, sonra site, sonra sabır."}]},
   "bordo-ustunde-okunur-yazi": {"gorsel": "renk", "acilis": "renk", "detayAlt": "İpte asılı üç kızıl yaprak", "ozel": []},
   "tanitim-sitesinde-guvenlik": {"gorsel": "guvenlik", "acilis": "salon", "detayAlt": "Taş sütunlar ve vitraylı pencere",
-   "ozel": [{"tur": "gorsel-alinti", "yazi": "Olmayan parça bozulmaz."}]}
+   "ozel": [{"tur": "gorsel-alinti", "yazi": "Olmayan parça bozulmaz."}]},
+  "web-sitesi-yaptirmadan-once": {"gorsel": "sorular", "acilis": "kagit", "detayAlt": "Kâğıdın üstüne bırakılmış dolma kalem, yakından", "ozel": []}
  }
 }
