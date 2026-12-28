@@ -281,7 +281,7 @@ def raf(BL, L, H):
     liste = re.sub(r'(data-kategori="(\w+)">.*?</h3>)', lambda m: m[1] + f"<i>{TEKIL[m[2]]}</i>", liste, flags=re.S).replace("Bütün yayınları göster (", "Bütün yayınlar (")
     return f'''<section class="rf" id="son-yayinlar" data-suz aria-labelledby="ar-bas">
   <header><h2 id="ar-bas" tabindex="-1">Son yayınlar</h2><p class="rf-ipucu">Bir cildi ya da çekmeceyi çekin</p></header>
-  <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp?v=2" srcset="/oda/raf-k.webp?v=2 1700w, /oda/raf.webp?v=2 2400w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
+  <div class="rf-kay"><div class="rf-raf"><img src="/oda/raf.webp?v=3" srcset="/oda/raf-k.webp?v=3 1700w, /oda/raf.webp?v=3 2400w, /oda/raf-g.webp?v=3 3840w" sizes="(max-width:1250px) 1250px, (max-width:1760px) 100vw, 1760px" width="2400" height="1200" alt="Ceviz kitaplık: deri ciltler, yerküre, kum saati ve altta etiketli çekmeceler" loading="lazy" decoding="async">{cilt}{cek}</div></div>
 {ic}{liste} </section>'''
 
 # ---------------------------------------------------------------- 5. Creative Lab

@@ -11,7 +11,9 @@ for i in range(28):
     if not os.path.exists(y): y = min(glob.glob(c + "/[0-9]*.png"), key=lambda q: abs(int(os.path.basename(q)[:2]) - i)); print("eksik", i)
     g = Image.open(y).convert("RGB"); g.save(f"{h}/cekmece/b{i:02d}.webp", quality=72, method=6); g.resize((680, round(680 * g.height / g.width)), Image.LANCZOS).save(f"{h}/cekmece/k{i:02d}.webp", quality=68, method=6)
 open(f"{h}/cekmece/yer.json", "w").write(open(c + "/yer.json").read().replace(" ", ""))
-if b: sys.path.insert(0, k); g = Image.open(b).convert("RGB"); g.resize((1700, 850), Image.LANCZOS).save(f"{h}/raf-bos.webp", quality=72, method=6)
+if b:                                                                         # raf.webp ile aynı ton ve tane
+    u = open(k + "/uret_oda.py", encoding="utf-8").read(); exec(u[u.index("def bordo"):u.index("sys.path.insert")]); sys.path.insert(0, k + "/../gercek"); from paket import isle
+    bordo(Image.open(b).convert("RGB")).save("/tmp/_bos.png"); isle("/tmp/_bos.png", h + "/raf-bos", ["2400:"], 78)
 say = hashlib.sha1(b"".join(open(y, "rb").read() for y in sorted(glob.glob(f"{h}/cekmece/*")) + [d + "/academy/kampus3b/kitap3b.js"])).hexdigest()[:8]
 open(h + "/oda.js", "w", encoding="utf-8").write(open(k + "/oda.js", encoding="utf-8").read().replace("/*SURUM*/", say)); print("surum", say, sum(os.path.getsize(y) for y in glob.glob(h + "/cekmece/b*")) // 1024, "KB buyuk,", sum(os.path.getsize(y) for y in glob.glob(h + "/cekmece/k*")) // 1024, "KB kucuk")
 P

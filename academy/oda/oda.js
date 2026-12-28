@@ -2,7 +2,7 @@
 // JavaScript ya da WebGL yoksa cilt yazıya, çekmece araçlar sayfasına doğrudan götürür.
 (function () {
   var yer = document.currentScript.src.replace(/[^\/]*$/, ""), KOK = yer + "../", raf = document.querySelector(".rf-raf"); if (!raf || !window.HTMLDialogElement || !raf.animate) return;
-  var az = matchMedia("(prefers-reduced-motion: reduce)").matches, kay = raf.parentNode, bolum = raf.closest("section"), KF = document.createElement("canvas"), son = null, SURUM = "326894ce";
+  var az = matchMedia("(prefers-reduced-motion: reduce)").matches, kay = raf.parentNode, bolum = raf.closest("section"), KF = document.createElement("canvas"), son = null, SURUM = "1f6df1a1";
   var RENK = { bordo: ["#5a1020", "#3b0a14"], taba: ["#70431f", "#3a2210"], krem: ["#b59a6c", "#5a0f1e"], yesil: ["#3c3a22", "#24220f"], koyu: ["#3a2117", "#1f100a"] };
   function el(e, c, ic) { var d = document.createElement(e); if (c) d.className = c; if (ic) d.innerHTML = ic; return d; }
   function resim(y) { return new Promise(function (t, r) { var g = new Image(); g.crossOrigin = "anonymous"; g.onload = function () { t(g); }; g.onerror = r; g.src = y; }); }
