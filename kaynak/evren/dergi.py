@@ -8,7 +8,7 @@ from kabuk import SITE, AKOK, sayfa
 import bolumler_ek as B
 import __main__ as U
 
-S = "2"  # dergi.css ya da dergi.js değişince artırın
+S = "3"  # dergi.css ya da dergi.js değişince artırın
 EK = f'\n<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/dergi/dergi.css?v={S}">\n<script src="/dergi/dergi.js?v={S}" defer></script>'
 G = "/img/dergi/"
 
