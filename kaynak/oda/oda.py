@@ -49,12 +49,18 @@ def yaldiz(n):
 @malz("pirinc")
 def pirinc(n, c="#B98A45"):
     p = n.konum(); a = n.gurultu(30, 6, .65, p); k = n.kenar(.0015); n.renk(n.kar(k, n.kar(n.ara(a, .4, .7), hx(c), hx(c, .38)), hx("#F0CE8C"))); n.koy(Metallic=1.0, Roughness=n.ara(a, .3, .75, .2, .48), Normal=n.kabart(n.gurultu(400, 2, .5, p), .04, .0002))
+DOKU = os.environ.get("DOKU", "/tmp/web/g/n2/")                             # ahsap.py çıktısı: cevizd-r/h/p.png (1 m x .75 m, tahta aralıksız)
 @malz("ceviz")
 def ceviz(n, k=1.0, yon="x"):
-    s = {"x": (1.4, 26, 26), "z": (26, 26, 1.4), "y": (26, 1.4, 26)}[yon]; p = n.konum(s); kivrim = n.n("VectorMath", {0: p, 1: n.n("VectorMath", {0: n.n("TexNoise", {"Scale": .9, "Detail": 3, "Vector": p}).outputs[1], 1: (1.6,) * 3}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0]
-    d = n.gurultu(1.6, 8, .62, kivrim); ince = n.gurultu(14, 4, .7, n.konum(tuple(x * 3 for x in s))); r = n.n("ValToRGB", {0: d}); e = r.color_ramp.elements; e[0].position, e[0].color = .3, hx("#1E0D08", k); e[1].position, e[1].color = .72, hx("#6B3A22", k); x = e.new(.5); x.color = hx("#3F1F12", k)
-    t = n.kar(n.ara(ince, .55, .7, 0, .45), r.outputs[0], hx("#120705", k)); n.renk(n.kar(n.n("Math", {0: n.kenar(.003), 1: .55}, operation="MULTIPLY").outputs[0], t, hx("#8C5532", k)))
-    n.koy(Roughness=n.ara(d, .3, .7, .28, .46), Normal=n.kabart(ince, .12, .0006), Coat_Weight=.35, Coat_Roughness=.18)
+    """Yıllık halkalı gerçek ölçekli ceviz. Damar parçanın boyunca akar, her parça kütüğün başka yerinden kesilir."""
+    ko = n.n("SeparateXYZ", {0: n.n("TexCoord").outputs["Object"]}).outputs; m = lambda op, a, b: n.n("Math", {0: a, 1: b}, operation=op).outputs[0]; ra = n.n("NewGeometry").outputs["Random Per Island"]
+    x, y, z = ko; u, v = {"x": (x, m("ADD", z, y)), "z": (z, m("ADD", x, y)), "y": (y, m("ADD", x, z))}[yon]; u = m("ADD", u, m("MULTIPLY", ra, 37.7)); v = m("ADD", m("DIVIDE", v, .75), m("MULTIPLY", ra, 91.3)); uv = n.n("CombineXYZ", {0: u, 1: v}).outputs[0]
+    def gor(ek, renk=False):
+        t = n.n("TexImage", {"Vector": uv}, interpolation="Cubic", extension="MIRROR"); t.image = bpy.data.images.load(DOKU + "cevizd-" + ek + ".png", check_existing=True)
+        if not renk: t.image.colorspace_settings.name = "Non-Color"
+        return t.outputs[0]
+    a = n.gurultu(7, 5, .6, n.konum()); t = n.kar(1.0, gor("r", True), n.kar(ra, hx("#BCA698", k), hx("#8A786C", k)), "MULTIPLY"); t = n.kar(n.ara(a, .4, .72, 0, .35), t, hx("#1A0B07", k)); n.renk(n.kar(n.n("Math", {0: n.kenar(.002), 1: .38}, operation="MULTIPLY").outputs[0], t, hx("#6A4630", k)))
+    h = n.kabart(gor("h"), .55, .0003, n.kabart(a, .10, .003)); n.koy(Roughness=n.ara(gor("p"), .3, .95, .30, .62), Normal=h, Coat_Weight=.30, Coat_Roughness=n.ara(a, .3, .7, .10, .26), Coat_Normal=n.kabart(gor("h"), .18, .0003))
 @malz("kagit")
 def kagit(n, cizgi=False):
     p = n.konum(); a = n.gurultu(14, 5, .6, p); r = n.kar(n.ara(a, .35, .75), hx("#E9DCC0"), hx("#CDB48C"))
@@ -63,10 +69,16 @@ def kagit(n, cizgi=False):
     n.renk(r); n.koy(Roughness=.85)
 @malz("mermer")
 def mermer(n, a="#D8CBB8", d="#7A6A5C"):
-    p = n.konum(3.2); k = n.n("VectorMath", {0: p, 1: n.n("VectorMath", {0: n.n("TexNoise", {"Scale": 1.4, "Detail": 6, "Vector": p}).outputs[1], 1: (.9,) * 3}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0]; w = n.n("TexWave", {"Scale": 1.1, "Distortion": 7, "Detail": 6, "Detail Scale": 2.2, "Vector": k}).outputs[1]
-    n.renk(n.kar(n.ara(w, .0, .16, .85, 0), n.kar(n.ara(n.gurultu(4, 6, .6, p), .3, .7), hx(a), hx(a, .72)), hx(d))); n.koy(Roughness=.22, Coat_Weight=.3, Coat_Roughness=.1, Subsurface_Weight=.08, Subsurface_Radius=(.01, .006, .004))
+    """Bulutlu zemin, kalınlığı değişen soluk ana damar, saç teli yan damarlar"""
+    p = n.konum(2.6); kay = lambda g, o: n.n("VectorMath", {0: p, 1: n.n("VectorMath", {0: n.n("TexNoise", {"Scale": g, "Detail": 7, "Roughness": .6, "Vector": p}).outputs[1], 1: (o,) * 3}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0]
+    def dam(g, o, sc, ince): x = n.gurultu(sc, 3, .5, kay(g, o)); y = n.n("Math", {0: n.n("Math", {0: x, 1: .5}, operation="SUBTRACT").outputs[0]}, operation="ABSOLUTE").outputs[0]; return n.ara(y, 0, ince, 1, 0)
+    m = lambda x, y: n.n("Math", {0: x, 1: y}, operation="MULTIPLY").outputs[0]; ana = m(dam(1.1, .9, 1.3, .020), n.ara(n.gurultu(1.6, 4, .6, p), .42, .66, .05, .75)); yan = m(dam(2.3, .7, 3.4, .009), n.ara(n.gurultu(3.1, 4, .6, p), .50, .68, 0, .45))
+    z = n.kar(n.ara(n.gurultu(3, 8, .62, kay(1.2, .6)), .32, .68), hx(a), hx(a, .70)); z = n.kar(n.ara(n.gurultu(14, 6, .6, p), .45, .75, 0, .30), z, hx("#C9A98A")); n.renk(n.kar(yan, n.kar(ana, z, hx(d)), hx(d, .8))); n.koy(Roughness=n.ara(ana, 0, 1, .20, .34), Coat_Weight=.3, Coat_Roughness=.08, Subsurface_Weight=.10, Subsurface_Radius=(.01, .006, .004), Normal=n.kabart(ana, .08, .0004))
 @malz("duz")
 def duz(n, c, puruz=.6, metal=0.0): n.renk(hx(c)); n.koy(Roughness=puruz, Metallic=metal)
+@malz("kum")
+def kum(n):
+    p = n.konum(); a = n.gurultu(2600, 2, .7, p); n.renk(n.kar(n.ara(a, .35, .65), hx("#B99A6E"), hx("#EAD9B6"))); n.koy(Roughness=.95, Normal=n.kabart(a, .8, .0005))
 @malz("cam")
 def cam(n): n.renk(hx("#F6F0E6")); n.koy(Roughness=.02, Transmission_Weight=1.0, IOR=1.46)
 
@@ -85,6 +97,7 @@ class Orgu:
                 if len({*q}) == 4 and s.bm.faces.get(q) is None: f = s.bm.faces.new(q); f.material_index = k; f.smooth = yum
         return vs
     def kutu(s, x0, x1, y0, y1, z0, z1, m, pah=0.0):
+        if os.environ.get("MOD") == "orgu": pah = 0
         t = bmesh.new(); bmesh.ops.create_cube(t, size=1, matrix=Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @ Matrix.Diagonal((x1 - x0, y1 - y0, z1 - z0, 1)))
         if pah: bmesh.ops.bevel(t, geom=t.edges[:], offset=pah, segments=2, profile=.6, affect="EDGES")
         s.ekle(t, m)
@@ -130,6 +143,17 @@ def kitap(ad, w, h, d, renk, etiket=None, asinma=.5, susu=True):
     for a in (jj[0], jj[-1]): da = .0012 / w * 2; o.izgara([yay(z, .0011, [a - da, a + da]) for z in (e0, (e0 + e1) / 2, e1)], Y)
     return o.nesne(False)
 
+def cerceve(o, x0, x1, z0, z1, w, yo, ya, m):
+    """köşeleri gönyeli ince pirinç çerçeve (önü yo, arkası ya)"""
+    P = [(0, ya), (0, yo + .0009), (.0003, yo + .0003), (.0009, yo), (w * .5, yo - .0004), (w - .0009, yo), (w - .0003, yo + .0003), (w, yo + .0009), (w, ya)]
+    o.izgara([[V((x0 + i, y, z0 + i)), V((x1 - i, y, z0 + i)), V((x1 - i, y, z1 - i)), V((x0 + i, y, z1 - i)), V((x0 + i, y, z0 + i))] for i, y in P], m, False)
+def topuz(o, m, mx, y0, z):
+    """Çekmece topuzu: yumuşak dönel kesit"""
+    P = [V((a, b, 0)) for a, b in ((0, -.0246), (.0034, -.0243), (.0066, -.0230), (.0086, -.0205), (.0088, -.0180), (.0074, -.0152), (.0046, -.0126), (.0034, -.0100), (.0034, -.0070), (.0042, -.0046), (.0070, -.0034), (.0088, -.0022), (.0092, -.0008), (.0092, 0))]; q = []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        for t in range(5): t /= 5; w = .5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3); q.append((max(0, w.x), w.y))
+    o.donel(q + [(.0092, 0)], m, 64, (mx, y0, z), "y")
 def isik(ad, yer, hedef, boy, guc, renk="#FFD9A8", sekil="RECTANGLE", boy2=None):
     l = bpy.data.lights.new(ad, "AREA"); l.shape = sekil; l.size = boy; l.size_y = boy2 or boy; l.energy = guc; l.color = hx(renk)[:3]; o = bpy.data.objects.new(ad, l); bpy.context.scene.collection.objects.link(o); o.location = yer; o.rotation_euler = (V(hedef) - V(yer)).to_track_quat("-Z", "Y").to_euler(); return o
 def basla(en, boy, ornek, dunya=("#2A1218", .25), poz=0.0):
@@ -139,4 +163,7 @@ def kamera(yer, hedef, mm, en, ust="Y"):
     c = bpy.data.cameras.new("k"); c.lens = mm; c.sensor_width = 36; o = bpy.data.objects.new("k", c); bpy.context.scene.collection.objects.link(o); o.location = yer; o.rotation_euler = (V(hedef) - V(yer)).to_track_quat("-Z", ust).to_euler(); bpy.context.scene.camera = o; return o
 def izdus(p):
     from bpy_extras.object_utils import world_to_camera_view as w; q = w(bpy.context.scene, bpy.context.scene.camera, V(p)); return round(q.x * 100, 3), round((1 - q.y) * 100, 3)
-def ciz(yol): bpy.context.scene.render.filepath = yol; bpy.ops.render.render(write_still=True)
+def ciz(yol):
+    b = os.environ.get("BANT")                                                  # x0,x1,ust,alt (yüzde): yalnız o bölgeyi çizer
+    if b: r = bpy.context.scene.render; x0, x1, u, a = [float(q) / 100 for q in b.split(",")]; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - a, 1 - u
+    bpy.context.scene.render.filepath = yol; bpy.ops.render.render(write_still=True)

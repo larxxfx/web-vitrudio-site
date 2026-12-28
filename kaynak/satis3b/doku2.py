@@ -30,7 +30,7 @@ def keten(W=9216,H=6912,mm=1100.):
     renk=hexl("#EDE3D2")[None,None,:]; sicak=(1+np.stack([.012*ton,0*ton,-.022*ton],-1)); kaydet(srgb(a[...,None]*renk*sicak),"keten-r.png"); print("keten",px)
 MM=28; W,H=148*MM,210*MM
 YF="/home/claude/is/yaziaday/ttf/%s.ttf"
-def murekkep(m,tohum=1,koyu=1.0,kal=.05):
+def murekkep(m,tohum=1,koyu=1.0,kal=.05,renk=(2.75,2.25,1.30)):
     """m: 0..1 kaba yazı maskesi. Döner: kağıt çarpanı (H,W,3), mürekkep yoğunluğu"""
     h,w=m.shape; ex=gur(h,w,7*MM,tohum)*.26*MM+gur(h,w,2.2*MM,tohum+1)*.055*MM; ey=gur(h,w,7*MM,tohum+2)*.30*MM+gur(h,w,2.2*MM,tohum+3)*.055*MM
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32); m=nd.map_coordinates(m,[yy+ey,xx+ex],order=1); b=m>.5
@@ -39,7 +39,7 @@ def murekkep(m,tohum=1,koyu=1.0,kal=.05):
     a=np.clip(d/(.05*MM)+.5,0,1); ic=np.clip(d/(.24*MM),0,1.4); kn=np.exp(-((d-.045*MM)/(.04*MM))**2)
     y=a*(.62+.42*ic+.22*kn+.13*gur(h,w,4*MM,tohum+7)+.05*gur(h,w,.3*MM,tohum+8)); y=np.clip(y,0,1.9)
     sac=np.clip(d/(.30*MM)+.62,0,1)**3*.05*(d<0)  # liflere sızan ince hale
-    y=y*koyu+sac; em=np.array([2.75,2.25,1.30],np.float32)*1.15; return np.exp(-y[...,None]*em),np.clip(y,0,1)
+    y=y*koyu+sac; em=np.array(renk,np.float32)*1.15; return np.exp(-y[...,None]*em),np.clip(y,0,1)
 def zemin(tohum,ust=1.):
     r=1-.010*np.abs(gur(H,W,26*MM,tohum))[...,None]*np.array([.6,1,1.8],np.float32); r=r*(1+.010*gur(H,W,.35*MM,tohum+1)[...,None]); k=hexl("#F3ECDD")*r
     im=Image.new("L",(W,H),255); q=ImageDraw.Draw(im); 
@@ -56,7 +56,7 @@ def yazi(font="la-belle-aurore",em=14.2,sat=17.2,x0=13,y0=33,satirlar=("Merhaba,
                 bb=F.getbbox("g",anchor="ls"); cx=o+(bb[0]+bb[2])/2+.12*em*MM; cy=tb-.40*em*MM; pts=[(cx+(t-.5)*.21*em*MM,cy+.075*em*MM*(1-abs(2*t-1)**2.6)-.025*em*MM*t) for t in np.linspace(0,1,40)]; [q.ellipse((a-.02*em*MM,b-.02*em*MM,a+.02*em*MM,b+.02*em*MM),fill=255) for a,b in pts]
             g=g.rotate(aci,center=(o,tb),resample=Image.BICUBIC,expand=False); 
             if abs(ol-1)>.002: g=g.transform(g.size,Image.AFFINE,(1/ol,0,o-o/ol,0,1/ol,tb-tb/ol),Image.BICUBIC)
-            a=np.asarray(g,np.float32)/255; X=int(x-o); Y=int(y+eg*(x-xs)+r.normal(0,.10)*MM-tb); 
+            a=np.asarray(g,np.float32)/255; X=int(x-o); Y=int(y+eg*(x-xs)+r.normal(0,.10)*MM-tb-(.24*em*MM if ch=="²" else 0)); 
             ya,xa=max(0,Y),max(0,X); yb,xb=min(H,Y+a.shape[0]),min(W,X+a.shape[1]); m[ya:yb,xa:xb]=np.maximum(m[ya:yb,xa:xb],a[ya-Y:yb-Y,xa-X:xb-X])
             nx=s[j+1] if j+1<len(s) else ""; adv=F.getlength(tc)*(.88 if ch=="r" else 1); x+=adv*ol+(r.normal(0,.22)*MM if ch!=" " else r.normal(-.3,.6)*MM)
         yol[i]=x/MM
@@ -95,6 +95,22 @@ def cizim(tohum=4):
     # sayfadan yazıya ok
     e.cz([(112,166),(121,171),(131,169),(137,162)],.42,.12); e.cz([(133.4,162.6),(137.2,161.6),(138.2,165.6)],.42,.06)
     return np.asarray(e.im,np.float32)/255
+def odev():
+    """Çiz Hocam masası: kareli kâğıtta çözülmüş soru. x² - 4x + 3 = 0, kökler 1 ve 3, tepe (2, -1)"""
+    k=hexl("#F6F2E8")*(1-.010*np.abs(gur(H,W,26*MM,31))[...,None]*np.array([.6,1,1.8],np.float32))*(1+.010*gur(H,W,.35*MM,32)[...,None]); n=np.ones((H,W),np.float32)
+    for x in range(4,148,5): n[:,int(x*MM)-2:int(x*MM)+2]*=.80
+    for y in range(5,210,5): n[int(y*MM)-2:int(y*MM)+2,:]*=.80
+    n=nd.gaussian_filter(n,1.0); k=k*(1-(1-n)[...,None]*np.array([.85,.55,.35],np.float32))
+    m=yazi("la-belle-aurore",13.5,15.0,17,34,("x² - 4x + 3 = 0","(x - 1)(x - 3) = 0","x = 1,  x = 3"),21); e=El(8); ox,oy,b=44,150,17
+    e.cz([(ox-22,oy),(ox+20,oy+.3),(ox+76,oy-.2)],.36,.10); e.cz([(ox,oy+27),(ox+.2,oy-20),(ox-.1,oy-58)],.36,.10); e.cz([(ox+72.5,oy-2.4),(ox+76.4,oy-.2),(ox+72.8,oy+2.2)],.34,.05); e.cz([(ox-2.3,oy-54.4),(ox-.1,oy-58.4),(ox+2.2,oy-54.6)],.34,.05)
+    e.cz([(ox+t*b,oy-(t*t-4*t+3)*b*.92) for t in np.linspace(-.02,4.02,16)],.46,.07)
+    for t in (1,2,3): e.cz([(ox+t*b,oy-1.6),(ox+t*b+.1,oy+1.7)],.36,.05)
+    for t in (1,3): e.cz([(ox+t*b+2.9*math.cos(a),oy+2.7*math.sin(a)) for a in np.linspace(.3,6.9,12)],.42,.08)
+    e.cz([(17,71.2),(48,72.6),(76,71.0)],.42,.16)
+    F=ImageFont.truetype(YF%"la-belle-aurore",int(9*MM)); q=e.q
+    for t,s_ in ((1,"1"),(3,"3")): q.text(((ox+t*b+(-9 if t==1 else 3.2))*MM,(oy+10)*MM),s_,font=F,fill=255,anchor="ls")
+    q.text(((ox+4*b+9)*MM,(oy+8.6)*MM),"x",font=F,fill=255,anchor="ls"); q.text(((ox-9)*MM,(oy-52)*MM),"y",font=F,fill=255,anchor="ls")
+    m=np.maximum(m,np.asarray(e.im,np.float32)/255); kl,y=murekkep(m,70,.86,.05,(1.75,1.72,1.62)); kaydet(srgb(k*kl),"odev.png"); kaydet(y,"murekkep-odev.png"); print("ödev")
 def sayfalar(font):
     for ad,m,t in (("sag",yazi(font),20),("sol",cizim(),60)):
         k,y=murekkep(m,t,1.15,.055 if ad=='sag' else .13); z=zemin(t+30); kaydet(srgb(z*k),f"sayfa-{ad}.png"); kaydet(y,f"murekkep-{ad}.png"); print(ad)
@@ -120,4 +136,5 @@ if __name__=="__main__":
     for a in sys.argv[1:]:
         if a=="keten": keten()
         elif a=="kopuk": kopuk()
+        elif a=="odev": odev()
         else: sayfalar(a)
