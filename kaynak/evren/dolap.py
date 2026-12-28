@@ -7,7 +7,8 @@ from kabuk import SITE, sayfa
 import bolumler_ek as B
 import __main__ as U
 
-S = "4"  # dolap.css ya da dolap.js değişince artırın
+CV = "?v=5"  # dolabın sayfa görüntüsü yeniden çizilince artırın
+S = "5"  # dolap.css ya da dolap.js değişince artırın
 EK = f'\n<link rel="preload" href="/font/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/dolap/dolap.css?v={S}">\n<script src="/dolap/dolap.js?v={S}" defer></script>'
 G = "/img/dolap/"
 KISA = {"asistan": "Asistan", "gorsel": "Görsel", "video": "Video", "kod": "Kod", "otomasyon": "Otomasyon", "ses": "Ses", "tasarim": "Tasarım", "arastirma": "Araştırma"}
@@ -21,7 +22,7 @@ def dolap(V, h1=True):
     b = "h1" if h1 else "p"
     return f'''<section class="dl-sahne" aria-label="Araç dolabı">
   <div class="dl-dolap">
-   <picture><source media="(min-width:1000px) and (min-aspect-ratio:5/4)" srcset="{G}yatay-k.webp 2000w, {G}yatay.webp 3360w" sizes="max(141vw,200vh)"><source media="(min-width:560px)" srcset="{G}tablet.webp"><img src="{G}dikey.webp" width="1170" height="4001" alt="" fetchpriority="high"></picture>
+   <picture><source media="(min-width:1000px) and (min-aspect-ratio:5/4)" srcset="{G}yatay-k.webp{CV} 2000w, {G}yatay.webp{CV} 3360w, {G}yatay-b.webp{CV} 5400w" sizes="max(141vw,200vh)"><source media="(min-width:560px)" srcset="{G}tablet.webp{CV} 1400w, {G}tablet-b.webp{CV} 2200w" sizes="100vw"><img src="{G}dikey.webp{CV}" width="1320" height="4514" alt="" fetchpriority="high"></picture>
    <div class="dl-friz"><{b} class="dl-ad">Araçlar</{b}>
     <div class="dl-suz" hidden><label class="dl-ara"><span class="gizli">Araçlarda ara</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Ne yapacaksınız?" autocomplete="off" enterkeyhint="search"></label>
     <div class="dl-katlar" role="group" aria-label="Kategori">{dugme}</div></div>

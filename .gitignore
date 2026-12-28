@@ -3,3 +3,6 @@ __pycache__/
 node_modules/
 __pycache__/
 .wrangler/
+/kaynak/dolap/*.png
+/kaynak/dolap/c/
+/kaynak/dolap/cikti/
