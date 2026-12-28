@@ -5,7 +5,7 @@ from html import escape as k
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-SATIS_CSS = '\n<link rel="stylesheet" href="/satis.css?v=7">'  # 3B sahnelerin görünümü; değişince sayıyı uret.py ve index.html ile birlikte artırın
+SATIS_CSS = '\n<link rel="stylesheet" href="/satis.css?v=8">'  # 3B sahnelerin görünümü; değişince sayıyı uret.py ve index.html ile birlikte artırın
 
 def paketler():
     ana = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
@@ -62,7 +62,7 @@ def uret():
  <div class="in hz3-giris"><h1>Hizmetler</h1><p>İşletmenizin internette ihtiyacı olan dört iş.</p></div>{blok}
  <section class="in hz-kucuk"><h2>Daha küçük işler de var.</h2>
   <a class="link" href="/#kucuk-paketler">Küçük paketleri görün</a></section>
- <section class="nt"><picture><source media="(max-width:899.98px)" srcset="/img/h2/not-d.webp" width="900" height="900"><img src="/img/h2/not-1200.webp" srcset="/img/h2/not-1200.webp 1200w, /img/h2/not-2000.webp 2000w" sizes="100vw" width="2000" height="900" loading="lazy" decoding="async" alt="Gün ışığında bir not defteri, dolma kalem ve kahve. El yazısıyla: Merhaba, küçük bir kafem var. Menü, fotoğraflar ve yol tarifi olan bir site istiyorum."></picture>
+ <section class="nt"><picture><source media="(max-width:899.98px)" srcset="/img/h2/not2-d.webp 900w, /img/h2/not2-d-1400.webp 1400w" sizes="100vw" width="1400" height="1400"><img src="/img/h2/not2-1200.webp" srcset="/img/h2/not2-1200.webp 1200w, /img/h2/not2-2000.webp 2000w, /img/h2/not2-2880.webp 2880w, /img/h2/not2-3840.webp 3840w" sizes="100vw" width="3840" height="1728" loading="lazy" decoding="async" alt="Gün ışığında keten örtüde açık bir defter, dolma kalem ve köpüklü Türk kahvesi. Sol sayfada bir kafe sitesinin çizimi, sağ sayfada el yazısıyla: Merhaba, küçük bir kafem var. Menü, fotoğraflar ve yol tarifi olan bir site istiyorum."></picture>
   <div class="nt-yazi"><h2>Aklınızdakini birkaç cümleyle yazın.</h2><p>15 dakika konuşalım, ücretsiz.</p>
   <div class="cta"><a class="pill" href="/contact">Projenizi Başlatın</a><a class="link" data-wa href="/#iletisim">WhatsApp'tan yazın</a></div></div></section>
 </main>'''
