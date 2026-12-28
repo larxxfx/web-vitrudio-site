@@ -67,6 +67,8 @@ html:not(.dg-acik) .dg-metin .dg-detay{display:none}
 .dg-acilis .dg-kunye{margin-top:3cqw;font-size:max(1rem,2.2cqw)}
 .dg-acilis::after{content:"";position:absolute;inset:0;pointer-events:none}
 .a-kagit::after,.a-gece::after,.a-salon::after{background:linear-gradient(transparent 34%,rgba(18,8,6,.62) 62%,rgba(18,8,6,.93))}
+/* zemini açık kâğıt olan açılışta başlığın arkası daha erken koyulur (düz okuma, yatay ekran) */
+@media(orientation:landscape){[data-slug="web-sitesi-yaptirmadan-once"]>.a-kagit::after{background:linear-gradient(transparent 6%,rgba(18,8,6,.60) 32%,rgba(18,8,6,.78) 56%,rgba(18,8,6,.94))}}
 .a-hiz{color:#191516}
 .a-hiz picture{position:absolute;inset:0}
 .a-hiz picture img{object-position:50% 100%}

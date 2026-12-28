@@ -8,6 +8,7 @@ ARAC=["Claude","ChatGPT","Gemini","Midjourney","Adobe Firefly","Runway","Google 
 SEC=int(NO) if IS=="fon" else {"yatay":7,"tablet":7,"dikey":6}[KIP]   # hangi göz
 src=src.replace('DUZEN,HAL,EN,ORN,CIK=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]','DUZEN,HAL=KIP.upper(),("kapali" if IS=="fon" else "yok")').replace('json.dump(','(lambda *a:0)(').replace('open(CIK.rsplit(".",1)[0]+".json","w")','0')
 src=src.replace("oy=R.uniform(-.0008,.0008)*k\n","oy=R.uniform(-.0008,.0008)*k\n                if j*COL+i==SEC: continue\n",1)
+if IS=="kare": src=src.replace('MT={"YATAY":.65,"TABLET":.63,"DIKEY":.41}[DUZEN]',"MT=.65")   # çekmece küçük ölçüde kurulur, tahta aynı boyda kalsın
 exec(compile(src.split("\nw=bpy.data.worlds.new")[0],"cizim","exec"))
 from mathutils import Matrix
 ci,cj=SEC%COL,SEC//COL; CX=X0+(ci+.5)*CW; CZ=Z1-(cj+.5)*CH; FY=-.0135*k
@@ -68,7 +69,7 @@ def cekmece(t):
         bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=12,radius=.0034); vv=ek(nesne("vida",bm,PIR,(sx*(lw+fr+.004),y-.0022,lz))); vv.scale.y=.5; [setattr(f,"use_smooth",True) for f in vv.data.polygons]
         yk=ek(kutu("yarik",sx*(lw+fr+.004)-.0026,sx*(lw+fr+.004)+.0026,lz-.0003,lz+.0003,y-.0042,y-.0036,KARANLIK,0)); 
     bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=56,v_segments=32,radius=1); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.y>.02 or v.co.z<-.02],context="VERTS")
-    kz=KZ; kp=ek(nesne("kulp",bm,PIR,(0,y,kz-.008))); kp.scale=(.030*KK,.0165,.0205); [setattr(f,"use_smooth",True) for f in kp.data.polygons]; so=kp.modifiers.new("k","SOLIDIFY"); so.thickness=.09; so.offset=-1
+    kz=KZ; kp=ek(nesne("kulp",bm,PIR,(0,y,kz-.008))); kp.scale=(.030*KK,.0165,.0205); pisir(kp); [setattr(f,"use_smooth",True) for f in kp.data.polygons]; so=kp.modifiers.new("k","SOLIDIFY"); so.thickness=.0018; so.offset=-1
     ek(kutu("kulpalt",-.034*KK,.034*KK,kz-.0105,kz+.0155,y-.0012,y,PIR,.0010))
     # sandık: yan tahtalar, taban, arka; önde kırlangıç kuyruğu geçme
     SH=H-.020; wb=W-.0035; tk=.0085
@@ -104,11 +105,7 @@ def cekmece(t):
 # bükülme komşudan komşuya yavaş değişir: fişler ayraçların içinden geçmesin
 RB=[(RK.uniform(-.0052,.0022),RK.uniform(0,.0022),.0013*math.sin(i_*.33)+.0004+RK.uniform(-.00035,.00035),RK.randrange(5),RK.uniform(-.0009,.0009),math.radians(RK.uniform(-.25,.25))) for i_ in range(NK)]
 AYRAC={5:0,19:2,30:1,46:3,61:0,71:2}; BIT=1.315; FISO=[]
-def kagit(ad,c): return duz(ad,c,.86,.07,130)
-KAGITLAR=[kagit("k%d"%q,c) for q,c in enumerate(((.80,.73,.58),(.76,.67,.50),(.84,.78,.65),(.71,.62,.46),(.79,.70,.55)))]; SEFIS=kagit("sefis",(.90,.85,.74)); BORDO=duz("bordo",(.085,.0085,.019),.62,.05)
-YANT=IC.copy()  # yan tahtanın damarı derinlik boyunca akar
-for x in YANT.node_tree.nodes:
-    if x.type=="MAPPING": a,b_,c_=x.inputs["Scale"].default_value; x.inputs["Scale"].default_value=(b_,a,c_)
+KAGITLAR=[kagit("k%d"%q,c) for q,c in enumerate(((.80,.73,.58),(.76,.67,.50),(.84,.78,.65),(.71,.62,.46),(.79,.70,.55)))]; SEFIS=kagit("sefis",(.90,.85,.74)); BORDO=kagit("bordo",(.080,.0078,.0165),1.3)
 # ---------------------------------------------------------------- kamera: CSS ile aynı izdüşüm (birim V=1)
 if KIP=="yatay": BR=.235/CW; TX,TY,PP,AC=-.264/BR,-.060/BR,1.15/BR,-34; FEN=1/BR; KES=(-.5,-.02,-.33,.30); FK=(-.39,.39)
 else: BR=1/CW; TX,TY,PP,AC=0,None,3.1/BR,-30; FEN=(1.96 if KIP=="tablet" else 1.40)/BR; KES=(-.72,.72,-.56,1.16); FK=(-2.0,1.24)
@@ -127,7 +124,7 @@ gx=KS[1]-KS[0]; gy=KS[3]-KS[2]; tam=FEN*BR if IS=="fon" or KIP=="yatay" else 1.9
 if r.resolution_y>r.resolution_x: kd.sensor_fit="HORIZONTAL"
 r.use_border=r.use_crop_to_border=True; r.border_min_x=.5+KS[0]/tam; r.border_max_x=.5+KS[1]/tam; r.border_max_y=.5-KS[2]/yb; r.border_min_y=.5-KS[3]/yb
 # ---------------------------------------------------------------- ışık: kameraya bağlı, her çekmecede aynı
-w=bpy.data.worlds.new("d"); S.world=w; bg=next(x for x in w.node_tree.nodes if x.type=="BACKGROUND"); bg.inputs[0].default_value=(.60,.47,.42,1); bg.inputs[1].default_value=.12
+w=bpy.data.worlds.new("d"); S.world=w; bg=next(x for x in w.node_tree.nodes if x.type=="BACKGROUND"); bg.inputs[0].default_value=(.60,.47,.42,1); bg.inputs[1].default_value=.12; ortam(w)
 O=V((CX,FY,CZ))
 def alan(kay,hed,guc,en,by,renk):
     a=bpy.data.lights.new("a","AREA"); a.shape="RECTANGLE"; a.size,a.size_y=en*Q,by*Q; a.energy=guc*Q*Q; a.color=renk; o=bpy.data.objects.new("a",a); S.collection.objects.link(o); o.location=O+V(kay)*Q; o.rotation_euler=((O+V(hed)*Q)-o.location).to_track_quat("-Z","Y").to_euler()

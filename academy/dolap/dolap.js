@@ -83,7 +83,7 @@ const OL = {
   tablet: { k: [-.72, .72, -.56, 1.16], f: [-.98, .98, -2, 1.24], cw: .30133, q: 1, yz: .0245, ln: .2, lh: .055, ly: -.027, fw: .2436, fh: .1104, fy: .107 },
   dikey: { k: [-.72, .72, -.56, 1.16], f: [-.70, .70, -2, 1.24], cw: .462, q: 1.5332, yz: .054, ln: .33, lh: .104, ly: -.040, fw: .24, fh: .1079, fy: .1044 }
 };
-const KLS = KOK + "/img/dolap/cekmece/", SUR = "?v=2", FIS = 1.315, SON = 58, PAY = .292; // FIS: fişin elden çıktığı an (sn)
+const KLS = KOK + "/img/dolap/cekmece/", SUR = "?v=3", FIS = 1.315, SON = 58, PAY = .292; // FIS: fişin elden çıktığı an (sn)
 const zaman = n => n < 34 ? n / 45 : 34 / 45 + (n - 34) / 30, kareNo = t => Math.max(0, Math.min(SON, Math.round(t < 34 / 45 ? t * 45 : 34 + (t - 34 / 45) * 30)));
 function konum(t) { // çekmecenin yolu: önce takılır, kayar, durdurucuya vurup azıcık teper
   if (t <= 0) return 0; if (t < .07) return .0035 * (t / .07) ** 2;
@@ -98,7 +98,8 @@ function paket() { // bütün kareler tek dosyada: kare sayısı, boyları, sonr
 const coz = n => { if (!pk || n < 0 || n > SON + 1 || bmp.has(n)) return bmp.get(n)?.s; const e = { b: null }, p = pk; bmp.set(n, e); return e.s = createImageBitmap(p.K[n]).then(b => { if (bmp.get(n) === e) e.b = b; else b.close(); }, () => { e.f = 1; }); };
 const sec = p => { if (pk !== p) { pk = p; cizili = -1; bosalt(1, 0); } };
 const bosalt = (a, b) => bmp.forEach((e, n) => { if (n < a || n > b) { bmp.delete(n); e.b?.close(); } });
-const fon = i => { const y = duzen() + "-" + i; if (!FN[y]) { const g = new Image(); g.className = "dl-fon"; g.alt = ""; g.src = KLS + y + ".webp" + SUR; FN[y] = { g, s: g.decode().then(() => g, () => null) }; } return FN[y].s; };
+const iri = () => H.clientWidth * (window.devicePixelRatio || 1) > { yatay: 1750, tablet: 1250, dikey: 960 }[duzen()]; // büyük fon yalnız büyük ya da keskin ekrana iner
+const fon = i => { const y = duzen() + "-" + i; if (!FN[y]) { const g = new Image(); g.className = "dl-fon"; g.alt = ""; g.src = KLS + y + (iri() ? "-b" : "") + ".webp" + SUR; FN[y] = { g, s: g.decode().then(() => g, () => null) }; } return FN[y].s; };
 function ciz(n) { const e = bmp.get(n)?.b; if (!e) return false; if (tuval.width !== e.width || tuval.height !== e.height) { tuval.width = e.width; tuval.height = e.height; } else cz.clearRect(0, 0, e.width, e.height); cz.drawImage(e, 0, 0); cizili = n; return true; }
 const etiket = (h, t) => { const b = h.birim, o = h.o, w = o.ln * b, y = o.lh * b; yazi.style.transform = `translate(${h.ox}px,${h.oy}px) perspective(${h.per}px) translate3d(${h.tx - h.ox}px,${h.ty - h.oy}px,0) rotateX(${h.a}deg) translate3d(${-w / 2}px,${o.ly * b - y / 2}px,${(konum(t) + .0055) * o.q * b}px)`; };
 function kurYakin(h, i, g) {

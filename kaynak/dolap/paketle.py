@@ -18,6 +18,7 @@ def alt(i,d,n): # dolap yerde biter: ahşabın alt kenarı koyuya yumuşakça er
     D=.292*q; ty=-.06/br if yat else .72/br/(pp/(pp-D*ca))+D*sa; f0,f1=(-.39,.39) if yat else (-2.0,1.24)
     y=(ty+ca*Y-sa*z)*pp/(pp-(sa*Y+ca*z))*br; a=np.asarray(i).astype(np.float32); h=len(a); y=(y-f0)/(f1-f0)*h
     b=(.17 if yat else .11)*h; t=np.clip((np.arange(h)-(y-b))/b,0,1); t=(t*t*(3-2*t))[:,None,None]; return Image.fromarray((a*(1-t)+np.array([11,4,5])*t).round().astype("uint8"),"RGB")
+KUCUK={"yatay":1600,"tablet":1000,"dikey":860}  # küçük ekranlara inen fon; büyüğü -b ile biter
 isik=lambda i:ImageEnhance.Brightness(i).enhance(1.06)
 def web(i,q,aq=75):
     if i.mode=="RGBA": al=i.getchannel("A"); i=isik(i.convert("RGB")); i.putalpha(al)
@@ -27,8 +28,8 @@ for d in sys.argv[1:] or ("yatay","tablet","dikey"):
     sa,al=(.20,.12) if d=="yatay" else (.05,.05); P=[]
     for n in list(range(59))+["58b"]:
         i=Image.open(f"{C}{d}-kare-{n}.png").convert("RGBA"); P.append(web(kenar(puruz(i),sa,al),*((70,100) if n=="58b" else (56,75))))
-    open(H+d+".bin","wb").write(struct.pack("<I",len(P))+struct.pack(f"<{len(P)}I",*map(len,P))+b"".join(P)); t=0
+    open(H+d+".bin","wb").write(struct.pack("<I",len(P))+struct.pack(f"<{len(P)}I",*map(len,P))+b"".join(P)); t=t2=0
     for n in range(17):
         y=f"{C}{d}-fon-{n}.png"
-        if os.path.exists(y): v=web(alt(Image.open(y).convert("RGB"),d,n),64); open(f"{H}{d}-{n}.webp","wb").write(v); t+=len(v)
-    print(d,"paket",os.path.getsize(H+d+".bin")//1024,"KB, büyük",len(P[-1])//1024,"KB, 17 fon",t//1024,"KB")
+        if os.path.exists(y): f=alt(Image.open(y).convert("RGB"),d,n); v=web(f,66); open(f"{H}{d}-{n}-b.webp","wb").write(v); t+=len(v); e=KUCUK[d]; w_=web(f.resize((e,round(f.height*e/f.width)),Image.LANCZOS),70); open(f"{H}{d}-{n}.webp","wb").write(w_); t2+=len(w_)
+    print(d,"paket",os.path.getsize(H+d+".bin")//1024,"KB, büyük",len(P[-1])//1024,"KB, 17 büyük fon",t//1024,"KB, 17 küçük",t2//1024,"KB")
