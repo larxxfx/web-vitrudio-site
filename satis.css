@@ -160,7 +160,7 @@
 @media(max-width:899.98px){.hz3{grid-template-columns:minmax(0,1fr);margin-bottom:26px}.hz3 figure{height:auto;min-height:0;aspect-ratio:4/3}.hz3-yazi{padding:24px max(22px,env(safe-area-inset-left)) 20px}}
 
 /* Çağrı: not defteri. Fotoğrafın üstü sayfanın kremine erir, düz çizgi kalmaz. */
-.nt{position:relative;overflow:hidden;background:#D6C8B3}
+.nt{position:relative;overflow:hidden;background:#DACEC1}
 .nt img{width:100%}
 .nt h2{max-width:13ch;text-wrap:balance}
 .nt p{margin-top:16px;font-size:1.15rem}
