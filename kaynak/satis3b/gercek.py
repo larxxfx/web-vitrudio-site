@@ -76,7 +76,7 @@ def zarf(w, h, mt, tohum=1, sis=.0022, muhur_mt=None, r=.0125, kapak=True):
     if kapak:
         tepe = h*.60; e0, e1 = R.uniform(.0004, .0012), R.uniform(.0004, .0012)
         kat("Kapak", 110, 60, lambda u, v: ((u-.5)*w*.998*(1-v*.985 if v < .92 else .0938*math.sqrt(max(0, 1-((v-.92)/.08)**2))), H-v*tepe), 3, lambda u, v: .0002+(e0*yum((.5-u)*2)+e1*yum((u-.5)*2))*math.sin(math.pi*min(1, v*1.05))*.9+.0002*v)
-        m = muhur(r, tohum, muhur_mt); m.location = (R.uniform(-.001, .001), H-tepe*.93, .0004+bx(0, H-tepe*.93)+4*K*1.5-.0001); m.rotation_euler.z = R.uniform(-.25, .25); O.append(m)
+        m = muhur(r, tohum, muhur_mt); m.location = (R.uniform(-.001, .001), H-tepe*.93, .0004+bx(0, H-tepe*.93)+4*K*1.5+.0007); m.rotation_euler.z = R.uniform(-.25, .25); O.append(m)
     return O
 def yuzey_z(p):
     ok, k, *_ = sc().ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((p[0], p[1], 1.0)), Vector((0, 0, -1))); return k.z if ok else 0
@@ -117,3 +117,33 @@ def yatir(O, uc, son, r1=.0062, z1=.047, r2=.0050, z2=.125, ad="Kalem", bak=(0, 
     G = bpy.data.objects.new(ad, None); sc().collection.objects.link(G); G.matrix_world = Matrix(((yan.x, ust.x, ek.x, a.x), (yan.y, ust.y, ek.y, a.y), (yan.z, ust.z, ek.z, k), (0, 0, 0, 1)))
     for o in O: o.parent = G
     print("kalem egim", round(math.degrees(math.atan(e)), 2), "yükseklik", round(k*1000, 2)); return G
+# ---------- fincan (not2.py ile aynı)
+def fincan_takimi(konum, don):
+    # ---------- fincan
+    kf = s.malzeme("Porselen", "#F1ECE2", 0, .13, **{"Coat Weight": .5, "Coat Roughness": .03, "Subsurface Weight": .22, "Subsurface Scale": .0022, "Specular IOR Level": .5}); N, L, B = d.dn(kf); ko = d._ko(N); L.new(d._bump(N, L, z._nz(N, L, ko, 34, 3).outputs[0], .05, .0012), B.inputs["Normal"])
+    ki = kf.copy(); ki.name = "Porselen ic"; N, L, B = d.dn(ki); ko = d._ko(N); sx = N.new("ShaderNodeSeparateXYZ"); L.new(ko, sx.inputs[0]); nn = z._nz(N, L, ko, 130, 6, .6, .7); hh = z._mat(N, L, "ADD", sx.outputs[2], z._mat(N, L, "MULTIPLY", z._mat(N, L, "SUBTRACT", nn.outputs[0], .5), .0034)); mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = .0484; mr.inputs["From Max"].default_value = .0516; L.new(hh, mr.inputs["Value"]); L.new(z._ramp(N, L, mr.outputs[0], [(.0, "#5A3015"), (.25, "#8E5C30"), (.42, "#D9BE98"), (.62, "#F1ECE2")]).outputs[0], B.inputs["Base Color"])
+    ic = [(0, .0060), (.012, .0062), (.0185, .0085), (.0235, .0160), (.0272, .0270), (.0296, .0390), (.0309, .0480), (.0316, .0522)]; dis = [(.0321, .0528), (.0326, .0524), (.0327, .0515), (.0318, .0470), (.0305, .0385), (.0284, .0265), (.0248, .0150), (.0200, .0075), (.0172, .0050), (.0166, .0030), (.0164, .0012), (.0158, .0008), (.0150, .0014), (.0146, .0034), (0, .0036)]
+    def sik(p, k=5):
+        P_ = [Vector((a, b, 0)) for a, b in p]; o = []
+        for i in range(len(P_)-1):
+            p0, p1, p2, p3 = P_[max(0, i-1)], P_[i], P_[i+1], P_[min(len(P_)-1, i+2)]
+            for t in range(k): t /= k; q = .5*((2*p1)+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3); o.append((max(0, q.x), q.y))
+        return o+[p[-1]]
+    F_ = [ata(s.donel("Fincan ic", sik(ic)+[(.0321, .0528)], 192), ki), ata(s.donel("Fincan dis", sik(dis), 192), kf)]
+    for o in F_:
+        for p in o.data.polygons: p.use_smooth = True
+    kh = s.malzeme("Kopuk", "#6B3B1C", 0, .34, **{"Coat Weight": .35, "Coat Roughness": .12, "Subsurface Weight": .15, "Subsurface Scale": .0012}); N, L, B = d.dn(kh); u = uvd(N); L.new(gor(N, L, "kopuk-r.png", u), B.inputs["Base Color"]); L.new(d._bump(N, L, gor(N, L, "kopuk-h.png", u, False), .8, .00055), B.inputs["Normal"])
+    SEV = .0490; RK = .03125; v = []; n, m_ = 60, 192
+    for i in range(n+1):
+        r = RK*i/n; h = SEV+.0011*math.exp(-(RK-r)/.0011)
+        for j in range(m_): a = 2*math.pi*j/m_; v.append((r*math.cos(a), r*math.sin(a), h+.00012*noise.noise(Vector((r*math.cos(a)*160, r*math.sin(a)*160, 1)))))
+    me = bpy.data.meshes.new("Kahve"); me.from_pydata(v, [], [(i*m_+j, i*m_+(j+1) % m_, (i+1)*m_+(j+1) % m_, (i+1)*m_+j)[::-1] for i in range(n) for j in range(m_)]); uv = me.uv_layers.new(name="UV"); [setattr(uv.data[l.index], "uv", (v[l.vertex_index][0]/RK/2+.5, v[l.vertex_index][1]/RK/2+.5)) for l in me.loops]; [setattr(p, "use_smooth", True) for p in me.polygons]; o = bpy.data.objects.new("Kahve", me); sc().collection.objects.link(o); me.materials.append(kh); F_.append(o)
+    # kulp: kalınlığı değişen süpürme
+    yk = [Vector(p) for p in ((.0298, 0, .0410), (.0370, 0, .0440), (.0440, 0, .0425), (.0468, 0, .0350), (.0440, 0, .0265), (.0365, 0, .0205), (.0262, 0, .0175))]; v = []; ns, nr = 72, 28
+    for i in range(ns+1):
+        t = i/ns*(len(yk)-1); k = min(int(t), len(yk)-2); w = t-k; p0, p1, p2, p3 = yk[max(0, k-1)], yk[k], yk[k+1], yk[min(len(yk)-1, k+2)]; q_ = .5*((2*p1)+(p2-p0)*w+(2*p0-5*p1+4*p2-p3)*w*w+(3*p1-p0-3*p2+p3)*w**3); tg = (.5*((p2-p0)+2*(2*p0-5*p1+4*p2-p3)*w+3*(3*p1-p0-3*p2+p3)*w*w)).normalized(); nr_ = Vector((-tg.z, 0, tg.x)); u_ = i/ns; uc_ = max(math.exp(-u_*13), math.exp(-(1-u_)*13)); a_, b_ = .0016+.0016*uc_, .0027+.0022*uc_
+        for j in range(nr): th = 2*math.pi*j/nr; v.append(q_+nr_*a_*math.cos(th)+Vector((0, 1, 0))*b_*math.sin(th))
+    me = bpy.data.meshes.new("Kulp"); me.from_pydata(v, [], [(i*nr+j, i*nr+(j+1) % nr, (i+1)*nr+(j+1) % nr, (i+1)*nr+j) for i in range(ns) for j in range(nr)]); [setattr(p, "use_smooth", True) for p in me.polygons]; o = bpy.data.objects.new("Kulp", me); sc().collection.objects.link(o); me.materials.append(kf); F_.append(o)
+    for o in F_: o.location.z += .0040
+    tb = ata(s.donel("Tabak", sik([(0, .0040), (.0150, .0040), (.0172, .0043), (.0185, .0052), (.0260, .0060), (.0400, .0088), (.0520, .0128), (.0560, .0146)])+sik([(.0566, .0151), (.0571, .0147), (.0566, .0138), (.0520, .0110), (.0400, .0066), (.0310, .0042), (.0300, .0012), (.0290, .0006), (.0278, .0012), (.0272, .0026), (0, .0028)]), 256), kf); [setattr(p, "use_smooth", True) for p in tb.data.polygons]
+    return d.grup("Kahve takimi", *F_, tb, konum=konum, don=don)

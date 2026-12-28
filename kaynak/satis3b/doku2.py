@@ -46,19 +46,19 @@ def zemin(tohum,ust=1.):
     for y in range(12,205,5):
         for x in range(9,145,5): q.ellipse((x*MM-3.4,y*MM-3.4,x*MM+3.4,y*MM+3.4),fill=150)
     n=np.asarray(im.resize((W,H)),np.float32)/255; n=1-(1-nd.gaussian_filter(n,1.2))*(.8+.35*gur(H,W,1.5*MM,tohum+2)); return k*n[...,None]
-def yazi(font="la-belle-aurore",em=14.2,sat=16.2,x0=13,y0=34,satirlar=("Merhaba,","küçük bir kafem var.","Menü, fotoğraflar","ve yol tarifi olan","bir site istiyorum."),tohum=11):
-    F=ImageFont.truetype(YF%font,int(em*MM)); r=np.random.default_rng(tohum); m=np.zeros((H,W),np.float32); yol={}
+def yazi(font="la-belle-aurore",em=14.2,sat=17.2,x0=13,y0=33,satirlar=("Merhaba,","küçük bir kafem var.","Menü, fotoğraflar","ve yol tarifi olan","bir site istiyorum."),tohum=11):
+    F0=ImageFont.truetype(YF%font,int(em*MM)); xh=lambda f:-f.getbbox("n",anchor="ls")[1]; Fr=ImageFont.truetype(YF%"nothing-you-could-do",500); Fr=ImageFont.truetype(YF%"nothing-you-could-do",int(500*xh(F0)/xh(Fr))); r=np.random.default_rng(tohum); m=np.zeros((H,W),np.float32); yol={}
     for i,s in enumerate(satirlar):
         x=(x0+r.normal(0,1.0)+(3 if i==0 else 0))*MM; eg=r.normal(-.012,.006); y=(y0+i*sat+r.normal(0,.35))*MM; xs=x
         for j,ch in enumerate(s):
-            tc="g" if ch=="ğ" else ch; ol=1+r.normal(0,.028); aci=r.normal(0,1.1); g=Image.new("L",(int(em*MM*2.4),int(em*MM*2.4)),0); q=ImageDraw.Draw(g); o=int(em*MM*.7); tb=int(em*MM*1.5); q.text((o,tb),tc,font=F,fill=255,anchor="ls")
+            tc="g" if ch=="ğ" else ch; F=Fr if ch=="r" else F0; ol=1+r.normal(0,.028); aci=r.normal(0,1.1); g=Image.new("L",(int(em*MM*2.4),int(em*MM*2.4)),0); q=ImageDraw.Draw(g); o=int(em*MM*.7); tb=int(em*MM*1.5); q.text((o,tb),tc,font=F,fill=255,anchor="ls")
             if ch=="ğ":
                 bb=F.getbbox("g",anchor="ls"); cx=o+(bb[0]+bb[2])/2+.12*em*MM; cy=tb-.40*em*MM; pts=[(cx+(t-.5)*.21*em*MM,cy+.075*em*MM*(1-abs(2*t-1)**2.6)-.025*em*MM*t) for t in np.linspace(0,1,40)]; [q.ellipse((a-.02*em*MM,b-.02*em*MM,a+.02*em*MM,b+.02*em*MM),fill=255) for a,b in pts]
             g=g.rotate(aci,center=(o,tb),resample=Image.BICUBIC,expand=False); 
             if abs(ol-1)>.002: g=g.transform(g.size,Image.AFFINE,(1/ol,0,o-o/ol,0,1/ol,tb-tb/ol),Image.BICUBIC)
             a=np.asarray(g,np.float32)/255; X=int(x-o); Y=int(y+eg*(x-xs)+r.normal(0,.10)*MM-tb); 
             ya,xa=max(0,Y),max(0,X); yb,xb=min(H,Y+a.shape[0]),min(W,X+a.shape[1]); m[ya:yb,xa:xb]=np.maximum(m[ya:yb,xa:xb],a[ya-Y:yb-Y,xa-X:xb-X])
-            nx=s[j+1] if j+1<len(s) else ""; adv=F.getlength(tc+("g" if nx=="ğ" else nx))-F.getlength("g" if nx=="ğ" else nx) if nx else F.getlength(tc); x+=adv*ol+(r.normal(0,.22)*MM if ch!=" " else r.normal(-.3,.6)*MM)
+            nx=s[j+1] if j+1<len(s) else ""; adv=F.getlength(tc)*(.88 if ch=="r" else 1); x+=adv*ol+(r.normal(0,.22)*MM if ch!=" " else r.normal(-.3,.6)*MM)
         yol[i]=x/MM
     print("satır sonu mm",yol); return m
 class El:
@@ -103,7 +103,7 @@ def kopuk(n=2048):
     """Türk kahvesi köpüğü: açık-koyu ebru + kabarcıklar. Daire içi."""
     yy,xx=np.mgrid[0:n,0:n].astype(np.float32); x=(xx/n-.5)*2; y=(yy/n-.5)*2; r=np.hypot(x,y)
     wx=gur(n,n,520,1)*70+gur(n,n,190,2)*26; wy=gur(n,n,520,3)*70+gur(n,n,190,4)*26; a=gur(n,n,330,5)*.8+gur(n,n,120,6)*.45+gur(n,n,40,7)*.22; e=nd.map_coordinates(a,[yy+wy,xx+wx],order=1,mode="reflect")
-    f=1/(1+np.exp(-(e*1.15+.35+1.9*np.clip((r-.84)/.14,0,1)))) # açık köpük payı
+    f=1/(1+np.exp(-(e*.62+.62+1.6*np.clip((r-.84)/.14,0,1)))) # açık köpük payı
     h=.35*f; rg=np.random.default_rng(12); im=np.zeros((n,n),np.float32); ic=np.zeros((n,n),np.float32); doluluk=np.zeros((n,n),bool)
     for R0,R1,k in ((14,24,26),(8,14,380),(4,8,6500),(2.0,4.0,42000)):
         for _ in range(k):

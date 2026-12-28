@@ -54,7 +54,7 @@ def sayfa_mat(ad, res, mur=None):
     n = z._nz(N, L, ko, 1500, 5, .5, .65); n2 = z._nz(N, L, ko, 60, 5); h = d._bump(N, L, n.outputs[0], .20, .00012, d._bump(N, L, n2.outputs[0], .16, .0006))
     if mur:
         i = gor(N, L, mur, u, False); iv = N.new("ShaderNodeInvert"); L.new(i, iv.inputs[1]); h = d._bump(N, L, iv.outputs[0], .55, .00010, h)
-        mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .80; mr.inputs["To Max"].default_value = .46; L.new(i, mr.inputs["Value"]); L.new(mr.outputs[0], B.inputs["Roughness"])
+        mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .80; mr.inputs["To Max"].default_value = .74; L.new(i, mr.inputs["Value"]); L.new(mr.outputs[0], B.inputs["Roughness"])
     L.new(h, B.inputs["Normal"]); return mt
 kb = s.malzeme("Kagit blok", "#EFE6D3", 0, .88, **{"Specular IOR Level": .2}); N, L, B = d.dn(kb); L.new(z._ramp(N, L, N.new("ShaderNodeObjectInfo").outputs["Random"], [(0, "#D8CCB4"), (.5, "#EDE3CF"), (1, "#F6EEDF")]).outputs[0], B.inputs["Base Color"]); P = []
 for sg in (1, -1):
@@ -151,9 +151,7 @@ for i in range(ns+1):
 me = bpy.data.meshes.new("Kulp"); me.from_pydata(v, [], [(i*nr+j, i*nr+(j+1) % nr, (i+1)*nr+(j+1) % nr, (i+1)*nr+j) for i in range(ns) for j in range(nr)]); [setattr(p, "use_smooth", True) for p in me.polygons]; o = bpy.data.objects.new("Kulp", me); col.objects.link(o); me.materials.append(kf); F_.append(o)
 for o in F_: o.location.z += .0040
 tb = ata(s.donel("Tabak", sik([(0, .0040), (.0150, .0040), (.0172, .0043), (.0185, .0052), (.0260, .0060), (.0400, .0088), (.0520, .0128), (.0560, .0146)])+sik([(.0566, .0151), (.0571, .0147), (.0566, .0138), (.0520, .0110), (.0400, .0066), (.0310, .0042), (.0300, .0012), (.0290, .0006), (.0278, .0012), (.0272, .0026), (0, .0028)]), 256), kf); [setattr(p, "use_smooth", True) for p in tb.data.polygons]
-# tabağa düşmüş bir damla
-dm = s.malzeme("Damla", "#3A1A0A", 0, .06, **{"Transmission Weight": .25, "Coat Weight": .6}); bpy.ops.mesh.primitive_uv_sphere_add(radius=.0019, segments=48, ring_count=24, location=(-.0320, -.0190, .0079)); o = bpy.context.object; o.scale = (1.25, 1, .34); [setattr(p, "use_smooth", True) for p in o.data.polygons]; ata(o, dm)
-d.grup("Kahve takimi", *F_, tb, o, konum=(FIN.x, FIN.y, KAL), don=38)
+d.grup("Kahve takimi", *F_, tb, konum=(FIN.x, FIN.y, KAL), don=38)
 # ---------- ışık ve kamera
 poz = float(os.environ.get("POZ", "0")); d.gun((-.60, .50, .60), float(os.environ.get("GUC", "4.2")), yumusak=.9, ortam=float(os.environ.get("ORT", ".55")), hdr=os.environ.get("HDR", "lobby"), don=float(os.environ.get("HDON", "0")), golge=None)
 DES = os.environ.get("DES", "")
