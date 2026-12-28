@@ -265,6 +265,8 @@ textarea.il-kutu{resize:vertical;min-height:7.2em}
 .iletisim .bant{-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 7%,#000 17%,#000 83%,rgba(0,0,0,.5) 93%,transparent);mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 7%,#000 17%,#000 83%,rgba(0,0,0,.5) 93%,transparent)}
 /* Projeler: yazı sütunundan fotoğrafa yumuşak geçiş */
 .ev-sahne::after{content:"";position:absolute;inset:0 auto 0 0;z-index:3;width:min(34%,330px);pointer-events:none;background:linear-gradient(90deg,#1C060C,rgba(30,7,13,.93) 12%,rgba(36,10,14,.72) 30%,rgba(44,15,15,.44) 50%,rgba(52,20,16,.2) 70%,rgba(58,24,18,.06) 87%,rgba(58,24,18,0))}
+/* Telefonda proje fotoğrafının üst ve alt kenarı zemine karışır */
+@media(max-width:899.98px){.ev-blok .ev-blok-gorsel{aspect-ratio:10/11;margin-bottom:4px}.ev-blok-gorsel .sahne3b{background:none;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.55) 4%,#000 10%,#000 80%,rgba(0,0,0,.62) 88%,rgba(0,0,0,.2) 95%,transparent);mask-image:linear-gradient(transparent,rgba(0,0,0,.55) 4%,#000 10%,#000 80%,rgba(0,0,0,.62) 88%,rgba(0,0,0,.2) 95%,transparent)}.ev-blok-gorsel .sahne3b img{object-position:50% 30%}}
 /* Ana sayfa: Paketler'den Süreç'e zemin çizgisiz geçer */
 #surec{background:linear-gradient(#F8F4EC,#FFFDF8 clamp(120px,14vw,200px))}
 @media(min-width:900px) and (max-width:1099.98px){.nt .cta{flex-direction:column;align-items:flex-start;gap:14px}}
