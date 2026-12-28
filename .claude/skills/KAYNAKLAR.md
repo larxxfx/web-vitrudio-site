@@ -26,6 +26,17 @@
 | `social-media-manager`, `social-media-analyzer` | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) `40b19f3` | MIT |
 | `insecure-defaults` | [trailofbits/skills](https://github.com/trailofbits/skills), `.claude/settings.json` içinde eklenti olarak açık, kopyalanmadı | CC-BY-SA-4.0 |
 
+## Tasarım paketi
+28 Aralık 2026'da eklendi: 10 beceri ve 2 ajan (`grafik-tasarimci`, `tasarim-denetci`). Ayrıntılı kaynak notu her klasördeki `KAYNAK.md` dosyasında.
+
+| Beceri | Kaynak ve sürüm | Lisans | Not |
+|---|---|---|---|
+| `vitrudio-tasarim`, `vitrudio-grafik` | VİTRUDİO | Proje içi | `cek.mjs` görüntü almak için `playwright-core` ve `@sparticuz/chromium` ister. |
+| `better-typography`, `better-colors`, `better-layout`, `better-ui` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) `0c1a632` | MIT | |
+| `emil-design-eng`, `choreograph` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `3ee2f06` | MIT | |
+| `logo-design` | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) `9e92d67` | MIT | Betikler ve logo arşivi alınmadı. |
+| `printdesign` | [gh-samk/printdesign](https://github.com/gh-samk/printdesign) `69e1a2f` | MIT | Metni Almanca. |
+
 ## İncelenip eklenmeyenler
 - `ffmpeg-skill` (kajisho5): kurgu için güçlü, ama hazır derlenmiş bir program indiriyor; içi okunamadığı için eklenmedi.
 - `ghost-editor`: Apple işlemcili Mac istiyor, Linux ve bulutta denenmemiş.

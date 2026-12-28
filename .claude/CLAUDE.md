@@ -1,6 +1,6 @@
 # VİTRUDİO: Claude çalışma notu
 
-VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; YouTube ve Instagram hesabı vitrudio.studio. Depoda Emir ve Arif aynı anda, ayrı Claude oturumlarıyla çalışır. Site kuralları ve üretim komutları `README.md` içinde.
+VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; Instagram hesabı `vitrudio`, sitedeki YouTube adresi `@vitrudio.studio`. Depoda Emir ve Arif aynı anda, ayrı Claude oturumlarıyla çalışır. Site kuralları ve üretim komutları `README.md` içinde.
 
 ## Çalışma düzeni
 - Her işe başlamadan önce `main` dalının son hâline ve açık PR'lara bak; öbür ortağın üzerinde çalıştığı dosyayı ezmemek için ayrı dalda çalış.
@@ -19,6 +19,10 @@ VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; YouTube ve Instag
 | Instagram Reels metni, kaydırmalı gönderi, profil | `ig-reel`, `ig-carousel`, `ig-profile` |
 | Paylaşım takvimi ve hesap sonuçları | `social`, `social-media-manager`, `social-media-analyzer` |
 | Dükkânın içinde yürüten müşteri sitesi | `walk-in` |
+| Sayfa tasarımında yön ve kurallar (önce bu okunur) | `vitrudio-tasarim`; yazı, renk, yerleşim ve ince ayar için `better-typography`, `better-colors`, `better-layout`, `better-ui` |
+| Gönderi, afiş, kartvizit, menü, logo, baskı | `vitrudio-grafik`, `logo-design`, `printdesign`; çok denemeli işte `grafik-tasarimci` ajanı |
+| Biten tasarıma ikinci göz | `tasarim-denetci` ajanı |
+| Hareketin hızı ve sırası | `emil-design-eng`, `choreograph` |
 | Sayfa tasarımı ve hareket | `frontend-design`; `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger` |
 | Blender sahnesi ve ürün görseli | `blender-studyo` |
 | Site metni, teklif, itiraz karşılama | `copywriting`, `offers`, `product-marketing`, `sales-enablement` |
