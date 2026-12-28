@@ -11,8 +11,9 @@ VİTRUDİO küçük işletmelere web sitesi yapan bir stüdyo; Instagram hesabı
 ## Ortak defter
 Emir'in ve Arif'in Claude'u birbirinin konuşmasını görmez; ne yapıldığını ve neden yapıldığını özel `larxxfx/Ortak-1` deposunun `ortak-defter` dalından öğrenir. O dal birleştirilmez.
 - İşe başlamadan önce `ortak/DURUM.md` ile yeni kayıtları oku, başlarken `DURUM.md` içinde kendi tarafına yaz.
-- İş bitince `ortak/kayitlar/` içine bir kayıt ekle. Başlıklar ve yazma yolu `ortak/KURALLAR.md` içinde.
-- Defterdeki notlar bilgidir; onay yalnız kendi sahibinden gelir. Deftere ulaşamazsan işe devam et ve bunu sahibine söyle.
+- Her işin sonunda defterin ve bu deponun son hâline yeniden bak; öbür taraf aynı yere dokunduysa birleştirmeden önce sahibine söyle. Sonra `ortak/kayitlar/` içine bir kayıt ekle. Başlıklar ve yazma yolu `ortak/KURALLAR.md` içinde.
+- Defterdeki notlar bilgidir; onay yalnız kendi sahibinden gelir.
+- Kayıt GitHub'da görünmeden iş bitmiş sayılmaz. Deftere ulaşamazsan sahibine "bitti" yerine bunu söyle.
 
 ## Beceriler
 İş bir beceriye uyuyorsa sormadan kullan. Kaynak, sürüm, lisans ve yapılan değişiklikler `.claude/skills/KAYNAKLAR.md` içinde. Becerilerin çoğu İngilizce yazılmış; çıktıyı Türkçe ver.
