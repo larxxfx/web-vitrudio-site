@@ -16,11 +16,13 @@
 | `bindir.py`, `renk.py`, `paketle.py` | ekran görüntüsünü köşelere oturtma, gövde bordosu, webp'ye çevirme | |
 
 | `not2.py` | Hizmetler'in son bölümü: keten örtüde açık defter, dolma kalem, Türk kahvesi (geniş 3840 ve telefon karesi) | `img/h2/not2-*` |
-| `gercek.py`, `hizmet3.py` | gerçekçi parçalar ve öteki sahnelerin yeni hâli | |
+| `gercek.py`, `hizmet3.py` | gerçekçi parçalar; İletişim'in mektubu, Hizmetler'in dört fotoğrafı, Projeler'in altı masası (`p-<ad>`) | `img/iletisim/mektup2*`, `img/h2/*2*`, `img/proje/*2*` |
+| `vitrin3.py` | ana sayfadaki dükkân vitrinleri, üçüncü tur | `img/vitrin2/*-3*` |
+| `sira.sh`, `hzpaket.py` | çekim sırası ve paketleme | |
 | `doku2.py`, `ortu.py`, `ahsap.py` | iplik iplik keten, mürekkepli el yazısı, kahve köpüğü; kumaş hesabı; yıllık halkalı ahşap | dokular |
 | `paket.py` | küçültme, film tanesi, webp | |
 
-Eski not defteri görselleri `img/h2/not-*.webp` olarak duruyor; geri almak için `kaynak/evren/hizmetler.py` içindeki `not2` adları `not` yapılır ve `uret.py` çalıştırılır.
+Önceki tur görsellerinin hepsi eski adlarıyla duruyor (`mektup.webp`, `sise.webp`, `kutu.webp`, `berber.webp`, `muhur.webp` ...); geri almak için `kaynak/evren` içindeki adların sonundaki 2 silinir ve `uret.py` çalıştırılır. Eski not defteri görselleri `img/h2/not-*.webp` olarak duruyor; geri almak için `kaynak/evren/hizmetler.py` içindeki `not2` adları `not` yapılır ve `uret.py` çalıştırılır.
 
 Betiklerin başındaki `KL` yolu çalışma klasörüdür; `studyo.py` depodaki `.claude/skills/blender-studyo/scripts` içindedir. Yazı tipleri Google Fonts'tan (Inter, Caveat, EB Garamond; SIL OFL).
 

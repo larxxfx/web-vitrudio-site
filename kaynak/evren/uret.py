@@ -105,7 +105,7 @@ def projeler():
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"))]}
     yaz("/projects", sayfa("/projects", "Proje Evreni: projelerimiz ve markalarımız | VİTRUDİO",
         f"VİTRUDİO'nun kendi projeleri: {', '.join(p['ad'] for p in P[:-1])} ve {P[-1]['ad']}. Durumları, hikâyeleri ve ekranları.",
-        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=8">'))
+        govde, "projects", "/img/evren/paylas-projects.jpg", "VİTRUDİO projelerinin ekranları", veri=v, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">'))
     for i, p in enumerate(P): proje(p, P[(i + 1) % len(P)])
 
 def proje(p, sonra):
@@ -141,7 +141,7 @@ def proje(p, sonra):
         {"@type": "CreativeWork", "@id": SITE + y, "url": SITE + y, "name": p["ad"], "headline": f"{p['ad']}: {p['tur']}", "description": p["ozet"], "image": SITE + paylas(p), "inLanguage": "tr", "creator": STUDYO, **({"sameAs": b["adres"]} if b else {})},
         kirinti(("Ana sayfa", "/"), ("Proje Evreni", "/projects"), (p["ad"], y))]}
     bos = not p.get("tablo")
-    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=8">'))
+    yaz(y, sayfa(y, f"{p['ad']}: {p['tur']} | VİTRUDİO", p["ozet"], govde, "projects", paylas(p), f"{p['ad']} ekranları", veri=v, tur="article", noindex=bos, ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">'))
 
 # ---------------------------------------------------------------- İletişim
 def iletisim():
@@ -159,7 +159,7 @@ def iletisim():
    <label class="il-ad" for="c-not">Aklınızdaki iş</label>
    <textarea class="il-kutu" id="c-not" name="not" maxlength="900" placeholder="Örneğin: Kafem için menüsü ve WhatsApp düğmesi olan bir site istiyorum."></textarea>
   </div>
-  <figure class="il-mektup"><picture><source media="(max-width:899.98px)" srcset="/img/iletisim/mektup-d.webp" width="900" height="760"><img src="/img/iletisim/mektup.webp" srcset="/img/iletisim/mektup-k.webp 720w, /img/iletisim/mektup.webp 1150w" sizes="(max-width:1240px) 42vw, 520px" width="1150" height="1500" alt="Gün ışığında bordo bir sumenin üstünde mektup kâğıdı, dolma kalem ve mühürlü bir zarf" fetchpriority="high" decoding="async"></picture>
+  <figure class="il-mektup"><picture><source media="(max-width:899.98px)" srcset="/img/iletisim/mektup2-d.webp 900w, /img/iletisim/mektup2-d-b.webp 1500w" sizes="100vw" width="900" height="760"><img src="/img/iletisim/mektup2.webp" srcset="/img/iletisim/mektup2-k.webp 720w, /img/iletisim/mektup2.webp 1150w, /img/iletisim/mektup2-b.webp 1900w" sizes="(max-width:1240px) 42vw, 520px" width="1150" height="1500" alt="Ceviz masada bordo deri sumenin üstünde mektup kâğıdı, dolma kalem ve mühürlü bir zarf" fetchpriority="high" decoding="async"></picture>
    <div class="il-kagit" aria-hidden="true"><p>Merhaba, bir web sitesi hakkında görüşmek istiyorum.</p></div>
    <figcaption>Mesajınız siz yazdıkça burada oluşur.</figcaption></figure>
   <div class="il-gonder"><div><a class="pill" data-ac="whatsapp" data-wa href="https://wa.me/905010683308" target="_blank" rel="noopener">WhatsApp'ta aç</a><a class="pill il-ikinci" data-ac="eposta" data-ep href="mailto:vitrudio@gmail.com">E-posta olarak aç</a></div>
@@ -178,7 +178,7 @@ def iletisim():
         kirinti(("Ana sayfa", "/"), ("İletişim", "/contact"))]}
     yaz("/contact", sayfa("/contact", "İletişim: proje başvurusu ve iletişim | VİTRUDİO", "VİTRUDİO'ya WhatsApp, e-posta, Instagram ve YouTube'dan ulaşın. Projenizi birkaç cümleyle yazın, mesajınız hazır açılsın.",
         govde, "contact", "/img/evren/paylas-contact.jpg", "Kâğıt ve dolma kalem", sinif="kagit", veri=v, gece=False,
-        ek_bas='\n<link rel="stylesheet" href="/satis.css?v=8">\n<script src="/iletisim.js?v=1" defer></script>'))
+        ek_bas='\n<link rel="stylesheet" href="/satis.css?v=9">\n<script src="/iletisim.js?v=1" defer></script>'))
 
 if __name__ == "__main__":
     for p in acik_projeler(): ad_dizini[f"/projects/{p['slug']}"] = (p["ad"], p["tur"])
