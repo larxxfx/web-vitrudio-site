@@ -344,7 +344,7 @@ def ana_sayfa():
 
 # ---------------------------------------------------------------- Arşiv (27 Aralık 2026): kubbeli salon ve deri ciltler. Eski ana_sayfa() ve takvim() duruyor, kullanılmıyor.
 OK = "1"  # content-studio/okuma sürümü (açık kitap)
-AS = "4"  # arsiv.css ve arsiv.js sürümü
+AS = "5"  # arsiv.css ve arsiv.js sürümü
 KAPAK = {"ai-knowledge": "bordo", "before-after": "krem", "ai-workflow": "yesil", "digital-future": "koyu", "project-showcase": "taba"}
 KEMER = json.load(open(os.path.join(BURASI, "salon", "salon.json"), encoding="utf-8"))["kemer"]
 AYRAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'
@@ -367,7 +367,7 @@ def arsiv_sayfa():
     tab = "".join(f'<li class="k{x}"><a href="/content-studio/{k["kod"]}" data-konu="{k["kod"]}">{e(k["ad"])}<small>{say[k["kod"]]} rehber</small></a></li>' for x, k in enumerate(V["kategoriler"]))
     konu = '<button type="button" data-konu="" aria-pressed="true">Tümü</button>' + "".join(f'<button type="button" data-konu="{k["kod"]}" aria-pressed="false">{e(k["ad"])}</button>' for k in V["kategoriler"]) + '<button type="button" data-konu="saklanan" aria-pressed="false" hidden>Kaydettiklerim</button>'
     govde = f"""<section class="ra-salon" aria-labelledby="ra-ad">
- <picture><source media="(max-width:760px)" srcset="/content-studio/arsiv/salon-dar.webp" width="900" height="1116"><img src="/content-studio/arsiv/salon.webp" srcset="/content-studio/arsiv/salon-k.webp 1280w, /content-studio/arsiv/salon.webp 2080w" sizes="100vw" width="2080" height="1040" fetchpriority="high" alt="Kubbeli arşiv salonu: iki katlı kitaplıklar, mermer sütunlar, ortada lambalı okuma masası ve büyük bir yerküre"></picture>
+ <picture><source media="(max-width:760px)" srcset="/content-studio/arsiv/salon-dar.webp?v=2" width="1300" height="1612"><img src="/content-studio/arsiv/salon.webp?v=2" srcset="/content-studio/arsiv/salon-k.webp?v=2 1280w, /content-studio/arsiv/salon.webp?v=2 2080w, /content-studio/arsiv/salon-b.webp?v=2 3000w" sizes="100vw" width="2080" height="1040" fetchpriority="high" alt="Kubbeli arşiv salonu: iki katlı kitaplıklar, mermer sütunlar, ortada lambalı okuma masası ve büyük bir yerküre"></picture>
  <div class="ra-bas"><h1 id="ra-ad">İçerik Stüdyosu</h1><p>{n} rehber, {len(V["kategoriler"])} konu. Hepsi ücretsiz.</p></div>
  <ul class="ra-tab" aria-label="Konular">{tab}</ul>
 </section>

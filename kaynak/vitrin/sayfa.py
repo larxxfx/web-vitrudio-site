@@ -5,7 +5,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 s = open(KOK + "/academy/gallery.html", encoding="utf-8").read(); E = json.load(open(KOK + "/kaynak/vitrin/eserler.json", encoding="utf-8")); e = E["usturlap"]
 bas, tanim = "3B Modeller: çevirin ve inceleyin | VİTRUDİO Academy", "Usturlap, cep saati, yerküre, İyon başlığı ve Academy maketi. Blender'da kurulan beş modeli çevirin, yaklaşın, malzemesini değiştirin, parçalarına ayırın."
 s = re.sub(r"<title>.*?</title>", f"<title>{bas}</title>", s); s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + k(tanim), s); s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + bas, s); s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m[1] + k(tanim), s)
-s = s.replace("https://academy.vitrudio.com/gallery\"", "https://academy.vitrudio.com/gallery/modeller\""); s = re.sub(r'<link rel="stylesheet" href="/galeri3b/galeri3b.css[^>]*>\n<link rel="stylesheet" href="/galeri3b/muze.css[^>]*>', '<link rel="stylesheet" href="/kampus3b/vitrin.css?v=6">', s); s = re.sub(r'<script type="module" src="/galeri3b/galeri3b.js[^>]*></script>', '<script src="/kampus3b/vitrin.js?v=3" type="module"></script>', s)
+s = s.replace("https://academy.vitrudio.com/gallery\"", "https://academy.vitrudio.com/gallery/modeller\""); s = re.sub(r'<link rel="stylesheet" href="/galeri3b/galeri3b.css[^>]*>\n<link rel="stylesheet" href="/galeri3b/muze.css[^>]*>', '<link rel="stylesheet" href="/kampus3b/vitrin.css?v=7">', s); s = re.sub(r'<script type="module" src="/galeri3b/galeri3b.js[^>]*></script>', '<script src="/kampus3b/vitrin.js?v=3" type="module"></script>', s)
 s = re.sub(r'<script type="application/ld\\+json">.*?</script>\n?', "", s, flags=re.S)
 ik = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 liste = "".join(f'<li><b>{k(x["ad"])}.</b> {k(x["oz"])} ' + " ".join(f'{k(n["b"])}: {k(n["m"])}' for n in x["notlar"]) + "</li>" for x in E.values())
@@ -23,7 +23,7 @@ g = f'''<main id="ana">
   <ul class="vt-raf" aria-label="Eserler">{atlas.eser_raf()}</ul>
  </div>
  <noscript><ul class="in vt-liste">{liste}</ul></noscript>
- <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>Bu modellerden sonra salonlara girin</small></span></a>
+ <a class="vt-muze" href="/gallery"><img src="/galeri3b/muze-poster.webp?v=2" srcset="/galeri3b/muze-poster.webp?v=2 1600w, /galeri3b/muze-poster-b.webp?v=2 2400w, /galeri3b/muze-poster-g.webp?v=2 3840w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><span>İçinde yürünen müze<small>Bu modellerden sonra salonlara girin</small></span></a>
 </section>
 </main>'''
 s = s[:s.index('<main id="ana">')] + g + s[s.index("</main>") + 7:]; os.makedirs(KOK + "/academy/gallery", exist_ok=True); open(KOK + "/academy/gallery/modeller.html", "w", encoding="utf-8").write(s); print("academy/gallery/modeller.html", len(s) // 1024, "KB")
