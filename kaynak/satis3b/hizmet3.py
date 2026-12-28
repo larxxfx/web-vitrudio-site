@@ -7,8 +7,20 @@ import studyo as s, malz as z, cihaz as c, dogal as d, gercek as g
 from gercek import *
 SAHNE, CIK, EN, BOY, ORN = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:6]); YAK = next((a for a in sys.argv[6:] if a.startswith("yakin:")), None)
 E2 = {"__file__": os.path.abspath(__file__)}
-if SAHNE in ("sise", "berber", "kutu"): k_ = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hizmet2.py")).read(); exec(k_[:k_.index("hdr, poz =")], E2)   # eski modeller (şişe, tabak, kılıf)
+if SAHNE in ("sise", "berber", "kutu") or SAHNE.startswith("p-"): k_ = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hizmet2.py")).read(); exec(k_[:k_.index("hdr, poz =")], E2)   # eski modeller (şişe, tabak, kılıf)
 else: s.temiz_sahne()
+KASA = {"gumus": ("#B4B1AD", "#E9E6E1", "#ABA8A4"), "grafit": ("#3B3A3D", "#8F8B88", "#353437"), "bordo": ("#54162A", "#D9B48C", "#4B1424")}
+def kasa(ad):
+    """Cihazların rengi: kumlanmış alüminyum. Tuş harfleri ışıksız, soluk baskı."""
+    g, k, t = KASA[ad]; m = c.malzemeler(); m.govde = c.metal_mat("Govde "+ad, g, .40, .10, 9000); m.kenar = c.metal_mat("Kenar "+ad, k, .20); m.dokunma = c.metal_mat("Dokunma "+ad, t, .33, .03, 9000); 
+    for x in (m.govde, m.dokunma):
+        for n in x.node_tree.nodes:
+            if n.type == "MAP_RANGE": q = (n.inputs["To Min"].default_value+n.inputs["To Max"].default_value)/2; n.inputs["To Min"].default_value = q*.96; n.inputs["To Max"].default_value = q*1.05
+    m.harf = s.malzeme("Harf", "#8A8682", 0, .7); m.tus = s.malzeme("Tus", "#0B0A0B", 0, .58, .05, .05, 900, **{"Specular IOR Level": .3}); return m
+def centik_duzelt():
+    for o in bpy.data.objects:
+        if o.name.endswith(" centik"): o.data.materials[0] = m_.dokunma
+if "m" in E2: E2["m"] = kasa({"sise": "gumus", "kutu": "bordo", "berber": "grafit", "p-karolivia": "gumus", "p-luevra": "bordo", "p-roveta": "grafit", "p-kats": "grafit", "p-cizhocam": "gumus", "p-ofice": "bordo"}.get(SAHNE, "grafit"))
 col = bpy.context.scene.collection; random.seed(3); R = random.Random(8); poz = 0
 def isik(yon, guc, ort, renk_="#FFEBD6", yum_=.9, hdr="lobby", hdon=0): return d.gun(yon, guc, renk_, yum_, ort, hdr, hdon, None)
 def golgelik(yon, cubuklar=(), dallar=(), uzak=1.1, dal_uzak=.42, olcek=1.35, n=11):
@@ -81,18 +93,19 @@ def kargo_kutusu(konum, don, W=.300, D_=.205, H=.082):
     fl = D_*.48
     yer(oluklu("K on", W-.003, fl, mt), "K on", (0, -D_/2-.0010, H-.0003), (math.radians(90+128), 0, 0)); ark = yer(oluklu("K arka", W-.003, fl, mt), "K arka", (0, D_/2+K-.001, H), (math.radians(90-24), 0, 0))
     yer(oluklu("K sol", D_-.004, fl, mt), "K sol", (-W/2+K, 0, H), (math.radians(90+66), 0, -R90)); yer(oluklu("K sag", D_-.004, fl, mt), "K sag", (W/2-K, 0, H), (math.radians(90+74), 0, R90))
-    # ipek kâğıt: buruşuk, kutunun içini doldurur, uçları kenardan taşar
-    ik = s.malzeme("Ipek kagit", "#5E0E1D", 0, .52, **{"Specular IOR Level": .35, "Subsurface Weight": .10, "Subsurface Scale": .001, "Sheen Weight": .2}); N, L, B = d.dn(ik); n = z._nz(N, L, d._ko(N), 120, 6, .6, .6); L.new(d._bump(N, L, n.outputs[0], .25, .0012), B.inputs["Normal"])
-    def kir(x, y, t):
-        t_ = 0; g_ = 1
-        for o_ in range(5): v = noise.noise(Vector((x*(16*1.9**o_)+t, y*(16*1.9**o_)-t, t*1.7+o_))); t_ += g_*(1-abs(v)*2.2); g_ *= .5
-        return t_
-    for t, h0, a, sx, sy, ox, oy, rz in ((1.3, .010, .0105, 1.12, 1.20, 0, 0, 4), (4.1, .017, .0110, .86, .92, -.035, .012, 23), (7.7, .018, .0100, .80, .78, .060, .022, -17)):
-        def f(u, v):
-            x, y = (u-.5)*W*sx, (v-.5)*D_*sy; h = h0+a*kir(x, y, t)*.9; X, Y = x*math.cos(math.radians(rz))-y*math.sin(math.radians(rz))+ox, x*math.sin(math.radians(rz))+y*math.cos(math.radians(rz))+oy; kx = max(0, abs(X)-(W/2-.022)); ky = max(0, abs(Y)-(D_/2-.022)); yk = 1.7*max(kx, ky)+.006*yum((max(kx, ky)-.004)/.02)
-            lx, ly = W/2-.0052, D_/2-.0052; return (max(-lx, min(lx, X)), max(-ly, min(ly, Y)), min(h+yk, H-.006+.010*noise.noise(Vector((x*30, y*30, t)))))
-        O.append(d.ag("Ipek", 260, 190, f, ik))
-    kl = E2['kilif']; a = kl("Kilif krem", "#D9D0C0", "#F0E9DB", (-.050, .030, .0480), 9, 82, 1.0); b = kl("Kilif bordo", "#4A0A17", "#7A1E2D", (.028, -.022, .0520), 5, 80, 1.0); O += [a, b]
+    # kırpık kâğıt dolgu: akordeon katlı ince şeritler, üst üste rastgele
+    ks = [s.malzeme("Kirpik %d" % i, hx, 0, .72, **{"Specular IOR Level": .28, "Subsurface Weight": .12, "Subsurface Scale": .0012}) for i, hx in enumerate(("#6E1428", "#841E34", "#5A0F20"))]; rk = random.Random(12); ags = []
+    for i in range(18):
+        n = rk.randint(16, 30); w = rk.uniform(.0026, .0036); bk = rk.uniform(.0034, .0044); eg = rk.uniform(-9, 9); bur = rk.uniform(-22, 22); x = y = h = 0; a = 0; tb = 0; V = []
+        for k in range(n+1):
+            z_ = (.0011+rk.uniform(-.0003, .0003))*(1 if k % 2 else -1); c_, s_ = math.cos(tb), math.sin(tb); nx, ny = -math.sin(a), math.cos(a)
+            for sg in (-1, 1): V.append((x+nx*sg*w/2*c_, y+ny*sg*w/2*c_, h+z_+sg*w/2*s_))
+            yol = .0030; x += math.cos(a)*yol; y += math.sin(a)*yol; a += math.radians(eg+rk.uniform(-7, 7)); tb += math.radians(bur*.4+rk.uniform(-6, 6)); h = .006*math.sin(k/n*math.pi*rk.uniform(.9, 1.1))
+        me = bpy.data.meshes.new("Kirpik"); mx_, my_ = x/2, y/2; me.from_pydata([(p[0]-mx_, p[1]-my_, p[2]) for p in V], [], [(2*k, 2*k+1, 2*k+3, 2*k+2) for k in range(n)]); me.materials.append(ks[i % 3]); ags.append(me)
+    for i in range(2100):
+        u = rk.random(); o = bag(bpy.data.objects.new("Kirpik", rk.choice(ags))); x, y = rk.uniform(-1, 1)*(W/2-.020), rk.uniform(-1, 1)*(D_/2-.020); kn = max(abs(x)/(W/2-.02), abs(y)/(D_/2-.02)); tav = .030+.017*kn**3+.004*noise.noise(Vector((x*25, y*25, 1)))
+        o.location = (x, y, .007+(tav-.007)*u**.55); o.rotation_euler = (rk.gauss(0, .30), rk.gauss(0, .22), rk.uniform(0, 6.3)); s_ = rk.uniform(.7, 1.0) if kn < .75 else rk.uniform(.45, .7); o.scale = (s_, s_, 1); O.append(o)
+    kl = E2['kilif']; a = kl("Kilif krem", "#D9D0C0", "#F0E9DB", (-.050, .030, .0500), 9, 82, 1.0); b = kl("Kilif bordo", "#4A0A17", "#7A1E2D", (.028, -.026, .0505), 5, 80, 1.0); O += [a, b]
     m = d.grup("Kargo kutusu", *O, konum=konum, don=don)
     im = Image.new("RGBA", (2400, 400), (0, 0, 0, 0)); q = ImageDraw.Draw(im); ft = ImageFont.truetype(F+"EBG-500.ttf", 200); x = 60
     for h in "CASE DE LUEVRA": q.text((x, 290), h, font=ft, fill=(38, 20, 16, 235), anchor="ls"); x += q.textlength(h, font=ft)+26
@@ -144,9 +157,9 @@ def tarak(konum, don):
     while x < .0830:
         k = x < -.004; o = bag(bpy.data.objects.new("Dis", ka if k else in_)); o.location.x = x; O.append(o); x += .0031 if k else .0019
     return d.grup("Tarak", *O, konum=konum, don=don)
-def ciltli(konum, don, W=.170, D_=.235, H=.024, yazi="RANDEVU"):
+def ciltli(konum, don, W=.170, D_=.235, H=.024, yazi="RANDEVU", bez="#451020"):
     """Bez ciltli defter: yuvarlak sırt oluğu, tek tek sayfalar, yaldız baskı, kurdele"""
-    bz = keten_mat("#451020", 1/1.1*1.9, .7, uv=False, tuy=.1); O = []; KP = .0028
+    bz = keten_mat(bez, 1/1.1*1.9, .7, uv=False, tuy=.1); O = []; KP = .0028
     for zz in (0, H-KP): O.append(c.loft("Kapak", [(W-.0008, D_-.0008, .0022, zz), (W, D_, .0026, zz+.0005), (W, D_, .0026, zz+KP-.0005), (W-.0008, D_-.0008, .0022, zz+KP)], mat=bz))
     def sirt(u, v): a = math.pi*(v-.5); return (-W/2+.004-.0052*math.cos(a), (u-.5)*(D_-.0006), H/2+(H/2)*math.sin(a))
     o = d.ag("Sirt", 60, 30, sirt, bz); so = o.modifiers.new("k", "SOLIDIFY"); so.thickness = .0016; so.offset = 0; O.append(o)
@@ -159,6 +172,18 @@ def ciltli(konum, don, W=.170, D_=.235, H=.024, yazi="RANDEVU"):
     def kur(u, v): return (.030+(u-.5)*.006+.010*v*v, -D_/2+.02-v*.080, H*.40*(1-v)**1.6+.0010+.0036*abs(math.sin(v*5.0))*(1-v)+.0002)
     k = d.ag("Kurdele", 9, 80, kur, s.malzeme("Saten", "#4E0C19", 0, .40, **{"Sheen Weight": .3})); k.modifiers.new("K", "SOLIDIFY").thickness = .0002; O.append(k)
     return d.grup("Defter", *O, konum=konum, don=don)
+def kursun(konum, don, boya="#5A1020"):
+    """Altıgen kurşun kalem: açılmış uç, tahta konisi, lak kenarı dalgalı, metal bilezik, silgi. Uç -Y yönünde, masaya yatar."""
+    lk = s.malzeme("Lak", boya, 0, .22, **{"Coat Weight": .6, "Coat Roughness": .08}); ah = s.malzeme("Sedir", "#C99A6B", 0, .75, .1, .25, 700); gr = s.malzeme("Grafit", "#2B2A2C", .35, .38); mt = z.pirinc("Bilezik", "#C4B08A", .24, .2); sl = s.malzeme("Silgi", "#C98C86", 0, .82, .08, .2, 300); Rk = .0037; O = []
+    def alti(a, r): k = math.pi/3; return r*math.cos(k/2)/math.cos((a % k)-k/2)*.985+r*.012
+    def govde(u, v): a = 2*math.pi*u; dal_ = .0014*abs(math.sin(3*a))**.7; y = .0215-dal_+(.150-.0215+dal_)*v; r = alti(a, Rk); return (r*math.cos(a), y, r*math.sin(a))
+    def koni(u, v): a = 2*math.pi*u; y = .0045+.0180*v; r = .00085+(Rk*.99-.00085)*v; r = min(r, alti(a, Rk)*.999); return (r*math.cos(a), y, r*math.sin(a))
+    O += [d.ag("Kalem govde", 121, 40, govde, lk), d.ag("Koni", 121, 20, koni, ah), d.ag("Uc", 40, 14, lambda u, v: ((.00012+.00076*v)*math.cos(6.2832*u), .0046*v, (.00012+.00076*v)*math.sin(6.2832*u)), gr)]
+    b = s.donel("Bilezik", [(.0036, 0), (.0039, .0003), (.0039, .0024), (.0036, .0028), (.0039, .0032), (.0036, .0040), (.0039, .0048), (.0036, .0052), (.0039, .0056), (.0039, .0118), (.0036, .0122)], 64); ata(b, mt); e = s.donel("Silgi", [(.0035, 0), (.0035, .0062), (.0031, .0074), (.0018, .0080), (0, .0081)], 64); ata(e, sl)
+    for o, y in ((b, .1495), (e, .1612)): o.rotation_euler.x = math.radians(-90); o.location.y = y; O.append(o)
+    q = d.grup("Kursun kalem", *O, konum=(konum[0], konum[1], konum[2]+Rk*math.cos(math.pi/6)), don=don); return q
+def laptop(ad, konum, don, guc=1.0, aci=108):
+    k, _, cl, _ = c.dizustu(E2["m"], "/home/claude/is/font/Inter-500.ttf", aci, f"/home/claude/is/doku/{ad}-pc.png", guc); k.location = konum; k.rotation_euler.z = math.radians(don); return k
 if SAHNE == "mektup":
     # tepeden: boş kâğıt, yazıyı sayfa yazar. Kâğıdın yeri ve kamera eskisiyle aynı (satis.css .il-kagit ona göre).
     duzlem("Masa", 1.6, 1.6, ahsap_mat("ceviz", (.17, .31, 0), 0, boya="#A8968C"))
@@ -170,22 +195,22 @@ if SAHNE == "mektup":
     kagit_yaprak("Mektup", .236, .330, km, (-.012, .006, .0043), -1.6, dl, 4)
     zk = kagit_mat("Zarf kagidi", "#E6D8BF", None, .26, .06); G = d.grup("Zarf", *zarf(.165, .112, zk, 4), konum=(.128, .188, .0062), don=-24); G.rotation_euler.x = math.radians(-.7)
     bpy.context.view_layer.update(); a = math.radians(157); uc = Vector((.118, -.085)); y = Vector((-math.sin(a), math.cos(a))); K = yatir(kalem(), (.1105, -.1120), (.1105+.0525, -.1120+.1235))
-    yon = (-.60, .48, .62); isik(yon, 4.9, .36, yum_=.8); hokka((-.196, .248)); golgelik(yon, dallar=(((-.36, -.02), (-.27, -.09), (-.21, -.17), (-.18, -.27)),), n=10); poz = .30
+    yon = (-.60, .48, .62); isik(yon, 4.9, .36, yum_=.8); hokka((-.196, .248)); golgelik(yon, dallar=(((-.40, -.06), (-.31, -.13), (-.255, -.21), (-.235, -.31)),), n=10); poz = .30
     KAM = lambda: d.kamera((0, 0, 1.6), (0, .0001, 0), 90, 11, None, EN, BOY)
 elif SAHNE == "muhur":
     # bordo keten üstünde üst üste binen zarflar, akşam ışığı sağdan
-    ortu([(-.02, .02, .17, .20, 0, .10), (.165, -.035, .03, .05)], keten_mat("#3E0A16", 1.0, .9, tuy=.10), .010, (.10, .0), 180)
+    ortu([(-.02, .02, .17, .20, 0, .10), (.165, -.035, .03, .05)], keten_mat("#4C0B1D", 1.0, .9, tuy=.10), .0020, (.10, .0), 180)
     zk = [kagit_mat("Zarf kagidi %d" % i, h, None, .26, .06, c_) for i, (h, c_) in enumerate((("#EFE5D2", 40), ("#E8DBC3", 0), ("#F1E8D7", 0), ("#E9DDC8", 40), ("#EEE3CF", 0)))]; w, h = .165, .112; mm_ = mum_mat(("#3E0610", "#640E1E"))
     for i in range(5):
         P = zarf(w, h, zk[i], i+3, .0020+.0008*R.random(), mm_, .0128)
         if i == 4: bpy.data.objects.remove(P.pop())
-        th = math.asin(.0034/(h*.62)) if i else 0; e = d.grup("Zarf%d" % i, *P, konum=(-.145+i*.050, .180-i*.078, .0012+h/2*math.sin(th)+.0002*i), don=-13+R.uniform(-2.2, 2.2)); e.rotation_euler.x = th
+        th = math.asin(.0034/(h*.62)) if i else 0; e = d.grup("Zarf%d" % i, *P, konum=(-.142+i*.046+(0, .004, -.003, .005, -.002)[i], .196-i*.091+(0, -.002, .001, -.002, -.001)[i], .0012+h/2*math.sin(th)+.0002*i), don=-13+(-2.6, 1.9, -.9, 3.1, -1.4)[i]); e.rotation_euler.x = th
     damga2((.158, -.052, .001), 20, 1.3); q = muhur(.0128, 9, mm_); q.location = (.178, .046, .0011); q.rotation_euler.z = -.5; cubuk((.118, .100, .001), -34, mm_)
-    yon = (.66, .34, .50); isik(yon, 5.4, .30, "#FFDDBB", .8, "sunset", 40); poz = .28; KAM = lambda: d.kamera((.030, -.70, .56), (.020, -.004, .008), 66, 9, (.04, -.03, .01), EN, BOY)
+    yon = (.66, .34, .50); isik(yon, 5.4, .30, "#FFDDBB", .8, "sunset", 40); poz = .28; KAM = lambda: d.kamera((.030, -.72, .58), (.020, -.008, .008), 62, 9, (.04, -.03, .01), EN, BOY)
 elif SAHNE == "kutu":
     duzlem("Masa", 2.4, 2.4, ahsap_mat("mese", (.1, .2, 0), 0, .10, (.42, .82), .6))
     kargo_kutusu((-.075, .035, 0), 11); tel = tel_yatay("luevra", (.205, -.045, 0), -14, 1.15)
-    yon = (-.55, -.10, .60); isik(yon, 4.4, .55, "#FFF1E0", 1.1, "apartment", 90); poz = .20; KAM = lambda: d.kamera((.06, -.78, .70), (.035, .012, .025), 64, 9, (-.03, -.03, .05), EN, BOY)
+    yon = (-.55, -.10, .60); isik(yon, 4.4, .55, "#FFF1E0", 1.1, "apartment", 90); poz = .20; KAM = lambda: d.kamera((.06, -.78, .70), (.035, .022, .025), 61, 9, (-.03, -.03, .05), EN, BOY)
 elif SAHNE == "sise":
     duzlem("Masa", 2.6, 1.7, ahsap_mat("ceviz", (.42, .55, 0), 0, .30, (.26, .60), .5, "#C2AE9E"), (0, .05, 0)); dv = duzlem("Duvar", 4, 2.6, z.siva("Duvar", "#D9CDBB", "#CDBFA9", .30, 1.0, .92), (0, .66, 1.1)); dv.rotation_euler = (math.radians(90), 0, 0)
     E2["sise"]((-.135, .000, 0), 9); m_ = E2["m"]; k, _, cl, _ = c.dizustu(m_, "/home/claude/is/font/Inter-500.ttf", 108, "/home/claude/is/doku/karolivia-pc.png", 1.10); k.location = (.085, .115, 0); k.rotation_euler.z = math.radians(-13)
@@ -193,11 +218,39 @@ elif SAHNE == "sise":
     for i in range(15):
         a = i*2.4; r = .0085*math.sqrt(i) if i < 11 else .010*(i-11); bpy.ops.mesh.primitive_uv_sphere_add(radius=.0085, segments=40, ring_count=26, location=(-.258+r*math.cos(a), .038+r*math.sin(a), .0088+.0155+(0 if i < 11 else .0125)-.0010*(r/.028)+R.uniform(-.001, .001))); o = yumusak(bpy.context.object); o.scale = (1, 1.24, 1); o.rotation_euler = (R.uniform(-.5, .5), R.uniform(-.5, .5), R.uniform(0, 6)); ata(o, zm)
     d.dal([(-.330, -.085, .006), (-.27, -.092, .012), (-.21, -.108, .016), (-.15, -.128, .012), (-.095, -.150, .008)], 13, 4, .0021, 4)
-    yon = (-.58, -.34, .60); isik(yon, 4.6, .42, "#FFE9D0", .8, "lobby", 60); golgelik(yon, dallar=(((-.62, .66), (-.40, .62), (-.18, .60), (.05, .62)),), n=11, dal_uzak=.6, olcek=1.8); poz = .22; KAM = lambda: d.kamera((-.02, -.86, .34), (-.012, .03, .105), 62, 8, (-.13, -.03, .1), EN, BOY)
+    yon = (-.58, -.34, .60); isik(yon, 4.6, .42, "#FFE9D0", .8, "lobby", 60); golgelik(yon, dallar=(((-.62, .66), (-.40, .62), (-.18, .60), (.05, .62)),), n=11, dal_uzak=.6, olcek=1.8); poz = .22; KAM = lambda: d.kamera((-.02, -.86, .34), (-.012, .03, .105), 62, 15, (-.10, .01, .1), EN, BOY)
 elif SAHNE == "berber":
     duzlem("Tezgah", 2.2, 2.2, ahsap_mat("koyu", (.2, .4, 0), 0, .12, (.40, .78), .6)); m_ = E2["m"]
     ciltli((-.060, .010, 0), 12); tel_yatay("roveta", (-.056, .028, .0242), 3, 1.1); makas((.122, .070, 0), 62, 12); tarak((.150, -.082, 0), 15)
     yon = (.30, .62, .55); isik(yon, 5.6, .42, "#FFE4C8", .9, "apartment", 0); poz = .42; KAM = lambda: d.kamera((.012, -.60, .66), (.016, .006, .006), 66, 9, (-.03, -.02, .02), EN, BOY)
+elif SAHNE.startswith("p-"):
+    # Projeler: altı iş, altı ayrı masa ve saat. Dizüstü ile telefon aynı düzende durur, çevresi işin kendi dünyası.
+    PR = SAHNE[2:]; m_ = E2["m"]; LP, LD = {"karolivia": ((-.008, .078, 0), -11), "luevra": ((-.005, .080, 0), -9), "roveta": ((-.012, .078, 0), -13), "kats": ((-.004, .080, 0), -10), "cizhocam": ((-.006, .080, 0), -12)}.get(PR, ((-.002, .080, 0), -8)); TP, TD = {"karolivia": ((.158, -.140), -17), "luevra": ((.150, -.146), -8), "roveta": ((.156, -.142), -21), "kats": ((.152, -.144), -12), "cizhocam": ((.160, -.138), -18)}.get(PR, ((.150, -.146), -14))
+    if PR == "karolivia":
+        duzlem("Masa", 2.4, 2.4, ahsap_mat("mese", (.55, .3, 0), 0, .10, (.42, .82), .6)); laptop(PR, LP, LD, 1.15); tel_yatay(PR, (*TP, 0), TD, 1.2); pecete(.135, .110, (-.120, -.140, 0), 14, 6, "#F4EEE2"); E2["tabak"]((-.118, -.135, .0088), .044); zm = d.zeytin_mat()
+        for i in range(14): a = i*2.4; r = .0085*math.sqrt(i) if i < 11 else .010*(i-11); bpy.ops.mesh.primitive_uv_sphere_add(radius=.0085, segments=40, ring_count=26, location=(-.118+r*math.cos(a), -.135+r*math.sin(a), .0088+.0155+(0 if i < 11 else .0125)+R.uniform(-.001, .001))); o = yumusak(bpy.context.object); o.scale = (1, 1.24, 1); o.rotation_euler = (R.uniform(-.5, .5), R.uniform(-.5, .5), R.uniform(0, 6)); ata(o, zm)
+        d.dal([(-.075, -.222, .006), (-.040, -.212, .012), (-.005, -.208, .014), (.030, -.218, .010)], 11, 3, .0020, 4, 1.0)
+        yon = (-.60, .42, .60); isik(yon, 4.8, .45, "#FFEFDC", .85, "lobby", 0); golgelik(yon, dallar=(((-.34, .02), (-.24, -.06), (-.17, -.16), (-.15, -.27)), ((-.30, .36), (-.14, .33), (.02, .335), (.16, .36))), n=10); poz = .22
+    elif PR == "luevra":
+        ortu([(LP[0], LP[1], .165, .125, LD, .07), (.150, -.146, .045, .08, -8, .05), (-.11, -.15, .10, .08, 0, .10)], keten_mat("#B3A595", 1.0, .9, tuy=.10), .0060, (0, .05), 180, k_olcek=1.9); laptop(PR, (LP[0], LP[1], .001), LD, 1.35); tel_yatay(PR, (*TP, .001), TD, 1.35)
+        kl = E2["kilif"]; kl("Kilif krem", "#D9D0C0", "#F0E9DB", (-.115, -.110, .0165), 14, 84, 1.0); kl("Kilif bordo", "#4A0A17", "#7A1E2D", (-.085, -.170, .0165), 6, 84, 1.0)
+        yon = (.60, .34, .60); isik(yon, 5.4, .42, "#FFE2C6", .9, "lobby", 200); golgelik(yon, cubuklar=((.02, .5, .02), (.02, .5, .02)) if 0 else (), dallar=(((.40, .02), (.30, -.05), (.22, -.14), (.17, -.26)),), n=9); poz = .20
+    elif PR == "roveta":
+        duzlem("Tezgah", 2.4, 2.4, ahsap_mat("koyu", (.7, .15, 0), 0, .14, (.36, .74), .6)); laptop(PR, LP, LD, 1.4); tel_yatay(PR, (*TP, 0), TD, 1.4); makas((-.085, -.116, 0), 24, 13); tarak((-.070, -.214, 0), 5)
+        yon = (.48, .52, .52); isik(yon, 5.4, .40, "#FFDFC0", .85, "apartment", 0); poz = .42
+    elif PR == "kats":
+        duzlem("Masa", 2.4, 2.4, ahsap_mat("ceviz", (.05, .62, 0), 0, .20, (.30, .66), .5, "#B8A698")); laptop(PR, LP, LD, 1.45); tel_yatay(PR, (*TP, 0), TD, 1.45); ciltli((-.105, -.165, 0), 13, .125, .170, .015, "PLAN", "#1C2A45"); kursun((-.008, -.236, 0), 13, "#B08A3C")
+        yon = (-.66, .30, .52); isik(yon, 4.9, .45, "#FFEEDB", .9, "lobby", 120); poz = .30
+    elif PR == "cizhocam":
+        duzlem("Masa", 2.4, 2.4, ahsap_mat("disbudak", (.3, .5, 0), 0, .10, (.45, .85), .6)); laptop(PR, LP, LD, 1.0); tel_yatay(PR, (*TP, 0), TD, 1.0); om = kagit_mat("Odev", "#F6F2E8", "odev.png", .2, .08)
+        N, L, B = d.dn(om); [L.remove(l) for l in list(B.inputs["Normal"].links)]
+        kagit_yaprak("Odev alt", .148, .210, kagit_mat("Bos", "#F4F0E6", None, .2, .08), (-.088, -.150, .0004), 11.5, lambda x, y: .0002, 7, 0); kagit_yaprak("Odev", .148, .210, om, (-.092, -.148, .0010), 9, lambda x, y: .0003+.0005*math.sin(x*25+y*11)+.0005+.0060*yum((x-.02)/.07)**1.5*yum((y+.05)/-.07)**1.5, 3, 0); kursun((.040, -.232, 0), -7, "#C79A22")
+        yon = (-.52, .52, .62); isik(yon, 4.6, .55, "#FFF4E6", 1.0, "lobby", 0); poz = .20
+    else:
+        duzlem("Masa", 2.4, 2.4, ahsap_mat("mese", (.25, .7, 0), 90, .12, (.40, .78), .55, "#D9CBBB")); laptop(PR, LP, LD, 1.0); tel_yatay(PR, (*TP, 0), TD, 1.0); fincan_takimi((-.110, -.135, 0), 200)
+        yon = (.56, .46, .58); isik(yon, 4.7, .52, "#FFF0DE", .9, "lobby", 180); golgelik(yon, dallar=(((.36, .06), (.27, -.02), (.21, -.12), (.19, -.24)),), n=10); poz = .20
+    KAM = lambda: d.kamera((.055, -.90, .66), (.022, -.022, .052), 60, 9, (.03, -.02, .06), EN, BOY)
+if m_: centik_duzelt()
 if YAK: v = [float(a) for a in YAK[6:].split(",")]; o = d.kamera((v[0], v[1]-.18, .5), (v[0], v[1], v[2]), v[3], 9, None, EN, BOY)
 else:
     o = KAM()
