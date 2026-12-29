@@ -169,7 +169,12 @@ def kamera(T):
     ck.location = h+Vector((math.sin(y)*math.cos(d), -math.cos(y)*math.cos(d), math.sin(d)))*u; ck.rotation_euler = (h-ck.location).to_track_quat("-Z", "Y").to_euler(); cam.dof.focus_distance = u
 def renk_(a, b, t): return tuple(kar(x, y, t) for x, y in zip(s.renk(a)[:3], s.renk(b)[:3]))
 
+h_yazi = lambda ad: ad in ("yer", "ad", "soz", "metin", "boy")   # yerine oturan yazının çevresinde kenar çizgisi kalmasın
+KB = s._bsdf(kenar)
+# sayfa ayağa kalkarken önündeki zeytinler öne yuvarlanır
+ITEN = {i for i in ZY if abs(son[i, 0]) < SG/2 and -SY/2-.045 < son[i, 1] < -SY/2+.01}; print('itilen', len(ITEN), flush=True)
 def durum(T):
+    KB.inputs['Base Color'].default_value = (*renk_('#F3ECDF', '#22332A', yum(1.72, 1.96, T)), 1)
     kamera(T); cam.dof.aperture_fstop = kar(FS, 16, yum(3.1, 3.8, T))
     PT.outputs[0].default_value = kar(-.01, 1.01, yum(.10, 1.0, T)*.35+min(1, max(0, (T-.10)/.88))*.65)
     # sayfa
@@ -178,13 +183,14 @@ def durum(T):
     for ad, (o, (x, y)) in par.items():
         g, h, dx, dy, ex, ey, inis = YOL[ad]; a = yum(g-.06, g+.22, T); b = yum(inis-.30, inis, T); sal = math.sin(T*9+h*60)*.004*(1-b)
         o.location = (x+dx*(1-b), y+dy*(1-b), KZ+kar(kar(.80, h, a), GOM[ad], b)+sal); o.rotation_euler = (math.radians(ex)*(1-b)*kar(2.2, 1, a), math.radians(ey)*(1-b)*kar(2.2, 1, a), 0)
-        for q in o.children: q.hide_render = T < g-.06
+        for q in o.children: q.hide_render = T < g-.06 or (b >= 1 and h_yazi(ad) and 'govde' in q.name)
     men.rotation_euler.x = math.radians(83)*yum(2.08, 2.92, T)
     # zeytin ve yaprak
     bz = (T-1.60)/.40; k = min(ADIM, max(0, bz*ADIM*1.0)); i0 = int(k); ka = k-i0; i1 = min(ADIM, i0+1)
     for i, o in ZY.items():
         p = IZ[i0][0][i]*(1-ka)+IZ[i1][0][i]*ka; gir = yum(1.12+.004*i, 1.50, T); o.location = (p[0], p[1], p[2]+.5*(1-gir)); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = IZ[i0][1][i].slerp(IZ[i1][1][i], ka)
         o.hide_render = T < 1.12+.004*i
+        if i in ITEN: git_ = .048*yum(2.10, 2.60, T); o.location.y -= git_; o.rotation_quaternion = Matrix.Rotation(git_/ZR, 4, 'X').to_quaternion() @ o.rotation_quaternion
     for o, h, aci, fa, ba, yk in YP:
         gir = yum(ba-.40, ba-.05, T); t = min(1, max(0, (T-ba+.04)/.46)); d = 1-(1-t)**1.7; sl = (1-d)
         o.location = (h.x+math.sin(d*9+fa)*.022*sl, h.y+math.cos(d*8+fa)*.018*sl, .0022+yk*sl+.5*(1-gir)); o.rotation_euler = (math.sin(d*10+fa)*.8*sl, math.cos(d*9+fa)*.6*sl, aci+d*2.2); o.hide_render = T < ba-.40
