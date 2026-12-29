@@ -47,7 +47,7 @@
       })();
     }).catch(function () { if (bu === tur && !damla.length) duz(); }); // paket gelmezse düz sayfaya dön
   }
-  function duz() { kok.classList.remove("canli", "gece"); bar && bar.classList.remove("gece"); duraklar.forEach(function (d) { d.removeAttribute("style"); }); gorunur = false; indi = "hayir"; }
+  function duz() { kok.classList.remove("canli", "gece"); bar && bar.classList.remove("gece"); duraklar.forEach(function (d) { d.removeAttribute("style"); }); [tuval, net, iz].forEach(function (e) { e.remove(); }); gorunur = false; indi = "hayir"; }
 
   function kareNo(t) { // T değerine en yakın kare
     var a = 0, b = T.length - 1; while (b - a > 1) { var m = (a + b) >> 1; if (T[m] <= t) a = m; else b = m; }
