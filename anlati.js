@@ -37,7 +37,7 @@
           if (!s.done) { parca.push(s.value); boy += s.value.length; }
           if (!bas) {
             if (!yer && boy >= 4) yer = new DataView(al(4).buffer).getUint32(0, true);
-            if (yer && boy >= yer) { bas = JSON.parse(new TextDecoder().decode(al(yer))); T = bas.T; tuval.width = bas.en; tuval.height = bas.boy; }
+            if (yer && boy >= yer) { bas = JSON.parse(new TextDecoder().decode(al(yer))); T = bas.T; tuval.width = bas.en; tuval.height = bas.boy; sigdir(); }
           }
           while (bas && sira < bas.sira.length && boy >= bas.sira[sira][1]) { damla[bas.sira[sira][0]] = new Blob([al(bas.sira[sira][1])], { type: "image/webp" }); sira++; }
           uyan();
@@ -81,13 +81,22 @@
   }
 
   // Plan durağında imlecin geçtiği yerde bitmiş sayfa görünür
-  var bitmis = null, uc = null, maske = document.createElement("canvas"), mx = maske.getContext("2d"), izli = 0;
+  var bitmis = null, bitmisNe = "", gosteri = 0, uc = null, maske = document.createElement("canvas"), mx = maske.getContext("2d"), izli = 0;
   ic.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse" || bicim !== "genis" || Math.abs(konum - 1) > .12) { uc = null; return; }
-    if (!bitmis) { bitmis = new Image(); bitmis.src = "/img/anlati/bitmis.webp?v=" + surum; }
+    if (Math.abs(konum - 1) > .12) { uc = null; return; }
+    gosteri = -1; bitmisAc();
     var k = ic.getBoundingClientRect(); uc = { x: e.clientX - k.left, y: e.clientY - k.top, ox: uc ? uc.x : e.clientX - k.left, oy: uc ? uc.y : e.clientY - k.top }; izli = 1; uyan();
   });
-  ic.addEventListener("pointerleave", function () { uc = null; });
+  ["pointerleave", "pointercancel", "pointerup"].forEach(function (a) { ic.addEventListener(a, function (e) { if (a === "pointerleave" || e.pointerType !== "mouse") uc = null; }); });
+  function bitmisAc() { if (bitmis && bitmisNe === bicim) return; bitmisNe = bicim; bitmis = new Image(); bitmis.onload = uyan; bitmis.src = "/img/anlati/bitmis" + (bicim === "dik" ? "-d" : "") + ".webp?v=" + surum; }
+  // Dokunmatik ekranda imleç yok: plan durağında bir kez kendiliğinden gezinir, sonrası parmağa kalır
+  function goster(dt) {
+    if (gosteri < 0 || fare.matches || konum !== 1) { if (gosteri > 0) { gosteri = -1; uc = null; } return; }
+    bitmisAc(); if (!bitmis.complete || !bitmis.naturalWidth) return;
+    gosteri += dt; izli = 1; var u = (gosteri - .5) / 2.8; if (u < 0) return; if (u > 1) { gosteri = -1; uc = null; return; }
+    var dik = bicim === "dik", W = ic.clientWidth, H = ic.clientHeight, x = W * (dik ? .12 + .74 * u : .1 + .48 * u), y = H * ((dik ? .62 : .5) + .09 * Math.sin(u * 7.5));
+    uc = { x: x, y: y, ox: uc ? uc.x : x, oy: uc ? uc.y : y };
+  }
   function izCiz(dt) {
     if (!izli) return;
     var W = ic.clientWidth, H = ic.clientHeight, w = Math.round(W * .75), h = Math.round(H * .75), k = w / W;
@@ -115,14 +124,14 @@
     });
     var gece = p > 2.5 && p < 4.42;
     kok.classList.toggle("gece", gece); if (bar) bar.classList.toggle("gece", gece && gorunur && kok.getBoundingClientRect().top < 30);
-    ic.style.setProperty("--ust", 1 - yum(.05, .5, p)); ic.style.setProperty("--alt", yum(4.5, 4.95, p));
+    ic.style.setProperty("--ust", bicim === "dik" ? 1 - .15 * yum(.05, .5, p) - .85 * yum(2.2, 2.5, p) + yum(4.42, 4.7, p) * .85 : 1 - yum(.05, .5, p)); ic.style.setProperty("--alt", yum(4.5, 4.95, p));
   }
   function tik(an) {
     var dt = Math.min(.05, (an - onceki) / 1000 || .016); onceki = an; olc();
     var fark = hedef - konum, yon = fark < 0 ? -1 : 1;
     if (konum < 0 || Math.abs(fark) > 1.6) konum = hedef; else konum += fark * (1 - Math.exp(-dt * 9));
     if (Math.abs(hedef - konum) < .0008) konum = hedef;
-    var t = zaman(konum), tam = T.length ? kare(t, yon) : false; yaz(konum); izCiz(dt);
+    var t = zaman(konum), tam = T.length ? kare(t, yon) : false; yaz(konum); goster(dt); izCiz(dt);
     var i = Math.round(konum), yerinde = tam && Math.abs(t - i) < .002; durgun = yerinde && konum === hedef ? durgun + dt : yerinde ? durgun : 0;
     if (!yerinde) keskin(-1); else if (durgun > .12) keskin(i);
     if (gorunur && !document.hidden && (konum !== hedef || !tam || izli || (yerinde && durgun <= .12))) requestAnimationFrame(tik); else donuyor = false;

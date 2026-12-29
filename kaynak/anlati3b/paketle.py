@@ -20,5 +20,6 @@ for b, q in (("genis", 74), ("dik", 72)):
         im = ac(y)
         if b == "genis": open(f"{O}/genis-{i}.webp", "wb").write(webp(im, 80)); open(f"{O}/genis-{i}-o.webp", "wb").write(webp(im.resize((1440, 810), Image.LANCZOS), 82))
         else: open(f"{O}/dik-{i}.webp", "wb").write(webp(im, 80)); open(f"{O}/dik-{i}-d.webp", "wb").write(webp(im.crop((0, 740, 1080, 1820)), 78))
+if os.path.exists(f"{K}/acik-dik/T1.00.png"): open(f"{O}/bitmis-d.webp", "wb").write(webp(ac(f"{K}/acik-dik/T1.00.png").resize((900, 1800), Image.LANCZOS), 76))
 if os.path.exists(f"{K}/acik/T1.00.png"): open(f"{O}/bitmis.webp", "wb").write(webp(ac(f"{K}/acik/T1.00.png").resize((1600, 900), Image.LANCZOS), 78))
 print(sum(os.path.getsize(f"{O}/{f}") for f in os.listdir(O))//1024, "KB toplam")
