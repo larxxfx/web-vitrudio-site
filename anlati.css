@@ -14,7 +14,7 @@
 /* Düz hâli */
 .an:not(.canli) .an-durak{display:grid;gap:clamp(18px,3vw,48px);max-width:1180px;margin-inline:auto;padding:clamp(28px,4vw,56px) max(22px,env(safe-area-inset-left));align-items:center}
 .an:not(.canli) .an-durak img{width:100%}
-@media(min-width:820px){.an:not(.canli) .an-durak{grid-template-columns:1.55fr 1fr}.an:not(.canli) .an-durak:nth-child(even) picture{order:2}}
+@media(min-width:820px){.an:not(.canli) .an-durak{grid-template-columns:1.55fr 1fr}.an:not(.canli) .an-durak:nth-child(even){grid-template-columns:1fr 1.55fr}.an:not(.canli) .an-durak:nth-child(even) picture{order:2}}
 
 /* Sahne */
 .an.canli{height:calc(100vh + 5*92vh);height:calc(100lvh + 5*92svh)}
