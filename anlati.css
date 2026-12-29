@@ -1,0 +1,64 @@
+/* Kaydırdıkça ilerleyen anlatı (anlati.js). Betik yoksa, hareket azaltılmışsa ya da veri tasarrufu açıksa
+   aynı metin ve görseller altı duraklı düz bir sayfa olarak kalır; .canli sınıfı gelince sahneye döner.
+   Kareler img/anlati, kaynağı kaynak/anlati3b. */
+.an.an{position:relative;padding:0;background:var(--krem);color:var(--yazi)}
+.an-durak h2,.an-durak h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3.5vw,3.3rem);line-height:1.04;letter-spacing:-.01em;color:var(--bordo-koyu);text-wrap:balance}
+.an-durak p{margin-top:16px;max-width:34ch;font-size:clamp(1.0625rem,1.25vw,1.1875rem);line-height:1.5;text-wrap:pretty}
+.an-durak .an-kucuk{margin-top:12px;font-size:.9375rem;color:var(--soft)}
+.an-durak .link{margin-top:10px}
+.an-dugme{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:2px;background:var(--bordo);color:var(--fildisi);font-weight:500;transition:background .2s}
+.an-dugme:hover{background:var(--bordo-koyu)}
+.an-gec{position:absolute;left:-9999px}
+.an-fare,.an-parmak{display:none}
+
+/* Düz hâli */
+.an:not(.canli) .an-durak{display:grid;gap:clamp(18px,3vw,48px);max-width:1180px;margin-inline:auto;padding:clamp(28px,4vw,56px) max(22px,env(safe-area-inset-left));align-items:center}
+.an:not(.canli) .an-durak img{width:100%}
+@media(min-width:820px){.an:not(.canli) .an-durak{grid-template-columns:1.55fr 1fr}.an:not(.canli) .an-durak:nth-child(even){grid-template-columns:1fr 1.55fr}.an:not(.canli) .an-durak:nth-child(even) picture{order:2}}
+
+/* Sahne */
+.an.canli{height:calc(100vh + 5*92vh);height:calc(100lvh + 5*92svh)}
+.an.canli picture{display:none}
+.an.canli .an-ic{touch-action:pan-y pinch-zoom;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--krem)}
+.an.canli.gece .an-ic{background:#120903}
+.an-ic > canvas,.an-net{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.an-net{object-fit:cover;object-position:var(--ox,20%) var(--oy,50%);max-width:none;transition:opacity .28s}
+.an-net.gor{opacity:1}
+.an-ic > canvas.hazir{opacity:1;transition:opacity .6s}
+/* Üstte ve altta bitişik bölümün rengine karışır */
+.an.canli .an-ic::before,.an.canli .an-ic::after{content:"";position:absolute;z-index:1;left:0;right:0;height:22%;pointer-events:none}
+.an.canli .an-ic::before{top:0;background:linear-gradient(var(--krem),rgba(248,244,236,0));opacity:var(--ust,1)}
+.an.canli .an-ic::after{bottom:0;background:linear-gradient(0deg,var(--krem),rgba(248,244,236,0));opacity:var(--alt,0)}
+.an.canli .an-durak{position:absolute;z-index:2;right:max(28px,5vw);top:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:min(29vw,430px);height:100vh;height:100svh;padding-top:60px;opacity:0;pointer-events:none}
+/* Yazının altındaki yumuşak kâğıt payı: geçen yaprak okumayı bozmaz */
+.an.canli .an-durak > div{position:relative}
+.an.canli .an-durak > div::before{content:"";position:absolute;z-index:-1;inset:-70px -90px;background:radial-gradient(closest-side,rgba(248,244,236,.94) 45%,rgba(248,244,236,0));pointer-events:none}
+.an.canli .an-durak.an-gy > div::before{background:radial-gradient(closest-side,rgba(18,9,3,.76) 42%,rgba(18,9,3,0))}
+.an.canli .an-durak.acik{pointer-events:auto}
+.an.canli .an-durak.an-gy{color:#E9DACB}
+.an.canli .an-durak.an-gy h3{color:#FFFDF8}
+.an.canli .an-durak.an-gy .an-kucuk{color:#C9B6A6}
+.an.canli .an-gec{left:auto;right:max(28px,5vw);top:calc(100vh - 68px);top:calc(100svh - 68px);z-index:3;display:inline-flex;align-items:center;min-height:44px;width:min(29vw,430px);font-size:1rem;color:var(--soft);text-decoration:underline;text-decoration-color:var(--altin);text-underline-offset:5px}
+.an.canli.gece .an-gec{color:#C9B6A6}
+.an a:focus-visible{outline:2px solid var(--bordo);outline-offset:4px;border-radius:2px}
+.an.canli.gece a:focus-visible{outline-color:#D8B77C}
+@media(hover:hover) and (pointer:fine){.an.canli .an-fare{display:block}}
+@media(hover:none),(pointer:coarse){.an.canli .an-parmak{display:block}}
+
+/* Sipariş durağında yazı masanın değil, düz duvarın üstünde kalır */
+@media(min-aspect-ratio:1/1){.an.canli .an-durak:nth-of-type(5){padding-bottom:26vh}}
+
+/* Dik ekran: yazı üstte, sahne altta */
+@media(max-aspect-ratio:1/1){
+ .an.canli{height:calc(100vh + 5*78vh);height:calc(100lvh + 5*78svh)}
+ .an.canli .an-durak{left:max(22px,env(safe-area-inset-left));right:22px;width:auto;height:auto;padding-top:0;top:calc(60px + 5vh);top:calc(60px + 5svh)}
+ .an.canli .an-durak h2,.an.canli .an-durak h3{font-size:clamp(2.1rem,6.4vw,3.6rem);max-width:13ch}
+ .an.canli .an-durak p{margin-top:12px;max-width:36ch;font-size:clamp(1.0625rem,2.3vw,1.3rem)}
+ .an.canli .an-gec{right:22px;width:auto;top:calc(100vh - 56px);top:calc(100svh - 56px)}
+ .an.canli .an-durak.an-gy h3{max-width:18ch}
+ .an-dugme{margin-top:16px}
+}
+@media(max-aspect-ratio:1/1) and (min-width:700px){.an.canli .an-durak h2,.an.canli .an-durak h3{max-width:22ch}.an.canli .an-durak p{max-width:44ch}}
+/* Çok kısa ekran (yatay telefon) */
+@media(max-height:480px) and (min-aspect-ratio:1/1){.an.canli .an-durak h2,.an.canli .an-durak h3{font-size:1.6rem}.an.canli .an-durak p{margin-top:8px;font-size:1rem;line-height:1.35}.an.canli .an-durak{width:36vw}.an-dugme{margin-top:10px}.an.canli .an-gec{display:none}}
+@media print{.an.canli{height:auto}}
