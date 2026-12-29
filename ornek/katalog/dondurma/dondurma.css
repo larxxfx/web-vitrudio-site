@@ -33,7 +33,7 @@ button:active{transform:scale(.95)}
 .ray{position:absolute;inset:0;z-index:2;pointer-events:none}
 .tezgah{--u:min(16svh,10.4vw);position:sticky;top:0;height:100svh;overflow:clip}
 .kulah{position:absolute;right:calc(var(--ic) + 1vw);bottom:calc(var(--u)*-1.45);width:calc(var(--u)*2.6);height:calc(var(--u)*4)}
-.kulah .k{width:100%;height:auto;transform:scale(.79,1);transform-origin:50% 0}
+.kulah .k{width:100%;height:auto;transform:scale(.84,1);clip-path:inset(15% 0 0);transform-origin:50% 0}
 .toplar{position:absolute;inset:0 0 auto;top:11.2%;height:0}
 .toplar button{position:absolute;left:0;bottom:calc((var(--z) - .9)*var(--u));width:100%;min-height:0;padding:0;border-radius:50%;background:none;transform:translateX(calc(var(--x)*var(--u))) rotate(var(--r));pointer-events:auto}
 .toplar img{width:100%;height:auto;pointer-events:none}
