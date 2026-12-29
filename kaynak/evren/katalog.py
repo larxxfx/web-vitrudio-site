@@ -18,7 +18,7 @@ def resim(o, boy, tembel=True):
     s = o["slug"]
     return f'<img src="/img/katalog/{s}-k.webp?v={S}" srcset="/img/katalog/{s}-k.webp?v={S} 800w, /img/katalog/{s}.webp?v={S} 1600w" sizes="{boy}" width="1600" height="1000" alt="{k(o["alt"])}"{" loading=lazy" if tembel else " fetchpriority=high"} decoding="async">'
 
-def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listeme ekle"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
+def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listemde tut"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
 
 def kart(o, i, D, baslik="h2", boy="(max-width:760px) 94vw, 58vw"):
     return f'''<li class="kt-kart" data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}">
@@ -34,9 +34,9 @@ SERIT = f'''<aside class="kt-serit" aria-label="İşaretlediğiniz tasarımlar" 
 
 def liste(D):
     O, G = D["ornekler"], D["gercek"]
-    gercek = "".join(f'''<li class="kt-kart" data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}"><a class="kt-ekran" href="/projects/{o["slug"]}"><img src="{o["gorsel"]}-o.webp" srcset="{o["gorsel"]}-o.webp 1000w, {o["gorsel"]}.webp 1600w" sizes="(max-width:760px) 94vw, 32vw" width="1600" height="1120" alt="{k(o["alt"])}" loading="lazy" decoding="async"></a><div class="kt-yazi"><h3><a href="/projects/{o["slug"]}">{k(o["ad"])}</a></h3><p>{k(o["is"])}</p></div></li>''' for o in G)
+    gercek = "".join(f'''<li class="kt-kart"{" data-luevra" if o["slug"] == "luevra" else ""} data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}"><a class="kt-ekran" href="/projects/{o["slug"]}"><img src="{o["gorsel"]}-o.webp" srcset="{o["gorsel"]}-o.webp 1000w, {o["gorsel"]}.webp 1600w" sizes="(max-width:760px) 94vw, 32vw" width="1600" height="1120" alt="{k(o["alt"])}" loading="lazy" decoding="async"></a><div class="kt-yazi"><h3><a href="/projects/{o["slug"]}">{k(o["ad"])}</a></h3><p>{k(o["is"])}</p></div></li>''' for o in G)
     govde = f'''<main id="ana" class="kt" data-katalog>
- <header class="kt-bas"><h1>Tasarım Kataloğu</h1><p>Dokuz ayrı iş için dokuz ayrı site. Hepsi çalışıyor: açın, gezin, size yakın olanı bize gösterin.</p></header>
+ <header class="kt-bas"><h1>Tasarım Kataloğu</h1><p>Dokuz ayrı iş için dokuz örnek site hazırladık. İşletmeler uydurma, siteler çalışıyor: açın, gezin, size yakın olanı bize gösterin.</p></header>
  <div class="kt-suz">{sec("İşiniz", "sektor", D["sektorler"], O + G)}{sec("Tarz", "tarz", D["tarzlar"], O + G)}</div>
  <p class="kt-sayac" role="status" data-sayac></p>
  <ul class="kt-liste">{"".join(kart(o, i, D) for i, o in enumerate(O))}</ul>

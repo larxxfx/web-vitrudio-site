@@ -58,7 +58,9 @@ a{color:inherit}
 .takvim b{font:400 clamp(1.7rem,3.6vw,3.4rem)/1 Young,serif}
 .takvim small{font-size:inherit}
 .takvim button:hover{background:#e2d6c0}
-.takvim button:disabled{color:#857a68;text-decoration:line-through;cursor:default;background:none}
+.takvim i{font-style:normal;font-weight:700}
+.takvim button.dolu{text-decoration:line-through}
+.takvim button:disabled{color:#857a68;cursor:default;background:none}
 .takvim button.sec{background:var(--gece);color:var(--kar)}
 .takvim button.uc{color:var(--amber)}
 .ozet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;padding-top:5vh}

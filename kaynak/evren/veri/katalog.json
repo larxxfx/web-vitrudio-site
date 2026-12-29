@@ -7,7 +7,7 @@
    "cumle": "Kaydırdıkça ev katlarına ayrılır.",
    "yazi": "Ziyaretçi maketin çatısını kaldırır gibi evi kat kat gezer. Oda adları, metrekareler ve hangi evin boş olduğu aynı sayfada durur.",
    "kime": "İnşaat firması, mimar, emlakçı ve satmadan önce anlatılması gereken her ürün.",
-   "icinde": ["Blender'da çizilmiş, katları ayrılan maket", "Yerleşim planı ile birlikte çalışan daire listesi", "Boş ev için hazır WhatsApp sorusu", "Maket görme randevusu"], "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"},
+   "icinde": ["Blender'da çizilmiş, katları ayrılan maket", "Yerleşim planı ile birlikte çalışan ev listesi", "Boş ev için hazır WhatsApp sorusu", "Maket görme randevusu"], "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"},
   {"slug": "pati", "ad": "Gece Patisi", "is": "7/24 veteriner", "sektor": ["saglik"], "tarz": ["koyu", "sinematik"], "renk": "#050608", "acik": false,
    "cumle": "Gece başlar, kaydırdıkça sabah olur.",
    "yazi": "Karanlıkta önce yalnız gözler görünür, ışığı ziyaretçi gezdirir. Panikle giren kişi iki dokunuşta beklemeli mi, yola mı çıkmalı öğrenir.",
@@ -37,7 +37,7 @@
    "cumle": "Aşağı kaydırdıkça derine inilir.",
    "yazi": "Yüzeyden başlayıp gün ışığının bittiği yere kadar inen tek bir hikâye. Derinlik göstergesi, su sıcaklığı ve kurslar yolun üstündedir.",
    "kime": "Dalış, tekne turu, rafting, kayak: yaşanan şeyi satan işletmeler.",
-   "icinde": ["Kaydırmayla ilerleyen derinlik göstergesi", "Aşağı indikçe sıkışan başlıklar", "Aylara göre su sıcaklığı", "Kurs seçip yer ayırma"], "alt": "Havadan turkuaz deniz ve büyük Sekizinci Metre yazısı"},
+   "icinde": ["Kaydırmayla ilerleyen derinlik göstergesi", "Aşağı indikçe sıkışan başlıklar", "Aylara göre su sıcaklığı", "Kurs seçip yer ayırma"], "alt": "Turkuaz suda yüzen kişi ve büyük Nefes al, in yazısı"},
   {"slug": "seramik", "ad": "Çark Atölye", "is": "Seramik kursu", "sektor": ["kurs"], "tarz": ["uc-boyut", "oyunlu", "renkli"], "renk": "#d3cbe6", "acik": true,
    "cumle": "Kabı parmağınızla siz çevirin.",
    "yazi": "Çarktaki kil gerçekten biçim alır, sır seçilince bütün sayfanın rengi değişir. Ziyaretçi yaptığı kabın ölçüleriyle birlikte derse yazılır.",
@@ -45,9 +45,9 @@
    "icinde": ["Dokunarak biçimlenen üç boyutlu kil", "Dört sır ve buna göre değişen renkler", "Kabın canlı ölçüleri", "Ders seçimi ve yer ayırma mesajı"], "alt": "Lila zeminde çarkta dönen kil vazo, arkasında büyük Çark yazısı"},
   {"slug": "kaplama", "ad": "Mat Garaj", "is": "Araç kaplama", "sektor": ["otomotiv"], "tarz": ["renkli", "sade"], "renk": "#e3d9c6", "acik": true,
    "cumle": "Rengi seçin, araba boyansın.",
-   "yazi": "Sekiz renk ve üç doku aynı arabanın üstünde denenir. Seçim değiştikçe sayfanın zemini, süre ve fiyat da değişir.",
+   "yazi": "Sekiz renk ve üç doku aynı arabanın üstünde denenir. Seçim değiştikçe bütün sayfanın rengi değişir, seçilen folyo randevu mesajına yazılır.",
    "kime": "Kaplama, boya, perde, mobilya: rengi ve dokusu seçilen her iş.",
-   "icinde": ["Sekiz renk, üç doku, tek araba", "Seçime göre değişen fiyat ve süre", "İş akışı ve bakım bilgisi", "Seçilen rengi yazan randevu mesajı"], "alt": "Renkli zeminde klasik otomobil ve renk seçenekleri"}
+   "icinde": ["Sekiz renk, üç doku, tek araba", "Araç tipine göre fiyat ve süre tablosu", "İş akışı ve bakım bilgisi", "Seçilen rengi yazan randevu mesajı"], "alt": "Renkli zeminde klasik otomobil ve renk seçenekleri"}
  ],
  "gercek": [
   {"slug": "luevra", "ad": "CASE DE LUEVRA", "is": "Kılıf markası", "sektor": ["magaza"], "tarz": ["koyu"], "gorsel": "/img/vitrin2/luevra-3", "alt": "Bordo cepheli dükkânın vitrininde CASE DE LUEVRA sitesi"},

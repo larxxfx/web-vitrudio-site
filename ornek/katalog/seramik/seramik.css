@@ -31,8 +31,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .kunye{display:grid;gap:5px;font-variant-numeric:tabular-nums}
 .kunye div{display:flex;gap:16px;justify-content:flex-end}.kunye dd{font-weight:680;min-width:5em}
 .webgl-yok canvas{display:none}
-.raf{padding:16vh 0 0}.raf h2,.dersler h2{padding:0 var(--ic);font-size:clamp(2.7rem,7.2vw,8rem);max-width:10em}
-.raf svg{display:block;width:100%;margin-top:9vh;overflow:visible}.tahta{fill:var(--yazi);transition:fill 1s}.sizinki path{fill:none;stroke:var(--yazi);stroke-width:1.4;stroke-dasharray:4 3}
+.raf{padding:16vh 0 0}.raf h2,.dersler h2{padding:0 var(--ic);font-size:clamp(2.7rem,7.2vw,8rem);max-width:10em;text-wrap:balance}
+.raf svg{display:block;width:100%;margin-top:9vh;overflow:visible}.raf svg>path:not(.tahta){stroke:var(--yazi);stroke-width:1.1}.tahta{fill:var(--yazi);transition:fill 1s}.sizinki path{fill:none;stroke:var(--yazi);stroke-width:1.4;stroke-dasharray:4 3}
 .dersler{padding:15vh 0 150px}
 .dersler ul{padding:0 var(--ic);margin-top:7vh}
 .dersler li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) auto auto;gap:8px 3vw;align-items:center;padding:24px 0;border-top:1px solid currentColor}

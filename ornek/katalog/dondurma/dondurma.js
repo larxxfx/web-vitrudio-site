@@ -11,7 +11,7 @@
       b.style.setProperty("--z", Z[i]); b.style.setProperty("--x", X[i]); b.style.setProperty("--r", R[i] + "deg");
       if (yeni === i) b.className = "yeni";
       b.innerHTML = '<img src="top-' + k + '.webp" width="760" height="643" alt="">';
-      b.addEventListener("click", function () { if (i) { secili.splice(i, 1); ciz(); } });
+      b.addEventListener("click", function () { if (i) { secili.splice(i, 1); ciz(); kutu.lastElementChild.focus({ preventScroll: true }); } });
       kutu.appendChild(b);
     });
     if (yeni != null) { kulah.classList.remove("sars"); void kulah.offsetWidth; kulah.classList.add("sars"); }

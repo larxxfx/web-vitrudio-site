@@ -49,15 +49,19 @@
   for (var n = 0; n < 14; n++) {
     var d = new Date(bas); d.setDate(bas.getDate() + n);
     var f = d.getDay() === 5 || d.getDay() === 6 ? 6200 : 4400, b = document.createElement("button");
-    b.type = "button"; b.innerHTML = "<span>" + gun[d.getDay()] + "</span><b>" + d.getDate() + "</b><span>" + f.toLocaleString("tr-TR") + "<small> TL</small></span>";
-    b.setAttribute("aria-label", d.getDate() + " " + ay[d.getMonth()] + ", " + f + " lira" + (dolu[n] ? ", dolu" : "")); b.disabled = !!dolu[n];
-    (function (n) { b.addEventListener("click", function () { if (a === null || z !== null || n <= a) { a = n; z = null; } else { z = n; for (var i = a; i < z; i++) if (dolu[i]) { a = n; z = null; break; } } boya(); }); })(n);
+    b.type = "button"; b.innerHTML = "<span>" + gun[d.getDay()] + (n === 0 || d.getDate() === 1 ? " <i>" + ay[d.getMonth()] + "</i>" : "") + "</span><b>" + d.getDate() + "</b><span class=\"f\">" + f.toLocaleString("tr-TR") + "<small> TL</small></span>";
+    b.setAttribute("aria-label", d.getDate() + " " + ay[d.getMonth()] + ", " + f + " lira" + (dolu[n] ? ", dolu" : ""));
+    (function (n) { b.addEventListener("click", function () { if (z === null && cikis(n)) z = n; else { a = n; z = null; } boya(); }); })(n);
     kutu.appendChild(b); gunler.push({ d: d, f: f, b: b });
   }
+  // ayrılış günü olabilir mi: girişten sonra ve arada dolu gece yok (ayrılınan gecenin kendisi dolu olabilir)
+  function cikis(n) { if (n <= a) return false; for (var i = a; i < n; i++) if (dolu[i]) return false; return true; }
   function ad(n) { return gunler[n].d.getDate() + " " + ay[gunler[n].d.getMonth()]; }
   var metin = "";
   function boya() {
-    gunler.forEach(function (g, i) { g.b.classList.toggle("sec", z === null ? i === a : i >= a && i <= z); g.b.classList.toggle("uc", i === a || i === z); });
+    gunler.forEach(function (g, i) { g.b.classList.toggle("sec", z === null ? i === a : i >= a && i <= z); g.b.classList.toggle("uc", i === a || i === z);
+      var c = z === null && cikis(i); g.b.disabled = !c && (!!dolu[i] || i === 13); g.b.classList.toggle("dolu", !!dolu[i] && !c && i !== z);
+      g.b.lastElementChild.innerHTML = i === z || c && dolu[i] ? "Çıkış" : g.f.toLocaleString("tr-TR") + "<small> TL</small>"; });
     sor.disabled = z === null;
     if (z === null) { ozet.textContent = ad(a) + " girişli. Şimdi ayrılış gününü seçin."; return; }
     var t = 0; for (var i = a; i < z; i++) t += gunler[i].f;

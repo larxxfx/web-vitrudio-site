@@ -24,7 +24,7 @@ button:active{transform:scale(.95)}
 .cesit{position:relative;min-height:100svh;padding:9svh var(--ic) 96px;display:flex;flex-direction:column;justify-content:space-between}
 .c-cilek{background:#ffc9d1}.c-mersin{background:#cdd6fb}.c-kayisi{background:#ffdf9c}.c-limon{background:#e2f09c}
 .cesit h2{font-size:min(24vw,58svh);line-height:.86;padding-top:.14em}
-.cesit h2 span{display:inline-block;padding:.1em .06em .1em 0;margin:-.1em 0;background-size:cover;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cesit h2 span{display:inline-block;padding:.26em .06em .1em 0;margin:-.26em 0 -.1em;background-size:cover;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .c-cilek span{background-image:url(cilek.webp)}.c-mersin span{background-image:url(mersin.webp)}.c-kayisi span{background-image:url(kayisi.webp)}.c-limon span{background-image:url(limon.webp)}
 .c-cilek h2{font-size:min(22vw,56svh)}.c-kayisi h2{font-size:min(18.6vw,52svh)}.c-limon h2{font-size:min(21vw,54svh)}.c-mersin h2{font-size:min(16.4vw,39svh)}
 .cesit div{max-width:25em}
@@ -58,5 +58,6 @@ dt{font-weight:700}
  .kulah{right:4vw;bottom:calc(var(--u)*-1.9 + 40px)}
  .son{padding:9vh var(--ic) 52svh;align-content:start;gap:30px}
 }
+@media (max-width:760px),(max-aspect-ratio:1/1){.son dl{max-width:46vw}}
 @media (min-width:761px) and (max-aspect-ratio:1/1){.tezgah{--u:min(12svh,18vw)}}
 @media (min-width:600px) and (max-aspect-ratio:1/1){.acilis picture{aspect-ratio:auto;width:100vw}}

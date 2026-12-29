@@ -74,3 +74,5 @@ footer{display:flex;flex-wrap:wrap;gap:4px 44px;margin-top:9vh}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (min-width:600px) and (max-aspect-ratio:1/1){.ana{width:108vw;margin-left:-3vw}}
+th small{display:none}
+@media (max-width:820px),(max-aspect-ratio:1/1){th small{display:block;font-weight:400;font-size:.78em;opacity:.8;margin-top:2px}}

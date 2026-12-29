@@ -86,14 +86,15 @@ function yer(e) { const b = kap.getBoundingClientRect(), k = (e.clientY - b.top)
 alan.addEventListener("pointerdown", e => { if (e.target.closest("button,input,a,label")) return; const y = yer(e); if (y < -.3 || y > hBoy + .5) return; const orta = W / 2 + (W / H < .9 ? 0 : W * .12), b = alan.getBoundingClientRect(); tut = { x: e.clientX, yon: e.clientX - b.left < orta ? -1 : 1 }; alan.classList.add("tutuyor"); cig(); });
 addEventListener("pointermove", e => {
   if (!tut) return; const dx = (e.clientX - tut.x) * tut.yon * (W / H < .9 ? 2.6 / W : 4.6 / W) * (W / H < .9 ? 1.5 : 1); tut.x = e.clientX; const m = Math.min(1, Math.max(0, yer(e) / hBoy)) * (N - 1);
-  for (let i = 0; i < N; i++) { const g = Math.exp(-Math.pow((i - m) / (N * .13), 2)); hedef[i] = Math.min(1.66, Math.max(.2, hedef[i] + dx * g)); } yazdir();
+  for (let i = 0; i < N; i++) { const g = Math.exp(-Math.pow((i - m) / (N * .13), 2)); hedef[i] = Math.min(1.66, Math.max(.2, hedef[i] + dx * g)); } bicim(); yazdir();
 });
 const birak = () => { tut = null; alan.classList.remove("tutuyor"); }; addEventListener("pointerup", birak); addEventListener("pointercancel", birak);
 // --- düğmeler
 function cig() { if (!sir) return; sir = null; hPiş = 0; renkle("#d3cbe6", "#261a2c"); sirDugme(); }
 function renkle(z, y) { document.body.style.setProperty("--zemin", z); document.body.style.setProperty("--yazi", y); }
 function sirDugme() { document.querySelectorAll("[data-sir]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sir === sir)); }
-document.querySelectorAll("[data-kap]").forEach(b => b.addEventListener("click", () => { hedef = hedef.map((_, i) => HAZIR[b.dataset.kap](i / (N - 1))); hBoy = BOY[b.dataset.kap]; $("#boy").value = hBoy; yazdir(); }));
+document.querySelectorAll("[data-kap]").forEach(b => b.addEventListener("click", () => { hedef = hedef.map((_, i) => HAZIR[b.dataset.kap](i / (N - 1))); hBoy = BOY[b.dataset.kap]; $("#boy").value = hBoy; bicim(b.dataset.kap); yazdir(); }));
+function bicim(k) { document.querySelectorAll("[data-kap]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kap === k)); }
 $("#boy").addEventListener("input", e => { hBoy = +e.target.value; yazdir(); });
 document.querySelectorAll("[data-sir]").forEach(b => b.addEventListener("click", () => { sir = b.dataset.sir; const s = SIR[sir]; sirRenk = new Color(s.r); piş = 0; hPiş = 1; kor = az ? 0 : 1; renkle(s.z, s.y); sirDugme(); }));
 document.querySelectorAll("[data-gel]").forEach(b => b.addEventListener("click", () => { const o = olculer(); window.ornekMesaj(`Merhaba, ${b.dataset.gel} için gelmek istiyorum. Çarkta şunu yaptım: ağzı ${o[0]}, karnı ${o[1]}, boyu ${o[2]}${sir ? ", sırı " + $(`[data-sir="${sir}"]`).textContent.toLocaleLowerCase("tr") : ""}.`); }));

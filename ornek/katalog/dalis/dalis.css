@@ -94,4 +94,6 @@ footer{display:flex;flex-wrap:wrap;gap:6px 40px;font-size:1rem}
  .su i{height:calc((var(--d) - 12)*7px)}
  form{padding-right:0}
 }
+@media (max-width:760px){.olcer span,.olcer small{display:none}.olcer b{font-size:1.7rem}.gecis p{padding-right:74px}.su ol{margin-right:70px}.yer h2{padding-right:60px}}
+@media (max-height:480px){.olcer{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kabarcik{display:none}.js .su i{transform:none;transition:none}}

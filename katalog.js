@@ -15,7 +15,7 @@
         } else if (v.src) v.pause();
       });
     }, { threshold: .45 });
-    kok.querySelectorAll("video[data-kaynak]").forEach(function (v) { if (!v.closest(".kt-pano") || innerWidth < 900) goz.observe(v); });
+    kok.querySelectorAll("video[data-kaynak]").forEach(function (v) { goz.observe(v); });
   }
 
   // --- işaretlenenler: yalnız bu sekmede durur, hiçbir yere gönderilmez
@@ -39,6 +39,9 @@
   });
   addEventListener("resize", boya); boya();
 
+  var geri = kok.querySelector(".kt-geri");
+  if (geri) try { var q0 = sessionStorage.getItem("katalog-suz"); if (/^[a-z=&-]+$/.test(q0 || "")) geri.href = "/katalog?" + q0; } catch (e) {}
+
   // --- süzgeç
   var kartlar = [].slice.call(kok.querySelectorAll(".kt-suz ~ .kt-liste .kt-kart, .kt-gercek .kt-kart")), sayac = kok.querySelector("[data-sayac]");
   if (sayac) {
@@ -57,6 +60,7 @@
           b.classList.toggle("yok", !kartlar.some(function (k) { return uyar(k, t, d) && uyar(k, o, sec[o]); }));
         });
       });
+      try { sessionStorage.setItem("katalog-suz", (sec.sektor ? "is=" + sec.sektor : "") + (sec.sektor && sec.tarz ? "&" : "") + (sec.tarz ? "tarz=" + sec.tarz : "")); } catch (e) {}
       if (yaz) { var q = []; if (sec.sektor) q.push("is=" + sec.sektor); if (sec.tarz) q.push("tarz=" + sec.tarz); history.replaceState(null, "", location.pathname + (q.length ? "?" + q.join("&") : "")); }
     };
     var P = new URLSearchParams(location.search), var_mi = function (t, d) { return d && /^[a-z-]+$/.test(d) && kok.querySelector("[data-" + t + '-sec="' + d + '"]') ? d : ""; };
@@ -64,19 +68,26 @@
     ["sektor", "tarz"].forEach(function (t) { kok.querySelectorAll("[data-" + t + "-sec]").forEach(function (b) { b.addEventListener("click", function () { var d = b.getAttribute("data-" + t + "-sec"); sec[t] = sec[t] === d ? "" : d; suz(true); }); }); });
     kok.querySelector("[data-sifirla]").addEventListener("click", function () { sec.sektor = sec.tarz = ""; suz(true); kok.querySelector("[data-sektor-sec]").focus(); });
     suz(false);
+    // seçili düğme dar ekranda görünür kalsın
+    kok.querySelectorAll(".kt-sira button[aria-pressed=true]").forEach(function (b) { var k = b.parentNode; k.scrollLeft = b.offsetLeft - k.offsetLeft - (k.clientWidth - b.offsetWidth) / 2; });
   }
 
   // --- canlı önizleme: geniş ekranda örneğin kendisi, seçilen cihaz ölçüsünde
   var pano = kok.querySelector(".kt-pano");
-  if (pano && innerWidth >= 900) {
+  if (pano) {
     var B = { pc: [1280, 0], tablet: [820, 1120], tel: [390, 800] }, cihaz = "pc", f = document.createElement("iframe");
-    f.title = pano.getAttribute("data-ad") + " canlı önizleme"; f.src = pano.getAttribute("data-canli"); f.addEventListener("load", function () { setTimeout(function () { f.classList.add("hazir"); }, 250); });
+    f.title = pano.getAttribute("data-ad") + " canlı önizleme"; f.addEventListener("load", function () { setTimeout(function () { f.classList.add("hazir"); }, 250); });
     var olc = function () {
       var W = pano.clientWidth, H = pano.clientHeight, w = B[cihaz][0], h = B[cihaz][1], o;
       if (cihaz === "pc") { o = W / w; h = H / o; } else { o = Math.min(1, H / h, W / w); if (cihaz === "tel") { o = Math.min(1, H / 700); h = H / o; } }
       f.style.width = w + "px"; f.style.height = h + "px"; f.style.transform = "scale(" + o + ") translateX(-50%)"; pano.classList.toggle("kt-kucuk-cihaz", cihaz !== "pc");
     };
-    pano.appendChild(f); olc(); addEventListener("resize", olc);
+    var genis = matchMedia("(min-width:900px)"), ac = function () {
+      if (genis.matches) { if (!f.parentNode) { f.src = pano.getAttribute("data-canli"); pano.appendChild(f); } olc(); }
+      else if (f.parentNode) { f.remove(); f.classList.remove("hazir"); pano.classList.remove("kt-kucuk-cihaz"); }
+    };
+    if (genis.addEventListener) genis.addEventListener("change", ac); else genis.addListener(ac);
+    ac(); addEventListener("resize", function () { if (genis.matches) olc(); });
     kok.querySelectorAll("[data-cihaz]").forEach(function (b) { b.addEventListener("click", function () { cihaz = b.getAttribute("data-cihaz"); kok.querySelectorAll("[data-cihaz]").forEach(function (d) { d.setAttribute("aria-pressed", d === b); }); olc(); }); });
   }
 })();
