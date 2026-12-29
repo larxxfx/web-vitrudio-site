@@ -114,7 +114,7 @@ def alt(gece=True, site="satis"):
  </div>
  <div class="in foot-alt">
   <p>{ad}, {k(_b[site]["imza"])}</p>{kunye}
-  <p><a href="{coz("satis:/gizlilik", site)}">Gizlilik ve KVKK aydınlatma metni</a></p>
+  <p><a href="{coz("satis:/kosullar", site)}">Ödeme, iptal ve iade koşulları</a> <a href="{coz("satis:/gizlilik", site)}">Gizlilik ve KVKK aydınlatma metni</a></p>
  </div>
 </footer>'''
 

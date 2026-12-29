@@ -33,6 +33,7 @@ Kaynak `kaynak/evren/` klasöründe, yalnızca Python 3 ister. Üretilen HTML de
 - Deneyler `veri/deneyler.json`, araçlar `veri/araclar.json`, dergi yazıları `veri/dergi.json` içinde; sayfaları `bolumler_ek.py` kurar. Dosyaların başındaki açıklama alanları anlatır. Deney yalnızca kaydı duran gerçek ölçümse yazılır, araç ve yazıda kaynak ile okunduğu gün belirtilir.
 - Hizmetler sayfası `hizmetler.py` içinde; fiyat ve teslim süresini ana sayfadaki paketlerden okur.
 - Konu sayfaları (`/web-sitesi-fiyatlari`, `/kafe-web-sitesi`, `/berber-web-sitesi`, `/shopier-web-sitesi`, `/dijital-buket`, `/davet-sitesi`, `/surpriz-sayfa`) `konular.py` içinde, görünümü `konu.css`. Fiyatları ana sayfadaki kartlardan okur: **fiyat değişince ya da kampanya açılıp kapanınca `uret.py` çalıştırın**; unutulursa `kontrol.py` söyler.
+- `gizlilik.html` ve `kosullar.html` elle düzenlenir; yalnızca menüsü ve alt bilgisi üretilir. Siteye form, sipariş, ödeme, ölçüm ya da dışarıdan yüklenen bir parça eklenirse ikisi de yeniden okunmalı.
 - Görsel kuralı ve kaynak listesi `gorsel-kaynaklari.md`.
 
 ## Yayın (Cloudflare Pages, ücretsiz)
