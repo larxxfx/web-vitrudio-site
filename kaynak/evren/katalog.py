@@ -6,8 +6,9 @@ from urllib.parse import quote
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-S = 2  # katalog.css, katalog.js ve img/katalog sürümü
+S = 3  # katalog.css, katalog.js ve img/katalog sürümü
 EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<link rel="stylesheet" href="/katalog-oda.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
+SAAT = f'\n<script src="/katalog-saat.js?v={S}"></script>'
 WA = "https://wa.me/905010683308?text="
 
 def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listemde tut"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
@@ -64,14 +65,18 @@ def liste(D):
     bos = f'''<li class="bn-d bn-bos"><a href="{FIKIR}" target="_blank" rel="noopener"><span class="bn-oda"><span class="bn-ic"><img class="bn-duvar" src="/img/katalog/bos-odak.webp?v={S}" width="640" height="438" alt="" decoding="async"></span><b>Burası sizin</b></span><span class="bn-ad">Boş dükkân</span></a></li>'''
     veri = json.dumps([{"s": o["slug"], "h": f'<section class="dkn-oda" aria-label="{k(o["ad"])}">' + sahne(o) + alt(o) + "</section>", "m": "/img/katalog/" + o["slug"], "a": o["ad"]} for o in O], ensure_ascii=False).replace("</", "<\\/")
     govde = f'''<main id="ana" class="kt" data-katalog data-surum="{S}">
- <section class="bn">
+ <section class="bn"><div class="bn-gok" aria-hidden="true"><i class="g-sabah"></i><i class="g-gunduz"></i><i class="g-aksam"></i><i class="g-gece"></i><b></b><b></b><b></b></div>
   <header class="bn-yan"><h1>Tasarım Kataloğu</h1><p>{sayi(n).capitalize()} dükkân, {sayi(n)} ayrı site. Birine girin, sitesi duvarda oynasın. Beğendiğinizi bize gösterin.</p>
+   <p class="bn-saat"><span data-an>Bina sizin saatinizle yaşar.</span> <button type="button" data-gunu hidden></button></p>
    <div class="kt-suz">{sec("İşiniz", "sektor", D["sektorler"], O + G)}{sec("Tarz", "tarz", D["tarzlar"], O + G)}</div>
    <p class="kt-sayac" role="status" data-sayac></p>
   </header>
   <div class="bn-bina" data-bina>
-   <picture class="bn-cati"><source media="(max-width:760px)" srcset="/img/katalog/cati-dar.webp?v={S}" width="1300" height="246"><img src="/img/katalog/cati.webp?v={S}" width="1800" height="227" alt="" decoding="async"></picture>
+   <div class="bn-yildiz" aria-hidden="true"><u></u><u></u></div>
+   <button type="button" class="bn-gunes" role="slider" aria-label="Günün saati" aria-valuemin="0" aria-valuemax="24"><i></i><i></i></button>
+   <div class="bn-cati" aria-hidden="true"><i class="c-gunduz"></i><i class="c-aksam"></i><i class="c-gece"></i><u></u><u></u><u></u><u></u><u></u><s></s><b></b></div>
    <ul class="bn-kat">{"".join(dukkan(o) for o in O)}{bos}</ul>
+   <div class="bn-far" aria-hidden="true"><i></i></div>
   </div>
  </section>
  <p class="kt-not">Bu {sayi(n)} tasarımı katalog için biz yaptık. İşletme adları, fiyatlar ve adresler uydurmadır.</p>
@@ -85,7 +90,7 @@ def liste(D):
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f'{o["ad"]}, {o["is"]}', "url": f'{SITE}/katalog/{o["slug"]}'} for i, o in enumerate(O)]}},
         U.kirinti(("Ana sayfa", "/"), ("Tasarım Kataloğu", "/katalog"))]}
     U.yaz("/katalog", sayfa("/katalog", "Web sitesi örnekleri: tasarım kataloğu | VİTRUDİO", "Kafe, otel, veteriner, gözlükçü, konut projesi ve daha fazlası için çalışan web sitesi örnekleri. İşinize ve tarzınıza göre seçin, açıp gezin.",
-        govde, "katalog", "/img/katalog/paylas.jpg", "Önü açık bir binada her biri ayrı bir site gösteren dükkânlar", sinif="kagit", veri=v, gece=False, ek_bas=EK))
+        govde, "katalog", "/img/katalog/paylas.jpg", "Önü açık bir binada her biri ayrı bir site gösteren dükkânlar", sinif="kagit", veri=v, gece=False, ek_bas=EK + SAAT))
 
 def yakin(o, O):
     p = lambda b: 3 * len(set(o["sektor"]) & set(b["sektor"])) + 2 * len(set(o["tarz"]) & set(b["tarz"]))

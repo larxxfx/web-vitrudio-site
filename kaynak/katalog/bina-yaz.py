@@ -4,7 +4,7 @@ from html import escape
 R='/home/claude/web-vitrudio-site/'; C=R+'img/katalog/'
 for ad,w in(('bina',1900),('bina-dar',1000)):
     a=Image.open(f'/tmp/s/{ad}.png').convert('RGBA'); a=a.resize((w,round(w*a.height/a.width)),Image.LANCZOS); a.save(C+ad+'.webp',quality=82,method=6); print(ad,a.size)
-a=Image.open('/tmp/s/bina.png').convert('RGBA'); z=Image.new('RGB',(1200,630),'#F8F4EC'); h=600; b=a.resize((round(h*a.width/a.height),h),Image.LANCZOS); z.paste(b,((1200-b.width)//2,30),b); z.save(C+'paylas.jpg',quality=88)
+Image.open('/tmp/s/paylas.png').convert('RGB').resize((1200,630),Image.LANCZOS).save(C+'paylas.jpg',quality=86)
 
 # ana sayfadaki binada her dükkân kendi sayfasına açılır: bağlantılar index.html'e, yerleri katalog-ana.css'e yazılır
 K=json.load(open('/tmp/s/bina.json')); kural=lambda L:"".join(f".kt-ana-bina a:nth-of-type({i+1}){{left:{x}%;top:{y}%;width:{w}%;height:{h}%}}\n" for i,(_,_,x,y,w,h) in enumerate(L))

@@ -443,7 +443,7 @@ def boks():
             a=pi/4+k*pi/2; p,q=Vector((.2*cos(a),.2*sin(a),z0+1.4)),Vector((0,0,z0+1.85))
             for i in range(12): c=p.lerp(q,(i+.5)/12); halka(ZI,*c,.024,.006,(pi/2 if i%2 else 0,.35,a))
         for i in range(24): halka(ZI,0,0,z0+1.88+i*.042,.025,.0065,(pi/2,0,pi/2*(i%2)))
-    grup(torba,(-2.08,1.0,.95),(-.66,.95,.98))
+    grup(torba,(-2.08,1.0,.95),(-.86,.8,.84))
     def eldiven(ayna=1):
         bm=bmesh.new()
         def to(r,c,s_=(1,1,1),e=(0,0,0)):
@@ -455,8 +455,8 @@ def boks():
         donel(BE,0,.02,.0,pr([(.115,0),(.125,.02),(.122,.12),(.118,.17),(.1,.18)]))
     # sehpa, eldivenler
     def sehpa(): sil(mal('#120d0c',.35,kat=.4),0,0,.5,.24,.06,.02); [boru(ZI,[(.2*cos(a),.2*sin(a),0),(.13*cos(a),.13*sin(a),.5)],.014) for a in(.5,2.07,3.64,5.21)]; halka(ZI,0,0,.2,.172,.01)
-    grup(sehpa,(1.62,.95,1.05),(.62,.66,.86))
-    k=grup(lambda:eldiven(1),(1.5,.93,.95,.59),(.5,.64,.74,.48)); k.rotation_euler=(rd(0),rd(-9),rd(-12)); k=grup(lambda:eldiven(-1),(1.8,.98,.95,.59),(.76,.68,.74,.48)); k.rotation_euler=(0,rd(9),rd(14))
+    grup(sehpa,(1.98,.8,.92),(.66,.5,.72))
+    k=grup(lambda:eldiven(1),(1.85,.78,.86,.52),(.57,.49,.62,.4)); k.rotation_euler=(rd(0),rd(-9),rd(-12)); k=grup(lambda:eldiven(-1),(2.12,.82,.86,.52),(.76,.52,.62,.4)); k.rotation_euler=(0,rd(9),rd(14))
     # köşe direği ve ipler, sağ duvar boyunca
     if not DIK:
         for y in(.35,2.35): sil(mal('#f3efe6',.4,kat=.4),A-.2,y,0,.055,1.5); yumak(ZI,A-.2,y,1.53,.06)

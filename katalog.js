@@ -74,7 +74,7 @@
     return;
   }
 
-  // --- süzgeç: uymayan dükkânların ışığı söner
+  // --- süzgeç: uymayan dükkânlar kepenk indirir
   var bina = kok.querySelector("[data-bina]"), dk = [].slice.call(bina.querySelectorAll(".bn-d[data-slug]")), isler = [].slice.call(kok.querySelectorAll(".kt-gercek .kt-kart")), gercek = kok.querySelector("[data-gercek]"), sayac = kok.querySelector("[data-sayac]");
   var sec = { sektor: "", tarz: "" }, hepsi = dk.concat(isler), birakti = "";
   function uyar(k, t, d) { return !d || (" " + k.getAttribute("data-" + t) + " ").indexOf(" " + d + " ") > -1; }
@@ -85,7 +85,7 @@
     var n = 0, g = 0, suzuk = sec.sektor || sec.tarz;
     hepsi.forEach(function (k) { var v = uyar(k, "sektor", sec.sektor) && uyar(k, "tarz", sec.tarz), G = isler.indexOf(k) > -1; if (G) { k.hidden = !v; if (v) g++; } else { k.classList.toggle("sonuk", !v); if (v) n++; } });
     bina.querySelector(".bn-bos").classList.toggle("sonuk", !!(suzuk && n)); gercek.hidden = !g;
-    sayac.textContent = !suzuk ? "Işığı yanan dükkâna dokunun." : n ? n + " dükkânın ışığı yanıyor" + (g ? ", " + g + " yayında olan iş aşağıda" : "") + "." : "Bu ikisi bir arada henüz yok. Boş dükkân sizin olabilir."; if (birakti) sayac.textContent = birakti + " seçimi kaldırıldı. " + sayac.textContent; birakti = "";
+    sayac.textContent = !suzuk ? "Dükkânlardan birine dokunun." : n ? n + " dükkân açık, ötekiler kepenk indirdi" + (g ? ", " + g + " yayında olan iş aşağıda" : "") + "." : "Bu ikisi bir arada henüz yok. Boş dükkân sizin olabilir."; if (birakti) sayac.textContent = birakti + " seçimi kaldırıldı. " + sayac.textContent; birakti = "";
     ["sektor", "tarz"].forEach(function (t) {
       var o = t === "sektor" ? "tarz" : "sektor";
       kok.querySelectorAll("[data-" + t + "-sec]").forEach(function (b) { var d = b.getAttribute("data-" + t + "-sec"); b.setAttribute("aria-pressed", d === sec[t]); b.classList.toggle("yok", !cift(t, d, o)); });
@@ -103,11 +103,47 @@
   ["sektor", "tarz"].forEach(function (t) { kok.querySelectorAll("[data-" + t + "-sec]").forEach(function (b) { b.addEventListener("click", function () { var d = b.getAttribute("data-" + t + "-sec"); sec[t] = sec[t] === d ? "" : d; dusur(t); suz(true); }); }); });
   dusur("sektor"); suz(false); document.body.appendChild(serit);
   kok.querySelectorAll(".kt-sira button[aria-pressed=true]").forEach(function (b) { var k = b.parentNode; k.scrollLeft = b.offsetLeft - k.offsetLeft - (k.clientWidth - b.offsetWidth) / 2; });
-  // ilk açılışta ışıklar birer birer yanar
+  // ilk açılışta gündüz kepenkler, akşam ışıklar birer birer açılır
   var gordu = false; try { gordu = sessionStorage.getItem("katalog-isik"); sessionStorage.setItem("katalog-isik", "1"); } catch (e) {}
   if (!az && !gordu && !sec.sektor && !sec.tarz) {
     var sira = [].slice.call(bina.querySelectorAll(".bn-d")); sira.forEach(function (d, i) { d.classList.add("yaniyor"); d.style.setProperty("--i", i); d.querySelector(".bn-oda").style.setProperty("--gec", (120 + ((i * 7) % sira.length) * 95) + "ms"); });
     setTimeout(function () { sira.forEach(function (d) { d.classList.remove("yaniyor"); }); }, 2400);
+  }
+
+  // --- yaşayan bina: saat ilerledikçe gök döner, düğme ya da güneş günü ilerletir
+  var Z = window.katalogSaat, gunes = bina.querySelector(".bn-gunes"), anYazi = kok.querySelector("[data-an]"), gunu = kok.querySelector("[data-gunu]");
+  if (Z) {
+    var AN = { sabah: "bina yeni uyanıyor", gunduz: "binada gündüz", aksam: "binada akşam oluyor", gece: "binada gece" }, akis = 0;
+    var saatYaz = function () {
+      var d = Math.round(Z.saat * 60) % 1440, y = ("0" + Math.floor(d / 60)).slice(-2) + "." + ("0" + d % 60).slice(-2);
+      anYazi.textContent = (Z.elle ? "Saat " : "Şu an ") + y + ", " + AN[Z.an] + "."; gunu.textContent = Z.elle && !Z.adres ? "Saatime dön" : Z.an === "gece" ? "Gündüz olsun" : "Gece olsun"; gunu.hidden = false;
+      gunes.setAttribute("aria-valuenow", Math.round(Z.saat * 10) / 10); gunes.setAttribute("aria-valuetext", y + ", " + AN[Z.an]);
+    };
+    // sahnelerin görselleri ancak gün ilerletilince iner
+    var yukle = function (sonra) {
+      if (H.classList.contains("yuk")) { sonra(); return; }
+      var dar = innerWidth <= 760 ? "cati-dar-" : "cati-", bekle = ["gunduz", "aksam", "gece"].map(function (a) { return new Promise(function (r) { var i = new Image(); i.onload = i.onerror = r; i.src = "/img/katalog/" + dar + a + ".webp" + V; }); });
+      Promise.race([Promise.all(bekle), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () { H.classList.add("yuk"); sonra(); });
+    };
+    var ilerlet = function (hedef) {
+      cancelAnimationFrame(akis); var bas = Z.saat, yol = (hedef - bas + 24) % 24, t0 = 0, sure = 1400 + yol * 130;
+      if (az) { Z.kur(hedef); saatYaz(); return; }
+      var kare = function (t) { t0 = t0 || t; var o = Math.min(1, (t - t0) / sure), e = o < .5 ? 2 * o * o : 1 - Math.pow(-2 * o + 2, 2) / 2; Z.kur(bas + yol * e); saatYaz(); if (o < 1) akis = requestAnimationFrame(kare); };
+      akis = requestAnimationFrame(kare);
+    };
+    Z.adres = Z.elle; saatYaz();
+    gunu.addEventListener("click", function () { var don = Z.elle && !Z.adres, gece = Z.an === "gece"; yukle(function () { Z.adres = false; Z.elle = !don; ilerlet(don ? Z.gercek() : gece ? 12.5 : Math.max(21.5, Z.batim + 1)); }); });
+    // güneşi ya da ayı sürüklemek
+    var tut = null;
+    gunes.addEventListener("pointerdown", function (e) { cancelAnimationFrame(akis); tut = { x: e.clientX, s: Z.saat }; try { gunes.setPointerCapture(e.pointerId); } catch (x) {} yukle(function () {}); });
+    gunes.addEventListener("pointermove", function (e) {
+      if (!tut) return; var gen = bina.clientWidth * .92, sure = Z.ay ? 24 - Z.batim + Z.dogum : Z.batim - Z.dogum, d = (e.clientX - tut.x) / gen * sure; if (!d) return;
+      tut.x = e.clientX; Z.elle = true; Z.adres = false; Z.kur(Z.saat + d); saatYaz();
+    });
+    ["pointerup", "pointercancel"].forEach(function (o) { gunes.addEventListener(o, function () { tut = null; }); });
+    gunes.addEventListener("keydown", function (e) { var d = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key]; if (!d) return; e.preventDefault(); yukle(function () { Z.elle = true; Z.adres = false; Z.kur(Z.saat + d); saatYaz(); }); });
+    setInterval(function () { if (!Z.elle && !document.hidden) { Z.kur(Z.gercek()); saatYaz(); } }, 60000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && !Z.elle) { Z.kur(Z.gercek()); saatYaz(); } });
   }
 
   // --- dükkânın içi: yana kaydırılan tam ekran odalar

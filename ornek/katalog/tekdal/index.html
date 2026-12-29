@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tek Dal · Örnek tasarım | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Çiçekçi için örnek tasarım: haftanın her günü tek bir çiçek, seçilen gün ekranı doldurur.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/ornek/katalog/yazi/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/tekdal/tekdal.css?v=1">
+<script src="/ornek/katalog/ortak.js?v=2" defer></script>
+<script src="/ornek/katalog/tekdal/tekdal.js?v=1" defer></script>
+</head>
+<body data-ornek="tekdal" data-ad="Tek Dal">
+<a class="gizli" href="#dal">İçeriğe geç</a>
+<header class="ust"><h1>Tek Dal</h1><a href="#dal">Dal seçin</a></header>
+<main>
+<div class="hafta" role="group" aria-label="Haftanın çiçekleri"><button type="button" class="gun" aria-pressed="false" data-gun="pzt" data-ad="Güneş papatyası" data-fiyat="45" data-gunad="pazartesi"><img src="img/pzt.webp" srcset="img/pzt-k.webp 820w, img/pzt.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Pazartesi</b><span><i>Pazartesi günü yalnız bu var</i><em>Güneş papatyası</em><i>Hafta sarıyla başlasın diye. Dalı 45 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="sal" data-ad="Cezayir menekşesi" data-fiyat="60" data-gunad="salı"><img src="img/sal.webp" srcset="img/sal-k.webp 820w, img/sal.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Salı</b><span><i>Salı günü yalnız bu var</i><em>Cezayir menekşesi</em><i>Adı menekşe, kendisi değil. Alınmaz. Dalı 60 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="car" data-ad="Şakayık" data-fiyat="140" data-gunad="çarşamba"><img src="img/car.webp" srcset="img/car-k.webp 820w, img/car.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Çarşamba</b><span><i>Çarşamba günü yalnız bu var</i><em>Şakayık</em><i>Yılda altı hafta var. Bu hafta onlardan biri. Dalı 140 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="per" data-ad="Papatya" data-fiyat="30" data-gunad="perşembe"><img src="img/per.webp" srcset="img/per-k.webp 820w, img/per.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Perşembe</b><span><i>Perşembe günü yalnız bu var</i><em>Papatya</em><i>Seviyor çıkana kadar yenisini veririz. Dalı 30 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="cum" data-ad="Kiraz dalı" data-fiyat="95" data-gunad="cuma"><img src="img/cum.webp" srcset="img/cum-k.webp 820w, img/cum.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Cuma</b><span><i>Cuma günü yalnız bu var</i><em>Kiraz dalı</em><i>Vazoda üç gün sonra açar, pazara yetişir. Dalı 95 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="cmt" data-ad="Krizantem" data-fiyat="50" data-gunad="cumartesi"><img src="img/cmt.webp" srcset="img/cmt-k.webp 820w, img/cmt.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Cumartesi</b><span><i>Cumartesi günü yalnız bu var</i><em>Krizantem</em><i>Misafirlik çiçeği. İki hafta dayanır. Dalı 50 TL.</i></span></button><button type="button" class="gun" aria-pressed="false" data-gun="paz" data-ad="Beyaz gül" data-fiyat="85" data-gunad="pazar"><img src="img/paz.webp" srcset="img/paz-k.webp 820w, img/paz.webp 1600w" sizes="(max-width:800px) 100vw, 76vw" alt=""><b>Pazar</b><span><i>Pazar günü yalnız bu var</i><em>Beyaz gül</em><i>Söylenecek söz kalmadığında. Dalı 85 TL.</i></span></button></div>
+<section class="dal" id="dal"><div><h2>Kaç dal olsun?</h2><div class="sayi"><button type="button" data-ekle="-2" aria-label="İki dal azalt">−</button><output aria-live="polite">7</output><button type="button" data-ekle="2" aria-label="İki dal ekle">+</button></div><p>Çift sayı vermiyoruz, büyükannemiz uğursuz derdi. Kâğıt, ip ve el yazısı not bizden.</p><p><strong data-tutar></strong>, <span data-hangi></span></p><button type="button" class="ver">Sabaha ayırt</button></div><div class="demet" aria-hidden="true"></div></section>
+<section class="bak"><h2>Eve gidince</h2><ul><li><h3>Sapını eğik kesin</h3><p>Akan suyun altında, iki parmak. Makas değil bıçak.</p></li><li><h3>Suyu her gün değiştirin</h3><p>Vazoya şeker, aspirin atmayın. Temiz su yeter.</p></li><li><h3>Meyveden uzak tutun</h3><p>Elma ve muz çiçeği bir günde yaşlandırır.</p></li></ul></section>
+</main>
+<footer><p>Bomonti, Birahane Sokak 9<br>Her gün 07.30, çiçek bitince kapanır</p><p>Tek dal da alınır, utanılmaz.</p></footer>
+</body>
+</html>

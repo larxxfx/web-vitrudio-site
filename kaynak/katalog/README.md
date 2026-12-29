@@ -7,11 +7,21 @@
 
 Katalog önü açık bir bina. Her örneğin Blender'da çizilmiş kendi dükkânı var; dükkân görselinin arka duvarında delik durur, örneğin karesi, videosu ya da canlı sitesi o deliğin altında oynar.
 
-- `/katalog`: bina. Süzgeç uymayan dükkânların ışığını söndürür. Kat düzenini `katalog.py` örnek sayısına göre kendisi hesaplar.
+- `/katalog`: bina. Süzgece uymayan dükkân kepenk indirir. Kat düzenini `katalog.py` örnek sayısına göre kendisi hesaplar.
 - `/katalog/<slug>`: dükkânın içi. Aynı sayfadan açılınca tam ekran oda olur, yana kaydırınca sıradaki dükkâna geçer. Doğrudan adresle açılınca ayrıntı sayfasıdır.
 - `katalog-oda.css`: üretilen dosya, elle düzenlenmez. CSP satır içi stile izin vermediği için dükkân genişlikleri ve duvar delikleri buraya yazılır. Ölçüler `veri/katalog-oda.json` dosyasından gelir.
 - Dikey ekranlarda ayrı dikey dükkân (`-odad.webp`) ve sitenin telefon görünümü (`-d.webp`, `-d.mp4`) kullanılır.
 - Hareket azaltılmışsa video oynamaz, geçişler kalkar. JavaScript kapalıysa her dükkân kendi ayrıntı sayfasına bağlanır.
+
+## Yaşayan bina
+
+Gök, çatı, beton ve ışık ziyaretçinin kendi saatine göre değişir: sabah, gündüz, akşam, gece. Gün doğumu ve batımı tarihe göre hesaplanır, ay gerçek evresinde çizilir.
+
+- `katalog-saat.js` sayfa çizilmeden önce çalışır, `<html>` etiketine `an-sabah`, `an-gunduz`, `an-aksam` ya da `an-gece` yazar. Renkler `katalog.css` içinde bu adlara bağlıdır.
+- Yalnız o saatin çatısı iner. Öteki hâller, ziyaretçi "Gece olsun" düğmesine basınca ya da güneşi sürükleyince yüklenir.
+- Denemek için adrese saat eklenir: `/katalog?saat=21`.
+- Işık yalnız saati, kepenk yalnız süzgeci anlatır. İkisini karıştırmayın.
+- Görseller: `oda/cati.py` (çatı ve çamaşırlar, üç hâl), `oda/gok.py` (bulut, güneş, ay, kepenk), hepsi `oda/yasa.sh` ile çizilir, `oda/yasa-yaz.py` siteye koyar.
 
 ## Yeni örnek eklemek
 
