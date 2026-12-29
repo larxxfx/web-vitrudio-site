@@ -47,6 +47,9 @@
 @media(hover:hover) and (pointer:fine){.an.canli .an-fare{display:block}}
 @media(hover:none),(pointer:coarse){.an.canli .an-parmak{display:block}}
 
+/* Sipariş durağında yazı masanın değil, düz duvarın üstünde kalır */
+@media(min-aspect-ratio:1/1){.an.canli .an-durak:nth-of-type(5){padding-bottom:26vh}}
+
 /* Dik ekran: yazı üstte, sahne altta */
 @media(max-aspect-ratio:1/1){
  .an.canli{height:calc(100vh + 5*78vh);height:calc(100lvh + 5*78svh)}
@@ -54,8 +57,10 @@
  .an.canli .an-durak h2,.an.canli .an-durak h3{font-size:clamp(2.1rem,6.4vw,3.6rem);max-width:13ch}
  .an.canli .an-durak p{margin-top:12px;max-width:36ch;font-size:clamp(1.0625rem,2.3vw,1.3rem)}
  .an.canli .an-gec{right:22px;width:auto;top:calc(100vh - 56px);top:calc(100svh - 56px)}
+
  .an-dugme{margin-top:16px}
 }
+@media(max-aspect-ratio:1/1) and (min-width:700px){.an.canli .an-durak h2,.an.canli .an-durak h3{max-width:22ch}.an.canli .an-durak p{max-width:44ch}}
 /* Çok kısa ekran (yatay telefon) */
 @media(max-height:480px) and (min-aspect-ratio:1/1){.an.canli .an-durak h2,.an.canli .an-durak h3{font-size:1.6rem}.an.canli .an-durak p{margin-top:8px;font-size:1rem;line-height:1.35}.an.canli .an-durak{width:36vw}.an-dugme{margin-top:10px}.an.canli .an-gec{display:none}}
 @media print{.an.canli{height:auto}}
