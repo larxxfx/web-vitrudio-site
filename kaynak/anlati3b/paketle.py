@@ -5,7 +5,7 @@ from PIL import Image, ImageFilter
 K, TK, R = sys.argv[1:4]; O = f"{R}/img/anlati"; os.makedirs(O, exist_ok=True)
 def webp(im, q): b = io.BytesIO(); im.save(b, "WEBP", quality=q, method=6); return b.getvalue()
 def ac(y): return Image.open(y).convert("RGB")
-for b, q in (("genis", 74), ("dik", 72)):
+for b, q in (("genis", 80), ("dik", 78)):
     T = json.load(open(f"{TK}/T-{b}.json")); var = [i for i in range(len(T)) if os.path.exists(f"{K}/{b}/{i:03d}.png")]
     if not var: continue
     T = [T[i] for i in var]; ks = [webp(ac(f"{K}/{b}/{i:03d}.png"), q) for i in var]; en, boy = ac(f"{K}/{b}/{var[0]:03d}.png").size

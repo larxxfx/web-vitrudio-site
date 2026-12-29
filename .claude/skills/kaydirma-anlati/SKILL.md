@@ -23,7 +23,7 @@ Anlatılacak şeyin bir sırası varsa: siparişten teslimata, malzemeden ürün
 - Kâğıt ve zemin rengi sayfanın zemin rengiyle ölçülerek eşlenir; yoksa bölümün kenarı görünür.
 
 ## 3. Çekim
-Blender `blender-studyo` becerisindeki gibi bulutta bpy ile çalışır. Betik var olan kareyi atlamalı, böylece yarım kalan çekim sürer. Kareleri seyrekten sıkıya çek (`--sira 0/4`, `2/4`, `1/2`): çekim yarıda kalsa bile elde bütün hikâye olur. Hareketli geçişte 0,03, duraklarda 0,06 aralık yeterli. Bir yön için 90 ile 100 kare, 4 ile 7 MB eder.
+Blender `blender-studyo` becerisindeki gibi bulutta bpy ile çalışır. Betik var olan kareyi atlamalı, böylece yarım kalan çekim sürer. Kareleri seyrekten sıkıya çek (`--sira 0/4`, `2/4`, `1/2`): çekim yarıda kalsa bile elde bütün hikâye olur. Hareketli geçişte 0,03, duraklarda 0,06 aralık yeterli. Bir yön için 90 ile 100 kare, 2 ile 4 MB eder.
 
 ## 4. Sayfa
 - `[data-anlati]` bölümü altı görselli düz bir sayfa olarak yazılır. Betik çalışırsa `.canli` gelir ve sahneye döner. Betik yoksa, hareket azaltılmışsa, veri tasarrufu açıksa ya da paket inmezse düz hâli kalır.

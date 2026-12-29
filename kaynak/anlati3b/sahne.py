@@ -131,7 +131,7 @@ print("zeytin", len(tut), flush=True)
 
 # ---- telefon
 mm = c.malzemeler(); tk, _, tc = c.telefon(mm, f"{D}/tel-1.png", 1.0); te = [o for o in tc.objects if "ekran" in o.name][0]; tm = te.data.materials[0]
-ti = [n for n in tm.node_tree.nodes if n.type == "TEX_IMAGE"][0]; tb = s._bsdf(tm); IM = [bpy.data.images.load(f"{D}/tel-{i}.png") for i in (1, 2)]
+ti = [n for n in tm.node_tree.nodes if n.type == "TEX_IMAGE"][0]; tb = s._bsdf(tm); IM = [bpy.data.images.load(f"{D}/tel-{i}.png") for i in (1, 2, 0)]
 
 # ---- ışık: pencereden güneş, gökyüzü, gece sayfanın kendi ışığı
 gu = bpy.data.lights.new("Gunes", "SUN"); gu.angle = math.radians(1.6); go = bpy.data.objects.new("Gunes", gu); sc.collection.objects.link(go)
@@ -156,6 +156,7 @@ KAM = {"genis": {0: ((-.150, -.300, 0), .62, -8, 62), 1: ((-.004, .002, 0), 1.24
 cam = bpy.data.cameras.new("Kamera"); ck = bpy.data.objects.new("Kamera", cam); sc.collection.objects.link(ck); sc.camera = ck; cam.sensor_width = 36; cam.lens = 60 if BICIM == "genis" else 78
 cam.sensor_fit = "HORIZONTAL"; cam.shift_x, cam.shift_y = (.165, .0) if BICIM == "genis" else (0, .20)
 cam.dof.use_dof = True; cam.dof.aperture_fstop = 5.6 if BICIM == "genis" else 7
+FS = cam.dof.aperture_fstop
 def kamera(T):
     ks = sorted(KAM); i = max(0, min(len(ks)-2, next((j for j in range(len(ks)-1) if T <= ks[j+1]), len(ks)-2))); a, b = ks[i], ks[i+1]; t = (T-a)/(b-a)
     # 1,5 ara durak: duraklarda yavaşla, arada akıcı geç (Hermite)
@@ -169,7 +170,7 @@ def kamera(T):
 def renk_(a, b, t): return tuple(kar(x, y, t) for x, y in zip(s.renk(a)[:3], s.renk(b)[:3]))
 
 def durum(T):
-    kamera(T)
+    kamera(T); cam.dof.aperture_fstop = kar(FS, 16, yum(3.1, 3.8, T))
     PT.outputs[0].default_value = kar(-.01, 1.01, yum(.10, 1.0, T)*.35+min(1, max(0, (T-.10)/.88))*.65)
     # sayfa
     z = yum(1.02, 1.42, T); zem.location = (0, SY/2, kar(.55, 0, z)); zem.hide_render = zem.hide_viewport = T < 1.02
@@ -189,7 +190,7 @@ def durum(T):
         o.location = (h.x+math.sin(d*9+fa)*.022*sl, h.y+math.cos(d*8+fa)*.018*sl, .0022+yk*sl+.5*(1-gir)); o.rotation_euler = (math.sin(d*10+fa)*.8*sl, math.cos(d*9+fa)*.6*sl, aci+d*2.2); o.hide_render = T < ba-.40
     # telefon
     tit = math.sin((T-3.42)*150)*.0011*(1 if 3.42 < T < 3.56 else 0)
-    tk.location = (-.138+tit, -.372, .0082); tk.rotation_euler = (-math.pi/2, 0, math.radians(8)); ti.image = IM[0] if T < 2.75 else IM[1]
+    tk.location = (-.138+tit, -.372, .0082); tk.rotation_euler = (-math.pi/2, 0, math.radians(8)); ti.image = IM[0] if T < 2.55 else IM[2] if T < 3.36 else IM[1]
     ekr = 1-yum(2.15, 2.6, T) if T < 2.75 else yum(3.36, 3.48, T); tb.inputs["Emission Strength"].default_value = ekr*kar(.80, 1.15, yum(2.8, 3.2, T)*(1-yum(4.2, 4.9, T)))
     # gün: öğleden akşama, gece, sabah
     ak = yum(2.0, 2.62, T); ge_ = yum(2.18, 2.86, T); sa = yum(4.12, 4.95, T); gece = ge_*(1-sa)
