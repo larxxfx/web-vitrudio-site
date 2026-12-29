@@ -1,0 +1,53 @@
+/* Çark Atölye: dev başlığın önünde gerçek zamanlı üç boyutlu çark. Zemin rengi seçilen sıra göre değişir. */
+@font-face{font-family:Kalnia;font-weight:100 700;font-stretch:100% 125%;font-display:swap;src:url(../yazi/kalnia.woff2) format("woff2")}
+@font-face{font-family:Kalnia;font-weight:100 700;font-stretch:100% 125%;font-display:swap;src:url(../yazi/kalnia-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:Instrument;font-weight:400 700;font-display:swap;src:url(../yazi/instrument.woff2) format("woff2")}
+@font-face{font-family:Instrument;font-weight:400 700;font-display:swap;src:url(../yazi/instrument-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+:root{--ic:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{--zemin:#d3cbe6;--yazi:#261a2c;margin:0;background:var(--zemin);color:var(--yazi);transition:background 1.4s,color 1s;font:460 clamp(1.02rem,1.1vw,1.2rem)/1.45 Instrument,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ul{list-style:none}
+h1,h2,h3{font-family:Kalnia,serif;font-weight:420;letter-spacing:-.035em;line-height:.95}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.cark{position:relative;height:100svh;min-height:620px;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.cark.tutuyor{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cark h1{position:absolute;inset:0;font-size:clamp(5rem,24.5vw,30rem);font-stretch:125%;line-height:.8;font-weight:330;letter-spacing:-.06em}
+.cark h1 span{position:absolute;white-space:nowrap}.cark h1 span:first-child{left:calc(var(--ic) - .05em);top:.13em}.cark h1 span:last-child{right:var(--ic);top:min(23.5vw,48svh);font-size:.142em;font-weight:420;letter-spacing:-.04em;line-height:1}
+.sol{position:absolute;left:var(--ic);bottom:92px;width:min(25vw,19em);display:grid;gap:18px}
+.tarif{font-weight:560;font-size:1.12em;line-height:1.3}
+legend,.boyl{font-weight:640;margin-bottom:7px;display:block}.boyl{margin:0 0 -12px}
+fieldset{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:currentColor;border:1px solid currentColor;position:relative;margin-top:28px}
+legend{position:absolute;top:-30px;left:-1px}
+fieldset button{border:0;background:var(--zemin);transition:background 1.4s;min-height:46px;padding:6px 10px;text-align:left;font-weight:540}
+fieldset button:hover{text-decoration:underline;text-underline-offset:4px}
+fieldset button[aria-pressed=true]{background:var(--yazi);color:var(--zemin)}
+input[type=range]{width:100%;height:44px;margin:0;background:none;accent-color:currentColor;-webkit-appearance:none;appearance:none;color:inherit;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:30px;margin-top:-14px;background:var(--yazi)}input[type=range]::-moz-range-thumb{width:14px;height:30px;border:0;border-radius:0;background:var(--yazi)}
+.sag{position:absolute;right:var(--ic);top:calc(min(23.5vw,48svh) + min(5vw,6rem));width:min(17vw,17em);text-align:right}.tarif{margin-bottom:22px}
+.kunye{display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.kunye div{display:flex;gap:16px;justify-content:flex-end}.kunye dd{font-weight:680;min-width:5em}
+.webgl-yok canvas{display:none}
+.raf{padding:16vh 0 0}.raf h2,.dersler h2{padding:0 var(--ic);font-size:clamp(2.7rem,7.2vw,8rem);max-width:10em}
+.raf svg{display:block;width:100%;margin-top:9vh;overflow:visible}.tahta{fill:var(--yazi);transition:fill 1s}.sizinki path{fill:none;stroke:var(--yazi);stroke-width:1.4;stroke-dasharray:4 3}
+.dersler{padding:15vh 0 150px}
+.dersler ul{padding:0 var(--ic);margin-top:7vh}
+.dersler li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) auto auto;gap:8px 3vw;align-items:center;padding:24px 0;border-top:1px solid currentColor}
+.dersler h3{font-size:clamp(1.8rem,3.3vw,3.4rem)}.dersler li b{font-size:1.3em;font-variant-numeric:tabular-nums}
+.dersler li button{background:var(--yazi);color:var(--zemin);border:0;min-height:54px;padding:0 24px;font-weight:640}
+.yer{padding:5vh var(--ic) 0;max-width:34em;font-size:1.12em}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ .cark{height:auto;min-height:0;padding-top:min(78svh,150vw)}
+ canvas{height:min(78svh,150vw);bottom:auto}
+ .cark h1{bottom:auto;height:min(78svh,150vw);font-size:23.8vw}.cark h1 span:first-child{top:.35em}.cark h1 span:last-child{font-size:.72em;top:auto;bottom:.12em;right:auto;left:var(--ic)}
+ .sag{display:contents}.tarif{order:-1;margin:0;text-align:left;padding:6px var(--ic) 16px}.kunye{grid-template-columns:repeat(4,1fr);text-align:left;padding:4px var(--ic) 0;gap:10px}.kunye div{display:block}.kunye dd{min-width:0}
+ .cark{display:flex;flex-direction:column}.kunye{order:-1;padding-bottom:12px}
+ .sol{position:static;width:auto;padding:18px var(--ic) 10px}
+ fieldset{grid-template-columns:repeat(4,1fr)}fieldset button{padding:6px 7px;font-size:.94em;min-height:50px}.sirlar{grid-template-columns:1fr 1fr}
+ .raf{overflow:hidden}.raf svg{width:210vw;transform:translateX(-109vw)}
+ .dersler li{grid-template-columns:1fr auto}.dersler li p{grid-column:1/3;grid-row:2}.dersler li b{grid-row:3}.dersler li button{grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,fieldset button{transition:none}}

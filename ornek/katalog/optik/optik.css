@@ -1,0 +1,61 @@
+/* Karşı Köşe Optik: göz levhası bulanıktır; aynı levhanın net kopyası yalnız gözlüğün camlarında görünür. */
+@font-face{font-family:Zilla;font-weight:500;font-display:swap;src:url(../yazi/zilla-500.woff2) format("woff2")}
+@font-face{font-family:Zilla;font-weight:500;font-display:swap;src:url(../yazi/zilla-500-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:Zilla;font-weight:700;font-display:swap;src:url(../yazi/zilla-700.woff2) format("woff2")}
+@font-face{font-family:Zilla;font-weight:700;font-display:swap;src:url(../yazi/zilla-700-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+:root{--kagit:#efeee9;--mur:#111;--kirmizi:#e2231a;--yesil:#0a8f4e;--ic:clamp(18px,3.6vw,60px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--kagit);scroll-behavior:smooth}
+body{margin:0;color:var(--mur);font:500 clamp(1.15rem,1.35vw,1.42rem)/1.4 Zilla,serif;overflow-x:clip}
+h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-weight:700;font-size:clamp(3rem,8.6vw,9rem);line-height:.88;letter-spacing:-.045em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--kirmizi);outline-offset:4px}
+.muayene{position:relative;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y;cursor:none}
+.bulanik,.net{position:absolute;inset:0;background:var(--kagit);display:grid;place-items:center;padding-bottom:50px}
+.bulanik{filter:blur(clamp(9px,1.05vw,17px));inset:-40px;padding:40px 40px 90px}
+.net{clip-path:url(#yok);clip-path:circle(0)}
+.levha{width:100%;padding:0 var(--ic);display:flex;flex-direction:column;align-items:center;gap:var(--ara,2.1svh)}
+.levha p{display:flex;justify-content:center;font-weight:700;line-height:.76;white-space:nowrap}
+.levha .s1{font-size:25svh;gap:.3em}.levha .s2{font-size:18.5svh;gap:.95em}.levha .s3{font-size:13svh;gap:1.25em}.levha .s4{font-size:9.2svh;gap:1.6em}.levha .s5{font-size:6.4svh;gap:2.5em}
+.levha .s2{padding-bottom:2.2svh;border-bottom:1svh solid var(--kirmizi)}.levha .s4{padding-bottom:2.2svh;border-bottom:1svh solid var(--yesil)}.levha .s3{padding-bottom:1.6svh}
+.levha .s6{font-size:clamp(1.3rem,3.3svh,2.2rem);line-height:1.1;margin-top:1svh}.levha .s7{font-size:clamp(.98rem,2svh,1.2rem);line-height:1.3;font-weight:500}
+.gozluk{position:absolute;left:0;top:0;width:var(--gw);height:calc(var(--gw)*.4);pointer-events:none;overflow:visible;will-change:transform}
+.c{fill:none;stroke:#1a1310;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.c-yuvarlak{stroke:#7a2f12;stroke-width:8}.c-kose{stroke:#141414;stroke-width:13}.c-kedi{stroke:#0a6a4a;stroke-width:11}.c-damla{stroke:#a9853a;stroke-width:4.5}
+.muayene .c{filter:drop-shadow(0 14px 12px rgba(0,0,0,.28))}
+.tak{position:absolute;right:var(--ic);bottom:74px;background:var(--mur);color:#fff;border:0;min-height:56px;padding:0 26px;font-weight:700;cursor:pointer}
+.takili .net{clip-path:none!important}.takili .gozluk{opacity:0;transition:opacity .5s .1s}
+.takili,.takili *{cursor:auto}.takili .tak{cursor:pointer}
+.cerceve{background:var(--yesil);color:#fff;padding:14vh var(--ic) 15vh}
+.cerceve>p{font-size:1.2em;margin:18px 0 7vh}
+.cerceve ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#fff;border:2px solid #fff}
+.cerceve button{width:100%;height:100%;border:0;background:var(--kagit);color:var(--mur);display:grid;grid-template-columns:1fr auto;gap:2px 18px;text-align:left;padding:clamp(16px,2.4vw,36px);transition:background .2s}
+.cerceve button svg{grid-column:1/3;width:min(76%,430px);justify-self:center;margin:clamp(10px,2.6vw,40px) 0 clamp(20px,3.4vw,52px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cerceve button:hover svg{transform:scale(1.07) rotate(-2.5deg)}
+.cerceve b{font-size:clamp(1.6rem,2.8vw,2.9rem);line-height:1;letter-spacing:-.03em}.cerceve span{grid-column:1}.cerceve em{font-style:normal;font-weight:700;grid-column:2;grid-row:3}
+.cerceve button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 8px var(--mur)}
+.cerceve :focus-visible{outline-color:#111;outline-offset:-14px}
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+.soru{padding:14vh 4vw 14vh var(--ic);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.soru h2{font-size:clamp(2.8rem,6.6vw,7rem)}.soru p{margin-top:22px;max-width:25em}
+.yonler{display:grid;grid-template-columns:repeat(3,minmax(92px,130px));grid-template-areas:". u ." "l . r" ". d .";gap:8px;margin-top:34px}
+.yonler button{border:3px solid var(--mur);background:none;min-height:62px;font-weight:700}.yonler button:hover{background:var(--mur);color:#fff}
+.yonler button:nth-child(1){grid-area:u}.yonler button:nth-child(2){grid-area:l}.yonler button:nth-child(3){grid-area:r}.yonler button:nth-child(4){grid-area:d}
+.durum{font-weight:700;font-size:1.25em;min-height:2.8em}
+.pano{background:#fff;display:grid;place-items:center;min-height:62svh;border-left:12px solid var(--kirmizi)}
+.e{width:calc(min(34vw,56svh)*var(--b,1));transform:rotate(calc(var(--d,0)*90deg));transition:width .3s}
+footer{background:var(--kirmizi);color:#fff;padding:11vh var(--ic) 130px;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center}
+footer p{font-weight:700;font-size:clamp(2.2rem,5vw,5.2rem);letter-spacing:-.04em;line-height:1}
+footer button{border:0;background:#fff;color:var(--mur);min-height:60px;padding:0 32px;font-weight:700}footer :focus-visible{outline-color:#fff}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ .levha{--ara:2.4svh}
+ .levha .s1{font-size:min(25svh,48vw)}.levha .s2{font-size:min(17svh,34vw);gap:.5em}.levha .s3{font-size:min(12svh,23vw);gap:.4em}.levha .s4{font-size:min(8.4svh,15.5vw);gap:.6em}.levha .s5{font-size:min(6svh,11vw);gap:.8em}
+ .levha .s7{white-space:normal;display:block;text-align:center;max-width:22em}
+ .levha .s6{font-size:1.2rem}
+ .tak{left:var(--ic);right:var(--ic);bottom:66px}.bulanik{padding-bottom:150px}.net{padding-bottom:110px}
+ .cerceve ul,.test{grid-template-columns:minmax(0,1fr)}
+ .pano{order:-1;border-left:0;border-bottom:12px solid var(--kirmizi);min-height:50svh}.e{width:calc(min(58vw,34svh)*var(--b,1))}
+ .soru{padding:9vh var(--ic)}.yonler{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cerceve svg,.gozluk,.e{transition:none!important}}

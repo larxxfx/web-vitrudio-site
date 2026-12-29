@@ -1,0 +1,63 @@
+/* Gece Patisi: karanlıkta yalnız kedinin gözleri görünür; ışık imleci izler. Kaydırdıkça zemin geceden sabaha döner. */
+@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(../yazi/bricolage.woff2) format("woff2")}
+@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(../yazi/bricolage-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+:root{--goz:#a9c8f5;--ic:clamp(20px,3.6vw,60px)}
+*{box-sizing:border-box;min-width:0}
+html{background:#050608;scroll-behavior:smooth}
+body{margin:0;background:var(--zemin,#050608);color:#eef2f8;font:420 clamp(1.08rem,1.25vw,1.3rem)/1.45 Bricolage,sans-serif;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:720;letter-spacing:-.05em;line-height:.88}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,a{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--goz);outline-offset:4px}
+.gece{height:190svh;background:#000}
+.sahne{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;touch-action:pan-y}
+.foto{--W:max(100vw,150svh);position:absolute;bottom:0;right:0;width:var(--W);aspect-ratio:3/2}
+.foto img{position:absolute;inset:0}
+.tum{-webkit-mask-image:radial-gradient(circle at var(--x,40%) var(--y,60%),#000 0,rgba(0,0,0,.75) calc(var(--r,14)*.45*1%),transparent calc(var(--r,14)*1%));mask-image:radial-gradient(circle at var(--x,40%) var(--y,60%),#000 0,rgba(0,0,0,.75) calc(var(--r,14)*.45*1%),transparent calc(var(--r,14)*1%));opacity:.95}
+.goz{filter:brightness(1.45) saturate(1.25);-webkit-mask-image:radial-gradient(3.7% 5.3% at 65.2% 50.8%,#000 72%,transparent),radial-gradient(3.7% 5.3% at 82.2% 51%,#000 72%,transparent);mask-image:radial-gradient(3.7% 5.3% at 65.2% 50.8%,#000 72%,transparent),radial-gradient(3.7% 5.3% at 82.2% 51%,#000 72%,transparent);animation:kirp 6.5s 2s infinite}
+@keyframes kirp{0%,95%,100%{opacity:1;transform:none}96.4%,98%{opacity:0}}
+.ad{position:absolute;left:var(--ic);top:clamp(18px,3.4svh,36px);font-weight:720;font-size:1.35em;letter-spacing:-.03em;line-height:1.1}
+.ad span{display:block;font-weight:420;font-size:.76em;letter-spacing:0;margin-top:5px;color:#aab4c4}
+h1{position:absolute;left:var(--ic);bottom:clamp(170px,23svh,230px);font-size:clamp(5rem,15.2vw,17rem);margin-left:-.04em}
+h1 span{display:block}.saat{font-size:.36em;font-weight:560;color:var(--goz);letter-spacing:-.04em;margin:0 0 .18em .1em;font-variant-numeric:tabular-nums}
+.git{position:absolute;left:var(--ic);bottom:92px;display:flex;flex-wrap:wrap;gap:12px}
+.git a{min-height:58px;display:grid;place-items:center;padding:0 28px;text-decoration:none;font-weight:680;font-size:1.08em;border:2px solid var(--goz)}
+.git a:first-child{background:var(--goz);color:#050608}
+.belirti{padding:17vh var(--ic)}
+.belirti h2{font-size:clamp(3.4rem,10.4vw,11rem);margin-bottom:8vh}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6vw;align-items:start}
+.sec{display:grid}
+.sec button{text-align:left;background:none;border:0;border-top:1px solid rgba(200,215,240,.32);padding:19px 14px 19px 0;font-size:1.14em;min-height:62px;transition:padding .25s,color .2s}
+.sec button:hover{color:var(--goz)}
+.sec button[aria-pressed=true]{background:rgba(169,200,245,.15);padding-left:18px;font-weight:660}
+.cevap{padding:clamp(24px,3vw,46px);min-height:22em;display:flex;flex-direction:column;align-items:flex-start;background:var(--hal,#e2452f);color:#fff;transition:background .35s}
+.cevap[data-hal=ara]{--hal:#ffc24d;color:#1a1204}.cevap[data-hal=sabah]{--hal:#a9c8f5;color:#0b1424}
+.bas{font-weight:740;font-size:clamp(2.3rem,4.7vw,4.9rem);letter-spacing:-.045em;line-height:.95;margin-bottom:.5em;text-wrap:balance}
+.not{font-size:1.18em;max-width:27em}
+.yaz{margin-top:auto;border:2px solid currentColor;background:none;min-height:56px;padding:0 24px;font-weight:680;translate:0 12px}
+.nobet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9vh 2vw;padding:8vh var(--ic) 22vh}
+.nobet figcaption{display:flex;gap:18px;padding-top:14px;font-size:1.14em;line-height:1.3}.nobet b{font-size:1.7em;font-weight:720;letter-spacing:-.04em;line-height:.9;flex:none;font-variant-numeric:tabular-nums}
+.nobet span{max-width:17em}
+.a{grid-column:1/8}.b{grid-column:7/13;margin-top:-6vh}.c{grid-column:2/7;margin-top:-6vh}
+.nobet img{height:auto}
+.sabah{position:relative;min-height:112svh;display:flex;align-items:flex-end;justify-content:flex-end;background:#fbe7bf;color:#2a1a05}
+.sabah picture{position:absolute;inset:0}.sabah img{object-position:20% 20%}
+.sabah div{position:relative;width:min(41vw,40em);padding:0 var(--ic) 120px 0}
+.sabah h2{font-size:clamp(4.4rem,10.6vw,11.6rem);margin:0 0 .22em -.5em}
+.sabah p{font-size:1.16em;font-weight:520}
+.sabah button{margin:28px 0;border:0;background:#2a1a05;color:#fff3d8;min-height:58px;padding:0 28px;font-weight:680;font-size:1.06em}
+.sabah address{font-style:normal;font-weight:560}
+.sabah :focus-visible{outline-color:#2a1a05}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ .foto{--W:max(150vw,86svh);bottom:auto;top:9svh;right:auto;left:calc(50vw - var(--W)*.735)}
+ h1{bottom:176px;font-size:25.5vw}.git a{padding:0 20px}
+ .iki{grid-template-columns:1fr;gap:34px}.cevap{min-height:19em}
+ .nobet{gap:8vh 0}.a,.b,.c{margin:0}.a{grid-column:1/12}.b{grid-column:2/13}.c{grid-column:1/13}
+ .sabah{align-items:stretch;flex-direction:column;justify-content:flex-start}
+ .sabah picture{position:static;height:74svh}.sabah img{object-position:50% 0}
+ .sabah div{width:auto;padding:0 var(--ic) 120px;margin-top:-12vw}.sabah h2{margin-left:-.05em;font-size:22vw}
+}
+@media (max-width:700px){.foto{aspect-ratio:1408/1467;--W:max(98vw,56svh);left:calc(50vw - var(--W)*.585)}
+ .goz{-webkit-mask-image:radial-gradient(5.8% 5.3% at 45.6% 50.8%,#000 72%,transparent),radial-gradient(5.8% 5.3% at 72.2% 51%,#000 72%,transparent);mask-image:radial-gradient(5.8% 5.3% at 45.6% 50.8%,#000 72%,transparent),radial-gradient(5.8% 5.3% at 72.2% 51%,#000 72%,transparent)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goz{animation:none}}

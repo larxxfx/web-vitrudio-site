@@ -1,0 +1,81 @@
+/* Son Işık: tek fotoğrafın ışıklı ve ışıksız hâli. Şalter evin ışığını açıp kapatır; kaydırınca pencereye yaklaşılır. */
+@font-face{font-family:Young;font-display:swap;src:url(../yazi/young.woff2) format("woff2")}
+@font-face{font-family:Young;font-display:swap;src:url(../yazi/young-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:Instrument;font-weight:400 700;font-display:swap;src:url(../yazi/instrument.woff2) format("woff2")}
+@font-face{font-family:Instrument;font-weight:400 700;font-display:swap;src:url(../yazi/instrument-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+:root{--gece:#0a101c;--kar:#e6e9ef;--amber:#ffb14a;--ic:clamp(20px,4.6vw,76px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--gece);scroll-behavior:smooth}
+body{margin:0;background:var(--gece);color:var(--kar);font:400 clamp(1.05rem,1.2vw,1.25rem)/1.55 Instrument,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-family:Young,serif;font-weight:400;line-height:1;letter-spacing:-.022em;text-wrap:balance}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.gece{height:230svh}
+.sahne{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
+.foto{--W:max(100vw,150svh);position:absolute;bottom:0;width:var(--W);aspect-ratio:3/2;left:min(0px,max(100vw - var(--W),var(--evx,62vw) - .604*var(--W)));transform-origin:60.5% 76.7%;will-change:transform}
+.foto img{position:absolute;inset:0}
+.yanan{opacity:0}
+.hale{position:absolute;left:60.5%;top:76.7%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,166,60,.42),rgba(255,150,40,.12) 45%,transparent);mix-blend-mode:screen;opacity:0}
+.acik .yanan{animation:titre 1.5s steps(1) both}
+.acik .hale{opacity:1;transition:opacity 1.2s .3s}
+@keyframes titre{0%{opacity:0}18%{opacity:.75}24%{opacity:.1}37%{opacity:.9}41%{opacity:.25}58%{opacity:.8}64%,100%{opacity:1}}
+.sahne canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sahne header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--ic)}
+.ad{font-family:Young,serif;font-size:1.5rem;text-decoration:none}
+.tl{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:1px}
+.sahne h1{position:absolute;left:var(--ic);top:clamp(88px,15svh,170px);font-size:clamp(3.4rem,8.6vw,9.4rem)}
+.alt{position:absolute;left:var(--ic);right:var(--ic);bottom:calc(66px + 3svh);display:flex;justify-content:flex-start;align-items:flex-end;gap:24px clamp(24px,4vw,64px);color:#131c2c}
+.alt p{font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;max-width:17em;font-weight:500}
+.salter{display:grid;grid-template-columns:auto auto;align-items:center;gap:14px;min-height:64px;padding:0;border:0;background:none;color:inherit;font:600 1.1rem/1 Instrument,sans-serif;cursor:pointer}
+.salter i{width:44px;height:64px;background:#f7f8fa;box-shadow:0 0 0 1px #aab3c2,0 8px 18px rgba(16,26,46,.25);display:grid;place-items:center}
+.salter i::before{content:"";width:22px;height:38px;background:linear-gradient(#fff 50%,#cdd3dd 50%);box-shadow:0 0 0 1px #98a2b3;transform:scaleY(-1)}
+.salter[aria-pressed=true] i::before{transform:none;background:linear-gradient(#ffd08a 50%,#fff 50%)}
+.sicak{position:absolute;inset:0;background:radial-gradient(circle at 60% 60%,#ffb757,#c8661a 40%,#160a04 85%);opacity:0;pointer-events:none}
+.ic{position:relative;z-index:1;margin-top:-64svh;min-height:150svh;display:grid;align-items:end;background:linear-gradient(transparent,#0d0805 34%);padding:14vh var(--ic)}
+.ic picture,.dis picture,.sabah picture{position:absolute;inset:0}
+.ic picture{-webkit-mask:linear-gradient(transparent,#000 34%,#000 84%,transparent);mask:linear-gradient(transparent,#000 34%,#000 84%,transparent)}
+.ic img{object-position:97% 50%}
+.ic div{position:relative;margin-left:auto;width:min(100%,37rem)}
+.ic h2{font-size:clamp(2.7rem,5.2vw,5.4rem)}
+.ic p{margin:26px 0 22px;max-width:27em}
+.ic ul{list-style:none;border-top:1px solid rgba(255,190,110,.4)}
+.ic li{padding:13px 0;border-bottom:1px solid rgba(255,190,110,.4)}
+.dis{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:12vh var(--ic);background:#0d0805}
+.dis picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0805,rgba(13,8,5,.35) 40%,transparent 60%)}
+.dis h2,.dis p{position:relative}
+.dis h2{font-size:clamp(3.2rem,9vw,9.6rem)}
+.dis p{margin-top:18px;font-size:clamp(1.2rem,1.8vw,1.7rem)}
+.sabah{position:relative;min-height:112svh;color:#2a2620;display:flex;align-items:flex-start;justify-content:flex-end;padding:16vh var(--ic)}
+.sabah h2{position:relative;font-size:clamp(2.8rem,6.6vw,7rem);max-width:7.2em}
+.geceler{background:#efe7d8;color:#2a2620;padding:13vh var(--ic) 9vh}
+.g-bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:6vh}
+.g-bas h2{font-size:clamp(2.8rem,6vw,6rem)}
+.g-bas p{max-width:22em}
+.takvim{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #b9ab92}
+.takvim button{display:grid;gap:4px;text-align:left;padding:14px clamp(4px,1vw,14px) 18px;border:0;border-bottom:1px solid #b9ab92;background:none;color:inherit;font:500 .95rem/1.2 Instrument,sans-serif;cursor:pointer;min-height:112px;align-content:space-between}
+.takvim b{font:400 clamp(1.7rem,3.6vw,3.4rem)/1 Young,serif}
+.takvim small{font-size:inherit}
+.takvim button:hover{background:#e2d6c0}
+.takvim button:disabled{color:#857a68;text-decoration:line-through;cursor:default;background:none}
+.takvim button.sec{background:var(--gece);color:var(--kar)}
+.takvim button.uc{color:var(--amber)}
+.ozet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;padding-top:5vh}
+.ozet p{font:400 clamp(1.4rem,2.4vw,2.3rem)/1.25 Young,serif;max-width:21em}
+.ozet button{min-height:62px;padding:0 34px;border:0;background:#2a2620;color:#fff;font:600 1.15rem/1 Instrument,sans-serif;cursor:pointer}
+.ozet button:hover{background:#000}
+.ozet button:disabled{opacity:.45;cursor:default}
+footer{background:#efe7d8;color:#2a2620;display:flex;flex-wrap:wrap;gap:4px 40px;padding:26px var(--ic) 78px}
+@media (max-width:760px){
+ .foto{--W:max(100vw,158svh);--evx:64vw;bottom:11svh}
+ .sahne{background:linear-gradient(#050914 60%,#cfd5e2 88%)}
+ .foto::after{content:"";position:absolute;inset:auto 0 -1px;height:14%;background:linear-gradient(transparent,#cfd5e2)}
+ .alt p{flex:1}.salter{flex:none}.takvim small{display:none}
+ .alt{bottom:calc(58px + 2svh)}.alt p{font-size:1.1rem}
+ .sahne h1{top:96px}
+ .ic{padding-top:104vh}.ic img{object-position:34% 0}.ic picture{bottom:26%}
+ .sabah{padding-top:14vh;justify-content:flex-start}.sabah img{object-position:32% 0}
+ .takvim button{min-height:92px;font-size:.78rem;padding-inline:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gece{height:100svh}.ic{margin-top:0}.acik .yanan{animation:none;opacity:1}}
