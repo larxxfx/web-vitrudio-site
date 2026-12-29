@@ -1,0 +1,4 @@
+Bu klasördeki yazı tipleri SIL Open Font License 1.1 ile dağıtılır ve ticari kullanıma açıktır.
+Dosyalar Fontsource paketlerinden alındı (29 Aralık 2026), yalnızca Latin ve Türkçe harfler bırakıldı.
+Anybody, Young Serif, Modak, Shrikhand, Sofia Sans Extra Condensed, Schibsted Grotesk, Bricolage Grotesque, Zilla Slab, Instrument Sans, Kalnia, Gloock, Rammetto One, Dela Gothic One, Familjen Grotesk
+Lisans metni: https://openfontlicense.org

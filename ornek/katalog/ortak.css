@@ -1,0 +1,18 @@
+/* Katalog örneklerinin ortak parçası: alttaki örnek şeridi ve "işletmeye giden mesaj" balonu. Tasarımın kendisi her örneğin kendi dosyasında. */
+.v-serit{position:fixed;z-index:90;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px 18px;padding:0 max(16px,env(safe-area-inset-left)) env(safe-area-inset-bottom);background:#1b1413;color:#f8f4ec;font:400 14px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:0}
+.v-serit p{margin:0;flex:1;padding:8px 0}
+.v-serit a{display:inline-flex;align-items:center;min-height:46px;color:#f8f4ec;text-decoration:underline;text-decoration-color:#b89455;text-underline-offset:4px;white-space:nowrap}
+.v-serit a:focus-visible{outline:2px solid #d8b77c;outline-offset:-4px}
+.v-icte .v-serit{display:none}
+html{scroll-padding-bottom:60px}
+.v-balon{position:fixed;z-index:95;right:16px;bottom:64px;width:min(360px,calc(100vw - 32px));margin:0;padding:16px 18px 18px;border:0;background:#fff;color:#1d1d1f;font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.32);letter-spacing:0;text-align:left;text-transform:none}
+.v-icte .v-balon{bottom:16px}
+.v-balon[hidden]{display:none}
+.v-balon b{display:block;font-weight:600;margin:0 44px 8px 0}
+.v-balon blockquote{margin:0 0 10px;padding:10px 12px;background:#e3f6d8;white-space:pre-line}
+.v-balon small{color:#5b5b60;font-size:13px}
+.v-balon button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font:400 24px/1 system-ui;color:#1d1d1f;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.v-balon{animation:v-gel .28s cubic-bezier(.2,.8,.2,1)}@keyframes v-gel{from{transform:translateY(14px);opacity:0}}}
+@media (max-width:560px){.v-serit .v-uzun{display:none}.v-serit{font-size:13px;gap:6px 14px}}
+.gizli:focus{position:fixed!important;z-index:99;left:12px;top:12px;width:auto!important;height:auto!important;clip:auto!important;padding:13px 20px;background:#fff;color:#111;font:600 16px/1.2 system-ui,sans-serif}
+.gizli:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
