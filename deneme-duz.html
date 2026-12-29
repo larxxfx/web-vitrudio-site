@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VİTRUDİO Web Tasarım: işletmeler için web sitesi</title>
+<meta name="description" content="Kafe, berber, atölye, Shopier ve Instagram satıcıları için sıfırdan tasarlanan web siteleri. 4.900 TL'den başlar, Vitrin paketi 7 günde teslim edilir.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F8F4EC">
+<link rel="canonical" href="https://vitrudio.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="VİTRUDİO">
+<meta property="og:url" content="https://vitrudio.com/">
+<meta property="og:title" content="VİTRUDİO Web Tasarım: işletmeler için web sitesi">
+<meta property="og:description" content="Kafe, berber, atölye, Shopier ve Instagram satıcıları için sıfırdan tasarlanan web siteleri. 4.900 TL'den başlar, Vitrin paketi 7 günde teslim edilir.">
+<meta property="og:image" content="https://vitrudio.com/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VİTRUDİO logosu: krem zemin üzerinde bordo V amblemi ve web tasarım stüdyosu yazısı">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Search Console sahiplik etiketi. Silinirse Google doğrulamayı düşürür. -->
+<meta name="google-site-verification" content="VfJsTfKw3FREH5LICER1l07hSob4RuN4_Srxy1q43GM">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="/font/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=52">
+<link rel="stylesheet" href="satis.css?v=11">
+<link rel="stylesheet" href="gecis.css?v=1">
+<script src="site.js?v=41" defer></script>
+<script src="satis.js?v=3" defer></script>
+<link rel="stylesheet" href="anlati.css?v=1">
+<!-- Arama motorları için işletme bilgisi. Yalnızca sayfada da yazan bilgiler: fiyat ya da iletişim değişirse burayı da değiştirin (kontrol.py fiyatları karşılaştırır). -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "Organization", "@id": "https://vitrudio.com/#studyo", "name": "VİTRUDİO", "alternateName": ["Vitrudio", "Vitrudio Web Tasarım", "vitrudio.com"],
+   "url": "https://vitrudio.com/", "logo": "https://vitrudio.com/img/logo.webp", "image": "https://vitrudio.com/img/paylasim.jpg",
+   "description": "İşletmelere web sitesi, marka kimliği ve içerik hazırlayan web tasarım stüdyosu.",
+   "email": "vitrudio@gmail.com", "telephone": "+905010683308",
+   "sameAs": ["https://www.instagram.com/vitrudio/", "https://www.youtube.com/@vitrudio.studio"],
+   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Web sitesi paketleri", "itemListElement": [
+   {"@type": "Offer", "price": "4900", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Vitrin", "description": "Tek sayfada işletme tanıtımı: menü ya da hizmet listesi, galeri, çalışma saatleri, harita ve WhatsApp düğmesi.", "provider": {"@id": "https://vitrudio.com/#studyo"}}},
+   {"@type": "Offer", "price": "9900", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Katalog", "description": "Shopier ve Instagram satıcıları için 100 ürüne kadar koleksiyon sayfaları.", "provider": {"@id": "https://vitrudio.com/#studyo"}}},
+   {"@type": "Offer", "price": "18900", "priceCurrency": "TRY", "url": "https://vitrudio.com/#paketler",
+    "itemOffered": {"@type": "Service", "name": "Marka", "description": "Markaya özel renkler, yazı tipleri, görsel dil ve özel bir bölüm; ürün sayısı sınırı yok.", "provider": {"@id": "https://vitrudio.com/#studyo"}}}
+   ]}},
+  {"@type": "WebSite", "@id": "https://vitrudio.com/#site", "name": "VİTRUDİO", "alternateName": ["Vitrudio", "vitrudio.com"],
+   "url": "https://vitrudio.com/", "inLanguage": "tr", "publisher": {"@id": "https://vitrudio.com/#studyo"}}
+ ]
+}
+</script>
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+
+<!--menu:home-->
+<header class="bar">
+ <nav class="in" aria-label="Ana menü">
+  <a class="logo" href="#ust" aria-label="VİTRUDİO ana sayfa"><img src="/img/v2/logo-isaret.webp" width="40" height="38" alt=""><span>VİTRUDİO</span></a>
+  <div class="links" id="menu">
+   <a href="/hizmetler"><span class="kisa">Hizmetler</span><span class="uzun">Hizmetler</span><small>Web sitesi, e-ticaret, özel yazılım, yapay zekâ</small></a>
+   <a href="/projects"><span class="kisa">Projeler</span><span class="uzun">Proje Evreni</span><small>Geliştirdiğimiz projeler ve markalar</small></a>
+   <a href="/#paketler"><span class="kisa">Paketler</span><span class="uzun">Paketler</span><small>Web sitesi paketleri ve fiyatlar</small></a>
+   <a href="/#surec"><span class="kisa">Süreç</span><span class="uzun">Süreç</span><small>Keşiften yayına beş adım</small></a>
+   <a class="yalniz-dar" href="https://academy.vitrudio.com/"><span class="kisa">Eğitim alın</span><span class="uzun">Eğitim alın</span><small>VİTRUDİO Academy: ücretsiz rehberler, dergi ve araçlar</small></a>
+   <a class="yalniz-dar" href="/contact"><span class="uzun">Projenizi Başlatın</span><small>Başvuru ve iletişim</small></a>
+  </div>
+  <a class="yan-dugme" href="https://academy.vitrudio.com/">Eğitim alın</a>
+  <a class="pill sm" href="/contact">Projenizi Başlatın</a>
+  <button class="menu-dugme" type="button" aria-controls="menu" aria-expanded="false"><span class="gizli">Menüyü aç</span><i></i><i></i></button>
+ </nav>
+</header>
+<!--/menu-->
+
+<main id="ana">
+<section class="acilis" id="ust">
+ <div class="acilis-yazi">
+  <p class="ust-baslik" data-r>Web tasarım stüdyosu</p>
+  <h1 data-r>İşletmenizi vitrine çıkaran web siteleri.</h1>
+  <p class="sub" data-r>Ürünleriniz, fiyatlarınız ve WhatsApp düğmeniz tek adreste. Her siteyi işletmenize göre sıfırdan tasarlarız.</p>
+  <p class="hero-fiyat" data-r><a href="#paketler">İşletme siteleri 4.900 TL'den başlar, Vitrin paketi 7 günde teslim edilir.</a></p>
+  <div class="cta" data-r><a class="pill" href="/contact">Projenizi Başlatın</a><a class="link" href="#isler">İşlerimize bakın</a></div>
+  <p class="eg-tel"><a href="https://academy.vitrudio.com/"><b>Eğitim alın</b> Ücretsiz rehberler ve araç notları</a></p>
+ </div>
+ <!-- Açılış sahnesi: satis.js. Kareler img/sahne, kaynağı kaynak/satis3b. Yeni iş için aşağıya bir düğme ekleyin;
+      data-gorsel "ad" ise img/v3 içinde ad-pc.webp (1536x1024) ve ad-tel.webp (640x1310) yeter, yeniden çekim gerekmez. -->
+ <div class="sh" data-sahne="acilis" data-surum="1">
+  <div class="sh-gorsel"><div class="sh-alan">
+   <img class="sh-ilk" src="/img/sahne/ilk-1400.webp" srcset="/img/sahne/ilk-1000.webp 1000w, /img/sahne/ilk-1400.webp 1400w, /img/sahne/ilk-2000.webp 2000w" sizes="(min-width:1000px) max(100vw,1400px), 162vw" width="2000" height="1125" alt="Akşam ışığında bir dükkân tezgâhı. Mermer tablanın üstünde bordo bir dizüstü bilgisayarda ve telefonda CASE DE LUEVRA sitesi, yanlarında pirinç bir tezgâh zili." fetchpriority="high" decoding="async">
+   <canvas aria-hidden="true"></canvas>
+   <div class="sh-ekran pc" aria-hidden="true"></div><div class="sh-ekran tel" aria-hidden="true"></div>
+  </div><div class="sh-tut" aria-hidden="true"></div></div>
+  <div class="sh-kontrol">
+   <p class="slayt-ad gizli" aria-live="off"></p>
+   <button class="ok-dugme geri" type="button" aria-label="Önceki iş"></button>
+   <div class="noktalar" role="group" aria-label="Ekrandaki işi seçin">
+    <button type="button" data-tur="E-ticaret vitrini" data-gorsel="luevra" data-luevra>CASE DE LUEVRA</button>
+    <button type="button" data-tur="Zeytinyağı markası" data-gorsel="karolivia">KAROLIVIA</button>
+    <button type="button" data-tur="Çalışma takip uygulaması" data-gorsel="kats">KATS</button>
+    <button type="button" data-tur="Berber randevusu" data-gorsel="roveta">ROVETA</button>
+    <button type="button" data-tur="Soru çözüm uygulaması" data-gorsel="cizhocam">ÇİZ HOCAM</button>
+   </div>
+   <button class="ok-dugme ileri" type="button" aria-label="Sonraki iş"></button>
+  </div>
+ </div>
+</section>
+
+<div class="gecis" aria-hidden="true"></div>
+<!-- Bir mesajdan vitrine: kaydırdıkça ilerleyen anlatı. Tek ekleme noktası burası; davranış anlati.js, görünüm anlati.css, kareler img/anlati, kaynağı kaynak/anlati3b.
+     Kareler değişince data-surum artırılır. Kaldırmak için bu bölümü ve baştaki iki anlati satırını silmek yeter. -->
+<section class="an" id="nasil" data-anlati data-surum="1" aria-labelledby="an-bas">
+ <div class="an-ic">
+  <article class="an-durak">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-0-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-0-o.webp" width="1440" height="960" decoding="async" alt="Masada duran bir telefon. Ekranda örnek bir yazışma: zeytinyağı satan biri sitesi olmadığını yazıyor."></picture>
+   <div><h2 id="an-bas">Her site bir mesajla başlar.</h2><p>Ne yaptığınızı yazın, elinizdeki birkaç fotoğrafı gönderin. Gerisini birlikte düzenleriz.</p><p class="an-kucuk">Telefondaki yazışmalar örnektir.</p></div>
+  </article>
+  <article class="an-durak">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-1-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-1-o.webp" width="1440" height="960" decoding="async" alt="Kâğıda bordo mürekkeple çizilmiş site planı: menü, başlık, fotoğraf, ürünler ve sipariş düğmesinin yeri."></picture>
+   <div><h3>Önce planını çizeriz.</h3><p>Müşteriniz ilk ne görecek, nereye dokunacak? Renkten önce buna karar veririz.</p><p class="an-kucuk an-fare">İmleci planın üstünde gezdirin, bitmiş hâli altında.</p><p class="an-kucuk an-parmak">Parmağınızı planın üstünde yana gezdirin, bitmiş hâli altında.</p></div>
+  </article>
+  <article class="an-durak">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-2-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-2-o.webp" width="1440" height="960" decoding="async" alt="Planın üstüne oturmuş KAROLIVIA sitesi; çevresine zeytinler ve zeytin yaprakları saçılmış."></picture>
+   <div><h3>Parçalar yerine oturur.</h3><p>Fotoğraf, yazı, ürün, sipariş düğmesi. Ekrandaki KAROLIVIA, aile bahçemizin zeytinyağı için yaptığımız gerçek site.</p><a class="link" href="https://karolivia.c9jdd5nmsm.workers.dev/" target="_blank" rel="noopener" aria-label="KAROLIVIA sitesini açın (yeni sekmede açılır)">KAROLIVIA sitesini açın</a></div>
+  </article>
+  <article class="an-durak an-gy">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-3-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-3-o.webp" width="1440" height="960" decoding="async" alt="Gece. Ayağa kalkan site bir dükkân vitrini gibi masayı aydınlatıyor."></picture>
+   <div><h3>Dükkân kapanır, vitrin açık kalır.</h3><p>Gece yarısı bakan müşteri de ürününüzü bulur, nasıl sipariş vereceğini görür.</p></div>
+  </article>
+  <article class="an-durak an-gy">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-4-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-4-o.webp" width="1440" height="960" decoding="async" alt="Siteden çıkan ışıklı çizgi telefona ulaşmış, ekranda yeni bir müşteri mesajı var."></picture>
+   <div><h3>Sipariş telefonunuza düşer.</h3><p>“5 litrelikten iki tane alabilir miyim?” Müşteri siteden WhatsApp'a geçer, siz oradan cevap verirsiniz.</p></div>
+  </article>
+  <article class="an-durak">
+   <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/anlati/dik-5-d.webp" width="1080" height="1080"><img src="/img/anlati/genis-5-o.webp" width="1440" height="960" decoding="async" alt="Sabah ışığında ayakta duran site, önünde telefon ve zeytinler."></picture>
+   <div><h3>Sıradaki mesaj sizden gelsin.</h3><p>İşinizi birkaç cümleyle anlatın, planını konuşalım.</p><a class="an-dugme" data-wa href="#iletisim">WhatsApp'tan yazın</a></div>
+  </article>
+  <a class="an-gec" href="#hizmetler">Hizmetlere geçin</a>
+ </div>
+</section>
+<section class="sec" id="hizmetler">
+ <div class="in">
+  <div class="bolum-bas" data-r>
+   <p class="kicker">Hizmetler</p>
+   <h2>Ne yapıyoruz?</h2>
+  </div>
+  <div class="hizmetler">
+   <article class="hizmet" data-r>
+    <figure class="hizmet-gorsel"><img src="img/v4/hizmet-web.webp" width="331" height="148" decoding="async" alt="Temsili görsel: ahşap masada açık bir web sitesi gösteren dizüstü"></figure>
+    <h3>Web tasarım ve geliştirme</h3>
+    <p>Telefonda hızlı açılan, ziyaretçiyi doğru sayfaya götüren siteler.</p>
+   </article>
+   <article class="hizmet" data-r>
+    <figure class="hizmet-gorsel"><img src="img/v4/hizmet-marka.webp" width="336" height="182" decoding="async" alt="Temsili görsel: mermer üstünde V harfli bordo ve krem kartvizitler"></figure>
+    <h3>Marka kimliği ve görsel tasarım</h3>
+    <p>Logo, renk ve yazı dili; markanız her yerde aynı görünür.</p>
+   </article>
+   <article class="hizmet" data-r>
+    <figure class="hizmet-gorsel"><img src="img/v4/hizmet-deneyim.webp" width="321" height="144" decoding="async" alt="Temsili görsel: zeytin fotoğraflı sayfaları açık bir katalog"></figure>
+    <h3>Dijital deneyimler</h3>
+    <p>Sayfası çevrilen katalog, dönen vitrin gibi akılda kalan bölümler.</p>
+   </article>
+   <article class="hizmet" data-r>
+    <figure class="hizmet-gorsel"><img src="img/v4/hizmet-ai.webp" width="346" height="180" decoding="async" alt="Temsili görsel: video düzenleme ekranı ve fotoğraf makinesi"></figure>
+    <h3>Yapay zekâ destekli içerik</h3>
+    <p>Kısa video, görsel ve metin taslakları; son kararı birlikte veririz.</p>
+   </article>
+  </div>
+  <p class="center devam" data-r><a class="link" href="/hizmetler">Hizmetleri inceleyin</a></p>
+ </div>
+</section>
+
+<div class="gecis ters" aria-hidden="true"></div>
+<section class="sokak" id="isler">
+ <!-- Vitrinler: satis.js. Görseller img/vitrin2, kaynağı kaynak/satis3b/vitrin3.py. Yeni dükkân için o dosyadaki D listesine satır ekleyip çekin,
+      buraya aynı sırada bir düğme ve bir .so-dukkan koyun (en çok 8). -->
+ <div class="in so" data-sahne="sokak">
+  <div class="so-bas"><h2>Kişiye ve isteğe göre siteler.</h2><p>Her işin kendi dükkânı, kendi vitrini var. Hepsi gerçek işlerimiz.</p></div>
+  <div class="so-liste" role="tablist" aria-label="Örnek işler" aria-orientation="vertical">
+   <button type="button" role="tab" id="is-t1" aria-controls="is-p1" data-luevra><span class="ad">CASE DE LUEVRA</span><span class="tur">E-ticaret vitrini</span></button>
+   <button type="button" role="tab" id="is-t2" aria-controls="is-p2"><span class="ad">KAROLIVIA</span><span class="tur">Tanıtım ve sipariş</span></button>
+   <button type="button" role="tab" id="is-t3" aria-controls="is-p3"><span class="ad">KATS</span><span class="tur">Web uygulaması</span></button>
+   <button type="button" role="tab" id="is-t4" aria-controls="is-p4"><span class="ad">ROVETA</span><span class="tur">Berber randevusu</span></button>
+   <button type="button" role="tab" id="is-t5" aria-controls="is-p5"><span class="ad">ÇİZ HOCAM</span><span class="tur">Eğitim uygulaması</span></button>
+  </div>
+  <div class="so-serit">
+   <article class="so-dukkan" role="tabpanel" id="is-p1" aria-labelledby="is-t1" data-luevra>
+    <picture><source media="(max-width:599.98px)" srcset="/img/vitrin2/luevra-3-d.webp" width="1350" height="1688"><img src="/img/vitrin2/luevra-3.webp" srcset="/img/vitrin2/luevra-3-o.webp 1000w, /img/vitrin2/luevra-3.webp 1600w, /img/vitrin2/luevra-3-b.webp 2400w" sizes="(max-width:899.98px) 94vw, (max-width:1260px) 64vw, 800px" width="1600" height="1120" decoding="async" alt="Bordo cepheli dükkânın vitrininde CASE DE LUEVRA sitesi"></picture>
+    <div class="so-metin"><h3>CASE DE LUEVRA</h3><p>Shopier'den satış yapan kılıf markası. Katalog parmakla çevriliyor.</p>
+     <a class="pill acik" href="https://www.casedelouvre.com/magaza/" target="_blank" rel="noopener" aria-label="CASE DE LUEVRA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a></div>
+   </article>
+   <article class="so-dukkan" role="tabpanel" id="is-p2" aria-labelledby="is-t2">
+    <picture><source media="(max-width:599.98px)" srcset="/img/vitrin2/karolivia-3-d.webp" width="1350" height="1688"><img src="/img/vitrin2/karolivia-3.webp" srcset="/img/vitrin2/karolivia-3-o.webp 1000w, /img/vitrin2/karolivia-3.webp 1600w, /img/vitrin2/karolivia-3-b.webp 2400w" sizes="(max-width:899.98px) 94vw, (max-width:1260px) 64vw, 800px" width="1600" height="1120" decoding="async" alt="Yeşil cepheli dükkânın vitrininde KAROLIVIA sitesi"></picture>
+    <div class="so-metin"><h3>KAROLIVIA</h3><p>Aile bahçemizin zeytinyağı. Sipariş WhatsApp'tan geliyor.</p>
+     <a class="pill acik" href="https://karolivia.c9jdd5nmsm.workers.dev/" target="_blank" rel="noopener" aria-label="KAROLIVIA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a></div>
+   </article>
+   <article class="so-dukkan" role="tabpanel" id="is-p3" aria-labelledby="is-t3">
+    <picture><source media="(max-width:599.98px)" srcset="/img/vitrin2/kats-3-d.webp" width="1350" height="1688"><img src="/img/vitrin2/kats-3.webp" srcset="/img/vitrin2/kats-3-o.webp 1000w, /img/vitrin2/kats-3.webp 1600w, /img/vitrin2/kats-3-b.webp 2400w" sizes="(max-width:899.98px) 94vw, (max-width:1260px) 64vw, 800px" width="1600" height="1120" decoding="async" alt="Lacivert cepheli dükkânın vitrininde KATS uygulaması"></picture>
+    <div class="so-metin"><h3>KATS</h3><p>Sınava hazırlananlar için çalışma takibi.</p>
+     <a class="pill acik" href="https://kats-yks-all.c9jdd5nmsm.workers.dev/" target="_blank" rel="noopener" aria-label="KATS: Uygulamayı aç (yeni sekmede açılır)">Uygulamayı aç</a></div>
+   </article>
+   <article class="so-dukkan" role="tabpanel" id="is-p4" aria-labelledby="is-t4">
+    <picture><source media="(max-width:599.98px)" srcset="/img/vitrin2/roveta-3-d.webp" width="1350" height="1688"><img src="/img/vitrin2/roveta-3.webp" srcset="/img/vitrin2/roveta-3-o.webp 1000w, /img/vitrin2/roveta-3.webp 1600w, /img/vitrin2/roveta-3-b.webp 2400w" sizes="(max-width:899.98px) 94vw, (max-width:1260px) 64vw, 800px" width="1600" height="1120" decoding="async" alt="Koyu kahve cepheli dükkânın vitrininde ROVETA sitesi"></picture>
+    <div class="so-metin"><h3>ROVETA</h3><p>Müşteri berberini ve boş saati seçip randevusunu kendisi alıyor.</p>
+     <a class="pill acik" href="https://app.roveta.workers.dev/" target="_blank" rel="noopener" aria-label="ROVETA: Siteyi canlı gör (yeni sekmede açılır)">Siteyi canlı gör</a></div>
+   </article>
+   <article class="so-dukkan" role="tabpanel" id="is-p5" aria-labelledby="is-t5">
+    <picture><source media="(max-width:599.98px)" srcset="/img/vitrin2/cizhocam-3-d.webp" width="1350" height="1688"><img src="/img/vitrin2/cizhocam-3.webp" srcset="/img/vitrin2/cizhocam-3-o.webp 1000w, /img/vitrin2/cizhocam-3.webp 1600w, /img/vitrin2/cizhocam-3-b.webp 2400w" sizes="(max-width:899.98px) 94vw, (max-width:1260px) 64vw, 800px" width="1600" height="1120" decoding="async" alt="Koyu mor cepheli dükkânın vitrininde ÇİZ HOCAM uygulaması"></picture>
+    <div class="so-metin"><h3>ÇİZ HOCAM</h3><p>Sorunun fotoğrafı çekiliyor, çözüm üstüne çizilerek anlatılıyor. Şimdilik deneme sürümünde.</p>
+     <a class="pill acik" href="https://cizhocam.roveta.workers.dev/" target="_blank" rel="noopener" aria-label="ÇİZ HOCAM: Uygulamayı aç (yeni sekmede açılır)">Uygulamayı aç</a></div>
+   </article>
+  </div>
+  <div class="so-alt"><button class="ok-dugme geri" type="button" aria-label="Önceki dükkân"></button><span class="so-sayac" aria-live="polite">1 / 5</span><button class="ok-dugme ileri" type="button" aria-label="Sonraki dükkân"></button></div>
+ </div>
+ <p class="so-son">Sıradaki vitrin sizin olabilir. <a class="link acik-link" data-wa href="#iletisim">Fikrinizi anlatın</a></p>
+</section>
+
+<div class="gecis" aria-hidden="true"></div>
+<section class="sec" id="paketler">
+ <div class="in">
+  <div class="bolum-bas center" data-r>
+   <p class="kicker">Paketler</p>
+   <h2>Size uygun paketi seçin.</h2>
+   <p class="sub">Fiyat ve süre baştan belli. Yarısı başta, yarısı yayından önce ödenir.</p>
+  </div>
+  <!-- Web sitesi paketleri geniş ekranda yan yana, telefonda yana kaydırmalı durur (data-secili: telefonda ilk ortada duracak kart, 0'dan başlar).
+       Küçük paketler ızgaradır. Fiyat değişince data-fiyat, kart, sayfa açıklaması, açılış cümlesi ve arama verisi birlikte değişir; kontrol.py denetler. -->
+  <div class="paket-grup ana">
+   <div class="paket-etiket" data-r><h3 class="kicker">Web sitesi paketleri</h3><p>Üçünde de alan adını bağlar, siteyi yayına alırız.</p></div>
+   <div class="akis" data-akis data-secili="1" data-r>
+    <div class="akis-ray" tabindex="0" role="region" aria-roledescription="kaydırmalı paket seçimi" aria-label="Web sitesi paketleri; parmakla kaydırın, yandaki pakete dokunun ya da ok tuşlarını kullanın">
+     <article class="pack akis-kart" data-ad="Vitrin" data-fiyat="4.900 TL">
+    <div class="pack-gorsel"><img src="img/v4/paket-vitrin.webp" width="432" height="291" decoding="async" alt="Temsili görsel: masada kahve fincanının yanında, uydurma bir kafenin sitesini gösteren telefon"><span class="badge">Örnek görsel</span></div>
+    <h4>Vitrin</h4><p class="for"><a href="/kafe-web-sitesi">Kafe</a>, <a href="/berber-web-sitesi">berber, kuaför</a>, atölye</p>
+    <p class="vaat">Müşteri menünüzü, saatlerinizi ve yerinizi tek sayfada bulur.</p>
+    <p class="price">4.900 TL</p>
+    <a class="pill" data-wa data-paket="Vitrin" href="#iletisim">WhatsApp'tan sor</a>
+    <dl><div><dt>Teslim</dt><dd>7 gün</dd></div><div><dt>Düzeltme</dt><dd>2 tur</dd></div><div><dt>Bakım (isteğe bağlı)</dt><dd>750 TL / ay</dd></div></dl>
+    <details class="pack-ic"><summary>Pakette neler var?</summary><ul><li>Tek sayfada işletme tanıtımı</li><li>Menü ya da hizmet listesi, fiyatlarla</li><li>8 fotoğrafa kadar galeri</li><li>Çalışma saatleri ve harita konumu</li><li>WhatsApp, arama ve Instagram düğmeleri</li><li>Alan adını bağlama ve yayına alma</li></ul></details>
+   </article>
+     <article class="pack pick akis-kart" data-ad="Katalog" data-fiyat="9.900 TL">
+    <div class="pack-gorsel"><img src="img/v4/paket-katalog.webp" width="431" height="295" decoding="async" alt="Temsili görsel: bilgisayar ve telefonda KAROLIVIA zeytinyağı kataloğu"><span class="badge">Temsili görsel</span></div>
+    <h4>Katalog</h4><p class="for"><a href="/shopier-web-sitesi">Shopier ve Instagram satıcıları</a></p>
+    <p class="vaat">Müşteri ürünlerinizi tek yerde gezer, beğendiğinin satış sayfasına geçer.</p>
+    <p class="price">9.900 TL</p>
+    <a class="pill" data-wa data-paket="Katalog" href="#iletisim">WhatsApp'tan sor</a>
+    <dl><div><dt>Teslim</dt><dd>14 gün</dd></div><div><dt>Düzeltme</dt><dd>3 tur</dd></div><div><dt>Bakım (isteğe bağlı)</dt><dd>1.250 TL / ay</dd></div></dl>
+    <details class="pack-ic"><summary>Pakette neler var?</summary><ul><li>Vitrin paketindeki her şey</li><li>100 ürüne kadar koleksiyon sayfaları</li><li>Her ürün Shopier ya da Instagram sayfasına bağlanır</li><li>Kargo duyurusu ve sipariş adımları</li><li>Ödeme, teslimat, iade ve KVKK sayfaları (metinler işletmeden)</li><li>Bakımda ayda 20 ürün ekleme ya da değişiklik</li></ul></details>
+   </article>
+     <article class="pack akis-kart" data-ad="Marka" data-fiyat="18.900 TL">
+    <div class="pack-gorsel"><img data-luevra src="img/v4/paket-marka.webp" width="430" height="289" decoding="async" alt="Temsili görsel: bilgisayar ve telefonda CASE DE LUEVRA sitesi"><span class="badge" data-luevra>LUEVRA bu düzeyde</span></div>
+    <h4>Marka</h4><p class="for">Kendine özgü görünüm isteyen markalar</p>
+    <p class="vaat">Renkleri, yazı tipleri ve özel bölümüyle yalnızca sizin markanıza göre çizilir.</p>
+    <p class="price">18.900 TL</p>
+    <a class="pill" data-wa data-paket="Marka" href="#iletisim">WhatsApp'tan sor</a>
+    <dl><div><dt>Teslim</dt><dd>3–4 hafta</dd></div><div><dt>Düzeltme</dt><dd>3 tur</dd></div><div><dt>Bakım (isteğe bağlı)</dt><dd>2.000 TL / ay</dd></div></dl>
+    <details class="pack-ic"><summary>Pakette neler var?</summary><ul><li>Katalog paketindeki her şey</li><li>Markaya özel renkler, yazı tipleri ve görsel dil</li><li>Dönen vitrin ya da sayfası çevrilen katalog gibi özel bir bölüm</li><li>Ürün sayısı sınırı yok</li><li>Sezonluk kampanya bölümü</li><li>Bakımda sezon başına görsel yenileme</li></ul></details>
+   </article>
+    </div>
+    <div class="akis-alt">
+     <button class="ok-dugme geri" type="button" aria-label="Önceki paket"></button>
+     <p class="akis-secim" aria-live="polite"><span>Seçili paket</span><b></b></p>
+     <button class="ok-dugme ileri" type="button" aria-label="Sonraki paket"></button>
+    </div>
+    <div class="akis-cta"><a class="pill" data-wa data-secim href="#iletisim">Seçtiğim paketi sor</a></div>
+   </div>
+  </div>
+  <p class="note">Alan adı işletmenin adına alınır, yıllık ücretini işletme öder. .com.tr adresleri genelde yılda birkaç yüz lira tutar. İlk yıl toplamı ve fiyatı değiştiren şeyler: <a href="/web-sitesi-fiyatlari">web sitesi fiyatları</a>.</p>
+  <!-- KAMPANYA ANAHTARI: aşağıdaki data-kampanya="acik" yazısını "kapali" yapınca altı kart eski fiyatına döner, kampanya işareti gider,
+       WhatsApp mesajı da eski fiyatı yazar. data-fiyat: normal fiyat; data-kampanyali: kampanya fiyatı (karttaki yazıyla aynı olmalı, kontrol.py bakar). -->
+  <div class="paket-grup kucuk" id="kucuk-paketler" data-kampanya="acik">
+   <div class="paket-etiket" data-r><h3 class="kicker">Küçük paketler</h3><h3 class="kampanya-isaret">Küçük paketlerde kampanya.</h3><p>Özel günler, kısa videolar ve kişisel sayfalar. Tasarım, metin düzeni ve yayına alma dahil.</p></div>
+   <div class="mini-izgara">
+     <article class="mini" data-ad="Dijital buket ve mektup" data-fiyat="449 TL" data-kampanyali="349 TL">
+    <div class="mini-gorsel"><img src="img/v5/mini-buket.webp" width="533" height="459" decoding="async" alt="Temsili görsel: bordo kâğıda sarılı gül ve zambak buketi"></div>
+    <h4><a href="/dijital-buket">Dijital buket ve mektup</a></h4>
+    <p>Açılınca çiçek açan bir buket, altında kişiye yazılmış bir mektup.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>449 TL</s> <strong><span class="gizli">Kampanya fiyatı: </span><b>349</b> TL</strong></p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/buket.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Dijital buket ve mektup" href="#iletisim">Sipariş ver</a></div>
+   </article>
+     <article class="mini" data-ad="Sürpriz sayfa" data-fiyat="549 TL" data-kampanyali="349 TL">
+    <div class="mini-gorsel"><img src="img/v5/mini-surpriz.webp" width="550" height="459" decoding="async" alt="Temsili görsel: mermer masada içinde mühürlü zarf olan bordo hediye kutusu"></div>
+    <h4><a href="/surpriz-sayfa">Sürpriz sayfa</a></h4>
+    <p>Doğum günü, yıl dönümü ya da teşekkür için kişiye özel tek sayfa.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>549 TL</s> <strong><span class="gizli">Kampanya fiyatı: </span><b>349</b> TL</strong></p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/surpriz.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Sürpriz sayfa" href="#iletisim">Sipariş ver</a></div>
+   </article>
+     <article class="mini" data-ad="3B fotoğraf galerisi" data-fiyat="690 TL'den" data-kampanyali="449 TL'den">
+    <div class="mini-gorsel"><img src="img/v5/mini-galeri.webp" width="533" height="459" decoding="async" alt="Temsili görsel: mermer kaidenin üstünde havada duran fotoğraf çerçeveleri"></div>
+    <h4>3B fotoğraf galerisi</h4>
+    <p>12 fotoğrafa kadar, parmakla döndürülen üç boyutlu bir galeri.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>690 TL<i>'den</i></s> <strong><span class="gizli">Kampanya fiyatı: </span><b>449</b> TL'den başlar</strong></p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/galeri.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="3B fotoğraf galerisi" href="#iletisim">Sipariş ver</a></div>
+   </article>
+     <article class="mini" data-ad="Düğün ve davet sitesi" data-fiyat="749 TL'den" data-kampanyali="499 TL'den">
+    <div class="mini-gorsel"><img src="img/v5/mini-davet.webp" width="533" height="456" decoding="async" alt="Temsili görsel: gün batımında deniz kenarında çiçekli düğün kemeri ve mumlar"></div>
+    <h4><a href="/davet-sitesi">Düğün ve davet sitesi</a></h4>
+    <p>Tarih, yer ve program tek bağlantıda; davetliler telefondan açar.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>749 TL<i>'den</i></s> <strong><span class="gizli">Kampanya fiyatı: </span><b>499</b> TL'den başlar</strong></p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/davet.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Düğün ve davet sitesi" href="#iletisim">Sipariş ver</a></div>
+   </article>
+     <article class="mini" data-ad="Kişisel panel" data-fiyat="1.490 TL'den" data-kampanyali="999 TL'den">
+    <div class="mini-gorsel"><img src="img/v5/mini-panel.webp" width="550" height="456" decoding="async" alt="Temsili görsel: ekranında grafik ve takvim olan dizüstü"></div>
+    <h4>Kişisel panel</h4>
+    <p>Günün planı, hedefler ve sık açılan bağlantılar tek ekranda.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>1.490 TL<i>'den</i></s> <strong><span class="gizli">Kampanya fiyatı: </span><b>999</b> TL'den başlar</strong></p>
+    <div class="mini-alt"><a class="mini-ornek" href="ornek/panel.html">Örneği aç</a><a class="mini-sor" data-wa data-paket="Kişisel panel" href="#iletisim">Sipariş ver</a></div>
+   </article>
+     <article class="mini" data-ad="Kısa video" data-fiyat="490 TL'den" data-kampanyali="449 TL'den">
+    <div class="mini-gorsel"><img src="img/v5/mini-video.webp" width="533" height="456" decoding="async" alt="Temsili görsel: ekranında video düzenleyici açık telefon ve yanında fotoğraf makinesi"></div>
+    <h4>Kısa video</h4>
+    <p>Tanıtım, ürün ya da özel gün için 30 saniyeye kadar Reels ve Shorts boyutunda video.</p>
+    <p class="mini-fiyat"><s><span class="gizli">Önceki fiyat: </span>490 TL<i>'den</i></s> <strong><span class="gizli">Kampanya fiyatı: </span><b>449</b> TL'den başlar</strong></p>
+    <div class="mini-alt"><a class="mini-sor" data-wa data-paket="Kısa video" href="#iletisim">Sipariş ver</a></div>
+   </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="surec">
+ <div class="in">
+  <div class="bolum-bas" data-r>
+   <p class="kicker">Süreç</p>
+   <h2>Keşiften yayına beş adım.</h2>
+   <p class="sub sol">Her adım WhatsApp'ta yazılı ilerler.</p>
+  </div>
+  <ol class="steps">
+   <li data-r><b>Keşif</b><span>15 dakika konuşuruz, ücretsiz.</span></li>
+   <li data-r><b>Teklif</b><span>Teklif ve sözleşme yazılı gelir, yarısı ödenir.</span></li>
+   <li data-r><b>Tasarım</b><span>Sitenin telefondaki ilk hali size gelir.</span></li>
+   <li data-r><b>Geliştirme</b><span>Düzeltmeler yapılır, bütün sayfalar biter.</span></li>
+   <li data-r><b>Yayın</b><span>Kalan ödenir, site açılır.</span></li>
+  </ol>
+ </div>
+</section>
+
+<div class="gecis ters fildisi" aria-hidden="true"></div>
+<!--egitim-->
+<section class="kt" id="egitim" data-sahne="kitap" data-kare="22" data-surum="1">
+ <a class="kt-kart" href="https://academy.vitrudio.com/">
+  <picture><source media="(max-width:999.98px)" srcset="/img/kitap3/son-d.webp 1000w, /img/kitap3/son-d-b.webp 1500w" sizes="100vw" width="1500" height="1290"><img src="/img/kitap3/son-1200.webp" srcset="/img/kitap3/son-1200.webp 1200w, /img/kitap3/son-2000.webp 2000w, /img/kitap3/son-3840.webp 3840w" sizes="100vw" width="3840" height="2160" decoding="async" alt="Açık bir kitabın sayfalarından yükselen VİTRUDİO Academy kampüsü: ortada kubbeli bina, çevresinde bordo ağaçlar"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <span class="kt-yazi"><b>Eğitim <em>alın.</em></b><span>Hepsi ücretsiz, üyelik istemez.</span><em class="kt-git">Academy'yi açın</em></span>
+ </a>
+</section>
+<!--/egitim-->
+
+<div class="gecis" aria-hidden="true"></div>
+<section class="sec" id="sss">
+ <div class="in narrow">
+  <h2 data-r>Sık sorulanlar</h2>
+  <details><summary>Siteden ödeme alabilir miyim?</summary><p>Ödeme ve kargo Shopier gibi kullandığınız satış sitesinde kalır; site müşteriyi doğru ürüne götürür. Böylece ayrı bir ödeme sistemi kurmanız gerekmez.</p></details>
+  <details><summary>Bakım almazsam ne olur?</summary><p>Site çalışmaya devam eder. Sonradan istediğiniz değişiklikler tek tek fiyatlandırılır.</p></details>
+  <details><summary>Fotoğraflarım yoksa?</summary><p>Instagram'daki fotoğraflarınızla başlayabiliriz. Yeni çekim pakete dahil değildir.</p></details>
+  <details><summary>Site kimin olur?</summary><p>Alan adı ve içerik sizin adınıza kalır. Bakımı bıraksanız da siteniz sizde kalır.</p></details>
+ </div>
+</section>
+
+<section class="sec iletisim" id="iletisim">
+ <img class="bant" src="img/bant.webp" width="1600" height="533" alt="">
+ <div class="in center">
+  <h2 data-r>Bir sonraki projenizi birlikte tasarlayalım.</h2>
+  <p class="sub" data-r>Instagram hesabınızı ya da birkaç fotoğrafınızı gönderin; size uygun paketi birlikte seçelim.</p>
+  <div class="cta" data-r><a class="pill" href="/contact">Projenizi Başlatın</a><a class="link" data-wa href="#iletisim">WhatsApp'tan yazın</a></div>
+ </div>
+ <dl class="in narrow rows" data-r>
+  <div><dt>WhatsApp</dt><dd><a data-wa href="#iletisim" data-k="whatsapp" data-bos="Numaran"></a></dd></div>
+  <div><dt>Instagram</dt><dd><a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" data-k="instagram" data-bos="Kullanıcı adın"></a></dd></div>
+  <div><dt>YouTube</dt><dd><a data-yt href="https://www.youtube.com/@vitrudio.studio" target="_blank" rel="noopener me" data-k="youtube" data-bos="Kanal adın"></a></dd></div>
+  <div data-satir><dt>E-posta</dt><dd><a data-ep href="#iletisim" data-k="eposta" data-bos="İş e-postan"></a></dd></div>
+ </dl>
+</section>
+</main>
+
+<!--alt-->
+<footer class="foot">
+ <div class="in foot-ust">
+  <a href="/" class="foot-logo" aria-label="VİTRUDİO ana sayfa"><img src="/img/logo.webp" width="760" height="624" alt="VİTRUDİO logosu"></a>
+  <div class="foot-menuler">
+   <nav class="foot-menu" aria-label="Stüdyo"><a href="/hizmetler">Hizmetler</a><a href="/projects">Proje Evreni</a><a href="/#paketler">Paketler</a><a href="/web-sitesi-fiyatlari">Web sitesi fiyatları</a><a href="/contact">Projenizi Başlatın</a><a href="https://academy.vitrudio.com/">VİTRUDİO Academy</a></nav>
+   <nav class="foot-menu ince" aria-label="Kimler için"><a href="/kafe-web-sitesi">Kafe ve restoran</a><a href="/berber-web-sitesi">Berber ve kuaför</a><a href="/shopier-web-sitesi">Shopier satıcısı</a><a href="/davet-sitesi">Düğün ve davet</a><a href="/dijital-buket">Dijital buket</a><a href="/surpriz-sayfa">Sürpriz sayfa</a></nav>
+   <nav class="foot-menu ince" aria-label="Bilgi"><a href="/#isler">İşler</a><a href="/#surec">Süreç</a><a href="/#sss">Sık sorulanlar</a><a href="/#iletisim">İletişim</a></nav>
+  </div>
+  <div class="sosyal">
+   <a data-ig href="https://www.instagram.com/vitrudio/" target="_blank" rel="noopener me" aria-label="VİTRUDİO Instagram hesabı (yeni sekmede açılır)" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dolu" cx="17.2" cy="6.8" r="1"/></svg>
+   </a>
+   <a data-yt href="https://www.youtube.com/@vitrudio.studio" target="_blank" rel="noopener me" aria-label="VİTRUDİO YouTube kanalı (yeni sekmede açılır)" title="YouTube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="dolu" d="M10 9.2v5.6l4.8-2.8z"/></svg>
+   </a>
+  </div>
+ </div>
+ <div class="in foot-alt">
+  <p><span data-k="ad">VİTRUDİO</span>, yaratıcı teknoloji ve web tasarım stüdyosu.</p>
+  <p><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a></p>
+ </div>
+</footer>
+<!--/alt-->
+
+<script src="ayarlar.js?v=49"></script>
+</body>
+</html>
