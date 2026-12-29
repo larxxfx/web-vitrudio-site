@@ -15,6 +15,7 @@
   };
   var evre = Math.round((((simdi - Date.UTC(2024, 0, 11, 11, 57)) / 864e5) % 29.530588 + 29.530588) % 29.530588 / 29.530588 * 8) % 8; H.style.setProperty("--evre", evre || 1);
   var m = /[?&]saat=(\d{1,2})(?:[.:](\d{2}))?/.exec(location.search); S.elle = !!m;
+  var not = null; if (!m) try { not = sessionStorage.getItem("katalog-saat"); } catch (e) {} if (not && !isNaN(+not)) { S.elle = true; S.secilen = true; }
   S.gercek = function () { var d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-  S.kur(m ? +m[1] + (+m[2] || 0) / 60 : S.gercek()); window.katalogSaat = S;
+  S.kur(m ? +m[1] + (+m[2] || 0) / 60 : S.secilen ? +not : S.gercek()); window.katalogSaat = S;
 })();
