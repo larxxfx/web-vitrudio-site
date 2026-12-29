@@ -12,6 +12,7 @@
   tuval.setAttribute("aria-hidden", "true"); iz.setAttribute("aria-hidden", "true"); net.alt = ""; net.className = "an-net"; net.decoding = "async";
   ic.insertBefore(iz, ic.firstChild); ic.insertBefore(net, iz); ic.insertBefore(tuval, net);
   kok.classList.add("canli");
+  var adres = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (adres) adres.scrollIntoView({ behavior: "instant" }); // bölüm uzadı, /#paketler yerini yeniden bulur
 
   var bicim, T = [], damla = [], acik = new Map(), isteniyor = new Set(), cizilen = -1, hedef = 0, konum = -1, onceki = 0, donuyor = false, gorunur = false, indi = false, durgun = 0, netNo = -1, kesik = null, tur = 0;
   // Ekrana sığdırmada korunacak nokta: geniş karede sayfa solda, dik karede altta
