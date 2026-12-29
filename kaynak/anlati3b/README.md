@@ -10,17 +10,17 @@ Altı durak: mesaj (0), plan (1), yerine oturan sayfa (2), gece vitrini (3), sip
 | `T-genis.json`, `T-dik.json` | çekilen anlar; hareketli yerlerde sık, duraklarda seyrek |
 | `paketle.py <kareler> <T klasörü> <depo>` | kareleri `img/anlati` içine paketler |
 
-Çekim (4 çekirdekte yaklaşık iki saat):
+Çekim (4 çekirdekte yaklaşık bir buçuk saat):
 ```
 python3 -m pip install bpy pillow numpy opencv-python-headless fonttools brotli   # ayrıca sistemde Inter: apt install fonts-inter
 D=/tmp/anlati; R=$PWD; mkdir -p $D/k; cp kaynak/anlati3b/T-*.json $D
 python3 kaynak/anlati3b/doku.py $R $D/d
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/genis genis 1350 24 $D/T-genis.json
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/dik dik 720 24 $D/T-dik.json
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/durak-genis genis 2160 40 0,1,2,3,4,5
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/durak-dik dik 1080 40 0,1,2,3,4,5
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/acik genis 1500 32 1 --acik
-python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/acik-dik dik 900 32 1 --acik
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/genis genis 1350 16 $D/T-genis.json
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/dik dik 720 16 $D/T-dik.json
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/durak-genis genis 2160 28 0,1,2,3,4,5
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/durak-dik dik 1080 32 0,1,2,3,4,5
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/acik genis 1500 20 1 --acik
+python3 kaynak/anlati3b/sahne.py $R $D/d $D/k/acik-dik dik 900 20 1 --acik
 python3 kaynak/anlati3b/paketle.py $D/k $D $R
 ```
 Sonra `index.html` içindeki `data-surum` artırılır. Tek bir anı görmek için küçük ve az örnekli çekin: `... genis 600 10 3`.

@@ -119,7 +119,7 @@
   function zaman(p) { var i = Math.min(son - 1, Math.floor(p)), u = p - i; return i + Math.min(1, Math.max(0, (u - .14) / .72)); }
   function yaz(p) {
     duraklar.forEach(function (d, i) {
-      var g = 1 - yum(.20, .36, Math.abs(p - i)); if (i === son && p > i) g = 1; if (!i && p < .2) g = 1;
+      var g = 1 - yum(.16, .29, Math.abs(p - i)); if (i === son && p > i) g = 1; if (!i && p < .2) g = 1;
       d.style.opacity = g; d.classList.toggle("acik", g > .6);
     });
     var gece = p > 2.5 && p < 4.42;
