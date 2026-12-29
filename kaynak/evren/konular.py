@@ -27,11 +27,13 @@ def kucukler():
 def sayi(f): return int(re.match(r"[\d.]+", f)[0].replace(".", ""))
 def tl(n): return f"{n:,}".replace(",", ".") + " TL"
 
+def kampanya_tarihi(): return re.search(r'<p class="kampanya-tarih">(.*?)</p>', ana())[1]
+
 def fiyat_kucuk(ad):
     """Önce üstü çizili eski fiyat, sonra yeni fiyat (Arif'in kampanya kuralı: "X'den Y'ye" gibi okunmasın)."""
     e, y = kucukler()[ad]
     y = re.sub("'den$", "'den başlar", y)
-    return (f'<s><span class="gizli">Önceki fiyat: </span>{k(e.split("&")[0].replace("\'den", ""))}</s> <strong><span class="gizli">Kampanya fiyatı: </span>{k(y)}</strong>' if e else f"<strong>{k(y)}</strong>")
+    return (f'<s><span class="gizli">Önceki fiyat: </span>{k(e.split("&")[0].replace("\'den", ""))}</s> <strong><span class="gizli">Kampanya fiyatı: </span>{k(y)}</strong><span>{kampanya_tarihi()}</span>' if e else f"<strong>{k(y)}</strong>")
 
 def bolum(baslik, ic, kimlik=""): return f'<section class="kn-bolum in"{f" id=\"{kimlik}\"" if kimlik else ""}><h2>{baslik}</h2><div>{ic}</div></section>'
 def p(*x): return "".join(f"<p>{a}</p>" for a in x)
