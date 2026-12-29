@@ -32,6 +32,7 @@
 | Beceri | Kaynak ve sürüm | Lisans | Not |
 |---|---|---|---|
 | `vitrudio-tasarim`, `vitrudio-grafik` | VİTRUDİO | Proje içi | `cek.mjs` görüntü almak için `playwright-core` ve `@sparticuz/chromium` ister. |
+| `kaydirma-anlati` | VİTRUDİO | Proje içi | 29 Aralık 2026; ana sayfadaki anlatının yöntemi, kendi çalışmamız. |
 | `better-typography`, `better-colors`, `better-layout`, `better-ui` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) `0c1a632` | MIT | |
 | `emil-design-eng`, `choreograph` | [emilkowalski/skills](https://github.com/emilkowalski/skills) `3ee2f06` | MIT | |
 | `logo-design` | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) `9e92d67` | MIT | Betikler ve logo arşivi alınmadı. |
