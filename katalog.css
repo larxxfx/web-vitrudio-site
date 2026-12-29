@@ -79,7 +79,7 @@
 .kt-pano>video{opacity:0}.kt-pano>video.oynuyor{opacity:1}
 .kt-pano iframe{position:absolute;left:50%;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .4s}
 .kt-pano iframe.hazir{opacity:1}
-.kt-pano.kt-kucuk-cihaz>img,.kt-pano.kt-kucuk-cihaz>video{display:none}
+.kt-pano.kt-canli>img,.kt-pano.kt-canli>video,.kt-pano.kt-kucuk-cihaz>img,.kt-pano.kt-kucuk-cihaz>video{display:none}
 .kt-bilgi h1{font-size:clamp(2.9rem,5vw,5.4rem)}
 .kt-is{font-family:var(--serif);font-size:1.45rem;color:var(--bordo);margin:10px 0 20px}
 .kt-bilgi>p{line-height:1.5}

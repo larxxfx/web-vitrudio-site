@@ -76,7 +76,7 @@
   var pano = kok.querySelector(".kt-pano");
   if (pano) {
     var B = { pc: [1280, 0], tablet: [820, 1120], tel: [390, 800] }, cihaz = "pc", f = document.createElement("iframe");
-    f.title = pano.getAttribute("data-ad") + " canlı önizleme"; f.addEventListener("load", function () { setTimeout(function () { f.classList.add("hazir"); }, 250); });
+    f.title = pano.getAttribute("data-ad") + " canlı önizleme"; f.addEventListener("load", function () { setTimeout(function () { f.classList.add("hazir"); pano.classList.add("kt-canli"); }, 250); });
     var olc = function () {
       var W = pano.clientWidth, H = pano.clientHeight, w = B[cihaz][0], h = B[cihaz][1], o;
       if (cihaz === "pc") { o = W / w; h = H / o; } else { o = Math.min(1, H / h, W / w); if (cihaz === "tel") { o = Math.min(1, H / 700); h = H / o; } }
@@ -84,7 +84,7 @@
     };
     var genis = matchMedia("(min-width:900px)"), ac = function () {
       if (genis.matches) { if (!f.parentNode) { f.src = pano.getAttribute("data-canli"); pano.appendChild(f); } olc(); }
-      else if (f.parentNode) { f.remove(); f.classList.remove("hazir"); pano.classList.remove("kt-kucuk-cihaz"); }
+      else if (f.parentNode) { f.remove(); f.classList.remove("hazir"); pano.classList.remove("kt-kucuk-cihaz", "kt-canli"); }
     };
     if (genis.addEventListener) genis.addEventListener("change", ac); else genis.addListener(ac);
     ac(); addEventListener("resize", function () { if (genis.matches) olc(); });

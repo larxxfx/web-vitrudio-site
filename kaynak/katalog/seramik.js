@@ -23,7 +23,8 @@ function doku(ciz, w, h) { const c = document.createElement("canvas"); c.width =
 const iz = doku((g, w, h) => { for (let y = 0; y < h; y++) { const v = 128 + 46 * Math.sin(y * .33 + Math.sin(y * .05) * 3) + (Math.random() - .5) * 46; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, w, 1); } for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() > .5 ? 255 : 0},${0},${0},.10)`; g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 26, 1); } }, 512, 512);
 
 const kap = $(".cark canvas"); let ren;
-try { ren = new WebGLRenderer({ canvas: kap, antialias: true, alpha: true }); } catch (e) { document.documentElement.classList.add("webgl-yok"); }
+try { ren = new WebGLRenderer({ canvas: kap, antialias: true, alpha: true }); } catch (e) { ren = null; }
+const g2 = ren ? null : kap.getContext("2d"); // WebGL yoksa kap iki boyutlu gölgeli çizilir
 const sahne = new Scene(), kam = new PerspectiveCamera(24, 1, .1, 60);
 let geo, kilMesh, tabla, golge;
 if (ren) {
@@ -68,20 +69,30 @@ function silüet(yol) { if (!yol) return; const s = 100 / 3.4; let d = ""; hedef
 // --- çizim
 let don = 0, gor = true, W = 0, H = 0;
 const alan = $(".cark");
-function olc() { W = kap.clientWidth; H = kap.clientHeight; if (!ren) return; ren.setPixelRatio(Math.min(devicePixelRatio, W < 800 ? 2 : 1.75)); ren.setSize(W, H, false); kam.aspect = W / H; const dar = W / H < .9; kam.position.set(0, dar ? 3.1 : 2.7, dar ? 12.6 : 9.6); kam.lookAt(0, dar ? .75 : 1.12, 0); kam.setViewOffset(W, H, dar ? 0 : -W * .12, 0, W, H); kam.updateProjectionMatrix(); }
+const iki = () => { const dar = W / H < .9; return { x: W / 2 + (dar ? 0 : W * .12), y: H * (dar ? .8 : .84), u: Math.min(W * (dar ? .24 : .15), H * .25) }; };
+function olc() { W = kap.clientWidth; H = kap.clientHeight; if (!ren) { kap.width = W * 2; kap.height = H * 2; return; } ren.setPixelRatio(Math.min(devicePixelRatio, W < 800 ? 2 : 1.75)); ren.setSize(W, H, false); kam.aspect = W / H; const dar = W / H < .9; kam.position.set(0, dar ? 3.1 : 2.7, dar ? 12.6 : 9.6); kam.lookAt(0, dar ? .75 : 1.12, 0); kam.setViewOffset(W, H, dar ? 0 : -W * .12, 0, W, H); kam.updateProjectionMatrix(); }
 let son = 0;
 function ciz(z) {
   const d = Math.min(12, (z - son) / 16.7); son = z; const q = k => 1 - Math.pow(1 - k, d);
-  if (gor && ren) {
+  if (gor) {
     for (let i = 0; i < N; i++) r[i] += (hedef[i] - r[i]) * q(.12); boy += (hBoy - boy) * q(.09); piş += (hPiş - piş) * q(.035); kor *= Math.pow(.972, d);
+    if (!ren) { ciz2(); requestAnimationFrame(ciz); return; }
     ör(); don += az ? 0 : (tut ? .13 : .055) * (hPiş ? .16 : 1) * Math.min(d, 3); kilMesh.rotation.y = -don; tabla.rotation.y = -don;
     const m = kilMesh.material; m.roughness = .78 - .42 * piş; m.clearcoat = .1 + .9 * piş; m.clearcoatRoughness = .5 - .44 * piş; m.emissiveIntensity = kor * .9; m.bumpScale = 1.3 - .75 * piş; ren.render(sahne, kam);
   }
   requestAnimationFrame(ciz);
 }
+function ciz2() {
+  const { x, y, u } = iki(), g = g2, s = i => y - i / (N - 1) * boy * u; g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H);
+  g.fillStyle = "#b9b2a6"; g.beginPath(); g.ellipse(x, y + u * .13, u * 1.95, u * .5, 0, 0, 7); g.fill(); g.fillStyle = "#e4dfd4"; g.beginPath(); g.ellipse(x, y, u * 1.95, u * .5, 0, 0, 7); g.fill();
+  const yol = () => { g.beginPath(); for (let i = 0; i < N; i++) g.lineTo(x + r[i] * u, s(i)); for (let i = N - 1; i >= 0; i--) g.lineTo(x - r[i] * u, s(i)); g.ellipse(x, y, r[0] * u, r[0] * u * .2, 0, Math.PI, 0, true); };
+  const boya = (c, a) => { const q = g.createLinearGradient(x - 1.5 * u, 0, x + 1.5 * u, 0), d = k => "#" + c.clone().multiplyScalar(k).getHexString(); q.addColorStop(0, d(.45)); q.addColorStop(.36, d(1.35)); q.addColorStop(.6, d(.9)); q.addColorStop(1, d(.28)); g.globalAlpha = a; g.fillStyle = q; yol(); g.fill(); g.globalAlpha = 1; };
+  boya(kil.clone().lerp(piskil, piş), 1); if (sir) { g.save(); g.beginPath(); g.rect(0, 0, W, y - boy * u * .16); g.clip(); boya(sirRenk, piş); g.restore(); }
+  g.fillStyle = "#2b1710"; g.beginPath(); g.ellipse(x, s(N - 1), r[N - 1] * u * .95, r[N - 1] * u * .17, 0, 0, 7); g.fill();
+}
 // --- parmak: yatay sürükleme yarıçapı değiştirir
 let tut = null;
-function yer(e) { const b = kap.getBoundingClientRect(), k = (e.clientY - b.top) / b.height * 2 - 1; // ışını eksen düzleminde kes
+function yer(e) { const b = kap.getBoundingClientRect(); if (!ren) { const q = iki(); return (q.y - e.clientY + b.top) / q.u; } const k = (e.clientY - b.top) / b.height * 2 - 1; // ışını eksen düzleminde kes
   const tan = Math.tan(kam.fov * Math.PI / 360), dy = -k * tan, y0 = kam.position.y, bak = W / H < .9 ? .75 : 1.12, aci = Math.atan2(bak - y0, kam.position.z) + Math.atan(dy); return y0 + Math.tan(aci) * kam.position.z; }
 alan.addEventListener("pointerdown", e => { if (e.target.closest("button,input,a,label")) return; const y = yer(e); if (y < -.3 || y > hBoy + .5) return; const orta = W / 2 + (W / H < .9 ? 0 : W * .12), b = alan.getBoundingClientRect(); tut = { x: e.clientX, yon: e.clientX - b.left < orta ? -1 : 1 }; alan.classList.add("tutuyor"); cig(); });
 addEventListener("pointermove", e => {
