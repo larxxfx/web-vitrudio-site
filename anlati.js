@@ -15,7 +15,7 @@
 
   var bicim, T = [], damla = [], acik = new Map(), isteniyor = new Set(), cizilen = -1, hedef = 0, konum = -1, onceki = 0, donuyor = false, gorunur = false, indi = false, durgun = 0, netNo = -1, kesik = null, tur = 0;
   // Ekrana sığdırmada korunacak nokta: geniş karede sayfa solda, dik karede altta
-  function odak() { return bicim === "dik" ? [.5, .76] : [.34, .5]; }
+  function odak() { return bicim === "dik" ? [.5, .54] : [.34, .5]; }
   function yum(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
   function indir() {
