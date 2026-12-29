@@ -457,9 +457,12 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .foot-alt{display:grid;gap:6px;padding-block:20px 40px;border-top:1px solid var(--line)}
 .foot-alt a{color:var(--yazi);display:inline-block;padding-block:12px}
 .foot-alt a:hover{text-decoration:underline}
+.foot-alt a+a{margin-left:22px}
 @media(max-width:760px){
  .foot-ust{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
  .foot-alt{text-align:center}
+ .foot-alt a{margin-inline:11px}
+ .foot-alt a+a{margin-left:11px}
 }
 /* Koyu sayfaların alt bilgisi */
 .foot.gece{--line:rgba(216,183,124,.18);--line-koyu:rgba(216,183,124,.4);--bordo:#F3E3C6;--yazi:#E4D6C6;--soft:#BFA999;background:#150409;color:#BFA999}
@@ -473,6 +476,8 @@ details p{color:var(--soft);padding-bottom:22px;max-width:62ch}
 .doc h2{font-size:1.9rem;margin-top:36px}
 .doc p,.doc li{margin-top:10px;color:var(--soft)}
 .doc strong{color:var(--yazi)}
+.doc ul{padding-left:1.2em}
+.doc p a,.doc li a{text-decoration:underline;text-underline-offset:3px}
 
 /* Kaydırınca beliren öğeler: yalnızca ekranın altında kalanlar gizlenir */
 .bekle{opacity:0;transform:translateY(18px)}
