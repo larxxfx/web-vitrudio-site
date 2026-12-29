@@ -33,7 +33,7 @@
 /* Yazının altındaki yumuşak kâğıt payı: geçen yaprak okumayı bozmaz */
 .an.canli .an-durak > div{position:relative}
 .an.canli .an-durak > div::before{content:"";position:absolute;z-index:-1;inset:-70px -90px;background:radial-gradient(closest-side,rgba(248,244,236,.94) 45%,rgba(248,244,236,0));pointer-events:none}
-.an.canli .an-durak.an-gy > div::before{background:radial-gradient(closest-side,rgba(18,9,3,.62) 40%,rgba(18,9,3,0))}
+.an.canli .an-durak.an-gy > div::before{background:radial-gradient(closest-side,rgba(18,9,3,.76) 42%,rgba(18,9,3,0))}
 .an.canli .an-durak.acik{pointer-events:auto}
 .an.canli .an-durak.an-gy{color:#E9DACB}
 .an.canli .an-durak.an-gy h3{color:#FFFDF8}
