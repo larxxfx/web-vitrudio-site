@@ -15,7 +15,7 @@
 
   var bicim, T = [], damla = [], acik = new Map(), isteniyor = new Set(), cizilen = -1, hedef = 0, konum = -1, onceki = 0, donuyor = false, gorunur = false, indi = false, durgun = 0, netNo = -1, kesik = null, tur = 0;
   // Ekrana sığdırmada korunacak nokta: geniş karede sayfa solda, dik karede altta
-  function odak() { return bicim === "dik" ? [.5, .54] : [.34, .5]; }
+  function odak() { return bicim === "dik" ? [.5, .54] : [.2, .5]; }
   function yum(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
   function indir() {
@@ -94,7 +94,7 @@
     if (gosteri < 0 || fare.matches || konum !== 1) { if (gosteri > 0) { gosteri = -1; uc = null; } return; }
     bitmisAc(); if (!bitmis.complete || !bitmis.naturalWidth) return;
     gosteri += dt; izli = 1; var u = (gosteri - .5) / 2.8; if (u < 0) return; if (u > 1) { gosteri = -1; uc = null; return; }
-    var dik = bicim === "dik", W = ic.clientWidth, H = ic.clientHeight, x = W * (dik ? .12 + .74 * u : .1 + .48 * u), y = H * ((dik ? .62 : .5) + .09 * Math.sin(u * 7.5));
+    var dik = bicim === "dik", W = ic.clientWidth, H = ic.clientHeight, x = W * (dik ? .12 + .74 * u : .12 + .44 * u), y = H * ((dik ? .62 : .5) + .09 * Math.sin(u * 7.5));
     uc = { x: x, y: y, ox: uc ? uc.x : x, oy: uc ? uc.y : y };
   }
   function izCiz(dt) {
@@ -124,7 +124,7 @@
     });
     var gece = p > 2.5 && p < 4.42;
     kok.classList.toggle("gece", gece); if (bar) bar.classList.toggle("gece", gece && gorunur && kok.getBoundingClientRect().top < 30);
-    ic.style.setProperty("--ust", bicim === "dik" ? 1 - .15 * yum(.05, .5, p) - .85 * yum(2.2, 2.5, p) + yum(4.42, 4.7, p) * .85 : 1 - yum(.05, .5, p)); ic.style.setProperty("--alt", yum(4.5, 4.95, p));
+    ic.style.setProperty("--ust", 1 - yum(.05, .5, p)); ic.style.setProperty("--alt", yum(4.5, 4.95, p));
   }
   function tik(an) {
     var dt = Math.min(.05, (an - onceki) / 1000 || .016); onceki = an; olc();
