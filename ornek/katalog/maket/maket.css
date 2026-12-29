@@ -53,6 +53,7 @@ td button{border:0;background:#2447d8;color:#fff;padding:9px 18px;min-height:44p
  header p{position:static;margin-top:9vw;max-width:none}
  .maket{transform:translate(-50%,calc(var(--as,0)*1svh)) scale(var(--ol,1))}
  .anlat{width:auto;right:var(--ic);bottom:76px}
+ .anlat article::before{content:"";position:absolute;z-index:-1;inset:-3.4em calc(-1*var(--ic)) -90px;background:linear-gradient(rgba(36,71,216,0),#2447d8 5.4em)}
  .anlat h2{font-size:clamp(2.5rem,12vw,5rem);margin-bottom:.16em}
  .anlat .on{font-size:1.1em}.anlat dl{margin-top:10px}.anlat dl div{padding:4px 0}
  .kesit{display:none}

@@ -1,16 +1,31 @@
 /* Ana sayfadaki Tasarım Kataloğu tanıtımı. Kataloğun kendi stili katalog.css'tedir, burada yüklenmez. */
 .kt-ana{padding-block:clamp(48px,6.4vw,104px) clamp(20px,3vw,48px)}
-.kt-ana .in{max-width:1240px}
-.kt-ana-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);gap:14px 4vw;align-items:end}
-.kt-ana-bas p{font-size:1.12rem;line-height:1.45}
-.kt-ana ul{list-style:none;padding:0;margin:clamp(22px,3vw,44px) 0 10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-.kt-ana li{grid-column:span 4}.kt-ana li:nth-child(1){grid-column:span 7}.kt-ana li:nth-child(2){grid-column:span 5}
-.kt-ana li a{display:block;height:100%;position:relative}
-.kt-ana img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.kt-ana li:nth-child(2){align-self:end}
-.kt-ana li span{display:block;padding-top:9px;font-size:1.05rem}
-.kt-ana li a:hover span{text-decoration:underline;text-underline-offset:.25em}
+.kt-ana .in{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:20px 4vw;align-items:center}
+.kt-ana-bas p{font-size:1.12rem;line-height:1.45;margin:14px 0 18px;text-wrap:pretty}
+.kt-ana-bina{position:relative}
+.kt-ana-bina a{position:absolute}
+.kt-ana-bina a:focus-visible{outline:3px solid #5b0e1c;outline-offset:1px}
+@media(hover:hover){.kt-ana-bina a:hover{box-shadow:0 0 0 3px #5b0e1c}}
+.kt-ana-bina img{display:block;width:100%;height:auto}
+@media(max-width:860px){.kt-ana .in{grid-template-columns:minmax(0,1fr)}.kt-ana-bina{margin-inline:-8px}}
+/* bina-yaz.py yazar */
+.kt-ana-bina a:nth-of-type(1){left:4.53%;top:15.29%;width:34.35%;height:27.72%}
+.kt-ana-bina a:nth-of-type(2){left:39.71%;top:15.29%;width:23.64%;height:27.72%}
+.kt-ana-bina a:nth-of-type(3){left:64.18%;top:15.29%;width:31.29%;height:27.72%}
+.kt-ana-bina a:nth-of-type(4){left:4.53%;top:43.01%;width:25.17%;height:27.72%}
+.kt-ana-bina a:nth-of-type(5){left:30.53%;top:43.01%;width:35.88%;height:27.72%}
+.kt-ana-bina a:nth-of-type(6){left:67.24%;top:43.01%;width:28.23%;height:27.72%}
+.kt-ana-bina a:nth-of-type(7){left:4.53%;top:70.73%;width:23.64%;height:27.72%}
+.kt-ana-bina a:nth-of-type(8){left:29%;top:70.73%;width:20.58%;height:27.72%}
+.kt-ana-bina a:nth-of-type(9){left:50.41%;top:70.73%;width:19.05%;height:27.72%}
 @media(max-width:760px){
- .kt-ana-bas{grid-template-columns:minmax(0,1fr)}
- .kt-ana li,.kt-ana li:nth-child(2){grid-column:span 6}.kt-ana li:nth-child(1){grid-column:1/-1}
+.kt-ana-bina a:nth-of-type(1){left:4.36%;top:9.12%;width:49.4%;height:17.85%}
+.kt-ana-bina a:nth-of-type(2){left:55.55%;top:9.12%;width:40.09%;height:17.85%}
+.kt-ana-bina a:nth-of-type(3){left:4.36%;top:26.97%;width:38.54%;height:17.85%}
+.kt-ana-bina a:nth-of-type(4){left:44.69%;top:26.97%;width:50.95%;height:17.85%}
+.kt-ana-bina a:nth-of-type(5){left:4.36%;top:44.83%;width:46.29%;height:17.85%}
+.kt-ana-bina a:nth-of-type(6){left:52.45%;top:44.83%;width:43.19%;height:17.85%}
+.kt-ana-bina a:nth-of-type(7){left:4.36%;top:62.68%;width:41.64%;height:17.85%}
+.kt-ana-bina a:nth-of-type(8){left:47.79%;top:62.68%;width:47.85%;height:17.85%}
+.kt-ana-bina a:nth-of-type(9){left:4.36%;top:80.54%;width:49.4%;height:17.85%}
 }

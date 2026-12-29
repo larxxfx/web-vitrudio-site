@@ -4,7 +4,7 @@
   var ad = document.body.getAttribute("data-ornek"), baslik = document.body.getAttribute("data-ad");
   var s = document.createElement("aside");
   s.className = "v-serit"; s.setAttribute("aria-label", "Örnek bilgisi");
-  s.innerHTML = '<p>Örnek tasarım<span class="v-uzun">. İşletme, fiyat ve adresler uydurmadır.</span></p><a href="/katalog">Kataloğa dön</a><a target="_blank" rel="noopener">Bu tarzı istiyorum</a>';
+  s.innerHTML = '<p>Örnek tasarım<span class="v-uzun">. İşletme, fiyat ve adresler uydurmadır.</span></p><a href="/katalog">Kataloğa dön</a><a target="_blank" rel="noopener">Bunu istiyorum</a>';
   s.lastChild.href = "https://wa.me/905010683308?text=" + encodeURIComponent('Merhaba, katalogdaki "' + baslik + '" tasarımını beğendim (vitrudio.com/katalog/' + ad + "). İşletmem için benzerini konuşmak istiyorum.");
   try { var q = sessionStorage.getItem("katalog-suz"); if (/^[a-z=&-]+$/.test(q || "")) s.querySelector("a").href = "/katalog?" + q; } catch (e) {}
   document.body.appendChild(s);

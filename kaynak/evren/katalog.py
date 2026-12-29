@@ -1,87 +1,109 @@
 """Tasarım kataloğu: /katalog listesi ve her örneğin /katalog/<slug> sayfası. uret.py çağırır.
-İçerik veri/katalog.json'da, örneklerin kendisi ornek/katalog/<slug>/ klasöründe, kart görselleri img/katalog'dadır."""
-import os
+İçerik veri/katalog.json'da, örneklerin kendisi ornek/katalog/<slug>/ klasöründe, dükkân görselleri ve videolar img/katalog'dadır."""
+import json, os
 from html import escape as k
 from urllib.parse import quote
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-S = 1  # katalog.css, katalog.js ve img/katalog sürümü
-EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
+S = 2  # katalog.css, katalog.js ve img/katalog sürümü
+EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<link rel="stylesheet" href="/katalog-oda.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
 WA = "https://wa.me/905010683308?text="
-
-def video(o, kart=True):
-    s = o["slug"]
-    return (f'<video muted loop playsinline preload="none" width="960" height="600" poster="/img/katalog/{s}-k.webp?v={S}" data-kaynak="/img/katalog/{s}.mp4?v={S}" aria-hidden="true" tabindex="-1"></video>')
-
-def resim(o, boy, tembel=True):
-    s = o["slug"]
-    return f'<img src="/img/katalog/{s}-k.webp?v={S}" srcset="/img/katalog/{s}-k.webp?v={S} 800w, /img/katalog/{s}.webp?v={S} 1600w" sizes="{boy}" width="1600" height="1000" alt="{k(o["alt"])}"{" loading=lazy" if tembel else " fetchpriority=high"} decoding="async">'
 
 def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listemde tut"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
 
-def kart(o, i, D, baslik="h2", boy="(max-width:760px) 94vw, 58vw"):
-    return f'''<li class="kt-kart" data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}">
-    <a class="kt-ekran" href="/katalog/{o["slug"]}">{resim(o, boy, i > 0)}{video(o)}</a>
-    <div class="kt-yazi"><{baslik}><a href="/katalog/{o["slug"]}">{k(o["ad"])}</a></{baslik}><p>{k(o["is"])}. {k(o["cumle"])}</p></div>{isaret(o)}
-   </li>'''
+# --- bina: her örneğin Blender'da çizilmiş bir dükkânı var. Dükkânın duvarı görselde deliktir, altından sitenin kendisi görünür.
+# veri/katalog-oda.json: deliğin yeri (yüzde), önce yatay sonra dik görsel. Kaynak: kaynak/katalog/oda/
+SAYI = "sıfır,bir,iki,üç,dört,beş,altı,yedi,sekiz,dokuz,on,on bir,on iki,on üç,on dört,on beş,on altı".split(",")
+sayi = lambda n: SAYI[n] if n < len(SAYI) else str(n)
+GENIS = {2: [[33, 27]], 3: [[23, 16, 21], [17, 24, 19], [20, 22, 18]], 4: [[17, 13, 17, 13], [13, 18, 14, 15], [16, 14, 13, 17]], 5: [[13, 11, 13, 10, 13], [11, 13, 10, 14, 12]]}
+CIFT = [[33, 27], [26, 34], [31, 29], [28, 32]]
+
+def katlar(n):
+    """Dükkân sayısını katlara böler; dolu katlar altta kalır."""
+    kat = max(1, 3 if n <= 13 else 4); return [n // kat + (i >= kat - n % kat) for i in range(kat)]
+
+def olcu(n):
+    Y = [g for i, a in enumerate(katlar(n)) for g in GENIS[a][i % len(GENIS[a])]]
+    D = [g for i in range((n + 1) // 2) for g in CIFT[i % 4]][:n]
+    if n % 2: D[-1] = 60
+    return list(zip(Y, D))
+
+def oda_css(O, od):
+    """Satır içi stil güvenlik kuralına takılır; dükkânların genişliği ve duvardaki deliğin yeri bu dosyaya yazılır."""
+    ol = olcu(len(O) + 1); ad = ("x", "y", "w", "h", "dx", "dy", "dw", "dh")
+    s = ["/* katalog.py üretir, elle değiştirmeyin */"] + [f'[data-bina] .bn-d:nth-child({i + 1}){{--g:{g};--d:{d}}}' for i, (g, d) in enumerate(ol)]
+    s += [f'[data-oda={o["slug"]}]{{' + ";".join(f"--{a}:{x}" for a, x in zip(ad, od[o["slug"]])) + "}" for o in O]
+    open(os.path.join(KOK, "katalog-oda.css"), "w", encoding="utf-8").write("\n".join(s) + "\n")
+
+def dukkan(o, tembel=False):
+    s, t = o["slug"], ' loading="lazy"' if tembel else ""
+    return f'''<li class="bn-d" data-slug="{s}" data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}"><a href="/katalog/{s}" aria-label="{k(o["is"])}: {k(o["ad"])}"><span class="bn-oda"><span class="bn-ic" data-oda="{s}"><img class="bn-site" src="/img/katalog/{s}-k.webp?v={S}" width="800" height="500" alt=""{t} decoding="async"><img class="bn-duvar" src="/img/katalog/{s}-odak.webp?v={S}" width="640" height="438" alt=""{t} decoding="async"></span></span><span class="bn-ad">{k(o["is"])}</span></a></li>'''
+
+def sahne(o, canli=""):
+    """Dükkânın içi, tam boy. Yatayda bilgisayar, dikeyde telefon görünümü."""
+    s = o["slug"]
+    return f'''<div class="dkn-kutu"><div class="dkn-ic" data-oda="{s}"{canli}><picture class="dkn-site"><source media="(max-aspect-ratio:3/4)" srcset="/img/katalog/{s}-d.webp?v={S}"><img src="/img/katalog/{s}.webp?v={S}" alt="{k(o["alt"])}" fetchpriority="high"></picture><picture class="dkn-duvar"><source media="(max-aspect-ratio:3/4)" srcset="/img/katalog/{s}-odad.webp?v={S}"><img src="/img/katalog/{s}-oda.webp?v={S}" alt=""></picture></div></div>'''
+
+def mesaj(o): return WA + quote(f'Merhaba, katalogdaki "{o["ad"]}" tasarımını beğendim (vitrudio.com/katalog/{o["slug"]}). İşletmem için benzerini konuşmak istiyorum.')
+
+def alt(o, etiket="h2", ayrinti=True):
+    s = o["slug"]
+    return f'''<div class="dkn-alt"><div class="dkn-ad"><{etiket}>{k(o["ad"])}</{etiket}><p>{k(o["is"])}. {k(o["cumle"])}</p></div><div class="dkn-is"><a class="kt-ana-dugme" data-gir href="/ornek/katalog/{s}/">Siteyi gezin</a><a class="kt-ac" href="{mesaj(o)}" target="_blank" rel="noopener">Bunu istiyorum</a>{isaret(o)}{f'<a class="dkn-ayrinti" href="/katalog/{s}">Ayrıntılar</a>' if ayrinti else ""}</div></div>'''
 
 def sec(ad, tur, secenek, L):
     say = {s: sum(s in o[tur] for o in L) for s in secenek}
     return f'<div class="kt-sira"><p id="kt-{tur}">{ad}</p><div role="group" aria-labelledby="kt-{tur}"><button type="button" data-{tur}-sec="" aria-pressed="true">Hepsi</button>' + "".join(f'<button type="button" data-{tur}-sec="{s}" aria-pressed="false">{k(a)}</button>' for s, a in secenek.items() if say[s]) + "</div></div>"
 
-SERIT = f'''<aside class="kt-serit" aria-label="İşaretlediğiniz tasarımlar" hidden><p aria-live="polite"></p><button type="button" data-temizle>Temizle</button><a class="pill" data-gonder target="_blank" rel="noopener" href="{WA}">WhatsApp'tan gönder</a></aside>'''
+SERIT = f'''<aside class="kt-serit" aria-label="İşaretlediğiniz tasarımlar" hidden><p aria-live="polite"> <span></span></p><button type="button" data-temizle>Temizle</button><a class="pill" data-gonder target="_blank" rel="noopener" href="{WA}"><span class="g">WhatsApp'tan gönder</span><span class="d">Listeyi gönder</span></a></aside>'''
+FIKIR = WA + quote("Merhaba, kataloğa baktım. Aklımda farklı bir tasarım var: ")
 
 def liste(D):
-    O, G = D["ornekler"], D["gercek"]
+    O, G = D["ornekler"], D["gercek"]; n = len(O)
     gercek = "".join(f'''<li class="kt-kart"{" data-luevra" if o["slug"] == "luevra" else ""} data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}"><a class="kt-ekran" href="/projects/{o["slug"]}"><img src="{o["gorsel"]}-o.webp" srcset="{o["gorsel"]}-o.webp 1000w, {o["gorsel"]}.webp 1600w" sizes="(max-width:760px) 94vw, 32vw" width="1600" height="1120" alt="{k(o["alt"])}" loading="lazy" decoding="async"></a><div class="kt-yazi"><h3><a href="/projects/{o["slug"]}">{k(o["ad"])}</a></h3><p>{k(o["is"])}</p></div></li>''' for o in G)
-    govde = f'''<main id="ana" class="kt" data-katalog>
- <header class="kt-bas"><h1>Tasarım Kataloğu</h1><p>Dokuz ayrı iş için dokuz örnek site hazırladık. İşletmeler uydurma, siteler çalışıyor: açın, gezin, size yakın olanı bize gösterin.</p></header>
- <div class="kt-suz">{sec("İşiniz", "sektor", D["sektorler"], O + G)}{sec("Tarz", "tarz", D["tarzlar"], O + G)}</div>
- <p class="kt-sayac" role="status" data-sayac></p>
- <ul class="kt-liste">{"".join(kart(o, i, D) for i, o in enumerate(O))}</ul>
- <div class="kt-bos" data-bos hidden><p>Bu ikisi bir arada henüz yok.</p><button type="button" data-sifirla>Bütün tasarımları göster</button></div>
- <p class="kt-not">Bu dokuz tasarımı katalog için biz yaptık. İşletme adları, fiyatlar ve adresler uydurmadır.</p>
+    bos = f'''<li class="bn-d bn-bos"><a href="{FIKIR}" target="_blank" rel="noopener"><span class="bn-oda"><span class="bn-ic"><img class="bn-duvar" src="/img/katalog/bos-odak.webp?v={S}" width="640" height="438" alt="" decoding="async"></span><b>Burası sizin</b></span><span class="bn-ad">Boş dükkân</span></a></li>'''
+    veri = json.dumps([{"s": o["slug"], "h": f'<section class="dkn-oda" aria-label="{k(o["ad"])}">' + sahne(o) + alt(o) + "</section>", "m": "/img/katalog/" + o["slug"], "a": o["ad"]} for o in O], ensure_ascii=False).replace("</", "<\\/")
+    govde = f'''<main id="ana" class="kt" data-katalog data-surum="{S}">
+ <section class="bn">
+  <header class="bn-yan"><h1>Tasarım Kataloğu</h1><p>{sayi(n).capitalize()} dükkân, {sayi(n)} ayrı site. Birine girin, sitesi duvarda oynasın. Beğendiğinizi bize gösterin.</p>
+   <div class="kt-suz">{sec("İşiniz", "sektor", D["sektorler"], O + G)}{sec("Tarz", "tarz", D["tarzlar"], O + G)}</div>
+   <p class="kt-sayac" role="status" data-sayac></p>
+  </header>
+  <div class="bn-bina" data-bina>
+   <picture class="bn-cati"><source media="(max-width:760px)" srcset="/img/katalog/cati-dar.webp?v={S}" width="1300" height="246"><img src="/img/katalog/cati.webp?v={S}" width="1800" height="227" alt="" decoding="async"></picture>
+   <ul class="bn-kat">{"".join(dukkan(o) for o in O)}{bos}</ul>
+  </div>
+ </section>
+ <p class="kt-not">Bu {sayi(n)} tasarımı katalog için biz yaptık. İşletme adları, fiyatlar ve adresler uydurmadır.</p>
  <section class="kt-gercek" data-gercek><h2>Yayında olan işlerimiz</h2><ul>{gercek}</ul></section>
- <section class="kt-son"><h2>Aklınızdaki burada yok mu?</h2><p>Beğendiğiniz bir siteyi ya da bir fotoğrafı gönderin, işinize göre sıfırdan çizelim. <a href="/#paketler">Paketler ve fiyatlar</a></p><a class="pill" href="{WA}{quote("Merhaba, kataloğa baktım. Aklımda farklı bir tasarım var: ")}" target="_blank" rel="noopener">Fikrinizi anlatın</a></section>
+ <section class="kt-son"><h2>Aklınızdaki burada yok mu?</h2><p>Beğendiğiniz bir siteyi ya da bir fotoğrafı gönderin, işinize göre sıfırdan çizelim. <a href="/#paketler">Paketler ve fiyatlar</a></p><a class="pill" href="{FIKIR}" target="_blank" rel="noopener">Fikrinizi anlatın</a></section>
  {SERIT}
+ <script type="application/json" data-odalar>{veri}</script>
 </main>'''
     v = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": f"{SITE}/katalog", "url": f"{SITE}/katalog", "name": "Tasarım Kataloğu", "inLanguage": "tr", "publisher": U.STUDYO,
          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f'{o["ad"]}, {o["is"]}', "url": f'{SITE}/katalog/{o["slug"]}'} for i, o in enumerate(O)]}},
         U.kirinti(("Ana sayfa", "/"), ("Tasarım Kataloğu", "/katalog"))]}
     U.yaz("/katalog", sayfa("/katalog", "Web sitesi örnekleri: tasarım kataloğu | VİTRUDİO", "Kafe, otel, veteriner, gözlükçü, konut projesi ve daha fazlası için çalışan web sitesi örnekleri. İşinize ve tarzınıza göre seçin, açıp gezin.",
-        govde, "katalog", "/img/katalog/paylas.jpg", "VİTRUDİO tasarım kataloğundan örnek siteler", sinif="kagit", veri=v, gece=False, ek_bas=EK))
+        govde, "katalog", "/img/katalog/paylas.jpg", "Önü açık bir binada her biri ayrı bir site gösteren dükkânlar", sinif="kagit", veri=v, gece=False, ek_bas=EK))
 
 def yakin(o, O):
     p = lambda b: 3 * len(set(o["sektor"]) & set(b["sektor"])) + 2 * len(set(o["tarz"]) & set(b["tarz"]))
     n = O.index(o); sira = sorted((b for b in O if b is not o), key=lambda b: (-p(b), (O.index(b) - n) % len(O)))
-    return sira[:2]
+    return sira[:3]
 
 def tek(o, D):
     O, s = D["ornekler"], o["slug"]
-    mesaj = quote(f'Merhaba, katalogdaki "{o["ad"]}" tasarımını beğendim (vitrudio.com/katalog/{s}). İşletmem için benzerini konuşmak istiyorum.')
     tel = "".join(f'<li><img src="/img/katalog/{s}-t{i}.webp?v={S}" width="585" height="1266" loading="lazy" decoding="async" alt="{k(o["ad"])} telefonda, {i}. ekran"></li>' for i in (1, 2, 3) if os.path.exists(os.path.join(KOK, f"img/katalog/{s}-t{i}.webp")))
     etiket = ", ".join([D["sektorler"][x] for x in o["sektor"]] + [D["tarzlar"][x].lower() for x in o["tarz"]])
-    govde = f'''<main id="ana" class="kt kt-tek" data-katalog data-slug="{s}">
- <a class="kt-geri" href="/katalog">Bütün tasarımlar</a>
- <div class="kt-iki">
-  <div class="kt-sahne">
-   <div class="kt-cihaz" role="group" aria-label="Önizleme boyutu"><button type="button" data-cihaz="pc" aria-pressed="true">Bilgisayar</button><button type="button" data-cihaz="tablet" aria-pressed="false">Tablet</button><button type="button" data-cihaz="tel" aria-pressed="false">Telefon</button></div>
-   <div class="kt-pano" data-canli="/ornek/katalog/{s}/" data-ad="{k(o["ad"])}">{resim(o, "(max-width:899px) 94vw, 66vw", False)}{video(o)}</div>
-   <a class="kt-ac kt-dar" href="/ornek/katalog/{s}/">Örneği aç ve gezin</a>
-  </div>
-  <div class="kt-bilgi">
-   <h1>{k(o["ad"])}</h1><p class="kt-is">{k(o["is"])} için örnek tasarım</p>
-   <p>{k(o["yazi"])}</p>
-   <h2>Kime yakışır</h2><p>{k(o["kime"])}</p>
-   <h2>İçinde ne var</h2><ul>{"".join(f"<li>{k(x)}</li>" for x in o["icinde"])}</ul>
-   <div class="kt-dugme"><a class="pill" href="{WA}{mesaj}" target="_blank" rel="noopener">Bu tarzı istiyorum</a><a class="kt-ac" href="/ornek/katalog/{s}/">Tam ekran gezin</a>{isaret(o)}</div>
-   <p class="kt-kucuk">Rengi, yazısı ve bölümleri işinize göre değişir, siteniz baştan çizilir. <a href="/#paketler">Paketler ve fiyatlar</a></p>
-  </div>
- </div>
+    canli = f' data-canli="/ornek/katalog/{s}/" data-ad="{k(o["ad"])}"'
+    govde = f'''<main id="ana" class="kt kt-tek" data-katalog data-slug="{s}" data-surum="{S}">
+ <section class="dkn-oda tk-oda" data-m="/img/katalog/{s}">{sahne(o, canli)}<a class="dkn-don kt-geri" href="/katalog">Binaya dön</a>{alt(o, "h1", False)}</section>
+ <section class="tk-yazi"><p class="tk-buyuk">{k(o["yazi"])}</p>
+  <div><h2>Kime yakışır</h2><p>{k(o["kime"])}</p><p class="kt-kucuk">Rengi, yazısı ve bölümleri işinize göre değişir, siteniz baştan çizilir. <a href="/#paketler">Paketler ve fiyatlar</a></p></div>
+  <div><h2>İçinde ne var</h2><ul>{"".join(f"<li>{k(x)}</li>" for x in o["icinde"])}</ul></div></section>
  {f'<section class="kt-tel"><h2>Telefonda</h2><ul>{tel}</ul></section>' if tel else ""}
- <section class="kt-yakin"><h2>Buna yakın tasarımlar</h2><ul class="kt-liste">{"".join(kart(b, 1, D, "h3", "(max-width:760px) 94vw, 47vw") for b in yakin(o, O))}</ul></section>
+ <section class="kt-yakin"><h2>Yan dükkânlar</h2><ul class="bn-kat bn-yakin">{"".join(dukkan(b, True) for b in yakin(o, O))}</ul></section>
  <p class="kt-not">Bu tasarımı katalog için biz yaptık. İşletme adı, fiyatlar ve adresler uydurmadır.</p>
  {SERIT}
 </main>'''
@@ -92,7 +114,7 @@ def tek(o, D):
         govde, "katalog", f"/img/katalog/{s}-p.jpg", o["alt"], sinif="kagit", veri=v, gece=False, ek_bas=EK))
 
 def uret():
-    D = U.veri("katalog"); liste(D)
+    D = U.veri("katalog"); oda_css(D["ornekler"], U.veri("katalog-oda")); liste(D)
     for o in D["ornekler"]: tek(o, D)
     klasor = os.path.join(KOK, "katalog"); acik = {o["slug"] + ".html" for o in D["ornekler"]}
     for f in os.listdir(klasor):

@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="stil.css?v=52">
 <link rel="stylesheet" href="satis.css?v=11">
 <link rel="stylesheet" href="gecis.css?v=1">
-<link rel="stylesheet" href="katalog-ana.css?v=1">
+<link rel="stylesheet" href="katalog-ana.css?v=2">
 <script src="site.js?v=41" defer></script>
 <script src="satis.js?v=3" defer></script>
 <!-- Arama motorları için işletme bilgisi. Yalnızca sayfada da yazan bilgiler: fiyat ya da iletişim değişirse burayı da değiştirin (kontrol.py fiyatları karşılaştırır). -->
@@ -189,18 +189,11 @@
 </section>
 
 <div class="gecis" aria-hidden="true"></div>
-<!-- Tasarım Kataloğu tanıtımı. Örnekler kaynak/evren/veri/katalog.json'da; buradaki beşi elle seçildi. -->
+<!-- Tasarım Kataloğu tanıtımı. Örnekler kaynak/evren/veri/katalog.json'da, bina görseli ve bağlantıları kaynak/katalog/bina-yaz.py ile yenilenir. -->
 <section class="kt-ana" id="katalog">
  <div class="in">
-  <div class="kt-ana-bas"><h2>Önce tarzınızı bulun.</h2><p>Dokuz ayrı iş için dokuz örnek site hazırladık. Açın, içinde gezin, size yakın olanı gösterin.</p></div>
-  <ul>
-   <li><a href="/katalog/maket"><img src="/img/katalog/maket-k.webp?v=1" srcset="/img/katalog/maket-k.webp?v=1 800w, /img/katalog/maket.webp?v=1 1600w" sizes="(max-width:760px) 92vw, 700px" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span><b>Yamaç</b>, konut projesi</span></a></li>
-   <li><a href="/katalog/pati"><img src="/img/katalog/pati-k.webp?v=1" srcset="/img/katalog/pati-k.webp?v=1 800w, /img/katalog/pati.webp?v=1 1600w" sizes="(max-width:760px) 45vw, 500px" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span><b>Gece Patisi</b>, veteriner</span></a></li>
-   <li><a href="/katalog/plak"><img src="/img/katalog/plak-k.webp?v=1" srcset="/img/katalog/plak-k.webp?v=1 800w, /img/katalog/plak.webp?v=1 1600w" sizes="(max-width:760px) 45vw, 400px" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span><b>Kırkbeşlik</b>, plak kafe</span></a></li>
-   <li><a href="/katalog/optik"><img src="/img/katalog/optik-k.webp?v=1" srcset="/img/katalog/optik-k.webp?v=1 800w, /img/katalog/optik.webp?v=1 1600w" sizes="(max-width:760px) 45vw, 400px" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span><b>Karşı Köşe Optik</b>, gözlükçü</span></a></li>
-   <li><a href="/katalog/seramik"><img src="/img/katalog/seramik-k.webp?v=1" srcset="/img/katalog/seramik-k.webp?v=1 800w, /img/katalog/seramik.webp?v=1 1600w" sizes="(max-width:760px) 45vw, 400px" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span><b>Çark Atölye</b>, seramik kursu</span></a></li>
-  </ul>
-  <a class="link" href="/katalog">Tasarım kataloğunu açın</a>
+  <div class="kt-ana-bas"><h2>Önce tarzınızı bulun.</h2><p>Dokuz ayrı iş için dokuz örnek site hazırladık. Her birinin kendi dükkânı var: içeri girin, siteyi gezin, size yakın olanı gösterin.</p><a class="link" href="/katalog">Tasarım kataloğunu açın</a></div>
+  <div class="kt-ana-bina"><picture><source media="(max-width:760px)" srcset="/img/katalog/bina-dar.webp?v=2" width="1000" height="2230"><img src="/img/katalog/bina.webp?v=2" width="1900" height="1584" loading="lazy" decoding="async" alt="Önü açık bir bina, her katında ayrı bir işin dükkânı ve duvarında o işin sitesi"></picture><a href="/katalog/maket" aria-label="Konut projesi: Yamaç"></a><a href="/katalog/pati" aria-label="7/24 veteriner: Gece Patisi"></a><a href="/katalog/dondurma" aria-label="Dondurmacı: Üç Top"></a><a href="/katalog/dagevi" aria-label="Dağ evleri: Son Işık"></a><a href="/katalog/plak" aria-label="Plak kafe: Kırkbeşlik"></a><a href="/katalog/optik" aria-label="Gözlükçü: Karşı Köşe Optik"></a><a href="/katalog/dalis" aria-label="Dalış okulu: Sekizinci Metre"></a><a href="/katalog/seramik" aria-label="Seramik kursu: Çark Atölye"></a><a href="/katalog/kaplama" aria-label="Araç kaplama: Mat Garaj"></a></div>
  </div>
 </section>
 <section class="sec" id="paketler">
