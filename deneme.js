@@ -1,0 +1,1 @@
+var p=new URLSearchParams(location.search).get("p");addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("iframe").forEach(function(f){var d=f.contentDocument,k=d.getElementById("nasil"),y=k.getBoundingClientRect().top+f.contentWindow.scrollY;f.contentWindow.scrollTo({top:y+(k.offsetHeight-f.clientHeight)*p/5,behavior:"instant"})})},600)})
