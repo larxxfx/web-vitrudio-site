@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from fontTools.ttLib import TTFont
 DEPO, C = sys.argv[1], sys.argv[2]
 INTER = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
-random.seed(4)
+random.seed(4); os.makedirs(C, exist_ok=True)
 
 # ---- yazı tipleri: EB Garamond woff2 -> ttf (latin + Türkçe alt küme)
 def ttf(ad):
@@ -93,7 +93,7 @@ etiket(sp(616, 840)[0], sp(0, 840)[1], "sipariş düğmesi", .0080, .88, .93); e
 ink.save(f"{C}/plan-ink.png"); zam.save(f"{C}/plan-zaman.png")
 
 # ---- telefon ekranları (genel bir mesaj düzeni; gerçek bir uygulamanın kopyası değil)
-def telefon(yol, koyu, ust, alt, balonlar):
+def telefon(yol, koyu, ust, alt, balonlar, buyuk=False):
     w, h = 1280, 2620; z = (34, 14, 15) if koyu else (248, 244, 236); im = Image.new("RGB", (w, h), z); d = ImageDraw.Draw(im)
     yaz = (250, 240, 226) if koyu else (41, 35, 33); sol = (176, 150, 138) if koyu else (107, 95, 88)
     f = lambda k, b: ImageFont.truetype(INTER % k, b)
@@ -103,11 +103,12 @@ def telefon(yol, koyu, ust, alt, balonlar):
     d.text((270, 272), ust, font=f("SemiBold", 62), fill=yaz, anchor="lm"); d.text((270, 340), alt, font=f("Regular", 44), fill=sol, anchor="lm")
     d.line([0, 430, w, 430], fill=(70, 38, 38) if koyu else (226, 216, 200), width=3); y = 540
     for benden, satir in balonlar:
-        ff = f("Regular", 72); bw = max(ff.getlength(s) for s in satir)+110; bh = 100*len(satir)+84; x = w-70-bw if benden else 70
-        d.rounded_rectangle([x, y, x+bw, y+bh], 58, fill=((101, 13, 32) if benden else ((62, 34, 33) if koyu else (255, 255, 255))))
-        for i, s in enumerate(satir): d.text((x+55, y+42+50+100*i), s, font=ff, fill=(255, 250, 243) if benden or koyu else yaz, anchor="lm")
+        k_ = 1.95 if buyuk else 1; ff = f("Medium" if buyuk else "Regular", round(72*k_)); bw = min(w-140, max(ff.getlength(s) for s in satir)+110*k_); bh = round((100*len(satir)+84)*k_); x = w-70-bw if benden else 70
+        d.rounded_rectangle([x, y, x+bw, y+bh], 58, fill=((243, 227, 198) if buyuk else (101, 13, 32) if benden else ((62, 34, 33) if koyu else (255, 255, 255))))
+        for i, s in enumerate(satir): d.text((x+55*k_, y+round((92+100*i)*k_)), s, font=ff, fill=(58, 9, 19) if buyuk else (255, 250, 243) if benden or koyu else yaz, anchor="lm")
         y += bh+44
     d.rounded_rectangle([70, 2400, w-70, 2520], 60, outline=(96, 60, 58) if koyu else (214, 202, 184), width=4); d.text((130, 2460), "Mesaj yazın", font=f("Regular", 54), fill=sol, anchor="lm")
     im.save(yol)
 telefon(f"{C}/tel-1.png", False, "VİTRUDİO", "web tasarım", [(True, ["Merhaba, zeytinyağı", "satıyoruz ama sitemiz", "yok."]), (True, ["Elimizde birkaç", "fotoğraf var, olur mu?"]), (False, ["Olur. Fotoğrafları", "gönderin, önce", "planını çizelim."])])
-telefon(f"{C}/tel-2.png", True, "Yeni müşteri", "KAROLIVIA sitesinden", [(False, ["Merhaba, siteden", "yazıyorum."]), (False, ["5 litrelikten iki tane", "alabilir miyim?"])])
+telefon(f"{C}/tel-2.png", True, "Yeni müşteri", "KAROLIVIA sitesinden", [(False, ["5 litrelikten", "iki tane", "alabilir miyim?"])], True)
+Image.new("RGB", (1280, 2620), (16, 7, 7)).save(f"{C}/tel-0.png")
