@@ -23,7 +23,7 @@
 .an-gece .bn{--beton:#435c83;--ad:#fffaf0;--murek:#fbf3e2;--cizgi:rgba(214,224,255,.3)}
 .bn-gok,.bn-gok i{position:absolute;inset:0}
 .bn-gok{z-index:-1;left:50%;right:auto;width:100vw;transform:translateX(-50%);overflow:hidden;background:#cfe2e8}
-.bn-gok i{opacity:0;transition:opacity 1s linear}
+.bn-gok i{opacity:0;transition:opacity .8s linear}
 .g-sabah{background:linear-gradient(#cfdfe9,#f6e3d6 46%,#fbe9d2)}
 .g-gunduz{background:linear-gradient(#b9d7e4,#dfeaea 52%,#f3efe4)}
 .g-aksam{background:linear-gradient(#e9b3a0,#f5c8a2 44%,#fbdfb6)}
@@ -63,8 +63,8 @@
 .bn-gunes i+i{background:url(/img/katalog/ay.webp?v=3) calc(var(--evre,4)*100%/7) 0/800% 100% no-repeat;filter:none;box-shadow:0 0 54px 10px rgba(190,205,255,.28);opacity:0}
 .ay-var .bn-gunes i{opacity:0}.ay-var .bn-gunes i+i{opacity:1}
 .bn-cati{flex:none;margin:0 -10px;position:relative;z-index:1;aspect-ratio:1800/227;pointer-events:none}
-.bn-cati i,.bn-cati u{position:absolute;inset:0;background:0 0/100% 100% no-repeat;opacity:0;transition:opacity 1s linear}
-html:not(.an-aksam):not(.an-gece) .c-gunduz,.an-aksam .c-aksam,.an-gece .c-gece{opacity:1}
+.bn-cati i,.bn-cati u{position:absolute;inset:0;background:0 0/100% 100% no-repeat;opacity:0;transition:opacity .5s linear .4s}
+html:not(.an-aksam):not(.an-gece) .c-gunduz,.an-aksam .c-aksam,.an-gece .c-gece{opacity:1;transition:opacity .5s linear}
 html:not(.an-aksam):not(.an-gece) .c-gunduz,.yuk .c-gunduz{background-image:url(/img/katalog/cati-gunduz.webp?v=3)}
 .an-aksam .c-aksam,.yuk .c-aksam{background-image:url(/img/katalog/cati-aksam.webp?v=3)}
 .an-gece .c-gece,.yuk .c-gece{background-image:url(/img/katalog/cati-gece.webp?v=3)}
