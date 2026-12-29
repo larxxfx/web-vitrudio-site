@@ -72,7 +72,7 @@ input:focus-visible+span{outline:3px solid #ff7a2e;outline-offset:3px}
 button{font:800 1.35rem/1 Anybody,sans-serif;font-stretch:84%;background:#ff7a2e;color:#160800;border:0;min-height:60px;padding:0 34px;cursor:pointer}
 button:hover{background:#ff9150}
 footer{display:flex;flex-wrap:wrap;gap:6px 40px;font-size:1rem}
-@media (max-width:760px){
+@media (max-width:760px),(max-aspect-ratio:1/1){
  .ust nav a:not(:last-child){display:none}
  .olcer{height:44vh;top:46%}
  .olcer b{font-size:2.3rem}

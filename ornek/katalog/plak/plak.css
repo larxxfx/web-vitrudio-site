@@ -57,7 +57,7 @@ footer{background:var(--turuncu);color:#fff;padding:11vh var(--ic) 90px}
 footer div{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:26px;font-weight:600;font-size:1.15em}
 @media (max-width:860px),(max-aspect-ratio:1/1){
  .calar{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding-right:var(--ic)}
- h1{font-size:17.9vw}
+ h1{font-size:16vw}
  .calar header{grid-column:1;padding-right:0}
  .pikap{grid-column:1;grid-row:2;width:calc(100% + var(--ic)*1.2);justify-self:center;margin:10px 0 0}
  .menu{grid-row:3;padding-top:12px}
