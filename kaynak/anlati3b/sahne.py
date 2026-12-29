@@ -178,7 +178,7 @@ def durum(T):
     kamera(T); cam.dof.aperture_fstop = kar(FS, 16, yum(3.1, 3.8, T))
     PT.outputs[0].default_value = kar(-.01, 1.01, yum(.10, 1.0, T)*.35+min(1, max(0, (T-.10)/.88))*.65)
     # sayfa
-    z = yum(1.02, 1.42, T); zem.location = (0, SY/2, kar(.55, 0, z)); zem.hide_render = zem.hide_viewport = T < 1.02
+    z = yum(1.02, 1.42, T); zem.location = (0, SY/2, kar(1.15, 0, z)); zem.hide_render = zem.hide_viewport = T < 1.02
     for o in zem.children: o.hide_render = T < 1.02
     for ad, (o, (x, y)) in par.items():
         g, h, dx, dy, ex, ey, inis = YOL[ad]; a = yum(g-.06, g+.22, T); b = yum(inis-.30, inis, T); sal = math.sin(T*9+h*60)*.004*(1-b)
