@@ -1,0 +1,17 @@
+/* Ana sayfadaki Tasarım Kataloğu tanıtımı. Kataloğun kendi stili katalog.css'tedir, burada yüklenmez. */
+.kt-ana{padding-block:clamp(48px,6.4vw,104px) clamp(20px,3vw,48px)}
+.kt-ana .in{max-width:1240px}
+.kt-ana-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);gap:14px 4vw;align-items:end}
+.kt-ana-bas p{font-size:1.12rem;line-height:1.45}
+.kt-ana ul{list-style:none;padding:0;margin:clamp(22px,3vw,44px) 0 10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.kt-ana li{grid-column:span 4}.kt-ana li:nth-child(1){grid-column:span 7}.kt-ana li:nth-child(2){grid-column:span 5}
+.kt-ana li a{display:block;height:100%;position:relative}
+.kt-ana img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.kt-ana li:nth-child(-n+2) img{aspect-ratio:auto;height:clamp(200px,33vw,430px)}
+.kt-ana li span{display:block;padding-top:9px;font-size:1.05rem}
+.kt-ana li a:hover span{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:760px){
+ .kt-ana-bas{grid-template-columns:minmax(0,1fr)}
+ .kt-ana li,.kt-ana li:nth-child(2){grid-column:span 6}.kt-ana li:nth-child(1){grid-column:1/-1}
+ .kt-ana li:nth-child(1) img{height:auto;aspect-ratio:16/10}.kt-ana li:nth-child(2) img{height:auto;aspect-ratio:16/10}
+}

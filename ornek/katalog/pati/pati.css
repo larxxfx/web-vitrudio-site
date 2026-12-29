@@ -14,8 +14,8 @@ button,a{font:inherit;color:inherit;cursor:pointer}
 .sahne{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;touch-action:pan-y}
 .foto{--W:max(100vw,150svh);position:absolute;bottom:0;right:0;width:var(--W);aspect-ratio:3/2}
 .foto img{position:absolute;inset:0}
-.tum{-webkit-mask-image:radial-gradient(circle at var(--x,40%) var(--y,60%),#000 0,rgba(0,0,0,.75) calc(var(--r,14)*.45*1%),transparent calc(var(--r,14)*1%));mask-image:radial-gradient(circle at var(--x,40%) var(--y,60%),#000 0,rgba(0,0,0,.75) calc(var(--r,14)*.45*1%),transparent calc(var(--r,14)*1%));opacity:.95}
-.goz{filter:brightness(1.45) saturate(1.25);-webkit-mask-image:radial-gradient(3.7% 5.3% at 65.2% 50.8%,#000 72%,transparent),radial-gradient(3.7% 5.3% at 82.2% 51%,#000 72%,transparent);mask-image:radial-gradient(3.7% 5.3% at 65.2% 50.8%,#000 72%,transparent),radial-gradient(3.7% 5.3% at 82.2% 51%,#000 72%,transparent);animation:kirp 6.5s 2s infinite}
+.perde{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;background:radial-gradient(closest-side,transparent 0,rgba(0,0,0,.28) 4.6%,#000 10%);will-change:transform;transform:scale(0)}
+.foto .goz{inset:auto;left:60%;top:43.97%;width:27.5%;height:14%;animation:kirp 6.5s 2s infinite}
 @keyframes kirp{0%,95%,100%{opacity:1;transform:none}96.4%,98%{opacity:0}}
 .ad{position:absolute;left:var(--ic);top:clamp(18px,3.4svh,36px);font-weight:720;font-size:1.35em;letter-spacing:-.03em;line-height:1.1}
 .ad span{display:block;font-weight:420;font-size:.76em;letter-spacing:0;margin-top:5px;color:#aab4c4}
@@ -59,5 +59,5 @@ h1 span{display:block}.saat{font-size:.36em;font-weight:560;color:var(--goz);let
  .sabah div{width:auto;padding:0 var(--ic) 120px;margin-top:-12vw}.sabah h2{margin-left:-.05em;font-size:22vw}
 }
 @media (max-width:700px){.foto{aspect-ratio:1408/1467;--W:max(98vw,56svh);left:calc(50vw - var(--W)*.585)}
- .goz{-webkit-mask-image:radial-gradient(5.8% 5.3% at 45.6% 50.8%,#000 72%,transparent),radial-gradient(5.8% 5.3% at 72.2% 51%,#000 72%,transparent);mask-image:radial-gradient(5.8% 5.3% at 45.6% 50.8%,#000 72%,transparent),radial-gradient(5.8% 5.3% at 72.2% 51%,#000 72%,transparent)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goz{animation:none}}
+ .foto .goz{left:37.5%;width:42.97%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto .goz{animation:none}}

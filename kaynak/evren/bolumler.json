@@ -6,6 +6,7 @@
   "bolumler": [
    {"id": "hizmetler", "yol": "/hizmetler", "kisa": "Hizmetler", "ad": "Hizmetler", "tarif": "Web sitesi, e-ticaret, özel yazılım, yapay zekâ"},
    {"id": "projects", "yol": "/projects", "kisa": "Projeler", "ad": "Proje Evreni", "tarif": "Geliştirdiğimiz projeler ve markalar"},
+   {"id": "katalog", "yol": "/katalog", "kisa": "Katalog", "ad": "Tasarım Kataloğu", "tarif": "İşinize ve tarzınıza göre örnek siteler"},
    {"id": "paketler", "yol": "/#paketler", "kisa": "Paketler", "ad": "Paketler", "tarif": "Web sitesi paketleri ve fiyatlar"},
    {"id": "surec", "yol": "/#surec", "kisa": "Süreç", "ad": "Süreç", "tarif": "Keşiften yayına beş adım"},
    {"id": "akademi", "yol": "akademi:/", "kisa": "Eğitim alın", "ad": "Eğitim alın", "tarif": "VİTRUDİO Academy: ücretsiz rehberler, dergi ve araçlar", "yan": true},
@@ -15,6 +16,7 @@
    {"ad": "Stüdyo", "liste": [
     {"yol": "/hizmetler", "ad": "Hizmetler"},
     {"yol": "/projects", "ad": "Proje Evreni"},
+    {"yol": "/katalog", "ad": "Tasarım Kataloğu"},
     {"yol": "/#paketler", "ad": "Paketler"},
     {"yol": "/web-sitesi-fiyatlari", "ad": "Web sitesi fiyatları"},
     {"yol": "/contact", "ad": "Projenizi Başlatın"},
