@@ -78,3 +78,11 @@ Bilerek alınmayanlar:
 - Ruflo'nun ödeme yapan ajanı, her adımda kod çalıştıran kancaları ve claude-mem.
 - Bilgisayarda açık Blender isteyen 94 beceri ve aynı işi anlatan öbür Blender setleri; `blender-studyo` bulutta tek başına yeterli.
 - Başka projeye özel beceri ve ajanlar.
+
+## Arif'in paketinden eklenenler (30 Aralık 2026)
+| Beceri ya da ajan | Kaynak | Lisans | Değişiklik |
+|---|---|---|---|
+| `accessibility`, `performance`, `core-web-vitals` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills), Arif'in paketindeki kopya; sürümü pakette yazmıyor | MIT | `accessibility` içinden kurulu olmayan `web-quality-audit` becerisine giden bağlantı çıkarıldı. |
+| `ofice-design-director`, `ofice-motion-engineer`, `ofice-qa-verifier` (ajan) | Ortak-1 başlangıç kiti | Proje içi | Bu deponun dosyalarına ve `python3 kontrol.py` komutuna uyarlandı, model oturumdan alınır. |
+
+Paketteki öbür 61 beceri ve 7 ajan burada zaten vardı; bizdeki kopyalar korundu.
