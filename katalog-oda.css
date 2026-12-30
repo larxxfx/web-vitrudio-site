@@ -2,28 +2,30 @@
 [data-bina] .bn-d:nth-child(1){--g:23;--d:33}
 [data-bina] .bn-d:nth-child(2){--g:16;--d:27}
 [data-bina] .bn-d:nth-child(3){--g:21;--d:26}
-[data-bina] .bn-d:nth-child(4){--g:17;--d:34}
-[data-bina] .bn-d:nth-child(5){--g:24;--d:31}
-[data-bina] .bn-d:nth-child(6){--g:19;--d:29}
-[data-bina] .bn-d:nth-child(7){--g:16;--d:28}
-[data-bina] .bn-d:nth-child(8){--g:14;--d:32}
-[data-bina] .bn-d:nth-child(9){--g:13;--d:33}
-[data-bina] .bn-d:nth-child(10){--g:17;--d:27}
-[data-bina] .bn-d:nth-child(11){--g:14;--d:26}
-[data-bina] .bn-d:nth-child(12){--g:16;--d:34}
-[data-bina] .bn-d:nth-child(13){--g:17;--d:31}
-[data-bina] .bn-d:nth-child(14){--g:13;--d:29}
-[data-bina] .bn-d:nth-child(15){--g:17;--d:28}
-[data-bina] .bn-d:nth-child(16){--g:13;--d:32}
-[data-bina] .bn-d:nth-child(17){--g:17;--d:33}
-[data-bina] .bn-d:nth-child(18){--g:13;--d:27}
+[data-bina] .bn-d:nth-child(4){--g:13;--d:34}
+[data-bina] .bn-d:nth-child(5){--g:18;--d:31}
+[data-bina] .bn-d:nth-child(6){--g:14;--d:29}
+[data-bina] .bn-d:nth-child(7){--g:15;--d:28}
+[data-bina] .bn-d:nth-child(8){--g:16;--d:32}
+[data-bina] .bn-d:nth-child(9){--g:14;--d:33}
+[data-bina] .bn-d:nth-child(10){--g:13;--d:27}
+[data-bina] .bn-d:nth-child(11){--g:17;--d:26}
+[data-bina] .bn-d:nth-child(12){--g:14;--d:34}
+[data-bina] .bn-d:nth-child(13){--g:16;--d:31}
+[data-bina] .bn-d:nth-child(14){--g:17;--d:29}
+[data-bina] .bn-d:nth-child(15){--g:13;--d:28}
+[data-bina] .bn-d:nth-child(16){--g:17;--d:32}
+[data-bina] .bn-d:nth-child(17){--g:13;--d:33}
+[data-bina] .bn-d:nth-child(18){--g:17;--d:27}
 [data-bina] .bn-d:nth-child(19){--g:13;--d:26}
-[data-bina] .bn-d:nth-child(20){--g:18;--d:34}
-[data-bina] .bn-d:nth-child(21){--g:14;--d:31}
-[data-bina] .bn-d:nth-child(22){--g:15;--d:29}
+[data-bina] .bn-d:nth-child(20){--g:13;--d:34}
+[data-bina] .bn-d:nth-child(21){--g:18;--d:31}
+[data-bina] .bn-d:nth-child(22){--g:14;--d:29}
+[data-bina] .bn-d:nth-child(23){--g:15;--d:60}
 [data-oda=pasta]{--x:20.082;--y:16.801;--w:59.837;--h:54.701;--dx:20.189;--dy:17.751;--dw:59.622;--dh:55.345}
 [data-oda=saat]{--x:20.082;--y:17.142;--w:59.837;--h:54.701;--dx:20.189;--dy:18.04;--dw:59.622;--dh:55.345}
 [data-oda=pati]{--x:20.082;--y:19.87;--w:59.837;--h:54.701;--dx:20.189;--dy:20.354;--dw:59.622;--dh:55.345}
+[data-oda=kres]{--x:20.082;--y:16.46;--w:59.837;--h:54.701;--dx:20.189;--dy:17.462;--dw:59.622;--dh:55.345}
 [data-oda=berber]{--x:21.512;--y:15.489;--w:56.977;--h:52.087;--dx:20.202;--dy:17.766;--dw:59.595;--dh:55.32}
 [data-oda=maket]{--x:20.082;--y:16.119;--w:59.837;--h:54.701;--dx:20.189;--dy:17.173;--dw:59.622;--dh:55.345}
 [data-oda=firin]{--x:20.082;--y:17.142;--w:59.837;--h:54.701;--dx:20.189;--dy:18.04;--dw:59.622;--dh:55.345}

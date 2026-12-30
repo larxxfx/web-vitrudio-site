@@ -6,7 +6,7 @@ from urllib.parse import quote
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-S = 8  # katalog.css, katalog.js ve img/katalog sürümü
+S = 9  # katalog.css, katalog.js ve img/katalog sürümü
 EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<link rel="stylesheet" href="/katalog-oda.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
 SAAT = f'\n<script src="/katalog-saat.js?v={S}"></script>'
 WA = "https://wa.me/905010683308?text="
