@@ -13,6 +13,7 @@
   "hizmet": "Usta ve danışman"
  },
  "tarzlar": {
+  "kaydirmali": "Kaydırdıkça ilerleyen",
   "renkli": "Renkli",
   "sade": "Sade",
   "koyu": "Koyu",
@@ -48,6 +49,32 @@
     "Seçilen pastayı yazıp sipariş mesajını hazırlayan düğme"
    ],
    "alt": "Mavi duvar önünde, porselen ayaklıkta iki katlı vanilyalı pasta; üstünde ahududu ve böğürtlen, önünde krema yazısı"
+  },
+  {
+   "slug": "saat",
+   "ad": "Yelkovan",
+   "is": "Saat tamircisi",
+   "sektor": [
+    "hizmet",
+    "magaza"
+   ],
+   "tarz": [
+    "kaydirmali",
+    "uc-boyut",
+    "sade"
+   ],
+   "renk": "#bccabf",
+   "acik": true,
+   "cumle": "Durmuş saat, siz kaydırdıkça tamir olur.",
+   "yazi": "Ziyaretçi sayfayı kaydırır, saatin kapağı açılır, 27 parçası mindere dizilir, yağlanıp geri takılır. Tezgâhtaki parça sayısı ve günlük sapma ekranda yazar. Sonra kendi saatini anlatır, tahmini fiyatı ve süreyi görür.",
+   "kime": "Saatçi, kuyumcu, antika onarımı, elektronik tamir, bisikletçi: işin içi görünmeyen her usta.",
+   "icinde": [
+    "Kaydırdıkça ilerleyen, Blender'da modellenmiş 3B tamir hikâyesi",
+    "Tür, dert ve yaşa göre dolan tamir fişi, fiyat aralığı ve süre",
+    "İş iş fiyat ve gün tablosu, garanti süreleri",
+    "O ana göre açık mı kapalı mı söyleyen çalışma saati"
+   ],
+   "alt": "Yeşil çalışma minderinde 3.47'de durmuş, kadranı lekeli eski bir çelik kol saati"
   },
   {
    "slug": "pati",

@@ -1,7 +1,7 @@
 /* Kat Kat: iki renkli stüdyo natürmortu. Fotoğraf her ekranda aynı ufuk çizgisine oturur; kaplama değişince duvar ve masa da değişir. */
-@font-face{font-family:Winky;font-weight:300 900;font-display:swap;src:url(../yazi/winky.woff2) format("woff2")}
+@font-face{font-family:Winky;font-weight:300 900;font-display:swap;src:url(../yazi/winky.woff2?v=2) format("woff2")}
 @font-face{font-family:Winky;font-weight:300 900;font-display:swap;src:url(../yazi/winky-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F}
-@font-face{font-family:Borel;font-display:swap;src:url(../yazi/borel.woff2) format("woff2")}
+@font-face{font-family:Borel;font-display:swap;src:url(../yazi/borel.woff2?v=2) format("woff2")}
 @font-face{font-family:Borel;font-display:swap;src:url(../yazi/borel-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F}
 :root{--duvar:#1d4bd0;--masa:#f2583a;--d-yazi:#fff;--m-yazi:#170b33;--ic:clamp(18px,4vw,72px);--serit:46px}
 .v-icte{--serit:0px}

@@ -67,7 +67,7 @@
     for (q = 0; q < n; q++) if (d[q]) { var k = Math.min(1, (d[q] - .5) / rr); h[q] = rr * Math.sqrt(Math.max(0, 1 - (1 - k) * (1 - k))) * (1 + .05 * Math.sin(q % W * .21 + (q / W | 0) * .13)); }
     for (var tur = 0; tur < 2; tur++) { for (q = W + 1; q < n - W - 1; q++) g[q] = (h[q] * 2 + h[q - 1] + h[q + 1] + h[q - W] + h[q + W]) / 6; var tt = h; h = g; g = tt; }
     /* 3. silindire giydir, ışıklandır */
-    var RX = R * CD / (CD - R) * .995, X0 = -RX, zb = UF * c.Z - .32 * c.F, zu = c.z + zz + .1, za = c.z - .16, CW = Math.ceil(2 * RX * o), CH = Math.ceil((zu - za) * o), im = new ImageData(CW, CH), P = im.data, KR = KREMA[s.kaplama], kesik = s.kes && s.kat === 1;
+    var RX = R * CD / (CD - R) * .995, X0 = -RX, zb = UF * c.Z - .32 * c.F, zu = c.z + zz + .1, za = c.Z + (c.z - c.Z) * CD / (CD - R) - .03, CW = Math.ceil(2 * RX * o), CH = Math.ceil((zu - za) * o), im = new ImageData(CW, CH), P = im.data, KR = KREMA[s.kaplama], kesik = s.kes && s.kat === 1;
     var hor = function (u, v) { if (u < 1 || v < 1 || u >= W - 2 || v >= Y - 2) return 0; var a = u | 0, e = v | 0, m = u - a, z = v - e, q = e * W + a; return (h[q] * (1 - m) + h[q + 1] * m) * (1 - z) + (h[q + W] * (1 - m) + h[q + W + 1] * m) * z; };
     for (i = 0; i < CW; i++) {
       var X = X0 + (i + .5) / o, aa = X * X + CD * CD, D = CD * CD * CD * CD - aa * (CD * CD - R * R); if (D < 0) continue;
