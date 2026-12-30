@@ -53,7 +53,9 @@ Emir'in isteğiyle bütün projelerdeki ortak set buraya da kuruldu. İş uyuyor
 | İş | Beceri ya da ajan |
 |---|---|
 | Tasarımın yönü ve ince ayarı | `design-dna`, `design-intelligence`, `apple-design`, `impeccable` |
-| Biten işe ikinci göz (ajanlar) | `qa-reviewer` |
+| Biten işe ikinci göz (ajanlar) | `qa-reviewer`; tarayıcıda deneme ve erişilebilirlik için `ofice-qa-verifier` |
+| Büyük tasarım işinde yön ve hareket (ajanlar) | `ofice-design-director`, `ofice-motion-engineer` |
+| Erişilebilirlik, sayfa hızı, Google hız ölçütleri | `accessibility`, `performance`, `core-web-vitals` |
 | Hareket ve kaydırma sahnesi | `scroll-craft`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` |
 | Altyapı | `supabase`, `supabase-postgres-best-practices`, `workers-best-practices`, `wrangler` |
 | Güvenlik incelemesi | `security-audit`, rehber modunda; tam denetim yalnızca kullanıcı isterse |
