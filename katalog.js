@@ -81,6 +81,21 @@
   function cift(t, d, o) { return dk.some(function (k) { return uyar(k, t, d) && uyar(k, o, sec[o]); }); }
   // birlikte dükkânı olmayan seçimde öteki sıra "Hepsi"ye döner, bina hiç kararmaz
   function dusur(t) { var o = t === "sektor" ? "tarz" : "sektor"; if (sec[t] && sec[o] && !cift(t, sec[t], o)) { birakti = kok.querySelector("[data-" + o + '-sec="' + sec[o] + '"]').textContent; sec[o] = ""; } }
+  // yüksek binada içinde açık dükkân kalmayan kat toplanır, uyanlar çatının altında bir araya gelir
+  var ul = bina.querySelector(".bn-kat"), yuksek = ul.classList.contains("yuksek"), katGec = 0;
+  function topla(canli) {
+    if (!yuksek) return;
+    var L = [].slice.call(ul.children), once = getComputedStyle(ul).gridTemplateRows; clearTimeout(katGec);
+    ul.classList.add("dur"); ul.style.gridTemplateRows = ""; L.forEach(function (d) { d.inert = false; d.classList.remove("kapali"); });
+    var olcu = getComputedStyle(ul).gridTemplateRows.split(" "), y = [], kat = {};
+    L.forEach(function (d) { var t = d.offsetTop; if (!(t in kat)) { kat[t] = { l: [], a: false }; y.push(t); } kat[t].l.push(d); if (!d.classList.contains("sonuk")) kat[t].a = true; });
+    var kapali = y.filter(function (t) { return !kat[t].a; }).length;
+    if (!kapali || kapali === y.length || y.length !== olcu.length) { if (canli && !az && once.split(" ").length === olcu.length && once !== olcu.join(" ")) akit(once, olcu.join(" "), true); else ul.classList.remove("dur"); return; }
+    y.forEach(function (t, i) { if (!kat[t].a) { olcu[i] = "0px"; kat[t].l.forEach(function (d) { d.inert = true; d.classList.add("kapali"); }); } });
+    if (canli && !az) akit(once, olcu.join(" ")); else { ul.style.gridTemplateRows = olcu.join(" "); }
+  }
+  function akit(a, b, sil) { ul.style.gridTemplateRows = a; ul.offsetHeight; ul.classList.remove("dur"); ul.style.gridTemplateRows = b; if (sil) katGec = setTimeout(function () { ul.classList.add("dur"); ul.style.gridTemplateRows = ""; ul.offsetHeight; ul.classList.remove("dur"); }, 750); }
+  if (yuksek) { var en = innerWidth; addEventListener("resize", function () { if (innerWidth !== en) { en = innerWidth; topla(false); } }); }
   function suz(yaz) {
     var n = 0, g = 0, suzuk = sec.sektor || sec.tarz;
     hepsi.forEach(function (k) { var v = uyar(k, "sektor", sec.sektor) && uyar(k, "tarz", sec.tarz), G = isler.indexOf(k) > -1; if (G) { k.hidden = !v; if (v) g++; } else { k.classList.toggle("sonuk", !v); if (v) n++; } });
@@ -92,11 +107,12 @@
     });
     var q = []; if (sec.sektor) q.push("is=" + sec.sektor); if (sec.tarz) q.push("tarz=" + sec.tarz); q = q.join("&");
     try { sessionStorage.setItem("katalog-suz", q); } catch (e) {}
+    topla(yaz);
     if (!yaz) return;
     history.replaceState(null, "", "/katalog" + (q ? "?" + q : ""));
     // telefonda ilk yanan dükkân görünür kalsın
     var ilk = suzuk && dk.filter(function (k) { return !k.classList.contains("sonuk"); })[0];
-    if (ilk) { var r = ilk.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) scrollTo({ top: scrollY + r.top - innerHeight * .45, behavior: az ? "auto" : "smooth" }); }
+    if (ilk) { var r = ilk.getBoundingClientRect(); if (yuksek) { r = ul.getBoundingClientRect(); r = { top: r.top, bottom: r.top + 170 }; } if (r.bottom > innerHeight || r.top < 60) scrollTo({ top: scrollY + r.top - innerHeight * .45, behavior: az ? "auto" : "smooth" }); }
   }
   var P = new URLSearchParams(location.search), varMi = function (t, d) { return d && /^[a-z-]+$/.test(d) && kok.querySelector("[data-" + t + '-sec="' + d + '"]') ? d : ""; };
   sec.sektor = varMi("sektor", P.get("is")); sec.tarz = varMi("tarz", P.get("tarz"));

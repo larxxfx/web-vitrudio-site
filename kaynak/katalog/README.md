@@ -33,6 +33,16 @@ Gök, çatı, beton ve ışık ziyaretçinin kendi saatine göre değişir: saba
 
 Bir örnek değişince görselleri yeniden çekin ve `katalog.py` içindeki `S` sayısını artırın.
 
+## Kaydırdıkça ilerleyen 3B hikâye
+
+`ornek/katalog/film.js` ve `film.css` ortak motordur: kareler Blender'da çizilir, tek pakette iner, tuvalde oynar. Paket ancak o örneğe girilince yüklenir; betik yoksa, hareket azaltılmışsa ya da veri tasarrufu açıksa bölüm görselli düz sayfa kalır. Kullanımı `film.js`'in başında yazar. Kareler `film-paket.py` ile paketlenir (bir yön en çok 3,5 MB).
+
+## Örneklerin kaynağı
+
+`uretim/<slug>/` içinde: sayfadaki görsellerin Blender betikleri, dükkânın odası (`oda.py`), katalog çekiminin senaryosu (`sahne.mjs`) ve kaydı (`kayit.json`). `cekim.mjs`, `cekim-d.mjs`, `kare.mjs` ve `odalar.py` bu klasörü `/root/yeni/<slug>/` yolunda arar. Bina on beş dükkânı geçince dörderli katlarla yükselir; süzgeç, içinde uyan dükkân olmayan katı toplar.
+
+`dugun` ve `tekdal` fotoğrafları Unsplash'ın CC0 döneminden, `cslr/cc0pictures` arşivinden alındı.
+
 ## Araçlar
 
 - `cekim.mjs <slug>`: örneği duran saatle kare kare gezip 7 saniyelik sessiz videoya çevirir, `cekim-d.mjs` aynısını telefon boyunda yapar. `kare.mjs <slug>` ve `kare.py <slug>`: kart görseli, paylaşım görseli ve telefon kareleri. Site `http://localhost:8080` adresinde açık olmalı (`sun.mjs`, `_headers` kurallarını da uygular); `playwright-core`, `@sparticuz/chromium`, `ffmpeg` ve Pillow ister.

@@ -2,8 +2,10 @@
  "aciklama": "Tasarım kataloğu. Yeni örnek eklemek: ornek/katalog/<slug>/ klasörünü kurun, img/katalog/<slug>.mp4 (960x600, sessiz) ile <slug>.webp (1600x1000), <slug>-k.webp (800x500) ve telefon kareleri <slug>-t1..t3.webp dosyalarını koyun, aşağıya bir kayıt ekleyip uret.py'yi çalıştırın. Sıra buradaki sıradır. Ayrıntı: kaynak/katalog/README.md.",
  "sektorler": {
   "yeme-icme": "Yeme içme",
+  "guzellik": "Berber ve kuaför",
   "konaklama": "Konaklama ve gezi",
   "emlak": "Emlak ve mimarlık",
+  "dugun": "Düğün ve fotoğraf",
   "saglik": "Sağlık ve bakım",
   "otomotiv": "Otomotiv",
   "kurs": "Atölye ve kurs",
@@ -11,39 +13,41 @@
   "hizmet": "Usta ve danışman"
  },
  "tarzlar": {
-  "sinematik": "Sinematik",
-  "koyu": "Koyu",
   "renkli": "Renkli",
   "sade": "Sade",
-  "tipografi": "Yazı ağırlıklı",
+  "koyu": "Koyu",
+  "zarif": "Zarif",
+  "siyah-beyaz": "Siyah beyaz",
+  "sinematik": "Sinematik",
   "uc-boyut": "Üç boyutlu",
   "oyunlu": "Oyunlu",
+  "tipografi": "Yazı ağırlıklı",
   "retro": "Retro"
  },
  "ornekler": [
   {
-   "slug": "maket",
-   "ad": "Yamaç",
-   "is": "Konut projesi",
+   "slug": "pasta",
+   "ad": "Kat Kat",
+   "is": "Sipariş pasta",
    "sektor": [
-    "emlak"
+    "yeme-icme"
    ],
    "tarz": [
-    "uc-boyut",
-    "sade"
+    "renkli",
+    "uc-boyut"
    ],
-   "renk": "#2447d8",
+   "renk": "#1d4bd0",
    "acik": false,
-   "cumle": "Kaydırdıkça ev katlarına ayrılır.",
-   "yazi": "Ziyaretçi maketin çatısını kaldırır gibi evi kat kat gezer. Oda adları, metrekareler ve hangi evin boş olduğu aynı sayfada durur.",
-   "kime": "İnşaat firması, mimar, emlakçı ve satmadan önce anlatılması gereken her ürün.",
+   "cumle": "Kaç kişi olduğunuzu çekin, pasta kat kat büyüsün.",
+   "yazi": "Kişi sayısı, kaplama ve süs seçildikçe pastanın kendisi değişir. Üstündeki yazı krema gibi yazılır, dilim açılınca içi görünür. Fiyat ve en erken teslim günü aynı anda hesaplanır.",
+   "kime": "Pastane, butik pasta atölyesi, çikolatacı ve siparişle çalışan her mutfak.",
    "icinde": [
-    "Blender'da çizilmiş, katları ayrılan maket",
-    "Yerleşim planı ile birlikte çalışan ev listesi",
-    "Boş ev için hazır WhatsApp sorusu",
-    "Maket görme randevusu"
+    "Blender'da çizilmiş, 72 ayrı görünümü olan pasta",
+    "Pastanın üstüne canlı yazılan krema yazısı",
+    "Kapalı günü atlayan teslim takvimi ve fiyat hesabı",
+    "Seçilen pastayı yazıp sipariş mesajını hazırlayan düğme"
    ],
-   "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"
+   "alt": "Mavi duvar önünde, porselen ayaklıkta iki katlı vanilyalı pasta; üstünde ahududu ve böğürtlen, önünde krema yazısı"
   },
   {
    "slug": "pati",
@@ -70,6 +74,78 @@
    "alt": "Siyah zeminde yalnız iki kedi gözü ve büyük Açığız yazısı"
   },
   {
+   "slug": "berber",
+   "ad": "Boş Koltuk",
+   "is": "Mahalle berberi",
+   "sektor": [
+    "guzellik"
+   ],
+   "tarz": [
+    "sade",
+    "uc-boyut"
+   ],
+   "renk": "#dfe4e7",
+   "acik": true,
+   "cumle": "Koltuğu çevirin, boş saati alın.",
+   "yazi": "Ziyaretçi ustayı ve işi seçer, fayans duvarda o günün boş saatlerini görür. Usta değişince koltuk döner, derisi, saatler, süre ve fiyat değişir. Seçilen saat randevu mesajına yazılır.",
+   "kime": "Berber, kuaför, güzellik salonu, masaj, dövme: saatle çalışan her iş.",
+   "icinde": [
+    "Blender'da modellenmiş, parmakla dönen berber koltuğu",
+    "Ustaya ve işin süresine göre boş saatler",
+    "Usta usta fiyat ve dakika tablosu",
+    "Seçilen saati yazan randevu mesajı"
+   ],
+   "alt": "Beyaz fayanslı duvarın önünde kırmızı deri berber koltuğu, yanında iri rakamlarla en yakın boş saat"
+  },
+  {
+   "slug": "maket",
+   "ad": "Yamaç",
+   "is": "Konut projesi",
+   "sektor": [
+    "emlak"
+   ],
+   "tarz": [
+    "uc-boyut",
+    "sade"
+   ],
+   "renk": "#2447d8",
+   "acik": false,
+   "cumle": "Kaydırdıkça ev katlarına ayrılır.",
+   "yazi": "Ziyaretçi maketin çatısını kaldırır gibi evi kat kat gezer. Oda adları, metrekareler ve hangi evin boş olduğu aynı sayfada durur.",
+   "kime": "İnşaat firması, mimar, emlakçı ve satmadan önce anlatılması gereken her ürün.",
+   "icinde": [
+    "Blender'da çizilmiş, katları ayrılan maket",
+    "Yerleşim planı ile birlikte çalışan ev listesi",
+    "Boş ev için hazır WhatsApp sorusu",
+    "Maket görme randevusu"
+   ],
+   "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"
+  },
+  {
+   "slug": "dugun",
+   "ad": "Kırk Sekiz Poz",
+   "is": "Düğün fotoğrafçısı",
+   "sektor": [
+    "dugun"
+   ],
+   "tarz": [
+    "siyah-beyaz",
+    "sinematik"
+   ],
+   "renk": "#0d0b0a",
+   "acik": false,
+   "cumle": "Büyüteç gezdikçe siyah beyaz film renklenir.",
+   "yazi": "Bir düğün günü, 09.10'dan 23.40'a kadar otuz altı kare film olarak ışıklı masada durur. Ziyaretçi büyüteçle bakar, kırmızı kalemle beğendiğini işaretler, işaretledikleri albüme dizilir.",
+   "kime": "Düğün fotoğrafçısı, stüdyo, organizasyon firması ve işini fotoğrafla anlatan herkes.",
+   "icinde": [
+    "Blender'da çizilmiş ışıklı masa, büyüteç ve albüm",
+    "Kareleri işaretleyip albüme dizen kırmızı kalem",
+    "Boş günleri ve o günün gün batımını gösteren takvim",
+    "Saat ve ek seçince toplamı veren fiyat listesi"
+   ],
+   "alt": "Koyu ahşap masada kırmızı kalem, yanında ışıklı camda siyah beyaz film şeritleri ve içinde renkli bir gelin karesi görünen büyüteç"
+  },
+  {
    "slug": "dondurma",
    "ad": "Üç Top",
    "is": "Dondurmacı",
@@ -92,6 +168,30 @@
     "Hazır sipariş mesajı"
    ],
    "alt": "Pembe zeminde dondurma külahı ve büyük Üç Top yazısı"
+  },
+  {
+   "slug": "kuafor",
+   "ad": "Tutam",
+   "is": "Kadın kuaförü",
+   "sektor": [
+    "guzellik"
+   ],
+   "tarz": [
+    "zarif",
+    "uc-boyut"
+   ],
+   "renk": "#bcd3d6",
+   "acik": true,
+   "cumle": "Çizgiyi saç boyuna çekin, fiyatı ve süresi yazsın.",
+   "yazi": "Askıdaki saç tutamı ziyaretçinin boyuna kesilir, dokunduğu renge döner. Kesim, boya ve balyaj için fiyat aralığı ile koltukta geçecek süre aynı anda değişir.",
+   "kime": "Kadın kuaförü, renk uzmanı, saç bakım salonu ve fiyatı boya göre değişen herkes.",
+   "icinde": [
+    "Blender'da tel tel çizilmiş, sekiz renge giren saç tutamı",
+    "Boya, renge ve gürlüğe göre fiyat ve süre hesabı",
+    "Dört boy için tam fiyat çizelgesi",
+    "Seçilen işi yazıp randevu mesajını hazırlayan düğme"
+   ],
+   "alt": "Açık mavi zeminde çelik askıya tutturulmuş bakır rengi saç tutamı, yanında santim cetveli, fiyat ve sekiz saç rengi"
   },
   {
    "slug": "dagevi",
@@ -118,6 +218,30 @@
    "alt": "Karlı gecede ışığı yanan dağ evi"
   },
   {
+   "slug": "lokanta",
+   "ad": "Öğlene Kalmaz",
+   "is": "Esnaf lokantası",
+   "sektor": [
+    "yeme-icme"
+   ],
+   "tarz": [
+    "renkli",
+    "uc-boyut"
+   ],
+   "renk": "#cf1f0f",
+   "acik": false,
+   "cumle": "Yemeğe dokunun, tepsiye konsun.",
+   "yazi": "Site günün tezgâhıyla açılır: sekiz çelik küvet, sekiz yemek. Dokunulan yemek tepsiye konur, toplam yazılır, geliş saati seçilir. Gün değişince tezgâh değişir, erken biten yemeğin küveti boş görünür.",
+   "kime": "Lokanta, ev yemekleri, büfe, tabldot ve paket servis: menüsü her gün değişen her işletme.",
+   "icinde": [
+    "Blender'da çizilmiş on üç yemek ve boş küvet",
+    "Güne göre değişen tezgâh ve haftalık menü",
+    "Tam ve az porsiyonla hesap yapan tepsi",
+    "İşyerine toplu yemek hesabı"
+   ],
+   "alt": "Üstte iri kırmızı Öğlene Kalmaz yazısı, altında tepeden görünen sekiz küvetlik yemek tezgâhı, sağda dolu bir tepsi"
+  },
+  {
    "slug": "plak",
    "ad": "Kırkbeşlik",
    "is": "Plak kafe",
@@ -141,6 +265,31 @@
     "Masa ayırma mesajı"
    ],
    "alt": "Hardal zeminde turuncu pikap, yanında menü"
+  },
+  {
+   "slug": "tamir",
+   "ad": "Mavi Ekran",
+   "is": "Telefon tamircisi",
+   "sektor": [
+    "hizmet"
+   ],
+   "tarz": [
+    "retro",
+    "oyunlu",
+    "renkli"
+   ],
+   "renk": "#86e2bf",
+   "acik": true,
+   "cumle": "Bozuk parçaya dokunun, fiyatı ve teslim saati çıksın.",
+   "yazi": "Site eski bir masaüstü bilgisayar gibi açılır, pencereleri sürüklenir. Ziyaretçi parçalarına ayrılmış telefonda bozuk olanı seçer; eşdeğer ve orijinal parça fiyatı, garantisi ve bugün kaçta hazır olacağı iş fişine yazılır.",
+   "kime": "Telefoncu, bilgisayarcı, beyaz eşya ve elektronik servisi, parça parça fiyat veren her tamirci.",
+   "icinde": [
+    "Parçalarına ayrılan telefon ve dizüstü çizimi",
+    "O anki saate göre teslim saati",
+    "Telefon ve bilgisayar için açık fiyat listesi",
+    "Garanti, onay ve veri kuralları"
+   ],
+   "alt": "Nane yeşili masaüstünde açık bir pencere; içinde piksel çizimle parçalarına ayrılmış telefon, yanında iş fişi"
   },
   {
    "slug": "optik",
@@ -374,7 +523,7 @@
    "ad": "ROVETA",
    "is": "Berber randevusu",
    "sektor": [
-    "saglik"
+    "guzellik"
    ],
    "tarz": [
     "koyu"

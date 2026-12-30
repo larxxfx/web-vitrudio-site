@@ -1,0 +1,13 @@
+/* film.js'in ortak iskeleti: yalnız yerleşim. Renk, yazı tipi ve yazının yeri her örneğin kendi dosyasında. */
+[data-film]{position:relative}
+.fl-durak img{display:block;width:100%;height:auto}
+[data-film].canli{--durak:5;height:calc(100vh + var(--durak)*90vh);height:calc(100lvh + var(--durak)*90svh)}
+.canli .fl-durak picture{display:none}
+.canli .fl-ic{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.canli .fl-ic>canvas,.fl-net{position:absolute;max-width:none;opacity:0;pointer-events:none}
+.canli .fl-ic>canvas.hazir{opacity:1;transition:opacity .6s}
+.fl-ic>.fl-net{inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s}
+.fl-ic>.fl-net.gor{opacity:1}
+.canli .fl-durak{position:absolute;z-index:2;opacity:0;pointer-events:none}
+.canli .fl-durak.acik{pointer-events:auto}
+@media print{[data-film].canli{height:auto}}

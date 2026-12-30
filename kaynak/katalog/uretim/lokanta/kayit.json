@@ -1,0 +1,14 @@
+{
+ "slug": "lokanta",
+ "ad": "Öğlene Kalmaz",
+ "is": "Esnaf lokantası",
+ "sektor": ["yeme-icme"],
+ "tarz": ["renkli", "uc-boyut"],
+ "renk": "#cf1f0f",
+ "acik": false,
+ "cumle": "Yemeğe dokunun, tepsiye konsun.",
+ "yazi": "Site günün tezgâhıyla açılır: sekiz çelik küvet, sekiz yemek. Dokunulan yemek tepsiye konur, toplam yazılır, geliş saati seçilir. Gün değişince tezgâh değişir, erken biten yemeğin küveti boş görünür.",
+ "kime": "Lokanta, ev yemekleri, büfe, tabldot ve paket servis: menüsü her gün değişen her işletme.",
+ "icinde": ["Blender'da çizilmiş on üç yemek ve boş küvet", "Güne göre değişen tezgâh ve haftalık menü", "Tam ve az porsiyonla hesap yapan tepsi", "İşyerine toplu yemek hesabı"],
+ "alt": "Üstte iri kırmızı Öğlene Kalmaz yazısı, altında tepeden görünen sekiz küvetlik yemek tezgâhı, sağda dolu bir tepsi"
+}

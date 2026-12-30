@@ -11,6 +11,10 @@ def ac():
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.engine='CYCLES'
     w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=.12
     return s
+def hdri(ad='studio',guc=.6,don=0,gorunur=False):
+    """Blender'la gelen CC0 ışık küresi: city courtyard forest interior night studio sunrise sunset. Metal ve cam yansımaları için."""
+    w=bpy.context.scene.world; nt=w.node_tree; b=nt.nodes['Background']; f=os.path.join(bpy.utils.resource_path('LOCAL'),'datafiles/studiolights/world',ad+'.exr')
+    t=nt.nodes.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(f); tc=nt.nodes.new('ShaderNodeTexCoord'); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(don)); nt.links.new(tc.outputs['Generated'],m.inputs[0]); nt.links.new(m.outputs[0],t.inputs[0]); nt.links.new(t.outputs[0],b.inputs[0]); b.inputs[1].default_value=guc; w.cycles_visibility.camera=gorunur
 def mal(h,p=.6,met=0,kat=0,kabart=0,olcek=60,oyna=0,em=0,sss=0,gec=0,ior=1.45,sheen=0):
     m=bpy.data.materials.new('m'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']; I=b.inputs
     I['Base Color'].default_value=lin(h); I['Roughness'].default_value=p; I['Metallic'].default_value=met; I['Coat Weight'].default_value=kat; I['Coat Roughness'].default_value=.08

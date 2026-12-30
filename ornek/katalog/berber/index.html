@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boş Koltuk · Örnek tasarım | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mahalle berberi için örnek tasarım: koltuğu çevirin, ustayı seçin, bugünün boş saatini alın.">
+<meta name="theme-color" content="#dfe4e7">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/ornek/katalog/yazi/sgothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/berber/berber.css?v=1">
+<script src="/ornek/katalog/ortak.js?v=2" defer></script>
+<script src="/ornek/katalog/berber/berber.js?v=1" defer></script>
+</head>
+<body data-ornek="berber" data-ad="Boş Koltuk">
+<a class="gizli" href="#fiyat">Fiyatlara geç</a>
+<main>
+<section class="dukkan" aria-label="Bugünün boş koltuğu">
+ <picture class="duvar"><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="duvar-dar.webp"><img src="duvar.webp" width="2880" height="1280" alt="" fetchpriority="high"></picture>
+ <h1>Boş Koltuk</h1>
+ <p class="yer">Mahalle berberi<br>Aşağı Ayrancı, Ankara</p>
+ <button type="button" class="ara" data-ara="0312 000 00 00">Dükkânı ara</button>
+ <p class="saat" data-saat aria-hidden="true"><b>09</b><i>.</i><b>00</b></p>
+ <div class="koltuk" data-koltuk tabindex="0" role="slider" aria-label="Koltuğu çevir" aria-valuemin="0" aria-valuemax="359" aria-valuenow="40" aria-valuetext="Önden, hafif sağa dönük">
+  <img src="koltuk.webp" width="1300" height="1372" alt="Tuğla kırmızısı dikişli deri minderli, krom kollu ve beyaz emaye ayaklı klasik berber koltuğu" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas>
+  <span class="cevir" aria-hidden="true"><svg viewBox="0 0 64 20"><path d="M10 5C2 9 6 16 32 16s30-7 22-11M10 5l-1 7M10 5l7 1M54 5l1 7M54 5l-7 1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>Çevirin</span>
+ </div>
+ <div class="ustalar" role="group" aria-label="Usta seçin"></div>
+ <div class="gunler" role="group" aria-label="Gün seçin"></div>
+ <p class="ozet" data-ozet>Saç, sakal ve çocuk tıraşı. Üç usta, üç koltuk.</p>
+ <button type="button" class="ayir" data-mesaj="Merhaba, randevu almak istiyorum. En yakın boş saatiniz kaçta?">Randevu al</button>
+ <div class="isler" role="group" aria-label="Ne yapılacak?"></div>
+ <div class="saatler" role="group" aria-label="Saat seçin"></div>
+ <p class="aciklama"><span><i class="ser"></i>Şeritli saat dolu</span><span><i class="bos"></i>Beyaz saat boş</span><span>Soluk saat bu işe yetmez</span><span>Örnekte saatler temsilidir.</span></p>
+ <p class="gizli-ses" aria-live="polite" data-ses></p>
+</section>
+
+<section class="fiyat" id="fiyat">
+ <h2>Üç usta, üç fiyat</h2>
+ <p class="giris">Usta değişince süre de fiyat da değişir. Kart ve nakit aynı. Yıkama ve ense temizliği fiyatın içinde.</p>
+ <table>
+  <thead><tr><td></td><th scope="col"><b>Halil</b><span>Makas işi. Dükkânın sahibi, acele etmez.</span></th><th scope="col"><b>Sinan</b><span>Sakal ve ustura. Sabahları daha sakindir.</span></th><th scope="col"><b>Mert</b><span>Kısa ve makineli kesim, çocuklar.</span></th></tr></thead>
+  <tbody data-fiyatlar>
+   <tr><th scope="row">Saç</th><td><b>700</b> TL<span>40 dk</span></td><td><b>600</b> TL<span>30 dk</span></td><td><b>500</b> TL<span>30 dk</span></td></tr>
+   <tr><th scope="row">Sakal</th><td><b>350</b> TL<span>20 dk</span></td><td><b>350</b> TL<span>25 dk</span></td><td><b>250</b> TL<span>20 dk</span></td></tr>
+   <tr><th scope="row">Saç ve sakal</th><td><b>950</b> TL<span>60 dk</span></td><td><b>850</b> TL<span>50 dk</span></td><td><b>700</b> TL<span>45 dk</span></td></tr>
+   <tr><th scope="row">Çocuk</th><td><b>550</b> TL<span>30 dk</span></td><td><b>450</b> TL<span>30 dk</span></td><td><b>400</b> TL<span>30 dk</span></td></tr>
+   <tr><th scope="row">Yıkama ve fön</th><td><b>300</b> TL<span>20 dk</span></td><td><b>250</b> TL<span>20 dk</span></td><td><b>250</b> TL<span>15 dk</span></td></tr>
+  </tbody>
+ </table>
+ <p class="dip">Çocuk fiyatı 12 yaşına kadar. Bir fiyata dokunun, o işin boş saatleri yukarıda açılsın.</p>
+</section>
+
+<section class="ilk">
+ <h2>İlk gelişte<br>kırk dakika</h2>
+ <p class="giris">Halil Usta'da saç kesimi. Tarağın her dişi bir dakika.</p>
+ <ol class="tarak">
+  <li class="d0"><b>0</b><div><h3>Oturursunuz</h3><p>Boynunuza kâğıt bant, üstüne temiz önlük takılır.</p></div></li>
+  <li class="d1"><b>5</b><div><h3>Konuşuruz</h3><p>Fotoğraf varsa gösterin. Saçınıza uymuyorsa söyleriz.</p></div></li>
+  <li class="d2"><b>10</b><div><h3>Keseriz</h3><p>Önce makas, sonra kulak ve ense çizgisi. Ara verip aynaya bakmak serbest.</p></div></li>
+  <li class="d3"><b>28</b><div><h3>Yıkarız</h3><p>Saçınız yıkanır, kurutulur. Kuru hâline göre son düzeltme yapılır.</p></div></li>
+  <li class="d4"><b>35</b><div><h3>Ayna tutarız</h3><p>Ensenizi görürsünüz. Kısalacak yer kaldıysa o an kısalır.</p></div></li>
+  <li class="d5"><b>40</b><div><h3>Kalkarsınız</h3><p>Bir hafta içinde gözünüze batan yer olursa uğrayın, ücretsiz düzeltiriz.</p></div></li>
+ </ol>
+</section>
+
+<section class="temiz">
+ <img src="natur.webp" srcset="natur-k.webp 800w, natur.webp 1500w" sizes="(max-width:900px) 100vw, 60vw" width="1500" height="1200" loading="lazy" alt="Fayans tezgâhta rulo beyaz havlular, mavi sıvılı cam kavanozda taraklar ve jileti değişen ustura">
+ <div><h2>Jilet sizin önünüzde açılır.</h2>
+ <dl><dt>Jilet</dt><dd>Tek kullanımlık. Paketi siz otururken açılır, iş bitince kilitli kutuya atılır.</dd><dt>Havlu</dt><dd>Her müşteriye temizi. 90 derecede yıkanır, kapaklı dolapta durur.</dd><dt>Tarak, makine ucu</dt><dd>Her tıraştan sonra fırçalanır, on dakika dezenfektanda bekler.</dd><dt>Cildiniz hassassa</dt><dd>Baştan söyleyin. Kolonya yerine soğuk havlu koyarız.</dd></dl></div>
+</section>
+
+<section class="cocuk">
+ <div><h2>Çocuk tahtası kolçağa oturur.</h2>
+ <ul><li>Dört yaşından küçükler tahtada ya da sizin kucağınızda oturur.</li><li>Makine sesinden korkarsa yalnız makasla keseriz. Süre uzar, fiyat değişmez.</li><li>Okul çıkışı kalabalık olur. Hafta içi 15.30'dan önce dükkân sakindir.</li></ul>
+ <button type="button" data-cocuk>Mert'in boş saatlerine bak</button></div>
+ <img src="tahta.webp" srcset="tahta-k.webp 700w, tahta.webp 1400w" sizes="(max-width:900px) 100vw, 55vw" width="1400" height="1120" loading="lazy" alt="Berber koltuğunun iki kolçağına oturan, üstü minderli ahşap çocuk tahtası">
+</section>
+
+<section class="adres">
+ <h2>Pazar hariç her gün 09.00 ile 20.00 arası</h2>
+ <div class="nerede"><p>Aşağı Ayrancı, Çankaya, Ankara<br>Pazar yerinin arka sokağı, lacivert tenteli dükkân.</p><p>Randevusuz da gelebilirsiniz. Şeritli olmayan ilk saatte koltuk sizin.</p><p class="dugme"><button type="button" class="ayir" data-mesaj="Merhaba, randevu almak istiyorum. En yakın boş saatiniz kaçta?">Randevu al</button><button type="button" data-ara="0312 000 00 00">0312 000 00 00</button></p></div>
+ <ul class="hafta" data-hafta><li><b>Pazartesi</b><span>09.00 ile 20.00</span></li><li><b>Salı</b><span>09.00 ile 20.00</span></li><li><b>Çarşamba</b><span>09.00 ile 20.00</span></li><li><b>Perşembe</b><span>09.00 ile 20.00</span></li><li><b>Cuma</b><span>09.00 ile 20.00</span></li><li><b>Cumartesi</b><span>09.00 ile 20.00</span></li><li class="kapali"><b>Pazar</b><span>Kapalı</span></li></ul>
+</section>
+</main>
+<script type="application/json" data-veri>{"usta":[{"a":"Halil","den":"Halil'den","de":"Halil'de","r":"#8e2c22"},{"a":"Sinan","den":"Sinan'dan","de":"Sinan'da","r":"#1f3d74"},{"a":"Mert","den":"Mert'ten","de":"Mert'te","r":"#2c6b5c"}],"is":[{"a":"Saç","k":"Saç","f":[[700,40],[600,30],[500,30]]},{"a":"Sakal","k":"Sakal","f":[[350,20],[350,25],[250,20]]},{"a":"Saç ve sakal","k":"Saç ve sakal","f":[[950,60],[850,50],[700,45]]},{"a":"Çocuk tıraşı","k":"Çocuk","f":[[550,30],[450,30],[400,30]]},{"a":"Yıkama ve fön","k":"Yıkama, fön","f":[[300,20],[250,20],[250,15]]}]}</script>
+</body>
+</html>

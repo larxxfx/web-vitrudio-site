@@ -115,6 +115,13 @@ html:not(.an-aksam):not(.an-gece) .c-gunduz,.yuk .c-gunduz{background-image:url(
 .bn-far i{position:absolute;inset:0 auto 0 0;width:46%;background:radial-gradient(closest-side,rgba(255,240,205,.5),rgba(255,236,190,.16) 60%,transparent);transform:translateX(-110%)}
 .an-gece .bn-far{opacity:1}.an-gece .bn-far i{animation:far 19s 4s linear infinite}
 @keyframes far{0%{transform:translateX(-110%)}24%,100%{transform:translateX(230%)}}
+/* on altıncı dükkândan sonra bina yükselir: sayfa kayar, süzgeç yanında kalır */
+.bn-yuksek{height:auto;max-height:none;min-height:0}
+.bn-yuksek .bn-yan{position:sticky;top:calc(62px + 14px);align-self:start;min-height:min(calc(100svh - 62px - 42px - var(--serit,0px)),900px)}
+.bn-kat.yuksek{flex:none;grid-auto-rows:clamp(186px,25.5svh,262px);transition:background-color 1s,grid-template-rows .65s cubic-bezier(.4,0,.15,1)}
+.bn-kat.dur{transition:none}
+.yuksek .kapali{overflow:hidden;visibility:hidden;transition:visibility 0s .65s}
+.bn-yuksek .bn-far{height:170px}
 .kt-not{margin-top:16px;color:var(--soft)}
 
 /* dükkânın içi */
@@ -215,7 +222,8 @@ html:not(.an-aksam):not(.an-gece) .c-gunduz,.yuk .c-gunduz{background-image:url(
 @media(max-width:999.98px){
  .bn{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;max-height:none;min-height:0;gap:26px}.bn-saat{margin-bottom:0}.bn-far{height:190px}
  .bn-yan{display:block}.kt .bn-yan h1{font-size:clamp(3rem,10vw,5.6rem);margin:0}
- .bn-kat{grid-auto-rows:clamp(150px,21vw,240px)}
+ .bn-kat,.bn-kat.yuksek{grid-auto-rows:clamp(150px,21vw,240px)}
+ .bn-yuksek .bn-yan{position:static;min-height:0}
  .bn-yakin.bn-kat{height:auto}
  .tk-yazi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tk-buyuk{grid-column:1/-1}
  .kt-son{grid-template-columns:minmax(0,1fr);justify-items:start}
@@ -236,7 +244,7 @@ html:not(.an-aksam):not(.an-gece) .c-gunduz,.yuk .c-gunduz{background-image:url(
  .bn-gunes{width:46px;margin-left:-23px;transform:translateY(calc((1 - var(--kavis,1))*56px - 26px))}
  .bn-gok b{width:130px;top:2.5%}.bn-gok b:nth-of-type(2){width:96px;top:11%}.bn-gok b:nth-of-type(3){width:150px;top:21%}
  .bn-saat{font-size:1rem;margin:0 0 4px;padding:0}
- .bn-kat{--ara:7px;grid-auto-rows:clamp(128px,18.4svh,168px)}
+ .bn-kat,.bn-kat.yuksek{--ara:7px;grid-auto-rows:clamp(128px,18.4svh,168px)}
  .bn-d{grid-column:span var(--d)}
  .bn-ad{height:27px;line-height:26px;font-size:.94rem;letter-spacing:-.005em}
  .kt-yakin .bn-kat{--d:60;grid-auto-rows:52vw;margin-inline:-6px}

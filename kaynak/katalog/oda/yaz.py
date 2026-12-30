@@ -2,6 +2,7 @@
 import sys,json,os
 from PIL import Image,ImageChops
 R='/home/claude/web-vitrudio-site'; C=R+'/img/katalog'; J=R+'/kaynak/evren/veri/katalog-oda.json'
+import fcntl; _k=open("/tmp/yaz.lock","w"); fcntl.flock(_k,fcntl.LOCK_EX)
 D=json.load(open(J)) if os.path.exists(J) else {}
 L=sys.argv[1:] or 'dondurma plak dalis maket pati dagevi optik seramik kaplama bos'.split()
 def kay(im,ad,w,q): im=im.resize((w,round(w*im.height/im.width)),Image.LANCZOS) if w!=im.width else im; im.save(f'{C}/{ad}.webp',quality=q,method=6,alpha_quality=92)

@@ -1,0 +1,14 @@
+{
+ "slug": "tamir",
+ "ad": "Mavi Ekran",
+ "is": "Telefon ve bilgisayar tamircisi",
+ "sektor": ["hizmet"],
+ "tarz": ["retro", "oyunlu", "renkli"],
+ "renk": "#86e2bf",
+ "acik": true,
+ "cumle": "Bozuk parçaya dokunun, fiyatı ve teslim saati çıksın.",
+ "yazi": "Site eski bir masaüstü bilgisayar gibi açılır, pencereleri sürüklenir. Ziyaretçi parçalarına ayrılmış telefonda bozuk olanı seçer; eşdeğer ve orijinal parça fiyatı, garantisi ve bugün kaçta hazır olacağı iş fişine yazılır.",
+ "kime": "Telefoncu, bilgisayarcı, beyaz eşya ve elektronik servisi, parça parça fiyat veren her tamirci.",
+ "icinde": ["Parçalarına ayrılan telefon ve dizüstü çizimi", "O anki saate göre teslim saati", "Telefon ve bilgisayar için açık fiyat listesi", "Garanti, onay ve veri kuralları"],
+ "alt": "Nane yeşili masaüstünde açık bir pencere; içinde piksel çizimle parçalarına ayrılmış telefon, yanında iş fişi"
+}

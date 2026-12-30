@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kat Kat, sipariş pasta · Örnek tasarım | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Pastane için örnek tasarım: kişi sayısı kaydırılır, pasta kat kat büyür; yazısı, fiyatı ve teslim günü aynı ekranda çıkar.">
+<meta name="theme-color" content="#1d4bd0">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/ornek/katalog/yazi/winky.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ornek/katalog/yazi/winky-tr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/pasta/pasta.css?v=1">
+<script src="/ornek/katalog/ortak.js?v=2" defer></script>
+<script src="/ornek/katalog/pasta/pasta.js?v=1" defer></script>
+</head>
+<body data-ornek="pasta" data-ad="Kat Kat">
+<a class="gizli" href="#tezgah">İçeriğe geç</a>
+<main>
+<section class="siparis" id="ust" data-kaplama="vanilya">
+ <div class="sahne">
+  <div class="kare"><picture><source media="(max-width:600px)" srcset="kare/m-2-vanilya-meyve.webp"><img class="foto" src="kare/2-vanilya-meyve.webp" width="1800" height="900" alt="İki katlı, vanilya beyazı pasta; üstünde ahududu, böğürtlen ve yaban mersini" fetchpriority="high"></picture><canvas class="krema" role="img" aria-label="Pastanın önündeki krema yazısı"></canvas></div>
+  <h1>Kat Kat</h1>
+  <nav aria-label="Sayfa"><a href="#tezgah">Tezgâh</a><a href="#takvim">Sipariş</a><a href="#icinde">Alerjen</a><a href="#adres">Adres</a></nav>
+  <button type="button" class="kes" aria-pressed="false">İçini gör</button>
+  <div class="hesap"><p class="tutar" aria-live="polite"><b data-fiyat>5.900 TL</b><span data-gun>En erken iki iş günü sonra</span></p><button type="button" class="yaz" data-mesaj="Merhaba, 14 kişilik iki katlı pasta siparişi vermek istiyorum.">Siparişi yaz</button></div>
+ </div>
+ <form class="secim" autocomplete="off">
+  <div class="kisi"><label for="kisi"><output for="kisi">14</output> kişiyiz</label><span data-kat>iki kat, 12-15 kişilik</span><input id="kisi" type="range" min="6" max="30" step="1" value="14"></div>
+  <fieldset><legend>Kaplama</legend><label><input type="radio" name="kaplama" value="vanilya" checked><span>vanilya</span></label><label><input type="radio" name="kaplama" value="fistik"><span>Antep fıstığı</span></label><label><input type="radio" name="kaplama" value="mersin"><span>yaban mersini</span></label><label><input type="radio" name="kaplama" value="cikolata"><span>çikolata</span></label></fieldset>
+  <fieldset><legend>Üstü</legend><label><input type="radio" name="ust" value="meyve" checked><span>mevsim meyvesi</span></label><label><input type="radio" name="ust" value="cikolata"><span>çikolata akıtma</span></label><label><input type="radio" name="ust" value="sade"><span>sade</span></label></fieldset>
+  <div class="metin"><label for="metin">Yazısı</label><input id="metin" type="text" maxlength="26" value="İyi ki doğdun Ada" enterkeyhint="done" spellcheck="false"></div>
+  <p class="alerji" aria-live="polite" data-alerji>İçinde buğday, süt ve yumurta var.</p>
+ </form>
+</section>
+
+<section class="tezgah" id="tezgah">
+ <h2>Bugün tezgâhta</h2><p class="not" data-tezgah>Sipariş gerekmez. Salı ile pazar arası 09.00’da tezgâha çıkar, bitince ertesi sabahı bekler.</p>
+ <div class="serit"><img src="tezgah.webp" srcset="tezgah-k.webp 1300w, tezgah.webp 2400w" sizes="100vw" width="2400" height="528" loading="lazy" alt="Beyaz porselen tabaklarda yan yana ekler, limonlu tart, pasta dilimi, ahududulu tart, San Sebastian dilimi ve kurabiyeler"></div>
+ <ul><li><i></i><b>Fıstıklı ekler</b><span>120 TL</span></li><li><i></i><b>Limonlu tart</b><span>190 TL</span></li><li><i></i><b>Günün dilimi</b><span>210 TL</span></li><li><i></i><b>Ahududulu tart</b><span>220 TL</span></li><li><i></i><b>San Sebastian</b><span>230 TL</span></li><li><i></i><b>Parça çikolatalı kurabiye</b><span>75 TL</span></li></ul>
+</section>
+
+<section class="takvim" id="takvim">
+ <h2>Pastanızın takvimi</h2><p class="not" data-takvim>Tek kat yazılı pasta en erken ertesi gün, iki kat iki, üç kat üç iş günü sonra hazır olur. Pazartesi kapalıyız.</p>
+ <ol class="gunler"></ol>
+ <dl><div><dt>Kapora</dt><dd data-kapora>Tutarın yarısı kapora, kalanı teslimde. Teslime 48 saat kalana kadar vazgeçerseniz kaporayı geri göndeririz.</dd></div><div><dt>Teslim</dt><dd>Dükkândan alabilirsiniz. Kadıköy içine 350 TL’ye biz getiririz. Üç katlıyı her zaman biz getirir, yerinde kurarız.</dd></div><div><dt>Yolda</dt><dd>Kutuyu ön koltuğun ayak boşluğuna, düz zemine koyun. Koltuk eğimlidir, pasta kayar. Klima açıkken iki saat dayanır.</dd></div><div><dt>Evde</dt><dd>Buzdolabında durur. Kesmeden 40 dakika önce çıkarın, krema yumuşasın. Üç gün içinde yenir.</dd></div></dl>
+</section>
+
+<section class="icinde" id="icinde">
+ <h2>İçinde ne var?</h2>
+ <div class="serit"><img src="dilimler.webp" srcset="dilimler-k.webp 1200w, dilimler.webp 2200w" sizes="100vw" width="2200" height="550" loading="lazy" alt="Yan yana dört pasta dilimi; kesitlerinde pandispanya, krema ve meyve katları görünüyor"></div>
+ <ul><li data-t="vanilya"><i></i><h3>Vanilya</h3><p>Vanilyalı pandispanya, ahududu ezmesi, tereyağlı krema.</p><p class="a">Buğday, süt, yumurta</p></li><li data-t="fistik"><i></i><h3>Antep fıstığı</h3><p>Fıstıklı kek, vişne ezmesi, fıstık ezmeli krema.</p><p class="a">Buğday, süt, yumurta, Antep fıstığı</p></li><li data-t="mersin"><i></i><h3>Yaban mersini</h3><p>Limonlu pandispanya, yaban mersini marmelatı. Rengi meyvesinden gelir.</p><p class="a">Buğday, süt, yumurta</p></li><li data-t="cikolata"><i></i><h3>Çikolata</h3><p>Kakaolu kek, bitter ganaj, sütlü çikolatalı krema.</p><p class="a">Buğday, süt, yumurta, soya</p></li></ul>
+ <p class="uyari">Hepsi aynı mutfakta yapılır. Fındık, ceviz ve susam da kullanıyoruz, eser miktarda geçebilir. Ağır alerjiniz varsa sipariş etmeden bizi arayın. Glütensiz pasta yapmıyoruz.</p>
+</section>
+
+<section class="adres" id="adres">
+ <h2 data-durum>Salıdan pazara açığız.</h2>
+ <div><p>Moda, Kadıköy<br>Tramvay durağının arka sokağı</p><p>Salı ile cuma arası 09.00–20.00<br>Cumartesi, pazar 09.00–21.00<br>Pazartesi kapalı</p><p class="ara"><button type="button" data-ara="0216 000 00 26">Bizi arayın</button><button type="button" data-mesaj="Merhaba, hazır bir fotoğrafım var. Buna benzer bir pasta yapabilir misiniz?">Fotoğraf gönderin</button></p></div>
+</section>
+</main>
+</body>
+</html>

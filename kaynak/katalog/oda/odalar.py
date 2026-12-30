@@ -503,5 +503,5 @@ def virgul():
     k=grup(kalem,(-.95,.5,.8,.05),(-.36,.36,.5,.04)); k.rotation_euler=(rd(90),0,rd(78))
     anahtar(250,'#fff6e6'); return .3
 if __name__=='__main__':
-    ad=sys.argv[1]; px=int(sys.argv[2]); orn=int(sys.argv[3]); yol=sys.argv[4] if len(sys.argv)>4 else '/root/oda/c/'+ad+('-d' if DIK else '')
+    ad=sys.argv[1]; Yol=f'/root/yeni/{ad}/oda.py'; os.path.exists(Yol) and exec(compile(open(Yol).read(),Yol,'exec'),globals()); px=int(sys.argv[2]); orn=int(sys.argv[3]); yol=sys.argv[4] if len(sys.argv)>4 else '/root/oda/c/'+ad+('-d' if DIK else '')
     ac(); p=globals()[ad](); cek(yol,px,orn,poz=p or 0)

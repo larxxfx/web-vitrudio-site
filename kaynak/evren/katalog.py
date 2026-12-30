@@ -6,7 +6,7 @@ from urllib.parse import quote
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-S = 5  # katalog.css, katalog.js ve img/katalog sürümü
+S = 6  # katalog.css, katalog.js ve img/katalog sürümü
 EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<link rel="stylesheet" href="/katalog-oda.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
 SAAT = f'\n<script src="/katalog-saat.js?v={S}"></script>'
 WA = "https://wa.me/905010683308?text="
@@ -15,14 +15,14 @@ def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o[
 
 # --- bina: her örneğin Blender'da çizilmiş bir dükkânı var. Dükkânın duvarı görselde deliktir, altından sitenin kendisi görünür.
 # veri/katalog-oda.json: deliğin yeri (yüzde), önce yatay sonra dik görsel. Kaynak: kaynak/katalog/oda/
-SAYI = "sıfır,bir,iki,üç,dört,beş,altı,yedi,sekiz,dokuz,on,on bir,on iki,on üç,on dört,on beş,on altı".split(",")
-sayi = lambda n: SAYI[n] if n < len(SAYI) else str(n)
-GENIS = {2: [[33, 27]], 3: [[23, 16, 21], [17, 24, 19], [20, 22, 18]], 4: [[17, 13, 17, 13], [13, 18, 14, 15], [16, 14, 13, 17]], 5: [[13, 11, 13, 10, 13], [11, 13, 10, 14, 12]]}
+BIR, ON = "sıfır,bir,iki,üç,dört,beş,altı,yedi,sekiz,dokuz".split(","), ",on,yirmi,otuz,kırk,elli,altmış,yetmiş,seksen,doksan".split(",")
+sayi = lambda n: BIR[n] if n < 10 else (ON[n // 10] + (" " + BIR[n % 10] if n % 10 else ""))
+GENIS = {2: [[33, 27]], 3: [[23, 16, 21], [17, 24, 19], [20, 22, 18]], 4: [[17, 13, 17, 13], [13, 18, 14, 15], [16, 14, 13, 17], [14, 16, 17, 13]], 5: [[13, 11, 13, 10, 13], [11, 13, 10, 14, 12]]}
 CIFT = [[33, 27], [26, 34], [31, 29], [28, 32]]
 
 def katlar(n):
-    """Dükkân sayısını katlara böler; dolu katlar altta kalır."""
-    kat = max(1, 3 if n <= 13 else 4); return [n // kat + (i >= kat - n % kat) for i in range(kat)]
+    """Dükkân sayısını katlara böler; dolu katlar altta kalır. Bina 15 dükkâna kadar üç kat, sonrası dörderli katlarla yükselir."""
+    kat = 3 if n <= 15 else -(-n // 4); return [n // kat + (i >= kat - n % kat) for i in range(kat)]
 
 def olcu(n):
     Y = [g for i, a in enumerate(katlar(n)) for g in GENIS[a][i % len(GENIS[a])]]
@@ -37,7 +37,7 @@ def oda_css(O, od):
     s += [f'[data-oda={o["slug"]}]{{' + ";".join(f"--{a}:{x}" for a, x in zip(ad, od[o["slug"]])) + "}" for o in O]
     open(os.path.join(KOK, "katalog-oda.css"), "w", encoding="utf-8").write("\n".join(s) + "\n")
 
-def dukkan(o, tembel=False):
+def dukkan(o, tembel=False):  # tembel: ilk ekranda görünmeyen katlar kaydırılınca iner
     s, t = o["slug"], ' loading="lazy"' if tembel else ""
     return f'''<li class="bn-d" data-slug="{s}" data-sektor="{" ".join(o["sektor"])}" data-tarz="{" ".join(o["tarz"])}"><a href="/katalog/{s}" aria-label="{k(o["is"])}: {k(o["ad"])}"><span class="bn-oda"><span class="bn-ic" data-oda="{s}"><img class="bn-site" src="/img/katalog/{s}-k.webp?v={S}" width="800" height="500" alt=""{t} decoding="async"><img class="bn-duvar" src="/img/katalog/{s}-odak.webp?v={S}" width="640" height="438" alt=""{t} decoding="async"></span></span><span class="bn-ad">{k(o["is"])}</span></a></li>'''
 
@@ -65,7 +65,7 @@ def liste(D):
     bos = f'''<li class="bn-d bn-bos"><a href="{FIKIR}" target="_blank" rel="noopener"><span class="bn-oda"><span class="bn-ic"><img class="bn-duvar" src="/img/katalog/bos-odak.webp?v={S}" width="640" height="438" alt="" decoding="async"></span><b>Burası sizin</b></span><span class="bn-ad">Boş dükkân</span></a></li>'''
     veri = json.dumps([{"s": o["slug"], "h": f'<section class="dkn-oda" aria-label="{k(o["ad"])}">' + sahne(o) + alt(o) + "</section>", "m": "/img/katalog/" + o["slug"], "a": o["ad"]} for o in O], ensure_ascii=False).replace("</", "<\\/")
     govde = f'''<main id="ana" class="kt" data-katalog data-surum="{S}">
- <section class="bn"><div class="bn-gok" aria-hidden="true"><i class="g-sabah"></i><i class="g-gunduz"></i><i class="g-aksam"></i><i class="g-gece"></i><b></b><b></b><b></b></div>
+ <section class="bn{" bn-yuksek" if n + 1 > 15 else ""}"><div class="bn-gok" aria-hidden="true"><i class="g-sabah"></i><i class="g-gunduz"></i><i class="g-aksam"></i><i class="g-gece"></i><b></b><b></b><b></b></div>
   <header class="bn-yan"><h1>Tasarım Kataloğu</h1><p>{sayi(n).capitalize()} dükkân, {sayi(n)} ayrı site. Birine girin, sitesi duvarda oynasın. Beğendiğinizi bize gösterin.</p>
    <p class="bn-saat"><span data-an>Bina sizin saatinizle yaşar.</span> <button type="button" data-gunu hidden></button></p>
    <div class="kt-suz">{sec("İşiniz", "sektor", D["sektorler"], O + G)}{sec("Tarz", "tarz", D["tarzlar"], O + G)}</div>
@@ -75,7 +75,7 @@ def liste(D):
    <div class="bn-yildiz" aria-hidden="true"><u></u><u></u></div>
    <button type="button" class="bn-gunes" role="slider" aria-label="Günün saati" aria-valuemin="0" aria-valuemax="24"><i></i><i></i></button>
    <div class="bn-cati" aria-hidden="true"><i class="c-gunduz"></i><i class="c-aksam"></i><i class="c-gece"></i><u></u><u></u><u></u><u></u><u></u><s></s><b></b></div>
-   <ul class="bn-kat">{"".join(dukkan(o) for o in O)}{bos}</ul>
+   <ul class="bn-kat{" yuksek" if n + 1 > 15 else ""}">{"".join(dukkan(o, i >= 10) for i, o in enumerate(O))}{bos}</ul>
    <div class="bn-far" aria-hidden="true"><i></i></div>
   </div>
  </section>

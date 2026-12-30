@@ -1,0 +1,16 @@
+{"tel":[
+{"s":"ekran","a":"Ekran","d":50,"o":[9800,6200,3900],"e":[5400,3200,2100],"n":"Cam ve panel birlikte değişir."},
+{"s":"batarya","a":"Batarya","d":30,"o":[3400,2400,1700],"e":[1900,1400,1000],"n":"Şarj çabuk bitiyorsa, arka kapak şiştiyse."},
+{"s":"sivi","a":"Sıvı teması","d":120,"g":1,"e":[1500,1300,1100],"n":"Kart temizlenir, bir gece kurur. Parça gerekirse ayrıca sorarız."},
+{"s":"kamera","a":"Arka kamera","d":40,"o":[5800,3600,2200],"e":[3400,2100,1400],"n":"Bulanık, titreyen ya da siyah görüntü."},
+{"s":"arkacam","a":"Arka cam","d":70,"o":[3900,2600,1800],"e":[2200,1500,1100],"n":"Yapıştırıcının kuruması süreye dahil."},
+{"s":"soket","a":"Şarj soketi","d":40,"o":[2600,1900,1400],"e":[1600,1200,900],"n":"Bazen yalnız toz olur, temizler para almayız."},
+{"s":"hoparlor","a":"Hoparlör, mikrofon","d":30,"o":[1900,1400,1100],"e":[1200,900,700],"n":"Ses cızırtılı ya da karşı taraf duymuyor."}],
+"biz":[
+{"s":"girisi","a":"Şarj girişi","d":60,"o":[2400,1900,1600],"e":[1600,1300,1100],"n":"Fişi oynatınca şarj kesiliyorsa."},
+{"s":"ekran","a":"Ekran paneli","d":60,"o":[8900,6400,4800],"e":[5600,4200,3200],"n":"Çizgi, leke ya da kırık."},
+{"s":"klavye","a":"Klavye","d":75,"o":[4200,3200,2500],"e":[2600,2000,1600],"n":"Türkçe Q ya da F, sizde hangisi varsa."},
+{"s":"fan","a":"Fan temizliği","d":60,"e":[1400,1400,1400],"n":"Toz alınır, termal macun yenilenir."},
+{"s":"sivi","a":"Sıvı teması","d":120,"g":1,"e":[2200,2000,1800],"n":"Hemen kapatın, prize takmayın, getirin."},
+{"s":"disk","a":"Hızlı disk, 512 GB","d":60,"y":1,"e":[4900,4900,4900],"n":"Eski diskteki dosyalar yenisine taşınır."},
+{"s":"batarya","a":"Batarya","d":30,"o":[4800,3600,2900],"e":[2900,2300,1900],"n":"Fişten çekince kapanıyorsa."}]}
