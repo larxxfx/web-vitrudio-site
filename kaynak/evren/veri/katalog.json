@@ -149,6 +149,32 @@
    "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"
   },
   {
+   "slug": "firin",
+   "ad": "Dört Buçuk",
+   "is": "Mahalle fırını",
+   "sektor": [
+    "yeme-icme",
+    "magaza"
+   ],
+   "tarz": [
+    "kaydirmali",
+    "uc-boyut",
+    "sinematik"
+   ],
+   "renk": "#1d2a63",
+   "acik": false,
+   "cumle": "Kaydırdıkça saat ilerler, hamur ekmek olur.",
+   "yazi": "Sayfa sabah dört buçukta, karanlık fırında açılır. Ziyaretçi kaydırdıkça hamur kabarır, çizilir, közün yanında kızarır, gün ağarır ve somun kesilir. Sonra bugün neyin kaçta çıkacağını görür, ekmeğini ayırtır.",
+   "kime": "Fırın, pastane, kahve kavurucu, peynirci, çikolatacı: emeği sabahın köründe başlayan her işletme.",
+   "icinde": [
+    "Kaydırdıkça ilerleyen, Blender'da modellenmiş 3B ekmek hikâyesi",
+    "Saatine göre \"fırından çıktı\" ya da \"kaç dakika sonra\" yazan günlük liste",
+    "Adet, geliş saati ve dilimleme seçilen ayırtma formu, tutarıyla hazır mesaj",
+    "Her ürünün alerjeni, evde saklama notu, o ana göre açık mı kapalı mı bilgisi"
+   ],
+   "alt": "Gece karanlığında, köz yanan taş fırının önünde unlu tezgâhta yuvarlanmış hamur"
+  },
+  {
    "slug": "dugun",
    "ad": "Kırk Sekiz Poz",
    "is": "Düğün fotoğrafçısı",

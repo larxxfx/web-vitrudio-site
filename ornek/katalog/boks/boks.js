@@ -26,3 +26,12 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (l) { var g = l[0].isIntersecting; if (!g && acik) durdu = performance.now(); if (g && !acik && bas && durdu) bas += performance.now() - durdu; acik = g; }).observe(ring);
   requestAnimationFrame(kare);
 })();
+
+// Alt satır: ziyaretçinin saatine göre salondaki sıradaki ders.
+(function () {
+  var D = [[1, 420, "Sabahçılar"], [3, 420, "Sabahçılar"], [5, 420, "Sabahçılar"], [2, 1140, "İlk eldiven"], [4, 1140, "İlk eldiven"], [1, 1230, "Kadınlar ringi"], [3, 1230, "Kadınlar ringi"], [6, 660, "Çırak sınıfı"]];
+  var G = ["pazar", "pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi"], n = new Date(), s = n.getDay() * 1440 + n.getHours() * 60 + n.getMinutes(), en = null;
+  D.forEach(function (d) { var f = (d[0] * 1440 + d[1] - s + 10080) % 10080; if (!en || f < en.f) en = { f: f, d: d }; });
+  var fark = (en.d[0] - n.getDay() + 7) % 7, gun = fark === 0 && en.f < 1440 ? "bugün" : fark === 1 ? "yarın" : G[en.d[0]], k = en.d[1];
+  document.querySelector("[data-sira]").textContent = "Sıradaki ders: " + en.d[2] + ", " + gun + " " + ("0" + (k / 60 | 0)).slice(-2) + "." + ("0" + k % 60).slice(-2);
+})();

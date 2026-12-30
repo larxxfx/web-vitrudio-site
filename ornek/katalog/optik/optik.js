@@ -28,7 +28,7 @@
   tak.addEventListener("click", function () { var t = m.classList.toggle("takili"); tak.textContent = t ? "Gözlüğü çıkar" : "Gözlüğü tak"; });
   document.querySelectorAll("[data-cer]").forEach(function (b) { b.addEventListener("click", function () {
     tip = b.getAttribute("data-cer"); document.querySelectorAll("[data-cer]").forEach(function (d) { d.setAttribute("aria-pressed", d === b); });
-    g.setAttribute("class", "gozluk c c-" + tip); g.firstElementChild.setAttribute("href", "#c-" + tip); m.classList.remove("takili"); tak.textContent = "Gözlüğü tak";
+    g.src = tip + ".webp"; m.classList.remove("takili"); tak.textContent = "Gözlüğü tak";
     setTimeout(function () { scrollTo({ top: 0, behavior: az ? "auto" : "smooth" }); }, 280);
   }); });
   // E oyunu
