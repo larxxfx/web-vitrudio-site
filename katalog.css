@@ -257,7 +257,7 @@ html:not(.an-aksam):not(.an-gece) .c-gunduz,.yuk .c-gunduz{background-image:url(
  .dkn-is{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
  .kt-ana-dugme,.kt-ac{min-height:50px;padding:0 8px}
  .dkn-is .kt-isaret{margin:0;padding:0;min-height:44px}.dkn-ayrinti{justify-self:end;min-height:44px}
- .dkn-ok{top:max(16px,env(safe-area-inset-top));height:48px;width:44px}.dkn-ok[data-yon="-1"]{left:auto;right:98px}.dkn-say{right:44px;width:54px;padding:0}.dkn-ok[disabled]{visibility:visible;color:#c9bba6}
+ .dkn-ok{top:max(16px,env(safe-area-inset-top));height:48px;width:44px}.dkn-ok[data-yon="-1"]{left:auto;right:114px}.dkn-say{right:44px;width:70px;padding:0}.dkn-ok[disabled]{visibility:visible;color:#c9bba6}
  .tk-yazi{grid-template-columns:minmax(0,1fr)}
  .kt-tel ul{display:flex;overflow-x:auto;margin-inline:calc(-1*clamp(16px,3.4vw,54px));padding:0 clamp(16px,3.4vw,54px) 30px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
  .kt-tel ul::-webkit-scrollbar{display:none}

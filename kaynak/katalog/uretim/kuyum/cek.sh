@@ -1,0 +1,2 @@
+cd ~/yeni/kuyum; P=~/bpy-ortam/bin/python; mkdir -p k/tam
+for a in sovalye alyans cekic; do for b in "0,4,8,12,16,20,24,28,32" "2,6,10,14,18,22,26,30,34" "1,3,5,7,9,11,13,15,17" "19,21,23,25,27,29,31,33,35"; do Y=; for i in ${b//,/ }; do [ -f k/tam/$a-$(printf %02d $i).png ] || Y=$Y,$i; done; [ -n "$Y" ] && $P yuzuk.py $a k/tam 900 24 ${Y#,} 2>&1 | grep --line-buffered -E "@@|rror:"; done; done; echo BITTI
