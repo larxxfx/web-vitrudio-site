@@ -1,5 +1,5 @@
 {
- "aciklama": "Tasarım kataloğu. Yeni örnek eklemek: ornek/katalog/<slug>/ klasörünü kurun, img/katalog/<slug>.mp4 (960x600, sessiz) ile <slug>.webp (1600x1000), <slug>-k.webp (800x500) ve telefon kareleri <slug>-t1..t3.webp dosyalarını koyun, aşağıya bir kayıt ekleyip uret.py'yi çalıştırın. Sıra buradaki sıradır. Ayrıntı: kaynak/katalog/README.md.",
+ "aciklama": "Tasarım kataloğu. Yeni örnek eklemek: ornek/katalog/<slug>/ klasörünü kurun, img/katalog/<slug>.mp4 (960x600, sessiz), <slug>.webp (1600x1000), <slug>-k.webp (800x500), telefon için <slug>-d.mp4 ve -d.webp (546x910) ile <slug>-t1..t3.webp dosyalarını koyun, aşağıya bir kayıt ekleyip uret.py'yi çalıştırın. Kitabın sayfaları ve içindekiler kendiliğinden yenilenir; sıra buradaki sıradır. Ayrıntı: kaynak/katalog/README.md.",
  "sektorler": {
   "yeme-icme": "Yeme içme",
   "guzellik": "Berber ve kuaför",
@@ -28,30 +28,6 @@
  },
  "ornekler": [
   {
-   "slug": "pasta",
-   "ad": "Kat Kat",
-   "is": "Sipariş pasta",
-   "sektor": [
-    "yeme-icme"
-   ],
-   "tarz": [
-    "renkli",
-    "uc-boyut"
-   ],
-   "renk": "#1d4bd0",
-   "acik": false,
-   "cumle": "Kaç kişi olduğunuzu çekin, pasta kat kat büyüsün.",
-   "yazi": "Kişi sayısı, kaplama ve süs seçildikçe pastanın kendisi değişir. Üstündeki yazı krema gibi yazılır, dilim açılınca içi görünür. Fiyat ve en erken teslim günü aynı anda hesaplanır.",
-   "kime": "Pastane, butik pasta atölyesi, çikolatacı ve siparişle çalışan her mutfak.",
-   "icinde": [
-    "Blender'da çizilmiş, 72 ayrı görünümü olan pasta",
-    "Pastanın üstüne canlı yazılan krema yazısı",
-    "Kapalı günü atlayan teslim takvimi ve fiyat hesabı",
-    "Seçilen pastayı yazıp sipariş mesajını hazırlayan düğme"
-   ],
-   "alt": "Mavi duvar önünde, porselen ayaklıkta iki katlı vanilyalı pasta; üstünde ahududu ve böğürtlen, önünde krema yazısı"
-  },
-  {
    "slug": "saat",
    "ad": "Yelkovan",
    "is": "Saat tamircisi",
@@ -78,54 +54,52 @@
    "alt": "Yeşil çalışma minderinde 3.47'de durmuş, kadranı lekeli eski bir çelik kol saati"
   },
   {
-   "slug": "pati",
-   "ad": "Gece Patisi",
-   "is": "7/24 veteriner",
+   "slug": "pasta",
+   "ad": "Kat Kat",
+   "is": "Sipariş pasta",
    "sektor": [
-    "saglik"
-   ],
-   "tarz": [
-    "koyu",
-    "sinematik"
-   ],
-   "renk": "#050608",
-   "acik": false,
-   "cumle": "Gece başlar, kaydırdıkça sabah olur.",
-   "yazi": "Karanlıkta önce yalnız gözler görünür, ışığı ziyaretçi gezdirir. Panikle giren kişi iki dokunuşta beklemeli mi, yola mı çıkmalı öğrenir.",
-   "kime": "Veteriner, diş kliniği, nöbetçi hizmet veren ve güven duygusuyla seçilen işletmeler.",
-   "icinde": [
-    "Ziyaretçinin saatini gösteren açılış",
-    "Belirtiye göre cevap veren seçim",
-    "Geceden sabaha dönen zemin rengi",
-    "Arama ve randevu mesajı"
-   ],
-   "alt": "Siyah zeminde yalnız iki kedi gözü ve büyük Açığız yazısı"
-  },
-  {
-   "slug": "kres",
-   "ad": "Kâğıt Gemi",
-   "is": "Kreş",
-   "sektor": [
-    "egitim",
-    "kurs"
+    "yeme-icme"
    ],
    "tarz": [
     "renkli",
-    "uc-boyut",
-    "oyunlu"
+    "uc-boyut"
    ],
-   "renk": "#22376b",
+   "renk": "#1d4bd0",
    "acik": false,
-   "cumle": "Güneşi çekin, okulun günü saat saat ilerlesin.",
-   "yazi": "İlk ekran kesme kâğıttan bir sahne: güneş ipiyle ilerler, gölgeler döner, kahvaltı, atölye, uyku ve masal suyun içinden çıkar. Aşağıda sınıfların yeri, haftanın yemeği ve ücret açık yazılır.",
-   "kime": "Kreş, anaokulu, oyun evi, etüt merkezi ve çocuk kursu.",
+   "cumle": "Kaç kişi olduğunuzu çekin, pasta kat kat büyüsün.",
+   "yazi": "Kişi sayısı, kaplama ve süs seçildikçe pastanın kendisi değişir. Üstündeki yazı krema gibi yazılır, dilim açılınca içi görünür. Fiyat ve en erken teslim günü aynı anda hesaplanır.",
+   "kime": "Pastane, butik pasta atölyesi, çikolatacı ve siparişle çalışan her mutfak.",
    "icinde": [
-    "Blender'da kâğıttan kurulan, 61 karelik bir gün",
-    "Okul açıkken o anın saatine götüren bağlantı",
-    "Bugünü işaretli haftalık yemek listesi",
-    "Yaş, gün ve saat seçtirip tanışma mesajını hazırlayan form"
+    "Blender'da çizilmiş, 72 ayrı görünümü olan pasta",
+    "Pastanın üstüne canlı yazılan krema yazısı",
+    "Kapalı günü atlayan teslim takvimi ve fiyat hesabı",
+    "Seçilen pastayı yazıp sipariş mesajını hazırlayan düğme"
    ],
-   "alt": "Kesme kâğıttan deniz kıyısı: kırmızı çatılı okul, kâğıt gemi, ipe asılı güneş ve boya kabı"
+   "alt": "Mavi duvar önünde, porselen ayaklıkta iki katlı vanilyalı pasta; üstünde ahududu ve böğürtlen, önünde krema yazısı"
+  },
+  {
+   "slug": "dagevi",
+   "ad": "Son Işık",
+   "is": "Dağ evleri",
+   "sektor": [
+    "konaklama"
+   ],
+   "tarz": [
+    "sinematik",
+    "koyu"
+   ],
+   "renk": "#0a101c",
+   "acik": false,
+   "cumle": "Şalteri indirin, evin ışığı sönsün.",
+   "yazi": "Tek fotoğraf bütün işi görür: kar yağar, ışık yanar, kaydırınca pencereye yaklaşılır. Boş geceler ve fiyat aynı takvimdedir.",
+   "kime": "Bungalov, butik otel, kamp yeri ve fotoğrafı güçlü konaklama işletmeleri.",
+   "icinde": [
+    "Işığı açılıp kapanan ev",
+    "Pencereye yaklaşan açılış",
+    "Geceleri seçilen takvim ve toplam tutar",
+    "Hazır rezervasyon sorusu"
+   ],
+   "alt": "Karlı gecede ışığı yanan dağ evi"
   },
   {
    "slug": "berber",
@@ -150,104 +124,6 @@
     "Seçilen saati yazan randevu mesajı"
    ],
    "alt": "Beyaz fayanslı duvarın önünde kırmızı deri berber koltuğu, yanında iri rakamlarla en yakın boş saat"
-  },
-  {
-   "slug": "maket",
-   "ad": "Yamaç",
-   "is": "Konut projesi",
-   "sektor": [
-    "emlak"
-   ],
-   "tarz": [
-    "uc-boyut",
-    "sade"
-   ],
-   "renk": "#2447d8",
-   "acik": false,
-   "cumle": "Kaydırdıkça ev katlarına ayrılır.",
-   "yazi": "Ziyaretçi maketin çatısını kaldırır gibi evi kat kat gezer. Oda adları, metrekareler ve hangi evin boş olduğu aynı sayfada durur.",
-   "kime": "İnşaat firması, mimar, emlakçı ve satmadan önce anlatılması gereken her ürün.",
-   "icinde": [
-    "Blender'da çizilmiş, katları ayrılan maket",
-    "Yerleşim planı ile birlikte çalışan ev listesi",
-    "Boş ev için hazır WhatsApp sorusu",
-    "Maket görme randevusu"
-   ],
-   "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"
-  },
-  {
-   "slug": "firin",
-   "ad": "Dört Buçuk",
-   "is": "Mahalle fırını",
-   "sektor": [
-    "yeme-icme",
-    "magaza"
-   ],
-   "tarz": [
-    "kaydirmali",
-    "uc-boyut",
-    "sinematik"
-   ],
-   "renk": "#1d2a63",
-   "acik": false,
-   "cumle": "Kaydırdıkça saat ilerler, hamur ekmek olur.",
-   "yazi": "Sayfa sabah dört buçukta, karanlık fırında açılır. Ziyaretçi kaydırdıkça hamur kabarır, çizilir, közün yanında kızarır, gün ağarır ve somun kesilir. Sonra bugün neyin kaçta çıkacağını görür, ekmeğini ayırtır.",
-   "kime": "Fırın, pastane, kahve kavurucu, peynirci, çikolatacı: emeği sabahın köründe başlayan her işletme.",
-   "icinde": [
-    "Kaydırdıkça ilerleyen, Blender'da modellenmiş 3B ekmek hikâyesi",
-    "Saatine göre \"fırından çıktı\" ya da \"kaç dakika sonra\" yazan günlük liste",
-    "Adet, geliş saati ve dilimleme seçilen ayırtma formu, tutarıyla hazır mesaj",
-    "Her ürünün alerjeni, evde saklama notu, o ana göre açık mı kapalı mı bilgisi"
-   ],
-   "alt": "Gece karanlığında, köz yanan taş fırının önünde unlu tezgâhta yuvarlanmış hamur"
-  },
-  {
-   "slug": "dugun",
-   "ad": "Kırk Sekiz Poz",
-   "is": "Düğün fotoğrafçısı",
-   "sektor": [
-    "dugun"
-   ],
-   "tarz": [
-    "siyah-beyaz",
-    "sinematik"
-   ],
-   "renk": "#0d0b0a",
-   "acik": false,
-   "cumle": "Büyüteç gezdikçe siyah beyaz film renklenir.",
-   "yazi": "Bir düğün günü, 09.10'dan 23.40'a kadar otuz altı kare film olarak ışıklı masada durur. Ziyaretçi büyüteçle bakar, kırmızı kalemle beğendiğini işaretler, işaretledikleri albüme dizilir.",
-   "kime": "Düğün fotoğrafçısı, stüdyo, organizasyon firması ve işini fotoğrafla anlatan herkes.",
-   "icinde": [
-    "Blender'da çizilmiş ışıklı masa, büyüteç ve albüm",
-    "Kareleri işaretleyip albüme dizen kırmızı kalem",
-    "Boş günleri ve o günün gün batımını gösteren takvim",
-    "Saat ve ek seçince toplamı veren fiyat listesi"
-   ],
-   "alt": "Koyu ahşap masada kırmızı kalem, yanında ışıklı camda siyah beyaz film şeritleri ve içinde renkli bir gelin karesi görünen büyüteç"
-  },
-  {
-   "slug": "dondurma",
-   "ad": "Üç Top",
-   "is": "Dondurmacı",
-   "sektor": [
-    "yeme-icme"
-   ],
-   "tarz": [
-    "renkli",
-    "oyunlu"
-   ],
-   "renk": "#ffc6cf",
-   "acik": true,
-   "cumle": "Seçtiğiniz toplar külaha biner.",
-   "yazi": "Her çeşidin adı kendi meyvesiyle doludur. Ziyaretçi külahını sayfada dizer, sipariş mesajı kendiliğinden yazılır.",
-   "kime": "Dondurmacı, pastane, kafe, çocuklara ve ailelere satan her dükkân.",
-   "icinde": [
-    "Meyvesiyle dolan dev yazılar",
-    "Üst üste dizilen üç boyutlu toplar",
-    "Mevsim bilgisi olan çeşit listesi",
-    "Hazır sipariş mesajı"
-   ],
-   "alt": "Pembe zeminde dondurma külahı ve büyük Üç Top yazısı"
   },
   {
    "slug": "kuyum",
@@ -276,6 +152,54 @@
    "alt": "Mor gri zeminde, büyük 585 rakamının önünde duran sarı altın alyans"
   },
   {
+   "slug": "lokanta",
+   "ad": "Öğlene Kalmaz",
+   "is": "Esnaf lokantası",
+   "sektor": [
+    "yeme-icme"
+   ],
+   "tarz": [
+    "renkli",
+    "uc-boyut"
+   ],
+   "renk": "#cf1f0f",
+   "acik": false,
+   "cumle": "Yemeğe dokunun, tepsiye konsun.",
+   "yazi": "Site günün tezgâhıyla açılır: sekiz çelik küvet, sekiz yemek. Dokunulan yemek tepsiye konur, toplam yazılır, geliş saati seçilir. Gün değişince tezgâh değişir, erken biten yemeğin küveti boş görünür.",
+   "kime": "Lokanta, ev yemekleri, büfe, tabldot ve paket servis: menüsü her gün değişen her işletme.",
+   "icinde": [
+    "Blender'da çizilmiş on üç yemek ve boş küvet",
+    "Güne göre değişen tezgâh ve haftalık menü",
+    "Tam ve az porsiyonla hesap yapan tepsi",
+    "İşyerine toplu yemek hesabı"
+   ],
+   "alt": "Üstte iri kırmızı Öğlene Kalmaz yazısı, altında tepeden görünen sekiz küvetlik yemek tezgâhı, sağda dolu bir tepsi"
+  },
+  {
+   "slug": "maket",
+   "ad": "Yamaç",
+   "is": "Konut projesi",
+   "sektor": [
+    "emlak"
+   ],
+   "tarz": [
+    "uc-boyut",
+    "sade"
+   ],
+   "renk": "#2447d8",
+   "acik": false,
+   "cumle": "Kaydırdıkça ev katlarına ayrılır.",
+   "yazi": "Ziyaretçi maketin çatısını kaldırır gibi evi kat kat gezer. Oda adları, metrekareler ve hangi evin boş olduğu aynı sayfada durur.",
+   "kime": "İnşaat firması, mimar, emlakçı ve satmadan önce anlatılması gereken her ürün.",
+   "icinde": [
+    "Blender'da çizilmiş, katları ayrılan maket",
+    "Yerleşim planı ile birlikte çalışan ev listesi",
+    "Boş ev için hazır WhatsApp sorusu",
+    "Maket görme randevusu"
+   ],
+   "alt": "Mavi zeminde iki katlı beyaz ev maketi, üstünde büyük Yamaç yazısı"
+  },
+  {
    "slug": "kuafor",
    "ad": "Tutam",
    "is": "Kadın kuaförü",
@@ -300,52 +224,203 @@
    "alt": "Açık mavi zeminde çelik askıya tutturulmuş bakır rengi saç tutamı, yanında santim cetveli, fiyat ve sekiz saç rengi"
   },
   {
-   "slug": "dagevi",
-   "ad": "Son Işık",
-   "is": "Dağ evleri",
+   "slug": "firin",
+   "ad": "Dört Buçuk",
+   "is": "Mahalle fırını",
    "sektor": [
-    "konaklama"
+    "yeme-icme",
+    "magaza"
    ],
    "tarz": [
-    "sinematik",
-    "koyu"
+    "kaydirmali",
+    "uc-boyut",
+    "sinematik"
    ],
-   "renk": "#0a101c",
+   "renk": "#1d2a63",
    "acik": false,
-   "cumle": "Şalteri indirin, evin ışığı sönsün.",
-   "yazi": "Tek fotoğraf bütün işi görür: kar yağar, ışık yanar, kaydırınca pencereye yaklaşılır. Boş geceler ve fiyat aynı takvimdedir.",
-   "kime": "Bungalov, butik otel, kamp yeri ve fotoğrafı güçlü konaklama işletmeleri.",
+   "cumle": "Kaydırdıkça saat ilerler, hamur ekmek olur.",
+   "yazi": "Sayfa sabah dört buçukta, karanlık fırında açılır. Ziyaretçi kaydırdıkça hamur kabarır, çizilir, közün yanında kızarır, gün ağarır ve somun kesilir. Sonra bugün neyin kaçta çıkacağını görür, ekmeğini ayırtır.",
+   "kime": "Fırın, pastane, kahve kavurucu, peynirci, çikolatacı: emeği sabahın köründe başlayan her işletme.",
    "icinde": [
-    "Işığı açılıp kapanan ev",
-    "Pencereye yaklaşan açılış",
-    "Geceleri seçilen takvim ve toplam tutar",
-    "Hazır rezervasyon sorusu"
+    "Kaydırdıkça ilerleyen, Blender'da modellenmiş 3B ekmek hikâyesi",
+    "Saatine göre \"fırından çıktı\" ya da \"kaç dakika sonra\" yazan günlük liste",
+    "Adet, geliş saati ve dilimleme seçilen ayırtma formu, tutarıyla hazır mesaj",
+    "Her ürünün alerjeni, evde saklama notu, o ana göre açık mı kapalı mı bilgisi"
    ],
-   "alt": "Karlı gecede ışığı yanan dağ evi"
+   "alt": "Gece karanlığında, köz yanan taş fırının önünde unlu tezgâhta yuvarlanmış hamur"
   },
   {
-   "slug": "lokanta",
-   "ad": "Öğlene Kalmaz",
-   "is": "Esnaf lokantası",
+   "slug": "optik",
+   "ad": "Karşı Köşe Optik",
+   "is": "Gözlükçü",
    "sektor": [
-    "yeme-icme"
+    "saglik",
+    "magaza"
+   ],
+   "tarz": [
+    "tipografi",
+    "oyunlu",
+    "sade"
+   ],
+   "renk": "#efeee9",
+   "acik": true,
+   "cumle": "Sayfa bulanık, gözlük gezdirince netleşir.",
+   "yazi": "Ne sattığını tek cümle yazmadan anlatır. Seçilen çerçeve gerçekten takılır, levha onun camından okunur.",
+   "kime": "Gözlükçü, takı ve aksesuar satan, ürünü denetmek isteyen mağazalar.",
+   "icinde": [
+    "Camından net görünen göz levhası",
+    "Denenebilen dört çerçeve ve fiyatları",
+    "On harflik küçük göz oyunu",
+    "Ölçüm randevusu mesajı"
+   ],
+   "alt": "Bulanık göz levhasının üstünde kahverengi yuvarlak gözlük"
+  },
+  {
+   "slug": "dugun",
+   "ad": "Kırk Sekiz Poz",
+   "is": "Düğün fotoğrafçısı",
+   "sektor": [
+    "dugun"
+   ],
+   "tarz": [
+    "siyah-beyaz",
+    "sinematik"
+   ],
+   "renk": "#0d0b0a",
+   "acik": false,
+   "cumle": "Büyüteç gezdikçe siyah beyaz film renklenir.",
+   "yazi": "Bir düğün günü, 09.10'dan 23.40'a kadar otuz altı kare film olarak ışıklı masada durur. Ziyaretçi büyüteçle bakar, kırmızı kalemle beğendiğini işaretler, işaretledikleri albüme dizilir.",
+   "kime": "Düğün fotoğrafçısı, stüdyo, organizasyon firması ve işini fotoğrafla anlatan herkes.",
+   "icinde": [
+    "Blender'da çizilmiş ışıklı masa, büyüteç ve albüm",
+    "Kareleri işaretleyip albüme dizen kırmızı kalem",
+    "Boş günleri ve o günün gün batımını gösteren takvim",
+    "Saat ve ek seçince toplamı veren fiyat listesi"
+   ],
+   "alt": "Koyu ahşap masada kırmızı kalem, yanında ışıklı camda siyah beyaz film şeritleri ve içinde renkli bir gelin karesi görünen büyüteç"
+  },
+  {
+   "slug": "pati",
+   "ad": "Gece Patisi",
+   "is": "7/24 veteriner",
+   "sektor": [
+    "saglik"
+   ],
+   "tarz": [
+    "koyu",
+    "sinematik"
+   ],
+   "renk": "#050608",
+   "acik": false,
+   "cumle": "Gece başlar, kaydırdıkça sabah olur.",
+   "yazi": "Karanlıkta önce yalnız gözler görünür, ışığı ziyaretçi gezdirir. Panikle giren kişi iki dokunuşta beklemeli mi, yola mı çıkmalı öğrenir.",
+   "kime": "Veteriner, diş kliniği, nöbetçi hizmet veren ve güven duygusuyla seçilen işletmeler.",
+   "icinde": [
+    "Ziyaretçinin saatini gösteren açılış",
+    "Belirtiye göre cevap veren seçim",
+    "Geceden sabaha dönen zemin rengi",
+    "Arama ve randevu mesajı"
+   ],
+   "alt": "Siyah zeminde yalnız iki kedi gözü ve büyük Açığız yazısı"
+  },
+  {
+   "slug": "seramik",
+   "ad": "Çark Atölye",
+   "is": "Seramik kursu",
+   "sektor": [
+    "kurs"
+   ],
+   "tarz": [
+    "uc-boyut",
+    "oyunlu",
+    "renkli"
+   ],
+   "renk": "#d3cbe6",
+   "acik": true,
+   "cumle": "Kabı parmağınızla siz çevirin.",
+   "yazi": "Çarktaki kil gerçekten biçim alır, sır seçilince bütün sayfanın rengi değişir. Ziyaretçi yaptığı kabın ölçüleriyle birlikte derse yazılır.",
+   "kime": "Atölye, kurs, el işi satan ve müşterisini işin içine katmak isteyen yerler.",
+   "icinde": [
+    "Dokunarak biçimlenen üç boyutlu kil",
+    "Dört sır ve buna göre değişen renkler",
+    "Kabın canlı ölçüleri",
+    "Ders seçimi ve yer ayırma mesajı"
+   ],
+   "alt": "Lila zeminde çarkta dönen kil vazo, arkasında büyük Çark yazısı"
+  },
+  {
+   "slug": "tekdal",
+   "ad": "Tek Dal",
+   "is": "Çiçekçi",
+   "sektor": [
+    "magaza"
    ],
    "tarz": [
     "renkli",
-    "uc-boyut"
+    "sinematik"
    ],
-   "renk": "#cf1f0f",
+   "renk": "#0c6b3b",
    "acik": false,
-   "cumle": "Yemeğe dokunun, tepsiye konsun.",
-   "yazi": "Site günün tezgâhıyla açılır: sekiz çelik küvet, sekiz yemek. Dokunulan yemek tepsiye konur, toplam yazılır, geliş saati seçilir. Gün değişince tezgâh değişir, erken biten yemeğin küveti boş görünür.",
-   "kime": "Lokanta, ev yemekleri, büfe, tabldot ve paket servis: menüsü her gün değişen her işletme.",
+   "cumle": "Haftanın her günü tek çiçek açılır.",
+   "yazi": "Yedi gün, yedi dal. Ziyaretçi güne dokunur, o günün çiçeği ekranın çoğunu kaplar. Fiyatı yanında yazar, sipariş tek dokunuşla hazırlanır.",
+   "kime": "Çiçekçi, pastane, butik ve az ürünü çok iyi satan her dükkân.",
    "icinde": [
-    "Blender'da çizilmiş on üç yemek ve boş küvet",
-    "Güne göre değişen tezgâh ve haftalık menü",
-    "Tam ve az porsiyonla hesap yapan tepsi",
-    "İşyerine toplu yemek hesabı"
+    "Güne göre açılan büyük fotoğraflar",
+    "Bugünün çiçeğini kendi bulan açılış",
+    "Dal sayısı seçilen sipariş",
+    "Hazır WhatsApp mesajı"
    ],
-   "alt": "Üstte iri kırmızı Öğlene Kalmaz yazısı, altında tepeden görünen sekiz küvetlik yemek tezgâhı, sağda dolu bir tepsi"
+   "alt": "Yan yana yedi şeritte yedi çiçek, açık olan şeritte sarı papatya"
+  },
+  {
+   "slug": "kres",
+   "ad": "Kâğıt Gemi",
+   "is": "Kreş",
+   "sektor": [
+    "egitim",
+    "kurs"
+   ],
+   "tarz": [
+    "renkli",
+    "uc-boyut",
+    "oyunlu"
+   ],
+   "renk": "#22376b",
+   "acik": false,
+   "cumle": "Güneşi çekin, okulun günü saat saat ilerlesin.",
+   "yazi": "İlk ekran kesme kâğıttan bir sahne: güneş ipiyle ilerler, gölgeler döner, kahvaltı, atölye, uyku ve masal suyun içinden çıkar. Aşağıda sınıfların yeri, haftanın yemeği ve ücret açık yazılır.",
+   "kime": "Kreş, anaokulu, oyun evi, etüt merkezi ve çocuk kursu.",
+   "icinde": [
+    "Blender'da kâğıttan kurulan, 61 karelik bir gün",
+    "Okul açıkken o anın saatine götüren bağlantı",
+    "Bugünü işaretli haftalık yemek listesi",
+    "Yaş, gün ve saat seçtirip tanışma mesajını hazırlayan form"
+   ],
+   "alt": "Kesme kâğıttan deniz kıyısı: kırmızı çatılı okul, kâğıt gemi, ipe asılı güneş ve boya kabı"
+  },
+  {
+   "slug": "dalis",
+   "ad": "Sekizinci Metre",
+   "is": "Dalış okulu",
+   "sektor": [
+    "konaklama",
+    "kurs"
+   ],
+   "tarz": [
+    "sinematik"
+   ],
+   "renk": "#0b6f8f",
+   "acik": false,
+   "cumle": "Aşağı kaydırdıkça derine inilir.",
+   "yazi": "Yüzeyden başlayıp gün ışığının bittiği yere kadar inen tek bir hikâye. Derinlik göstergesi, su sıcaklığı ve kurslar yolun üstündedir.",
+   "kime": "Dalış, tekne turu, rafting, kayak: yaşanan şeyi satan işletmeler.",
+   "icinde": [
+    "Kaydırmayla ilerleyen derinlik göstergesi",
+    "Aşağı indikçe sıkışan başlıklar",
+    "Aylara göre su sıcaklığı",
+    "Kurs seçip yer ayırma"
+   ],
+   "alt": "Turkuaz suda yüzen kişi ve büyük Nefes al, in yazısı"
   },
   {
    "slug": "plak",
@@ -398,30 +473,28 @@
    "alt": "Nane yeşili masaüstünde açık bir pencere; içinde piksel çizimle parçalarına ayrılmış telefon, yanında iş fişi"
   },
   {
-   "slug": "optik",
-   "ad": "Karşı Köşe Optik",
-   "is": "Gözlükçü",
+   "slug": "dondurma",
+   "ad": "Üç Top",
+   "is": "Dondurmacı",
    "sektor": [
-    "saglik",
-    "magaza"
+    "yeme-icme"
    ],
    "tarz": [
-    "tipografi",
-    "oyunlu",
-    "sade"
+    "renkli",
+    "oyunlu"
    ],
-   "renk": "#efeee9",
+   "renk": "#ffc6cf",
    "acik": true,
-   "cumle": "Sayfa bulanık, gözlük gezdirince netleşir.",
-   "yazi": "Ne sattığını tek cümle yazmadan anlatır. Seçilen çerçeve gerçekten takılır, levha onun camından okunur.",
-   "kime": "Gözlükçü, takı ve aksesuar satan, ürünü denetmek isteyen mağazalar.",
+   "cumle": "Seçtiğiniz toplar külaha biner.",
+   "yazi": "Her çeşidin adı kendi meyvesiyle doludur. Ziyaretçi külahını sayfada dizer, sipariş mesajı kendiliğinden yazılır.",
+   "kime": "Dondurmacı, pastane, kafe, çocuklara ve ailelere satan her dükkân.",
    "icinde": [
-    "Camından net görünen göz levhası",
-    "Denenebilen dört çerçeve ve fiyatları",
-    "On harflik küçük göz oyunu",
-    "Ölçüm randevusu mesajı"
+    "Meyvesiyle dolan dev yazılar",
+    "Üst üste dizilen üç boyutlu toplar",
+    "Mevsim bilgisi olan çeşit listesi",
+    "Hazır sipariş mesajı"
    ],
-   "alt": "Bulanık göz levhasının üstünde kahverengi yuvarlak gözlük"
+   "alt": "Pembe zeminde dondurma külahı ve büyük Üç Top yazısı"
   },
   {
    "slug": "boks",
@@ -447,79 +520,6 @@
     "Deneme dersi için hazır mesaj"
    ],
    "alt": "Kırmızı zeminde siyah kum torbası, arkasında dev VUR yazısı"
-  },
-  {
-   "slug": "dalis",
-   "ad": "Sekizinci Metre",
-   "is": "Dalış okulu",
-   "sektor": [
-    "konaklama",
-    "kurs"
-   ],
-   "tarz": [
-    "sinematik"
-   ],
-   "renk": "#0b6f8f",
-   "acik": false,
-   "cumle": "Aşağı kaydırdıkça derine inilir.",
-   "yazi": "Yüzeyden başlayıp gün ışığının bittiği yere kadar inen tek bir hikâye. Derinlik göstergesi, su sıcaklığı ve kurslar yolun üstündedir.",
-   "kime": "Dalış, tekne turu, rafting, kayak: yaşanan şeyi satan işletmeler.",
-   "icinde": [
-    "Kaydırmayla ilerleyen derinlik göstergesi",
-    "Aşağı indikçe sıkışan başlıklar",
-    "Aylara göre su sıcaklığı",
-    "Kurs seçip yer ayırma"
-   ],
-   "alt": "Turkuaz suda yüzen kişi ve büyük Nefes al, in yazısı"
-  },
-  {
-   "slug": "tekdal",
-   "ad": "Tek Dal",
-   "is": "Çiçekçi",
-   "sektor": [
-    "magaza"
-   ],
-   "tarz": [
-    "renkli",
-    "sinematik"
-   ],
-   "renk": "#0c6b3b",
-   "acik": false,
-   "cumle": "Haftanın her günü tek çiçek açılır.",
-   "yazi": "Yedi gün, yedi dal. Ziyaretçi güne dokunur, o günün çiçeği ekranın çoğunu kaplar. Fiyatı yanında yazar, sipariş tek dokunuşla hazırlanır.",
-   "kime": "Çiçekçi, pastane, butik ve az ürünü çok iyi satan her dükkân.",
-   "icinde": [
-    "Güne göre açılan büyük fotoğraflar",
-    "Bugünün çiçeğini kendi bulan açılış",
-    "Dal sayısı seçilen sipariş",
-    "Hazır WhatsApp mesajı"
-   ],
-   "alt": "Yan yana yedi şeritte yedi çiçek, açık olan şeritte sarı papatya"
-  },
-  {
-   "slug": "seramik",
-   "ad": "Çark Atölye",
-   "is": "Seramik kursu",
-   "sektor": [
-    "kurs"
-   ],
-   "tarz": [
-    "uc-boyut",
-    "oyunlu",
-    "renkli"
-   ],
-   "renk": "#d3cbe6",
-   "acik": true,
-   "cumle": "Kabı parmağınızla siz çevirin.",
-   "yazi": "Çarktaki kil gerçekten biçim alır, sır seçilince bütün sayfanın rengi değişir. Ziyaretçi yaptığı kabın ölçüleriyle birlikte derse yazılır.",
-   "kime": "Atölye, kurs, el işi satan ve müşterisini işin içine katmak isteyen yerler.",
-   "icinde": [
-    "Dokunarak biçimlenen üç boyutlu kil",
-    "Dört sır ve buna göre değişen renkler",
-    "Kabın canlı ölçüleri",
-    "Ders seçimi ve yer ayırma mesajı"
-   ],
-   "alt": "Lila zeminde çarkta dönen kil vazo, arkasında büyük Çark yazısı"
   },
   {
    "slug": "virgul",
