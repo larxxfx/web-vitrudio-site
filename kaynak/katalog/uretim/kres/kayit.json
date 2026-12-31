@@ -1,0 +1,14 @@
+{
+ "slug": "kres",
+ "ad": "Kâğıt Gemi",
+ "is": "Kreş",
+ "sektor": ["egitim"],
+ "tarz": ["renkli", "uc-boyut", "oyunlu"],
+ "renk": "#22376b",
+ "acik": false,
+ "cumle": "Güneşi çekin, okulun günü saat saat ilerlesin.",
+ "yazi": "İlk ekran kesme kâğıttan bir sahne: güneş ipiyle ilerler, gölgeler döner, kahvaltı, atölye, uyku ve masal suyun içinden çıkar. Aşağıda sınıfların yeri, haftanın yemeği ve ücret açık yazılır.",
+ "kime": "Kreş, anaokulu, oyun evi, etüt merkezi ve çocuk kursu.",
+ "icinde": ["Blender'da kâğıttan kurulan, 61 karelik bir gün", "Okul açıkken o anın saatine götüren bağlantı", "Bugünü işaretli haftalık yemek listesi", "Yaş, gün ve saat seçtirip tanışma mesajını hazırlayan form"],
+ "alt": "Kesme kâğıttan deniz kıyısı: kırmızı çatılı okul, kâğıt gemi, ipe asılı güneş ve boya kabı"
+}

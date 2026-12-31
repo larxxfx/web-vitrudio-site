@@ -27,3 +27,11 @@
   });
   ciz();
 })();
+
+// Araba hesabı: kişi başı iki top, yüz gram; kişi başı 85 TL, en az 60 kişilik tutar.
+(function () {
+  var f = document.querySelector(".araba form"), a = f.querySelector("input"), y = function (s) { return f.querySelector("[data-" + s + "]"); };
+  function say() { var n = +a.value; y("kisi").textContent = n; y("kilo").textContent = Math.ceil(n * .11) + " kilo"; y("cesit").textContent = n < 100 ? "4" : n < 220 ? "6" : "8"; y("tutar").textContent = (Math.max(n, 60) * 85).toLocaleString("tr-TR") + " TL"; }
+  a.addEventListener("input", say); say();
+  f.addEventListener("submit", function (e) { e.preventDefault(); window.ornekMesaj("Merhaba, dondurma arabasını çağırmak istiyorum.\n" + a.value + " kişi, " + y("tutar").textContent + ". Hangi tarihler boş?"); });
+})();

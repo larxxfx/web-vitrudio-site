@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>585, kuyum atölyesi · Örnek tasarım | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kuyumcu için örnek tasarım: yüzük parmakla çevrilir; gram, ayar, kur ve işçilik tek tek yazılır, tutar göz önünde toplanır.">
+<meta name="theme-color" content="#dcdbe6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/ornek/katalog/yazi/martian.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ornek/katalog/kuyum/ilk.webp?v=1" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/kuyum/kuyum.css?v=1">
+<script src="/ornek/katalog/ortak.js?v=1" defer></script>
+<script src="/ornek/katalog/kuyum/kuyum.js?v=1" defer></script>
+</head>
+<body data-ornek="kuyum" data-ad="585">
+<a class="gizli" href="#hesap">Yüzüğü geç, hesaba git</a>
+<main>
+<section class="tezgah">
+ <header><h1>585</h1><p>Kuyum atölyesi, Çemberlitaş</p></header>
+ <p class="damga" aria-hidden="true">585</p>
+ <div class="yuzuk" role="slider" tabindex="0" aria-label="Yüzüğü çevirin" aria-valuemin="0" aria-valuemax="360" aria-valuenow="50" aria-valuetext="50 derece"><img src="ilk.webp?v=1" width="900" height="900" alt="Sarı altın, düz alyans" fetchpriority="high"></div>
+ <p class="cevir" aria-hidden="true">Tutup çevirin</p>
+ <form class="sec">
+  <fieldset><legend>Yüzük</legend><label><input type="radio" name="model" value="alyans" checked><span>Düz alyans</span></label><label><input type="radio" name="model" value="cekic"><span>Çekiçli alyans</span></label><label><input type="radio" name="model" value="sovalye"><span>Mühür yüzük</span></label></fieldset>
+  <fieldset><legend>Ayar</legend><label><input type="radio" name="ayar" value="585" checked><span>14</span></label><label><input type="radio" name="ayar" value="750"><span>18</span></label><label><input type="radio" name="ayar" value="916"><span>22</span></label></fieldset>
+  <fieldset class="renk"><legend>Renk</legend><label><input type="radio" name="renk" value="sari" checked><span>Sarı</span></label><label><input type="radio" name="renk" value="beyaz"><span>Beyaz</span></label><label><input type="radio" name="renk" value="roze"><span>Roze</span></label></fieldset>
+  <div class="olcu"><label for="olcu">Ölçü <output for="olcu">14</output></label><input id="olcu" name="olcu" type="range" min="6" max="30" value="14"></div>
+ </form>
+ <div class="hesap" id="hesap" aria-live="polite"><table><caption class="gizli">Tutarın hesabı</caption><tbody>
+  <tr><th scope="row">Ağırlık</th><td data-gram></td></tr>
+  <tr><th scope="row">İçindeki has altın</th><td data-has></td></tr>
+  <tr><th scope="row">Altın bedeli</th><td data-altin></td></tr>
+  <tr><th scope="row">İşçilik</th><td data-iscilik></td></tr></tbody>
+  <tfoot><tr><th scope="row">Toplam</th><td data-toplam></td></tr></tfoot></table>
+  <button type="button" data-iste>Bu yüzüğü yaptırmak istiyorum</button></div>
+</section>
+
+<section class="kur"><h2>Bu tutar nereden geliyor?</h2>
+ <div class="formul"><p><b data-f1></b><span>gram</span></p><i>×</i><p><b data-f2></b><span>binde kaçı has altın</span></p><i>×</i><p><b data-f3></b><span>TL, has altının gramı</span></p><i>+</i><p><b data-f4></b><span>TL, işçilik</span></p><i>=</i><p><b data-f5></b><span>TL, toplam</span></p></div>
+ <p>Gram fiyatı burada örnek kurdur, gerçek sitede her on dakikada bir yenilenir. Tartı farkı çıkarsa yüzük bitince yeniden tartılır, fark geri ödenir. KDV yalnız işçilikten alınır ve yukarıdaki tutarın içindedir.</p></section>
+
+<section class="olcum"><div><h2>Parmak ölçünüzü ekranda bulun.</h2><ol><li>Düz bir yere koyduğunuz telefonda, madeni 1 lirayı soldaki dairenin üstüne koyun. Daire paranın kenarına oturana kadar çubuğu çekin.</li><li>Parmağınıza olan bir yüzüğü sağdaki halkanın üstüne koyun. İç kenarı halkaya değince ölçünüz yazar.</li></ol><p class="sonuc" aria-live="polite">Ölçünüz <b data-bul>14</b></p><button type="button" data-kullan>Bu ölçüyle hesapla</button></div>
+ <div class="daireler"><div><div class="alan"><span class="para" data-para><em>1 lira</em></span></div><label for="ayarla">Parayı oturtun</label><input id="ayarla" type="range" min="70" max="190" value="99"></div>
+  <div><div class="alan"><span class="halka" data-halka></span></div><label for="bul">Yüzüğü oturtun</label><input id="bul" type="range" min="6" max="30" step="1" value="14"></div></div></section>
+
+<section class="yapim"><h2>Dokuz iş günü</h2>
+ <ol><li class="g1"><b>Mum</b><span>Yüzük önce mumdan yontulur. Parmağınıza takıp bakarsınız.</span><em>1. gün</em></li><li class="g2"><b>Döküm</b><span>Alçıya gömülür, mum erir, yerine altın akar.</span><em>3. gün</em></li><li class="g3"><b>Tesviye</b><span>Eğe, zımpara, keçe. En uzun iş bu.</span><em>4. – 6. gün</em></li><li class="g4"><b>Kazıma</b><span>İç yazısı ve mühür harfi elle açılır.</span><em>7. gün</em></li><li class="g5"><b>Damga</b><span>Ayar evinde ölçülür, içine milyemi vurulur.</span><em>9. gün</em></li></ol></section>
+
+<section class="hurda"><div><h2>Eski altınınız da tartılır.</h2><p>Kopan zincir, tek kalan küpe. Gözünüzün önünde tartar, ayarına bakarız. İsterseniz yeni yüzüğünüzden düşeriz.</p></div>
+ <form><div class="ikili"><label for="hg">Kaç gram?</label><input id="hg" type="text" inputmode="decimal" value="6,5" autocomplete="off"></div><fieldset><legend>Kaç ayar?</legend><label><input type="radio" name="ha" value="585"><span>14</span></label><label><input type="radio" name="ha" value="750"><span>18</span></label><label><input type="radio" name="ha" value="916" checked><span>22</span></label></fieldset><p aria-live="polite"><output data-hurda></output><small>Has değerinden yüzde 2 fire düşülür.</small></p></form></section>
+
+<section class="kural"><dl><div><dt>Belge</dt><dd>Her yüzük gramı, ayarı ve taşı yazılı sertifikayla çıkar. Yetki belgesi numaramız burada yazar (örnek).</dd></div><div><dt>Taş</dt><dd>Laboratuvar üretimi taşı öyle yazarız. Doğal taşla aynı tepside göstermeyiz.</dd></div><div><dt>Değişim</dt><dd>Ölçü ilk yıl ücretsiz büyür ya da küçülür. İçi yazılan yüzük iade alınmaz.</dd></div><div><dt>Ödeme</dt><dd>Yarısı sipariş verirken, yarısı teslimde. Altın payı ilk ödediğiniz günün kurunda kalır.</dd></div></dl></section>
+
+<footer><p class="adres">Vezirhan Caddesi 41, kat 2<br>Çemberlitaş, Fatih</p><p>Pazartesi ile cumartesi 10.00 – 18.30<br>Zile basın, kapı içeriden açılır.</p><button type="button" data-ara="Atölyenin telefonu aranır.">Atölyeyi ara</button></footer>
+</main>
+</body>
+</html>

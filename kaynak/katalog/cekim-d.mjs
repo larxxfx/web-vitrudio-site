@@ -19,14 +19,15 @@ const S={
  optik:{s:7,f:t=>({m:[195+Math.sin(t*.9-.9)*70,130+ara(t,.2,5)*330-ara(t,5.2,7)*250]})},
  seramik:{s:7,f:(t,o)=>({js:tik(t,o,[[.9,'[data-kap=surahi]'],[2.2,'[data-kap=kase]'],[3.4,'[data-kap=vazo]'],[4.5,'[data-sir=kobalt]']])})}
 };
+const Y=S[slug]?null:(await import(`/root/yeni/${slug}/sahne.mjs`)).default({e,ara,tik});if(Y)S[slug]=Y.tel;
 const a=chromium.args.filter(x=>!/web-security|insecure-content/.test(x)).concat(gl?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']:[]);
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:a,headless:true});
 const c=await b.newContext({viewport:{width:390,height:650},deviceScaleFactor:1.4,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',x=>console.log('HATA',x.message));
-await p.clock.install({time:new Date('2026-12-28T00:12:00Z')});
+await p.clock.install({time:new Date(''+(Y?.saat||'2026-12-28T00:12:00Z')+'')});
 await p.goto(`http://localhost:8080/ornek/katalog/${slug}/`,{waitUntil:'load'});
 await p.evaluate(()=>{document.documentElement.classList.add('v-icte');document.documentElement.style.scrollBehavior='auto';window.__adim=ms=>{document.getAnimations().forEach(a=>{try{if(a.playState!=='finished'){a.pause();a.currentTime=(a.currentTime||0)+ms}
   const e=a.effect.getComputedTiming();if(a.playState==='paused'&&e.endTime!==Infinity&&a.currentTime>=e.endTime)a.finish()}catch(x){}})}});
-await p.evaluate(()=>document.fonts.ready);await p.clock.pauseAt(new Date('2026-12-28T00:12:40Z'));const ms=1000/FPS;
+await p.evaluate(()=>document.fonts.ready);await p.clock.pauseAt(new Date(''+(Y?.saat||'2026-12-28T00:12:00Z').replace(':00Z',':40Z')+''));const ms=1000/FPS;
 for(let i=0;i<(gl?14:30);i++){await p.clock.runFor(50);await p.evaluate(m=>__adim(m),50)}
 const yol=process.env.CIK||'/tmp/dik', n=Math.min(sinir,Math.round(S[slug].s*FPS));
 const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-an','-vf','scale=546:910,format=yuv420p','-c:v','libx264','-preset','veryslow','-crf','28','-profile:v','high','-tune','animation','-g','48','-movflags','+faststart',`${yol}/${slug}-d.mp4`],{stdio:['pipe','inherit','inherit']});

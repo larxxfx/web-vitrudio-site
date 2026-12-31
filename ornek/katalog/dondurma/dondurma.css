@@ -10,7 +10,7 @@ body{margin:0;color:var(--koyu);font:500 clamp(1.1rem,1.35vw,1.4rem)/1.45 Bricol
 h1,h2,p,dl,dd{margin:0}
 h1,h2{font-family:Modak,sans-serif;font-weight:400}
 img{display:block}
-button{font:700 1.15rem/1 Bricolage,sans-serif;color:#fff;background:var(--koyu);border:0;border-radius:999px;min-height:60px;padding:0 32px;cursor:pointer;transition:transform .15s}
+button{font:700 1.15rem/1 Bricolage,sans-serif;color:#fff;background:var(--koyu);border:0;min-height:60px;padding:0 32px;cursor:pointer;transition:transform .15s}
 button:active{transform:scale(.95)}
 :focus-visible{outline:4px solid #1f5bff;outline-offset:4px}
 .acilis{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#e9a3b7 url(zemin.webp) 50% 100%/100% 112%}
@@ -46,7 +46,18 @@ dt{font-weight:700}
 @keyframes dus{0%{translate:0 -90svh}55%{translate:0 0;scale:1.08 .86}75%{translate:0 -3%;scale:.97 1.04}100%{translate:0 0;scale:1}}
 @keyframes sars{0%,100%{rotate:0deg;translate:0 0}30%{translate:0 10px;rotate:-1.6deg}65%{rotate:1deg}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kazan{background:#fff;padding:14vh var(--ic) 12vh}.kazan h2,.araba h2{font-size:clamp(3.4rem,9vw,10rem);line-height:.95}
+.kazan table{width:100%;border-collapse:collapse;margin-top:5vh}.kazan th,.kazan td{text-align:left;vertical-align:baseline;padding:16px 20px 16px 0;border-bottom:3px solid var(--koyu)}.kazan thead th{font-weight:600}
+.kazan tbody th{font:400 clamp(1.7rem,2.9vw,3rem)/1.1 Modak,sans-serif;width:46%}.kazan td:last-child{font-weight:700;width:18%;padding-right:0}
+.kutu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 4vw;margin-top:8vh}.kutu b{display:block;margin-bottom:4px}
+.araba{background:#ffb3c4;padding:13vh var(--ic) 130px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 6vw;align-items:end}.araba>div p{max-width:26em;margin-top:18px;font-weight:600}
+.araba label{display:flex;justify-content:space-between;align-items:end;font-weight:700}.araba output{font:400 clamp(4.4rem,9vw,9.4rem)/.8 Modak,sans-serif}
+.araba input{-webkit-appearance:none;appearance:none;width:100%;height:54px;margin:14px 0 8px;background:linear-gradient(var(--koyu),var(--koyu)) 0 50%/100% 6px no-repeat;cursor:pointer;touch-action:pan-y}
+.araba input::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:54px;border-radius:50%;border:0;background:#fff4e2 radial-gradient(circle at 36% 30%,#fff,#fff0 46%);box-shadow:0 5px 0 #d9826a,0 9px 14px #4a102055}
+.araba input::-moz-range-thumb{width:54px;height:54px;border-radius:50%;border:0;background:#fff4e2;box-shadow:0 5px 0 #d9826a}
+.araba dl{justify-content:space-between;margin:20px 0 28px}.araba dd{font-weight:700;font-size:1.25em}.araba dt{font-weight:500}.araba button{width:100%}
 @media (max-width:760px),(max-aspect-ratio:1/1){
+ .araba{grid-template-columns:minmax(0,1fr)}
  .acilis{background-size:100% 100%}
  .acilis picture{height:100%;bottom:-13%;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
  .acilis h1{display:flex;justify-content:center;gap:.16em;inset:78px 0 auto;font-size:min(27.5vw,24svh);line-height:1}
@@ -61,3 +72,4 @@ dt{font-weight:700}
 @media (max-width:760px),(max-aspect-ratio:1/1){.son dl{max-width:46vw}}
 @media (min-width:761px) and (max-aspect-ratio:1/1){.tezgah{--u:min(12svh,18vw)}}
 @media (min-width:600px) and (max-aspect-ratio:1/1){.acilis picture{aspect-ratio:auto;width:100vw}}
+@media (max-width:760px){.kutu{grid-template-columns:minmax(0,1fr)}.kazan thead{display:none}.kazan tr{display:block;border-bottom:3px solid var(--koyu);padding:14px 0}.kazan th,.kazan td{display:block;width:auto!important;border:0;padding:2px 0}}

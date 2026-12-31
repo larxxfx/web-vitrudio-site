@@ -1,0 +1,14 @@
+{
+ "slug": "pasta",
+ "ad": "Kat Kat",
+ "is": "Sipariş pasta",
+ "sektor": ["yeme-icme"],
+ "tarz": ["renkli", "uc-boyut"],
+ "renk": "#1d4bd0",
+ "acik": false,
+ "cumle": "Kaç kişi olduğunuzu çekin, pasta kat kat büyüsün.",
+ "yazi": "Kişi sayısı, kaplama ve süs seçildikçe pastanın kendisi değişir. Üstündeki yazı krema gibi yazılır, dilim açılınca içi görünür. Fiyat ve en erken teslim günü aynı anda hesaplanır.",
+ "kime": "Pastane, butik pasta atölyesi, çikolatacı ve siparişle çalışan her mutfak.",
+ "icinde": ["Blender'da çizilmiş, 72 ayrı görünümü olan pasta", "Pastanın üstüne canlı yazılan krema yazısı", "Kapalı günü atlayan teslim takvimi ve fiyat hesabı", "Seçilen pastayı yazıp sipariş mesajını hazırlayan düğme"],
+ "alt": "Mavi duvar önünde, porselen ayaklıkta iki katlı vanilyalı pasta; üstünde ahududu ve böğürtlen, önünde krema yazısı"
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kâğıt Gemi, kreş ve gündüz bakımevi · Örnek tasarım | VİTRUDİO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kreş için örnek tasarım: kesme kâğıttan bir sahne, güneş çekildikçe okulun günü saat saat ilerler; sınıflar, yemek listesi ve ücret açık yazılır.">
+<meta name="theme-color" content="#22376b">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/ornek/katalog/yazi/shantell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ornek/katalog/yazi/shantell-tr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/kres/kres.css?v=1">
+<script src="/ornek/katalog/ortak.js?v=1" defer></script>
+<script src="/ornek/katalog/kres/kres.js?v=1" defer></script>
+</head>
+<body data-ornek="kres" data-ad="Kâğıt Gemi">
+<a class="gizli" href="#siniflar">Sahneyi geç, sınıflara bak</a>
+<main>
+<section class="sahne" data-film="/ornek/katalog/kres/film/" data-surum="1" aria-label="Kâğıt Gemi'de bir gün">
+ <picture><source media="(max-aspect-ratio:1/1)" srcset="/ornek/katalog/kres/film/dik-2.webp?v=1"><img class="ilk" src="/ornek/katalog/kres/film/genis-2-o.webp?v=1" width="1440" height="900" alt="Kesme kâğıttan bir sahne: deniz kıyısında kırmızı çatılı okul, önünden geçen kâğıt gemi, ipe asılı güneş ve boya kabı" fetchpriority="high"></picture>
+ <header><h1>Kâğıt Gemi</h1><p>Yeşilköy'de kreş, 2 ile 6 yaş</p></header>
+ <div class="an" aria-live="polite"><p class="saat">10.20</p><h2>Atölye</h2><p class="ne">Boya, kil, makas. Üstü kirlenir, yedek kıyafeti dolabında durur.</p></div>
+ <div class="cek"><label for="gunes">Güneşi çekin, gün ilerlesin</label><input id="gunes" type="range" min="0" max="60" step="1" value="14" aria-valuetext="10.20, Atölye">
+  <div class="saatler" role="group" aria-label="Günün bölümleri"></div>
+  <p class="simdi"><button type="button" data-simdi hidden></button><span data-uyku hidden></span></p></div>
+</section>
+
+<section class="siniflar" id="siniflar"><h2>Dört sınıf, dört mürettebat</h2>
+ <ul>
+  <li><img src="kabuk.webp" width="800" height="800" loading="lazy" alt="Kâğıttan turuncu bir deniz kabuğu"><h3>Deniz Kabuğu</h3><p class="yas">2 – 3 yaş</p><p>On çocuk, iki öğretmen. Bezli gelebilir, tuvalete hazır olunca birlikte başlarız.</p><p class="yer">Şubatta iki yer açılıyor</p></li>
+  <li><img src="marti.webp" width="800" height="800" loading="lazy" alt="Kâğıttan uçan bir martı"><h3>Martı</h3><p class="yas">3 – 4 yaş</p><p>On dört çocuk, iki öğretmen. Montunu giymeyi ve sırasını beklemeyi öğrenir.</p><p class="yer dolu">Dolu, sıraya yazıyoruz</p></li>
+  <li><img src="yunus.webp" width="800" height="800" loading="lazy" alt="Kâğıttan sudan sıçrayan bir yunus"><h3>Yunus</h3><p class="yas">4 – 5 yaş</p><p>On altı çocuk, iki öğretmen. Haftada iki gün seramik, bir gün müzik.</p><p class="yer">Yer var</p></li>
+  <li><img src="fener.webp" width="800" height="800" loading="lazy" alt="Kâğıttan gece yanan bir deniz feneri"><h3>Fener</h3><p class="yas">5 – 6 yaş</p><p>On altı çocuk, iki öğretmen. Okula hazırlık: kalem tutma, dinleme, kendi çantasını toplama.</p><p class="yer">Yer var</p></li>
+ </ul></section>
+
+<section class="yemek"><div class="dalga" aria-hidden="true"></div><h2 data-hafta>Bu hafta ne yiyorlar?</h2>
+ <table><thead><tr><th scope="col">Gün</th><th scope="col">Sabah</th><th scope="col">Öğle</th><th scope="col">İkindi</th></tr></thead><tbody>
+ <tr data-g="1"><th scope="row">Pazartesi</th><td>Haşlanmış yumurta, peynir</td><td>Mercimek çorbası, etli nohut, pilav</td><td>Muz, süt</td></tr>
+ <tr data-g="2"><th scope="row">Salı</th><td>Peynirli omlet, zeytin</td><td>Yayla çorbası, fırında köfte, patates</td><td>Havuçlu kek</td></tr>
+ <tr data-g="3"><th scope="row">Çarşamba</th><td>Tahin pekmez, tam buğday ekmek</td><td>Sebze çorbası, tavuklu şehriye, yoğurt</td><td>Elma, yulaflı kurabiye</td></tr>
+ <tr data-g="4"><th scope="row">Perşembe</th><td>Menemen, beyaz peynir</td><td>Tarhana, zeytinyağlı ıspanak, makarna</td><td>Yoğurt, bal</td></tr>
+ <tr data-g="5"><th scope="row">Cuma</th><td>Lor peyniri, reçel, domates</td><td>Domates çorbası, fırında levrek, salata</td><td>Mevsim meyvesi</td></tr>
+ </tbody></table>
+ <p>Mutfak okulun içinde, yemeği aşçımız pişirir. Alerjisi olan çocuğun tabağı ayrı renkte çıkar. Fındık ve fıstık mutfağa girmez.</p></section>
+
+<section class="alisma"><h2>İlk iki hafta</h2>
+ <ol><li><b>1. gün</b><span>Bir saat kalır, siz de yanındasınız.</span></li><li><b>3. gün</b><span>İki saat. Siz yan odada kahve içersiniz.</span></li><li><b>5. gün</b><span>Öğle yemeğini bizimle yer, sonra alırsınız.</span></li><li><b>8. gün</b><span>İlk uykusu burada. Yastığını evden getirir.</span></li><li><b>10. gün</b><span>Tam gün. Akşam nasıl geçtiğini konuşuruz.</span></li></ol>
+ <p>Ağlayan çocuğu kapıda bırakıp gitmenizi istemeyiz. Süre uzarsa uzar, ücret değişmez.</p></section>
+
+<section class="ucret"><div><h2>Ücret</h2><p>Kayıt parası, kırtasiye ya da etkinlik ücreti almıyoruz. Tutar haziran sonuna kadar değişmez.</p></div>
+ <dl><div><dt>Tam gün<span>08.00 – 18.00, üç öğün</span></dt><dd>ayda 38.500 TL</dd></div><div><dt>Yarım gün<span>08.00 – 13.00, iki öğün</span></dt><dd>ayda 26.000 TL</dd></div><div><dt>Kardeş<span>İkinci çocuk için</span></dt><dd>yüzde 15 az</dd></div><div><dt>Servis<span>Yeşilköy, Florya, Bakırköy</span></dt><dd>ayda 6.500 TL</dd></div></dl></section>
+
+<section class="soru"><h2>En çok sorulanlar</h2>
+ <dl><div><dt>Hastalanırsa?</dt><dd>38 dereceyi görünce ararız. Ateşi düştükten bir gün sonra gelir.</dd></div><div><dt>İlaç verir misiniz?</dt><dd>Doktor yazısıyla. Saatini ve dozunu deftere siz yazarsınız.</dd></div><div><dt>Kamera var mı?</dt><dd>Bahçede ve girişte var. Sınıfta yok, görüntü paylaşmayız.</dd></div><div><dt>Fotoğrafı çıkar mı?</dt><dd>Bu sitede çocuk fotoğrafı yok. Günün kareleri yalnız kendi ailesine gider.</dd></div></dl></section>
+
+<section class="tanis" id="tanis"><div class="dalga" aria-hidden="true"></div>
+ <div><h2>Gelin, bir kahve içelim.</h2><p>Kırk dakika sürer. Çocuğunuz bahçede oynarken siz sınıfları gezersiniz, sorularınızı müdürümüz cevaplar.</p>
+  <p class="adres">Çınar Sokak 9, Yeşilköy<br>Hafta içi 08.00 – 18.30<br>Marmaray istasyonuna yürüyerek 6 dakika</p></div>
+ <form><fieldset><legend>Çocuğunuz kaç yaşında?</legend><div class="sec yas4"><label><input type="radio" name="yas" value="2"><span>2</span></label><label><input type="radio" name="yas" value="3" checked><span>3</span></label><label><input type="radio" name="yas" value="4"><span>4</span></label><label><input type="radio" name="yas" value="5"><span>5</span></label></div></fieldset>
+  <fieldset><legend>Hangi gün?</legend><div class="sec" data-gunler></div></fieldset>
+  <fieldset><legend>Kaçta?</legend><div class="sec"><label><input type="radio" name="kac" value="09.30"><span>09.30</span></label><label><input type="radio" name="kac" value="11.00" checked><span>11.00</span></label><label><input type="radio" name="kac" value="15.30"><span>15.30</span></label></div></fieldset>
+  <button type="submit">Tanışma günü iste</button></form></section>
+</main>
+</body>
+</html>

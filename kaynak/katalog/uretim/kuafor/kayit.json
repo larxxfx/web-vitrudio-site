@@ -1,0 +1,14 @@
+{
+ "slug": "kuafor",
+ "ad": "Tutam",
+ "is": "Kadın kuaförü",
+ "sektor": ["saglik"],
+ "tarz": ["renkli", "uc-boyut"],
+ "renk": "#bcd3d6",
+ "acik": true,
+ "cumle": "Çizgiyi saç boyuna çekin, fiyatı ve süresi yazsın.",
+ "yazi": "Askıdaki saç tutamı ziyaretçinin boyuna kesilir, dokunduğu renge döner. Kesim, boya ve balyaj için fiyat aralığı ile koltukta geçecek süre aynı anda değişir.",
+ "kime": "Kadın kuaförü, renk uzmanı, saç bakım salonu ve fiyatı boya göre değişen herkes.",
+ "icinde": ["Blender'da tel tel çizilmiş, sekiz renge giren saç tutamı", "Boya, renge ve gürlüğe göre fiyat ve süre hesabı", "Dört boy için tam fiyat çizelgesi", "Seçilen işi yazıp randevu mesajını hazırlayan düğme"],
+ "alt": "Açık mavi zeminde çelik askıya tutturulmuş bakır rengi saç tutamı, yanında santim cetveli, fiyat ve sekiz saç rengi"
+}

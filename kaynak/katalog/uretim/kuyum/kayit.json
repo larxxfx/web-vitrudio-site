@@ -1,0 +1,14 @@
+{
+ "slug": "kuyum",
+ "ad": "585",
+ "is": "Kuyumcu",
+ "sektor": ["magaza", "hizmet"],
+ "tarz": ["uc-boyut", "sade", "tipografi"],
+ "renk": "#dcdbe6",
+ "acik": true,
+ "cumle": "Yüzüğü tutup çevirin, gramı ve işçiliği yanında okuyun.",
+ "yazi": "Yüzük parmakla döner, ayar ve renk değişince metal de değişir. Ağırlık, has altın, kur ve işçilik ayrı satırlarda durur, toplam göz önünde çıkar. Altta ekranda yüzük ölçme ve eski altın hesabı var.",
+ "kime": "Kuyumcu, alyans atölyesi, saat ve takı mağazası, gramla ya da ölçüyle satan her dükkân.",
+ "icinde": ["Üç yüzük, 36 kareden tam tur dönen 3B çizim", "Gram, ayar, kur ve işçilikten çıkan açık hesap", "Telefona 1 lira koyup parmak ölçüsü bulma", "Eski altının bugünkü karşılığını gösteren hesap"],
+ "alt": "Mor gri zeminde, büyük 585 rakamının önünde duran sarı altın alyans"
+}

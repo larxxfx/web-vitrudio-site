@@ -12,9 +12,9 @@
 <link rel="preload" href="/ornek/katalog/yazi/modak-tr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="el.webp" as="image" media="(min-width:701px)">
 <link rel="stylesheet" href="/ornek/katalog/ortak.css?v=1">
-<link rel="stylesheet" href="/ornek/katalog/dondurma/dondurma.css?v=1">
+<link rel="stylesheet" href="/ornek/katalog/dondurma/dondurma.css?v=2">
 <script src="/ornek/katalog/ortak.js?v=2" defer></script>
-<script src="/ornek/katalog/dondurma/dondurma.js?v=1" defer></script>
+<script src="/ornek/katalog/dondurma/dondurma.js?v=2" defer></script>
 </head>
 <body data-ornek="dondurma" data-ad="Üç Top">
 <a class="gizli" href="#cesitler">İçeriğe geç</a>
@@ -28,6 +28,11 @@
 <section class="son"><div><h2>Külahınız</h2><p class="liste" aria-live="polite"></p><button type="button" class="ayir">Yarım saate hazır olsun</button></div>
  <dl><div><dt>Dükkân</dt><dd>İskele Yanı 3, Ayvalık</dd></div><div><dt>Açık</dt><dd>12.00–00.30, dondurma bitene kadar</dd></div><div><dt>Top</dt><dd>45 TL</dd></div></dl></section>
 </section>
+<section class="kazan"><h2>Bugün kazanda</h2><table><thead><tr><th scope="col">Çeşit</th><th scope="col">İçinde ne var</th><th scope="col">Alerjisi olana</th></tr></thead><tbody><tr><th scope="row">Kaymak</th><td>Afyon kaymağı, süt, salep</td><td>süt</td></tr><tr><th scope="row">Antep fıstığı</th><td>Süt, kavrulmuş fıstık, tuz</td><td>süt, fıstık</td></tr><tr><th scope="row">Bitter</th><td>Yüzde yetmiş kakao, su</td><td>sütsüz</td></tr><tr><th scope="row">Sakızlı</th><td>Çeşme sakızı, süt, salep</td><td>süt</td></tr><tr><th scope="row">Tahin pekmez</th><td>Taş değirmen tahini, dut pekmezi</td><td>sütsüz, susam</td></tr><tr><th scope="row">Çilek, yaban mersini, kayısı, limon</th><td>Meyve, su, şeker</td><td>sütsüz</td></tr></tbody></table>
+ <div class="kutu"><p><b>Eve kutu</b>Yarım kilo 320 TL, bir kilo 600 TL. En çok dört çeşit.</p><p><b>Yolda erimez</b>Kuru buzla iki saat dayanır, buz bizden.</p><p><b>Külah istemeyene</b>Kâğıt bardak ya da kendi kabınız.</p></div></section>
+<section class="araba"><div><h2>Arabayı çağırın</h2><p>Düğün, doğum günü, okul şenliği. Araba, dondurmacı ve külahlar bizden gelir, üç saat kalırız.</p></div>
+ <form><label for="kisi">Kaç kişi?<output for="kisi" data-kisi>120</output></label><input id="kisi" type="range" min="40" max="400" step="10" value="120">
+ <dl><div><dt>Hazırlanan</dt><dd data-kilo></dd></div><div><dt>Çeşit</dt><dd data-cesit></dd></div><div><dt>Tutar</dt><dd data-tutar></dd></div></dl><button type="submit">Tarihi sorun</button></form></section>
 </main>
 </body>
 </html>
