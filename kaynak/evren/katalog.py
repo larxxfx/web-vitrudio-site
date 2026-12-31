@@ -6,11 +6,11 @@ from urllib.parse import quote
 from kabuk import KOK, SITE, sayfa
 import __main__ as U
 
-S = 12  # katalog.css, katalog.js ve img/katalog sürümü
+S = 13  # katalog.css, katalog.js ve img/katalog sürümü
 EK = f'\n<link rel="stylesheet" href="/katalog.css?v={S}">\n<script src="/katalog.js?v={S}" defer></script>'
 WA = "https://wa.me/905010683308?text="
 
-def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listemde tut"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
+def isaret(o): return f'<button type="button" class="kt-isaret" data-isaret="{o["slug"]}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="Listeme ekle: {k(o["ad"])}"><i aria-hidden="true"></i><span>Listeme ekle</span></button>'
 
 BIR, ON = "sıfır,bir,iki,üç,dört,beş,altı,yedi,sekiz,dokuz".split(","), ",on,yirmi,otuz,kırk,elli,altmış,yetmiş,seksen,doksan".split(",")
 sayi = lambda n: BIR[n] if n < 10 else (ON[n // 10] + (" " + BIR[n % 10] if n % 10 else ""))
@@ -37,20 +37,19 @@ def liste(D):
     sutun = lambda a, b: "".join(satir(i, O[i]) for i in range(a, b))
     icerik = f'''<div class="kp-s kp-ic" data-ic><div class="kp-y sol"><h2>İçindekiler</h2><ol>{sutun(0, y)}</ol></div><div class="kp-y sag"><p class="kp-not">Bir satıra dokunun, o sayfa açılsın.</p><ol start="{y + 1}">{sutun(y, n)}</ol></div></div><div class="kp-s kp-son" data-son hidden><div class="kp-y sol buyuk"><h2>Son sayfa boş, çünkü sizin.</h2></div><div class="kp-y sag buyuk"><p>İşinizi birkaç cümleyle yazın. Beğendiğiniz bir siteyi ya da fotoğrafı da ekleyebilirsiniz.</p><a href="{FIKIR}" target="_blank" rel="noopener">Fikrinizi anlatın</a></div></div>'''
     cevir = f'''
-   <div class="kp-cevir"><button type="button" data-yon="-1" aria-label="Önceki sayfa" disabled>{OK(-1)}<span>Önceki</span></button><p data-say role="status">Sayfa 2 – 3</p><button type="button" data-yon="1" aria-label="Sonraki sayfa"><span>Sonraki</span>{OK(1)}</button></div>
+   <div class="kp-cevir"><button type="button" data-yon="-1" aria-label="Önceki sayfa" disabled>{OK(-1)}<span>Önceki</span></button><p data-say role="status">Sayfa 2 – 3<span class="gizli"></span></p><button type="button" data-yon="1" aria-label="Sonraki sayfa"><span>Sonraki</span>{OK(1)}</button></div>
    <canvas aria-hidden="true"></canvas>'''
     veri = json.dumps([{"s": o["slug"], "a": o["ad"], "i": o["is"], "c": o["cumle"], "alt": o["alt"], "k": o["sektor"], "t": o["tarz"], "n": sayfa_no(i)} for i, o in enumerate(O)], ensure_ascii=False).replace("</", "<\\/")
     ilk = O[0]
     govde = f'''<main id="ana" class="kt" data-katalog data-surum="{S}">
  <section class="kp">
-  <div class="kp-yazi">
-   <div data-giris><h1>Tasarım Kataloğu</h1><p>Sitenizin neye benzeyeceğini konuşmadan önce görün. {sayi(n).capitalize()} iş için hazırladığımız örnekler bu kitapta: sayfayı çevirin, beğendiğinizi açıp gezin.</p>
-    <div class="kp-suz">{sec("İşiniz", "sektor", "Bütün işler", D["sektorler"], O)}{sec("Tarzınız", "tarz", "Bütün tarzlar", D["tarzlar"], O)}</div>
-    <p class="kp-sonuc" role="status" data-sonuc></p><button type="button" class="kp-dugme" data-ac>İlk örneği açın</button></div>
-   <div data-ornek hidden><p data-is></p><h2></h2><p data-cumle></p>
-    <div class="kp-is"><a class="kp-dugme" data-gir href="/ornek/katalog/{ilk["slug"]}/">Siteyi gezin</a><a class="kp-dugme cizgili" data-iste href="{WA}" target="_blank" rel="noopener">Bunu istiyorum</a><button type="button" class="kt-isaret" data-isaret="{ilk["slug"]}" data-ad="{k(ilk["ad"])}" aria-pressed="false"><i aria-hidden="true"></i><span>Listeme ekle</span></button></div>
-    <p class="kp-alt"><button type="button" class="kp-link" data-basa>İçindekiler</button><a class="kp-link" data-ayrinti href="/katalog/{ilk["slug"]}">Ayrıntılar</a></p></div>
+  <div class="kp-yazi" data-giris><h1>Tasarım Kataloğu</h1><p>Sitenizin neye benzeyeceğini konuşmadan önce görün. {sayi(n).capitalize()} iş için hazırladığımız örnekler bu kitapta: sayfayı çevirin, beğendiğinizi açıp gezin.</p></div>
+  <div class="kp-yazi" data-ornek hidden><p data-is></p><h2></h2><p data-cumle></p>
+   <div class="kp-is"><a class="kp-dugme" data-gir href="/ornek/katalog/{ilk["slug"]}/">Siteyi gezin</a><a class="kp-dugme cizgili" data-iste href="{WA}" target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
+   <div class="kp-alt"><button type="button" class="kt-isaret" data-isaret="{ilk["slug"]}" data-ad="{k(ilk["ad"])}" aria-pressed="false"><i aria-hidden="true"></i><span>Listeme ekle</span></button><a class="kp-link" data-ayrinti href="/katalog/{ilk["slug"]}">Ayrıntılar</a></div>
   </div>
+  <div class="kp-suz">{sec("İşiniz", "sektor", "Bütün işler", D["sektorler"], O)}{sec("Tarzınız", "tarz", "Bütün tarzlar", D["tarzlar"], O)}
+   <p class="kp-sonuc"><span role="status" data-sonuc></span></p><button type="button" class="kp-link" data-basa>İçindekiler</button></div>
   {kitap(icerik, cevir)}
  </section>
  <p class="kt-not">Bu {sayi(n)} tasarımı katalog için biz yaptık. İşletme adları, fiyatlar ve adresler uydurmadır.</p>
@@ -81,7 +80,7 @@ def tek(o, D):
     govde = f'''<main id="ana" class="kt kt-tek" data-katalog data-slug="{s}" data-surum="{S}">
  <section class="kp acik">
   <div class="kp-yazi"><a class="kp-link" href="/katalog#{s}">Kataloğa dön</a><p data-is>{k(o["is"])}</p><h1>{k(o["ad"])}</h1><p>{k(o["cumle"])}</p>
-   <div class="kp-is"><a class="kp-dugme" data-gir href="/ornek/katalog/{s}/">Siteyi gezin</a><a class="kp-dugme cizgili" href="{mesaj(o)}" target="_blank" rel="noopener">Bunu istiyorum</a><button type="button" class="kt-isaret" data-isaret="{s}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="{k(o["ad"])} tasarımını listemde tut"><i aria-hidden="true"></i><span>Listeme ekle</span></button></div></div>
+   <div class="kp-is"><a class="kp-dugme" data-gir href="/ornek/katalog/{s}/">Siteyi gezin</a><a class="kp-dugme cizgili" href="{mesaj(o)}" target="_blank" rel="noopener">WhatsApp'tan yazın</a><button type="button" class="kt-isaret" data-isaret="{s}" data-ad="{k(o["ad"])}" aria-pressed="false" aria-label="Listeme ekle: {k(o["ad"])}"><i aria-hidden="true"></i><span>Listeme ekle</span></button></div></div>
   {kitap(acik)}
  </section>
  <section class="tk-yazi"><p class="tk-buyuk">{k(o["yazi"])}</p>

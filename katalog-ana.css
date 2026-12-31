@@ -1,11 +1,12 @@
 /* Ana sayfadaki Tasarım Kataloğu tanıtımı. Kataloğun kendi stili katalog.css'tedir, burada yüklenmez. */
-.kt-ana{position:relative;display:grid;align-items:center;min-height:min(46vw,860px);overflow:hidden;margin-block:clamp(20px,3vw,48px) 0}
-.kt-ana picture{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 94%,transparent)}
+.kt-ana{position:relative;display:grid;align-items:center;min-height:min(46vw,860px);overflow:hidden;margin:0}
+.kt-ana picture{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 96%,transparent)}
 .kt-ana img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .kt-ana-bas{position:relative;width:min(33vw,480px);margin-left:max(26px,(100vw - 1240px)/2);padding-block:40px}
 .kt-ana-bas h2{font-size:clamp(2.3rem,4.5vw,4.4rem);line-height:1;letter-spacing:-.02em}
 .kt-ana-bas p{font-size:clamp(1.08rem,1.35vw,1.3rem);line-height:1.45;margin:18px 0 26px;max-width:25em;text-wrap:pretty;color:#33201a}
 .kt-ana .pill{border-radius:2px}
+@media(min-width:761px) and (max-width:999px){.kt-ana-bas{width:29vw}}
 @media(max-width:760px){
  .kt-ana{display:block;min-height:0}
  .kt-ana-bas{width:auto;margin:0;padding:8px 22px 0}
