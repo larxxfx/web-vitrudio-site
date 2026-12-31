@@ -64,3 +64,6 @@ main>section:not(.sahne){position:relative;padding:clamp(84px,12vh,150px) var(--
 @media(max-width:520px){.siniflar ul{grid-template-columns:minmax(0,1fr)}.siniflar li{display:grid;grid-template-columns:38% minmax(0,1fr);gap:0 18px;align-content:start}.siniflar li img{grid-row:1/6}.siniflar h3{margin-top:0}.alisma li{margin-right:0!important;flex-direction:column;gap:4px}.alisma li b{flex:none}.an .ne{font-size:1.06rem;line-height:1.35}}
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:52/100){.an{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:end;align-content:start}.an h2{margin:0 0 .22em}.an .ne{grid-column:1/-1;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sahne .net{transition:none}}
+/* alçak ekranda dalga, çubuğun üstündeki yazının altında kalmasın */
+@media(max-height:850px) and (min-aspect-ratio:1/1){html:not(.v-icte) .sahne :is(canvas,.net,.ilk){top:-110px;-webkit-mask:linear-gradient(#000 calc(100% - 26px),#0000);mask:linear-gradient(#000 calc(100% - 26px),#0000)}html:not(.v-icte) .an{top:clamp(64px,11vh,96px)}html:not(.v-icte) .saat{font-size:min(9vw,14.5vh)}html:not(.v-icte) .an .ne{max-width:17.5em}}
+@media(max-height:850px) and (max-aspect-ratio:1/1){html:not(.v-icte) .sahne :is(canvas,.net,.ilk){translate:0 -32px}}
